@@ -5,6 +5,7 @@ import 'package:installm/core/settings/reasoning_settings_provider.dart';
 import 'package:installm/core/utils/llm_prompt_utils.dart';
 import 'package:installm/features/model_selection/presentation/chat_models_provider.dart';
 import 'package:installm/features/tools/application/assistant_reply.dart';
+import 'package:installm/features/tools/application/lfm2_tool_call.dart';
 import 'package:installm/features/tools/application/tool_follow_up_prompt.dart';
 import 'package:installm/features/tools/application/tool_registry.dart';
 import 'package:installm/features/tools/application/tools_providers.dart';
@@ -116,12 +117,17 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
         '';
 
     // Tools run here exactly as they do in a typed turn: the registry's
-    // contract goes into the prompt only for a model that carries a tool
-    // template, its call is checked and approved by the same registry, and the
-    // result comes back as one more message so the reply is still spoken prose.
+    // contract goes into the prompt only for a model that can carry one, its
+    // call is checked and approved by the same registry, and the result comes
+    // back as one more message so the reply is still spoken prose. LFM2 files
+    // converted with a plain ChatML template are post-trained for tool calls in
+    // their own format, so they get that contract rather than none.
     final registry = ref.read(toolRegistryProvider);
+    final lfm2Tools = model.usesLfm2ToolFormat;
     final toolContract = model.supportsToolCalling
         ? registry.describeForPrompt()
+        : lfm2Tools
+        ? registry.describeForLfm2Prompt()
         : '';
     final systemPromptText = [
       withCurrentDateTime(systemPrompt),
@@ -145,6 +151,7 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
       promptFormatId: model.promptFormatId,
       assistantPrefill: assistantPrefill,
       inputLimit: contextTokens - maxReplyTokens,
+      nativeToolFormat: lfm2Tools,
       complete: (prompt) => _complete(engine, prompt, model.promptFormatId),
     );
   }
@@ -201,15 +208,26 @@ Future<String?> completeSpokenTurn({
   required String assistantPrefill,
   required int inputLimit,
   required SpokenCompletion complete,
+  bool nativeToolFormat = false,
 }) async {
   var messages = history;
   var raw = firstReply;
 
   for (var toolCall = 0; ; toolCall++) {
-    final reply = resolveAssistantReply(
-      buildFinalResponseText(raw),
-      registry: registry,
-    );
+    var nativeCall = nativeToolFormat ? parseLfm2ToolCall(raw) : null;
+    // Without its tokens, a bare call is only believed when the registry knows
+    // the tool: ordinary prose such as `note(see below)` must stay prose.
+    if (nativeCall != null &&
+        !raw.contains('<|tool_call_start|>') &&
+        registry.definitionFor(nativeCall.toolName) == null) {
+      nativeCall = null;
+    }
+    final reply = nativeCall != null
+        ? RegistryToolReply(nativeCall)
+        : resolveAssistantReply(
+            buildFinalResponseText(raw),
+            registry: registry,
+          );
     if (reply is AssistantTextReply) {
       final spoken = LocalCompanionTurnRunner._forSpeaking(reply.text);
       if (spoken.isEmpty || spoken == 'No response generated.') return null;

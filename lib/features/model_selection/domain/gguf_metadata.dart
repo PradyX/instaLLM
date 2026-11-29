@@ -91,6 +91,18 @@ class GgufMetadata {
     return _toolTemplateMarkers.any(lower.contains);
   }
 
+  /// True when the file is an LFM2/LFM2.5 model, whose post-training teaches
+  /// tool calls in its own format even when the converted GGUF template has no
+  /// `tools` branch.
+  ///
+  /// LFM2 takes a JSON tool list between `<|tool_list_start|>` and
+  /// `<|tool_list_end|>`, and writes each call as a Pythonic list between
+  /// `<|tool_call_start|>` and `<|tool_call_end|>`. The LFM2-700M conversion in
+  /// this app's catalog ships a plain ChatML template, so
+  /// [supportsToolCalling] cannot see the protocol; the architecture can,
+  /// because every LFM2 checkpoint is post-trained the same way.
+  bool get isLfm2 => architecture.trim().toLowerCase() == 'lfm2';
+
   /// Human-friendly parameter count such as `7.2B`, `1.1B` or `800M`.
   String get parameterSizeLabel => formatParameterCount(parameterCount);
 

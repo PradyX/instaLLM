@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:installm/features/agents/domain/agent_hook.dart';
 import 'package:installm/features/tools/domain/tool_call.dart';
@@ -210,6 +211,54 @@ class ToolRegistry {
         'result you already have.',
       );
     return buffer.toString().trimRight();
+  }
+
+  /// The contract for LFM2, which writes calls in its own format.
+  ///
+  /// LFM2 takes the tools as a JSON list between its tool-list tokens and
+  /// answers with a Pythonic call between its tool-call tokens. The list is
+  /// kept to the fields the model needs (name, one sentence, the parameter
+  /// types and the required ones) because a spoken turn has a small context.
+  /// Empty when nothing can run here, exactly like [describeForPrompt].
+  String describeForLfm2Prompt() {
+    final supported = supportedDefinitions;
+    if (supported.isEmpty) return '';
+
+    final tools = [
+      for (final tool in supported)
+        {
+          'name': tool.name,
+          'description': tool.description,
+          'parameters': {
+            'type': 'object',
+            'properties': {
+              for (final parameter in tool.parameters)
+                parameter.name: {
+                  'type': parameter.type.jsonName,
+                  'description': parameter.description,
+                  if (parameter.allowedValues.isNotEmpty)
+                    'enum': parameter.allowedValues,
+                },
+            },
+            'required': [
+              for (final parameter in tool.parameters)
+                if (parameter.required) parameter.name,
+            ],
+          },
+        },
+    ];
+    return [
+      'You can call tools on this device. They run here, and nothing is '
+          'uploaded.',
+      'List of tools: <|tool_list_start|>${jsonEncode(tools)}'
+          '<|tool_list_end|>',
+      'To use one, reply with only a call between the tool call tokens, in '
+          'this shape:',
+      '<|tool_call_start|>[tool_name(argument=value)]<|tool_call_end|>',
+      'Use the listed names and parameters exactly. When no tool is needed, '
+          'answer normally in plain text. Never say a tool ran unless you '
+          'called it.',
+    ].join('\n');
   }
 
   /// Checks a call against the tool's declaration.

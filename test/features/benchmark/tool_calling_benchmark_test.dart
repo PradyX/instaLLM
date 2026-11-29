@@ -200,6 +200,14 @@ void main() {
             '"arguments": {"expression": "(12345 + 678) * 3"}}';
       }
       if (prompt.contains('7:30 tomorrow morning')) return _alarmCall(7, 30);
+      if (prompt.contains('10 minute timer')) {
+        return '{"type": "tool_call", "tool": "set_timer", '
+            '"arguments": {"minutes": 10, "label": "pasta"}}';
+      }
+      if (prompt.contains('Turn on the flashlight')) {
+        return '{"type": "tool_call", "tool": "toggle_flashlight", '
+            '"arguments": {"on": true}}';
+      }
       if (prompt.contains('Dentist')) {
         return '{"type": "tool_call", "tool": "create_event", '
             '"arguments": {"title": "Dentist", '

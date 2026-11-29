@@ -7,6 +7,16 @@
     <!-- Recording voice notes: the clip is transcribed on this device and is
          never uploaded. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Looking up a contact by name, so "text Mom" can find the number. Read
+         only: the lookup never writes a contact. The user grants it at
+         runtime, and the find_contact tool explains what is missing until
+         they do. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- The clock apps guard their alarm and timer handlers with this normal
+         permission, which the system grants on install with no prompt. It is
+         needed because the tools address the clock app directly instead of
+         going through the system chooser, which OxygenOS draws empty. -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
     <application
         android:label="InstaLLM"
         android:name="${applicationName}"
@@ -173,6 +183,13 @@
              speech engine cannot be found and reading aloud fails silently. -->
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
+        <!-- Required by the open_app tool: from Android 11 on, an app can only
+             see the launcher entries it declares here, so without this the
+             list is empty and every app name looks missing. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
         </intent>
     </queries>
 </manifest>

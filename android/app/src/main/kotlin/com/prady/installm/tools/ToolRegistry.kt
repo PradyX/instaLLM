@@ -11,8 +11,16 @@ class ToolRegistry(
         fun default(): ToolRegistry = ToolRegistry(
             listOf(
                 SetAlarmTool(),
+                SetTimerTool(),
                 CreateEventTool(),
                 SendSmsTool(),
+                FindContactTool(),
+                OpenAppTool(),
+                CallPhoneTool(),
+                ComposeEmailTool(),
+                NavigateToTool(),
+                PlayMediaTool(),
+                FlashlightTool(),
             ),
         )
     }

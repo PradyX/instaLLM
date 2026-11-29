@@ -30,9 +30,13 @@ class SetAlarmTool : Tool {
             putExtra(AlarmClock.EXTRA_MINUTES, minute)
         }
 
-        IntentLauncher.launch(
+        IntentLauncher.launchPreferred(
             context = context,
             intent = intent,
+            preferredPackages = listOf(
+                "com.google.android.deskclock",
+                "com.oneplus.deskclock",
+            ),
             unavailableMessage = "No alarm app is available on this Android device.",
         )
 

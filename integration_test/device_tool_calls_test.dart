@@ -155,17 +155,17 @@ void main() {
       installed = container.read(installedAgentModelsProvider);
     }
 
-          // Name a single model to test the others one at a time:
-      //   --dart-define=TOOL_TEST_MODEL=qwen3.5
-      //
-      // Every downloaded model is a candidate, not only the ones that declare
-      // tool support: the agent loop sends the tool contract from the registry
-      // either way, and the declaration is only filled in by the metadata pass
-      // that runs after the catalog loads. Gating on it would skip every model
-      // on a freshly installed device, which is the case this harness exists
-      // to measure.
-      final only = const String.fromEnvironment('TOOL_TEST_MODEL').trim();
-      final models = installed
+    // Name a single model to test the others one at a time:
+    //   --dart-define=TOOL_TEST_MODEL=qwen3.5
+    //
+    // Every downloaded model is a candidate, not only the ones that declare
+    // tool support: the agent loop sends the tool contract from the registry
+    // either way, and the declaration is only filled in by the metadata pass
+    // that runs after the catalog loads. Gating on it would skip every model
+    // on a freshly installed device, which is the case this harness exists
+    // to measure.
+    final only = const String.fromEnvironment('TOOL_TEST_MODEL').trim();
+    final models = installed
         .where(
           (model) =>
               only.isEmpty ||
@@ -183,13 +183,13 @@ void main() {
     }
 
     final model = models.first;
-          // ignore: avoid_print
-      print('model under test: ${model.name} (${model.id})');
-      // ignore: avoid_print
-      print(
-        'declares tool support: ${model.supportsToolCalling} '
-        '(a false here means the app would not offer it in the agent UI)',
-      );
+    // ignore: avoid_print
+    print('model under test: ${model.name} (${model.id})');
+    // ignore: avoid_print
+    print(
+      'declares tool support: ${model.supportsToolCalling} '
+      '(a false here means the app would not offer it in the agent UI)',
+    );
     // ignore: avoid_print
     print(
       'tools advertised: '

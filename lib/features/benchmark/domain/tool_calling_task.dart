@@ -169,6 +169,11 @@ bool _alarmAtSevenThirty(Map<String, Object?> arguments) =>
     _integerArgument(arguments['hour']) == 7 &&
     _integerArgument(arguments['minute']) == 30;
 
+bool _tenMinuteTimer(Map<String, Object?> arguments) =>
+    _integerArgument(arguments['minutes']) == 10;
+
+bool _flashlightOn(Map<String, Object?> arguments) => arguments['on'] == true;
+
 bool _dentistEvent(Map<String, Object?> arguments) {
   final title = arguments['title'];
   final startTime = arguments['start_time'];
@@ -210,6 +215,22 @@ final List<ToolCallingCase> defaultToolCallingCases = [
     expectation: 'set_alarm at hour 7, minute 30.',
     tool: 'set_alarm',
     argumentsAreUsable: _alarmAtSevenThirty,
+  ),
+  const ToolCallingCase(
+    id: 'timer',
+    label: 'Timer',
+    prompt: 'Start a 10 minute timer for the pasta.',
+    expectation: 'set_timer for 10 minutes.',
+    tool: 'set_timer',
+    argumentsAreUsable: _tenMinuteTimer,
+  ),
+  const ToolCallingCase(
+    id: 'flashlight',
+    label: 'Flashlight',
+    prompt: 'Turn on the flashlight.',
+    expectation: 'toggle_flashlight with on set to true.',
+    tool: 'toggle_flashlight',
+    argumentsAreUsable: _flashlightOn,
   ),
   const ToolCallingCase(
     id: 'calendar_event',

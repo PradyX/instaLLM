@@ -12,14 +12,27 @@ typedef AndroidActionRunner =
 
 /// The Android actions this app can ask the device to perform.
 ///
-/// Each one opens the relevant system app with the request pre-filled; the
-/// user still confirms there, so nothing acts silently. They are all
-/// [ToolRiskLevel.sensitive] because they hand work to another app, which is
-/// why the registry must get explicit permission before one runs.
+/// Most open the relevant system app with the request pre-filled; the user
+/// still confirms there, so nothing acts silently. The flashlight is the
+/// exception: the camera service allows it without a permission, so it runs
+/// inside the app. The contact lookup only reads, so it carries no approval
+/// step, but it needs the Contacts permission and says so when it is missing.
 List<ToolEntry> buildAndroidActionTools({
   required AndroidActionRunner runAction,
 }) {
-  return [_alarmTool(runAction), _eventTool(runAction), _smsTool(runAction)];
+  return [
+    _alarmTool(runAction),
+    _timerTool(runAction),
+    _eventTool(runAction),
+    _smsTool(runAction),
+    _contactTool(runAction),
+    _openAppTool(runAction),
+    _callTool(runAction),
+    _emailTool(runAction),
+    _navigateTool(runAction),
+    _mediaTool(runAction),
+    _flashlightTool(runAction),
+  ];
 }
 
 ToolEntry _alarmTool(AndroidActionRunner runAction) {
@@ -42,6 +55,32 @@ ToolEntry _alarmTool(AndroidActionRunner runAction) {
         description: 'Minute, 0 to 59.',
         minimum: 0,
         maximum: 59,
+      ),
+    ],
+    runAction: runAction,
+  );
+}
+
+ToolEntry _timerTool(AndroidActionRunner runAction) {
+  return _sensitiveTool(
+    name: 'set_timer',
+    description:
+        'Starts a countdown timer in the clock app for the requested number of '
+        'minutes. It starts immediately; the user can stop it there.',
+    parameters: const [
+      ToolParameter(
+        name: 'minutes',
+        type: ToolParameterType.integer,
+        description: 'Timer length in minutes, 1 to 1440.',
+        minimum: 1,
+        maximum: 1440,
+      ),
+      ToolParameter(
+        name: 'label',
+        type: ToolParameterType.string,
+        description: 'Short label for the timer, for example "pasta".',
+        required: false,
+        maxLength: 60,
       ),
     ],
     runAction: runAction,
@@ -98,17 +137,173 @@ ToolEntry _smsTool(AndroidActionRunner runAction) {
   );
 }
 
+ToolEntry _contactTool(AndroidActionRunner runAction) {
+  return _androidTool(
+    name: 'find_contact',
+    description:
+        'Looks up the phone numbers saved for a contact name on this device. '
+        'Read-only, and needs the Contacts permission. Use it before send_sms '
+        'when the user names a person instead of a number.',
+    risk: ToolRiskLevel.readOnly,
+    parameters: const [
+      ToolParameter(
+        name: 'name',
+        type: ToolParameterType.string,
+        description: 'Name to look for, or part of it.',
+        maxLength: 100,
+      ),
+    ],
+    runAction: runAction,
+  );
+}
+
+ToolEntry _openAppTool(AndroidActionRunner runAction) {
+  return _sensitiveTool(
+    name: 'open_app',
+    description:
+        'Opens an installed app on this device by the name the user calls it, '
+        'for example "Clock", "WhatsApp" or "Maps".',
+    parameters: const [
+      ToolParameter(
+        name: 'app',
+        type: ToolParameterType.string,
+        description: 'App name as the user says it, or its package name.',
+        maxLength: 80,
+      ),
+    ],
+    runAction: runAction,
+  );
+}
+
+ToolEntry _callTool(AndroidActionRunner runAction) {
+  return _sensitiveTool(
+    name: 'call_phone',
+    description:
+        'Opens the phone dialer with a number filled in. It does not place the '
+        'call; the user presses the call button.',
+    parameters: const [
+      ToolParameter(
+        name: 'phone',
+        type: ToolParameterType.string,
+        description: 'Phone number to dial.',
+        maxLength: 40,
+      ),
+    ],
+    runAction: runAction,
+  );
+}
+
+ToolEntry _emailTool(AndroidActionRunner runAction) {
+  return _sensitiveTool(
+    name: 'compose_email',
+    description:
+        'Opens the email app with a draft addressed to the given address, '
+        'subject and body pre-filled. It does not send it.',
+    parameters: const [
+      ToolParameter(
+        name: 'to',
+        type: ToolParameterType.string,
+        description: 'Recipient email address.',
+        maxLength: 200,
+      ),
+      ToolParameter(
+        name: 'subject',
+        type: ToolParameterType.string,
+        description: 'Subject line.',
+        required: false,
+        maxLength: 200,
+      ),
+      ToolParameter(
+        name: 'body',
+        type: ToolParameterType.string,
+        description: 'Message body.',
+        required: false,
+        maxLength: 2000,
+      ),
+    ],
+    runAction: runAction,
+  );
+}
+
+ToolEntry _navigateTool(AndroidActionRunner runAction) {
+  return _sensitiveTool(
+    name: 'navigate_to',
+    description:
+        'Opens the maps app showing a place or address, ready for directions.',
+    parameters: const [
+      ToolParameter(
+        name: 'destination',
+        type: ToolParameterType.string,
+        description: 'Place name or address to show on the map.',
+        maxLength: 200,
+      ),
+    ],
+    runAction: runAction,
+  );
+}
+
+ToolEntry _mediaTool(AndroidActionRunner runAction) {
+  return _sensitiveTool(
+    name: 'play_media',
+    description:
+        'Asks the installed media app to play something matching a query, for '
+        'example a song, an artist or a playlist. The media app chooses.',
+    parameters: const [
+      ToolParameter(
+        name: 'query',
+        type: ToolParameterType.string,
+        description: 'What to play: a song, artist, album or playlist.',
+        maxLength: 200,
+      ),
+    ],
+    runAction: runAction,
+  );
+}
+
+ToolEntry _flashlightTool(AndroidActionRunner runAction) {
+  return _sensitiveTool(
+    name: 'toggle_flashlight',
+    description:
+        'Turns the camera flashlight on or off immediately, without opening '
+        'another app.',
+    parameters: const [
+      ToolParameter(
+        name: 'on',
+        type: ToolParameterType.boolean,
+        description: 'True to turn the flashlight on, false to turn it off.',
+      ),
+    ],
+    runAction: runAction,
+  );
+}
+
 ToolEntry _sensitiveTool({
   required String name,
   required String description,
   required List<ToolParameter> parameters,
   required AndroidActionRunner runAction,
 }) {
+  return _androidTool(
+    name: name,
+    description: description,
+    parameters: parameters,
+    risk: ToolRiskLevel.sensitive,
+    runAction: runAction,
+  );
+}
+
+ToolEntry _androidTool({
+  required String name,
+  required String description,
+  required List<ToolParameter> parameters,
+  required ToolRiskLevel risk,
+  required AndroidActionRunner runAction,
+}) {
   return ToolEntry(
     definition: ToolDefinition(
       name: name,
       description: description,
-      risk: ToolRiskLevel.sensitive,
+      risk: risk,
       platforms: const {ToolPlatform.android},
       timeout: const Duration(seconds: 20),
       parameters: parameters,

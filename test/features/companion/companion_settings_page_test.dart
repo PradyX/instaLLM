@@ -7,7 +7,15 @@ import 'package:installm/features/companion/application/companion_settings_contr
 import 'package:installm/features/companion/data/companion_settings_store.dart';
 import 'package:installm/features/companion/domain/companion_settings.dart';
 import 'package:installm/features/companion/presentation/companion_settings_page.dart';
+import 'package:installm/features/voice/application/whisper_models_controller.dart';
 import 'package:path/path.dart' as p;
+
+/// The Whisper model list reads the model directory on a device; here it is
+/// empty and already settled, so the card shows its download prompt.
+class _NoWhisperModels extends WhisperModelsController {
+  @override
+  WhisperModelsState build() => const WhisperModelsState(isLoading: false);
+}
 
 late Directory _tempDir;
 late CompanionSettingsStore _store;
@@ -17,6 +25,7 @@ Future<void> _pumpPage(WidgetTester tester) async {
     ProviderScope(
       overrides: [
         companionSettingsStoreProvider.overrideWith((ref) async => _store),
+        whisperModelsProvider.overrideWith(_NoWhisperModels.new),
       ],
       child: const MaterialApp(home: CompanionSettingsPage()),
     ),
@@ -89,6 +98,16 @@ void main() {
     expect(_store.load().enabled, isTrue);
     final after = tester.widget<SwitchListTile>(find.byType(SwitchListTile));
     expect(after.value, isTrue);
+  });
+
+  testWidgets('offers the Whisper model Voice mode hears with', (tester) async {
+    await _pumpPage(tester);
+
+    expect(find.text('Whisper model'), findsOneWidget);
+    expect(
+      find.textContaining('Voice mode hears with Whisper'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('shows the stored pause and no wake control', (tester) async {

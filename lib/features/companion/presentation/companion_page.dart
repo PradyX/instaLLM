@@ -165,10 +165,10 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('Voice mode'),
+                Text(settingsReady ? companionSettings.name : 'Voice mode'),
                 if (settingsReady)
                   Text(
-                    companionSettings.name,
+                    'Voice mode',
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),

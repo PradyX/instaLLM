@@ -114,6 +114,17 @@ class LlmModel {
       capabilities.contains(ModelCapability.tools) ||
       (ggufMetadata?.supportsToolCalling ?? false);
 
+  /// Whether this model carries tools in LFM2's own format instead of a
+  /// template-declared protocol.
+  ///
+  /// LFM2 files converted with a plain ChatML template report no tool support
+  /// through [supportsToolCalling], yet the model itself is post-trained to
+  /// take a tool list and answer with a Pythonic call. Those files get that
+  /// contract instead of none, so the capability comes from the file's
+  /// architecture rather than from its name.
+  bool get usesLfm2ToolFormat =>
+      !supportsToolCalling && (ggufMetadata?.isLfm2 ?? false);
+
   /// Whether this model can transcribe local audio.
   ///
   /// Derived from [capabilities]; a model earns it when its projector carries

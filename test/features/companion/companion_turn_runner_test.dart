@@ -75,6 +75,52 @@ void main() {
     },
   );
 
+  test('an LFM2 native call runs and its result is spoken', () async {
+    final prompts = <BuiltLlmPrompt>[];
+
+    final spoken = await completeSpokenTurn(
+      firstReply:
+          '<|tool_call_start|>[calculator(expression="6 * 7")]'
+          '<|tool_call_end|>',
+      history: const [LlmPromptMessage.user(_question)],
+      registry: _registry(),
+      systemPrompt: 'You are a friendly voice companion.',
+      promptFormatId: 'chatml',
+      assistantPrefill: '',
+      inputLimit: 1800,
+      nativeToolFormat: true,
+      complete: (prompt) async {
+        prompts.add(prompt);
+        return 'Six times seven is 42.';
+      },
+    );
+
+    expect(spoken, 'Six times seven is 42.');
+    expect(prompts.single.prompt, contains('6 * 7 = 42'));
+  });
+
+  test('an LFM2 call without its tokens runs for a known tool', () async {
+    final prompts = <BuiltLlmPrompt>[];
+
+    final spoken = await completeSpokenTurn(
+      firstReply: 'calculator(expression="6 * 7")',
+      history: const [LlmPromptMessage.user(_question)],
+      registry: _registry(),
+      systemPrompt: 'You are a friendly voice companion.',
+      promptFormatId: 'chatml',
+      assistantPrefill: '',
+      inputLimit: 1800,
+      nativeToolFormat: true,
+      complete: (prompt) async {
+        prompts.add(prompt);
+        return 'Six times seven is 42.';
+      },
+    );
+
+    expect(spoken, 'Six times seven is 42.');
+    expect(prompts.single.prompt, contains('6 * 7 = 42'));
+  });
+
   test('a model that keeps asking for tools is stopped', () async {
     await expectLater(
       _turn(

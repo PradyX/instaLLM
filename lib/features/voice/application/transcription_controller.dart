@@ -53,6 +53,14 @@ final speechToTextServiceProvider = Provider<SpeechToTextService>((ref) {
   );
 });
 
+/// What is shown when Whisper is the chosen engine and no model is installed.
+///
+/// Exported so a screen that runs into it can offer the control these words
+/// name, instead of only telling the user where it is.
+const String missingWhisperModelMessage =
+    'No Whisper model is downloaded yet. Add one in Settings › Voice, or '
+    'switch back to device recognition.';
+
 /// Where one transcription run is.
 enum TranscriptionStage {
   /// Nothing has been transcribed yet.
@@ -279,9 +287,7 @@ class TranscriptionController extends Notifier<TranscriptionState> {
       if (model == null) {
         state = const TranscriptionState(
           stage: TranscriptionStage.failed,
-          errorMessage:
-              'Download a Whisper model first — Settings › Voice › Whisper '
-              'model — or switch the engine back to the local speech model.',
+          errorMessage: missingWhisperModelMessage,
         );
         return;
       }

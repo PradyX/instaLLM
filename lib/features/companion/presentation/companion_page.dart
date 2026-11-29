@@ -17,6 +17,8 @@ import 'package:installm/features/model_selection/domain/model_reasoning.dart';
 import 'package:installm/features/model_selection/presentation/chat_models_provider.dart';
 import 'package:installm/features/model_selection/presentation/model_reasoning_provider.dart';
 import 'package:installm/features/model_selection/presentation/model_selection_controller.dart';
+import 'package:installm/features/voice/application/transcription_controller.dart'
+    show missingWhisperModelMessage;
 
 /// The Companion: a voice surface, not a chat.
 ///
@@ -79,6 +81,13 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
     );
     final isError = ref.watch(
       companionControllerProvider.select((state) => state.errorMessage != null),
+    );
+    // The one error the page can take the user out of, rather than leaving them
+    // to find the setting the words mention.
+    final needsSpeechModel = ref.watch(
+      companionControllerProvider.select(
+        (state) => state.errorMessage == missingWhisperModelMessage,
+      ),
     );
     final phase = ref.watch(
       companionControllerProvider.select((state) => state.phase),
@@ -187,6 +196,9 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
                       control: voiceControl,
                       message: message,
                       isError: isError,
+                      needsSpeechModel: needsSpeechModel,
+                      onOpenVoiceSettings: () =>
+                          context.push('${AppRoutes.settings}?section=voice'),
                     ),
                   ],
                 ),
@@ -700,6 +712,8 @@ class _VoiceDock extends ConsumerStatefulWidget {
     required this.control,
     required this.message,
     required this.isError,
+    required this.needsSpeechModel,
+    required this.onOpenVoiceSettings,
   });
 
   final List<LlmModel> models;
@@ -716,6 +730,12 @@ class _VoiceDock extends ConsumerStatefulWidget {
   final Widget control;
   final String? message;
   final bool isError;
+
+  /// True when the error is a missing Whisper model, which the voice settings
+  /// fix and this page can open.
+  final bool needsSpeechModel;
+
+  final VoidCallback onOpenVoiceSettings;
 
   @override
   ConsumerState<_VoiceDock> createState() => _VoiceDockState();
@@ -785,6 +805,13 @@ class _VoiceDockState extends ConsumerState<_VoiceDock> {
               widget.control,
               const SizedBox(height: 9),
               _StatusLine(message: widget.message, isError: widget.isError),
+              if (widget.needsSpeechModel) ...[
+                const SizedBox(height: 8),
+                FilledButton.tonal(
+                  onPressed: widget.onOpenVoiceSettings,
+                  child: const Text('Open voice settings'),
+                ),
+              ],
             ],
           ),
         ),

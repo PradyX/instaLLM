@@ -96,7 +96,8 @@ GoRouter appRouter(Ref ref) {
       ),
       GoRoute(
         path: AppRoutes.settings,
-        builder: (context, state) => const SettingsPage(),
+        builder: (context, state) =>
+            SettingsPage(focusSection: state.uri.queryParameters['section']),
       ),
       GoRoute(
         path: AppRoutes.memory,

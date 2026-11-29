@@ -6,9 +6,11 @@ import 'package:installm/features/benchmark/application/benchmark_providers.dart
 import 'package:installm/features/benchmark/application/benchmark_service.dart';
 import 'package:installm/features/benchmark/application/model_comparison_controller.dart';
 import 'package:installm/features/benchmark/application/model_comparison_service.dart';
+import 'package:installm/features/benchmark/application/tool_calling_benchmark_controller.dart';
 import 'package:installm/features/benchmark/domain/comparison_set.dart';
 import 'package:installm/features/benchmark/domain/local_benchmark_result.dart';
 import 'package:installm/features/benchmark/domain/model_comparison_export.dart';
+import 'package:installm/features/benchmark/presentation/tool_calling_tab.dart';
 import 'package:installm/features/home/presentation/home_controller.dart';
 import 'package:installm/features/model_selection/domain/llm_model.dart';
 import 'package:installm/features/model_selection/presentation/model_selection_controller.dart';
@@ -157,10 +159,14 @@ class _BenchmarkScreenState extends ConsumerState<BenchmarkScreen> {
           ..sort(_compareModelsByParamSize);
     final generationStatus = ref.watch(homeGenerationStatusProvider);
     final comparisonBusy = ref.watch(modelComparisonControllerProvider).isBusy;
+    final toolCallingBusy = ref
+        .watch(toolCallingBenchmarkControllerProvider)
+        .isBusy;
 
     final tabs = <Widget>[
       const Tab(text: 'Local Benchmark'),
       const Tab(text: 'Compare'),
+      const Tab(text: 'Tool Calls'),
     ];
     final views = <Widget>[
       _buildLocalBenchmarkTab(
@@ -169,10 +175,11 @@ class _BenchmarkScreenState extends ConsumerState<BenchmarkScreen> {
         generationStatus.isGenerating,
       ),
       const _ModelComparisonTab(),
+      const ToolCallingTab(),
     ];
 
     return PopScope(
-      canPop: !_isRunningLocal && !comparisonBusy,
+      canPop: !_isRunningLocal && !comparisonBusy && !toolCallingBusy,
       child: DefaultTabController(
         length: tabs.length,
         child: Scaffold(

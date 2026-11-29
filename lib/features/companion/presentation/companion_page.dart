@@ -17,6 +17,9 @@ import 'package:installm/features/model_selection/domain/model_reasoning.dart';
 import 'package:installm/features/model_selection/presentation/chat_models_provider.dart';
 import 'package:installm/features/model_selection/presentation/model_reasoning_provider.dart';
 import 'package:installm/features/model_selection/presentation/model_selection_controller.dart';
+import 'package:installm/features/tools/application/tool_approval_controller.dart';
+import 'package:installm/features/tools/application/tool_registry.dart';
+import 'package:installm/features/tools/presentation/tool_approval_dialog.dart';
 import 'package:installm/features/voice/application/transcription_controller.dart'
     show missingWhisperModelMessage;
 
@@ -65,8 +68,39 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
     if (state != AppLifecycleState.resumed) _controller?.stopSilently();
   }
 
+  /// Shows the registry's permission question and reports the answer back.
+  ///
+  /// A spoken turn can ask for a sensitive tool too, so this page asks the same
+  /// question the chat does. Closing the dialog any other way than Allow is a
+  /// refusal, and a question nobody answers is refused by its own timeout.
+  Future<void> _askForToolApproval(ToolApprovalRequest request) async {
+    if (!mounted) return;
+    final approved = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) => ToolApprovalDialog(
+        request: request,
+        onDecision: (value) => Navigator.of(dialogContext).pop(value),
+      ),
+    );
+    if (!mounted) return;
+    final controller = ref.read(toolApprovalControllerProvider.notifier);
+    if (approved == true) {
+      controller.approve();
+    } else {
+      controller.deny();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    ref.listen<ToolApprovalRequest?>(toolApprovalControllerProvider, (
+      previous,
+      next,
+    ) {
+      if (next == null) return;
+      unawaited(_askForToolApproval(next));
+    });
     final isWide = MediaQuery.sizeOf(context).width >= AppShell.wideBreakpoint;
     final listening = ref.watch(
       companionControllerProvider.select((state) => state.isListening),

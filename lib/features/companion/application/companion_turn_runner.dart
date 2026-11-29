@@ -4,6 +4,10 @@ import 'package:installm/core/services/service_providers.dart';
 import 'package:installm/core/settings/reasoning_settings_provider.dart';
 import 'package:installm/core/utils/llm_prompt_utils.dart';
 import 'package:installm/features/model_selection/presentation/chat_models_provider.dart';
+import 'package:installm/features/tools/application/assistant_reply.dart';
+import 'package:installm/features/tools/application/tool_follow_up_prompt.dart';
+import 'package:installm/features/tools/application/tool_registry.dart';
+import 'package:installm/features/tools/application/tools_providers.dart';
 
 /// A spoken turn that cannot continue, in words the Companion page can show.
 class CompanionTurnException implements Exception {
@@ -44,6 +48,14 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
   static const int contextTokens = 2048;
 
   static const int maxReplyTokens = 220;
+
+  /// Calls one spoken turn will run before it answers with what it has.
+  ///
+  /// The same limit the chat keeps its turn to, doubled because a spoken
+  /// request such as "what is on my calendar tomorrow" may need a read before
+  /// it can say anything. A model that keeps asking for tools is cut off here
+  /// rather than talking in a loop.
+  static const int maxToolCalls = 2;
 
   static const String systemPrompt =
       'You are a friendly voice companion. Answer in one or two short spoken '
@@ -103,16 +115,48 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
         ) ??
         '';
 
+    // Tools run here exactly as they do in a typed turn: the registry's
+    // contract goes into the prompt only for a model that carries a tool
+    // template, its call is checked and approved by the same registry, and the
+    // result comes back as one more message so the reply is still spoken prose.
+    final registry = ref.read(toolRegistryProvider);
+    final toolContract = model.supportsToolCalling
+        ? registry.describeForPrompt()
+        : '';
+    final systemPromptText = [
+      withCurrentDateTime(systemPrompt),
+      if (toolContract.isNotEmpty) toolContract,
+    ].join('\n\n');
+
+    final history = <LlmPromptMessage>[LlmPromptMessage.user(transcript)];
     final prompt = buildModelChatPrompt(
-      [LlmPromptMessage.user(transcript)],
-      // A spoken turn can ask what day it is too, and the model has no clock.
-      systemPrompt: withCurrentDateTime(systemPrompt),
+      history,
+      systemPrompt: systemPromptText,
       promptFormatId: model.promptFormatId,
       assistantPrefill: assistantPrefill,
     );
-    final stopToken = modelStopToken(model.promptFormatId);
-    final buffer = StringBuffer();
+    final firstReply = await _complete(engine, prompt, model.promptFormatId);
 
+    return completeSpokenTurn(
+      firstReply: firstReply,
+      history: history,
+      registry: registry,
+      systemPrompt: systemPromptText,
+      promptFormatId: model.promptFormatId,
+      assistantPrefill: assistantPrefill,
+      inputLimit: contextTokens - maxReplyTokens,
+      complete: (prompt) => _complete(engine, prompt, model.promptFormatId),
+    );
+  }
+
+  /// One completion, with the model's stop token removed as it arrives.
+  Future<String> _complete(
+    InferenceEngine engine,
+    BuiltLlmPrompt prompt,
+    String promptFormatId,
+  ) async {
+    final stopToken = modelStopToken(promptFormatId);
+    final buffer = StringBuffer();
     await for (final token in engine.generateResponse(
       prompt.prompt,
       maxTokens: maxReplyTokens,
@@ -120,10 +164,7 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
       final clean = token.replaceAll(stopToken, '');
       if (clean.isNotEmpty) buffer.write(clean);
     }
-
-    final reply = buildFinalResponseText(buffer.toString()).trim();
-    if (reply.isEmpty || reply == 'No response generated.') return null;
-    return _forSpeaking(reply);
+    return buffer.toString();
   }
 
   /// The reply as a voice should hear it: no code fences, no markup marks, and
@@ -134,6 +175,79 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
         .replaceAll(RegExp(r'[#*_>`]'), '')
         .replaceAll(RegExp(r'\s+'), ' ')
         .trim();
+  }
+}
+
+/// Asks the model for the next completion of one spoken turn.
+typedef SpokenCompletion = Future<String> Function(BuiltLlmPrompt prompt);
+
+/// Turns one reply into the words to say, running any tools it asked for.
+///
+/// Split out of [LocalCompanionTurnRunner] so the tool path — read the call,
+/// run it through the registry, feed the result back, stop after
+/// [LocalCompanionTurnRunner.maxToolCalls] — is a function a test can drive
+/// with a scripted reply instead of a model.
+///
+/// Exactly the chat's shape: one call is followed by one answer, and that
+/// answer is final even if it asks for another tool. A spoken turn adds
+/// nothing to a conversation, so the call and its result live only in this
+/// prompt.
+Future<String?> completeSpokenTurn({
+  required String firstReply,
+  required List<LlmPromptMessage> history,
+  required ToolRegistry registry,
+  required String systemPrompt,
+  required String promptFormatId,
+  required String assistantPrefill,
+  required int inputLimit,
+  required SpokenCompletion complete,
+}) async {
+  var messages = history;
+  var raw = firstReply;
+
+  for (var toolCall = 0; ; toolCall++) {
+    final reply = resolveAssistantReply(
+      buildFinalResponseText(raw),
+      registry: registry,
+    );
+    if (reply is AssistantTextReply) {
+      final spoken = LocalCompanionTurnRunner._forSpeaking(reply.text);
+      if (spoken.isEmpty || spoken == 'No response generated.') return null;
+      return spoken;
+    }
+    if (reply is! RegistryToolReply) return null;
+
+    if (toolCall >= LocalCompanionTurnRunner.maxToolCalls) {
+      throw CompanionTurnException(
+        'That needs more than ${LocalCompanionTurnRunner.maxToolCalls} tools, '
+        'which a spoken turn does not do. Ask me in the chat and I can keep '
+        'going there.',
+      );
+    }
+
+    final result = await registry.execute(reply.call);
+    final followUp = buildBudgetedToolFollowUp(
+      history: messages,
+      rawToolCall: raw,
+      result: result,
+      systemPrompt: systemPrompt,
+      promptFormatId: promptFormatId,
+      assistantPrefill: assistantPrefill,
+      // The answer still has to fit beside the tool result.
+      inputLimit: inputLimit,
+    );
+    if (followUp == null) {
+      throw const CompanionTurnException(
+        'The tool result was too long to answer out loud. Ask me about it in '
+        'the chat instead.',
+      );
+    }
+    messages = buildToolFollowUpMessages(
+      history: messages,
+      rawToolCall: raw,
+      result: result,
+    );
+    raw = await complete(followUp);
   }
 }
 

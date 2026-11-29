@@ -25,6 +25,10 @@ const _target = String.fromEnvironment(
   defaultValue: 'set_alarm',
 );
 
+/// Keeps the test build alive after the handoff so a person can confirm the
+/// entry in the system app. Zero for an ordinary run.
+const _holdSeconds = int.fromEnvironment('HOLD_SECONDS', defaultValue: 0);
+
 ToolCall _callFor(String tool) {
   return switch (tool) {
     'set_alarm' => const ToolCall(
@@ -86,6 +90,14 @@ void main() {
     // ignore: avoid_print
     print(table.toString());
 
+    if (_holdSeconds > 0) {
+      // ignore: avoid_print
+      print('HANDOFF DONE, holding for $_holdSeconds s');
+      await tester.runAsync(
+        () => Future<void>.delayed(Duration(seconds: _holdSeconds)),
+      );
+    }
+
     expect(gate.asked, hasLength(1), reason: 'the call asked once');
     expect(
       result.status,
@@ -99,5 +111,5 @@ void main() {
           : contains('Opening the calendar'),
       reason: 'Android reports the handoff in its own words',
     );
-  }, timeout: const Timeout(Duration(minutes: 3)));
+  }, timeout: Timeout(Duration(minutes: 3 + _holdSeconds ~/ 60)));
 }

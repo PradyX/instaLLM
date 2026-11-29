@@ -200,6 +200,25 @@ void main() {
     if (_tempDir.existsSync()) await _tempDir.delete(recursive: true);
   });
 
+  testWidgets('the toolbar leads with the name and names Voice mode below', (
+    tester,
+  ) async {
+    _useSettings(name: 'Kai');
+    await _pumpPage(tester, _FakeRecorder());
+
+    expect(
+      find.descendant(of: find.byType(AppBar), matching: find.text('Kai')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.text('Voice mode'),
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('one turn hears, answers, speaks and deletes the clip', (
     tester,
   ) async {

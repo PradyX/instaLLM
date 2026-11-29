@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:installm/core/settings/voice_settings_provider.dart';
 import 'package:installm/features/companion/application/companion_settings_controller.dart';
 import 'package:installm/features/companion/domain/companion_settings.dart';
+import 'package:installm/features/voice/application/whisper_models_controller.dart';
+import 'package:installm/features/voice/presentation/whisper_model_picker.dart';
 
 /// Settings › Companion (Road Map 4, Phase 4.0).
 ///
@@ -87,6 +90,8 @@ class CompanionSettingsPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
                 _NameCard(settings: settings, readOnly: state.isReadOnly),
+                const SizedBox(height: 12),
+                _WhisperCard(readOnly: state.isReadOnly),
                 const SizedBox(height: 12),
                 _TuningCard(settings: settings, readOnly: state.isReadOnly),
                 const SizedBox(height: 16),
@@ -206,6 +211,65 @@ class _NameCardState extends ConsumerState<_NameCard> {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The Whisper model Voice mode hears with.
+///
+/// Voice mode has no device-recognition path: every clip it captures is
+/// transcribed by Whisper on this device, so the model belongs here as well as
+/// in Settings › Voice. The picker is shared, so a download started here is the
+/// download Settings shows and selects.
+class _WhisperCard extends ConsumerWidget {
+  const _WhisperCard({required this.readOnly});
+
+  final bool readOnly;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final settings = ref.watch(voiceSettingsProvider);
+    final models = ref.watch(whisperModelsProvider);
+    // The chosen model when it is installed, otherwise what is there:
+    // transcription itself falls back the same way, so the row never names a
+    // model a turn would not use.
+    final model =
+        models.installedModel(settings.whisperModelId ?? '') ??
+        (models.installed.isEmpty ? null : models.installed.first);
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ListTile(
+            leading: const Icon(Icons.graphic_eq_rounded),
+            title: const Text('Whisper model'),
+            subtitle: Text(
+              models.isLoading
+                  ? 'Looking for a model on this device...'
+                  : model == null
+                  ? 'Voice mode hears with Whisper. Choose a model to download.'
+                  : '${model.option.name} · ${model.option.sizeLabel} · '
+                        '${model.option.detail}',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: readOnly ? null : () => showWhisperModelPicker(context),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+            child: Text(
+              'Transcription runs on this device. Audio is never uploaded.',
+              style: textTheme.bodySmall?.copyWith(
+                color: colors.onSurfaceVariant,
+                height: 1.45,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

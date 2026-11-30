@@ -25,21 +25,36 @@ class BuiltLlmPrompt {
   const BuiltLlmPrompt({required this.prompt, this.imagePaths = const []});
 }
 
-String buildLlmChatPrompt(
+BuiltLlmPrompt buildLlmChatPrompt(
   List<LlmPromptMessage> messages, {
   String systemPrompt = 'You are a helpful and concise assistant.',
   String assistantPrefill = '',
 }) {
   final promptBuffer = StringBuffer();
+  final imagePaths = <String>[];
   promptBuffer.writeln('<|im_start|>system\n$systemPrompt<|im_end|>');
 
   for (final message in messages) {
     final role = message.isUser ? 'user' : 'assistant';
-    promptBuffer.writeln('<|im_start|>$role\n${message.text}<|im_end|>');
+    promptBuffer.write('<|im_start|>$role\n');
+    // One marker per image, in attachment order: the engine that loaded the
+    // model's projector replaces each one with that image's tokens. Without
+    // the marker the image is never part of the prompt, and a vision model
+    // answers as if it had been sent text alone.
+    if (message.isUser) {
+      for (final imagePath in message.usableImagePaths) {
+        promptBuffer.write('<image>\n');
+        imagePaths.add(imagePath);
+      }
+    }
+    promptBuffer.writeln('${message.text}<|im_end|>');
   }
 
   promptBuffer.write('<|im_start|>assistant\n$assistantPrefill');
-  return promptBuffer.toString();
+  return BuiltLlmPrompt(
+    prompt: promptBuffer.toString(),
+    imagePaths: imagePaths,
+  );
 }
 
 /// Builds the prompt for [promptFormatId], with [assistantPrefill] written
@@ -138,12 +153,10 @@ BuiltLlmPrompt buildModelChatPrompt(
         assistantPrefill: assistantPrefill,
       );
     default:
-      return BuiltLlmPrompt(
-        prompt: buildLlmChatPrompt(
-          messages,
-          systemPrompt: systemPrompt,
-          assistantPrefill: assistantPrefill,
-        ),
+      return buildLlmChatPrompt(
+        messages,
+        systemPrompt: systemPrompt,
+        assistantPrefill: assistantPrefill,
       );
   }
 }

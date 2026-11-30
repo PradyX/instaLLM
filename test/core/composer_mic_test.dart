@@ -28,7 +28,7 @@ void main() {
       await tester.pumpWidget(_composer(micState: ComposerMicState.idle));
 
       expect(find.byIcon(Icons.mic_none_rounded), findsOneWidget);
-      expect(find.byIcon(Icons.mic_rounded), findsNothing);
+      expect(find.byIcon(Icons.stop_rounded), findsNothing);
       expect(find.text('0:07'), findsNothing);
     });
 
@@ -42,9 +42,9 @@ void main() {
         ),
       );
 
-      // The filled circle and the clock are what say the microphone is open;
+      // The red stop circle and the clock are what say the microphone is open;
       // without them a tap left no trace on screen.
-      expect(find.byIcon(Icons.mic_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.stop_rounded), findsOneWidget);
       expect(find.byIcon(Icons.mic_none_rounded), findsNothing);
       expect(find.text('0:07'), findsOneWidget);
     });
@@ -62,7 +62,7 @@ void main() {
       );
 
       expect(find.text('1:02'), findsOneWidget);
-      await tester.tap(find.byIcon(Icons.mic_rounded));
+      await tester.tap(find.byIcon(Icons.stop_rounded));
       expect(taps, 1);
     });
 
@@ -72,7 +72,7 @@ void main() {
       );
 
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
-      expect(find.byIcon(Icons.mic_rounded), findsNothing);
+      expect(find.byIcon(Icons.stop_rounded), findsNothing);
     });
   });
 }

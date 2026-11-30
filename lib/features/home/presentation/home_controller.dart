@@ -427,12 +427,13 @@ class HomeController extends _$HomeController {
       facts,
     );
     final registry = _turnRegistry;
+    final request = _latestUserRequest();
     final toolContract = !includeTools
         ? ''
         : model.supportsToolCalling
-        ? registry.describeCompactForPrompt()
+        ? registry.describeCompactForPrompt(query: request)
         : model.usesLfm2ToolFormat
-        ? registry.describeForLfm2Prompt()
+        ? registry.describeForLfm2Prompt(query: request)
         : '';
     // A local model has no clock of its own, so a question about today's date
     // can only be answered if the request carries it.
@@ -444,6 +445,18 @@ class HomeController extends _$HomeController {
         if (toolContract.isNotEmpty) toolContract,
       ].join('\n\n'),
     );
+  }
+
+  /// The request this turn answers.
+  ///
+  /// Only the tools that fit it are offered, which keeps a small model from
+  /// choosing between thirteen actions and a two-tool contract inside a 2K
+  /// window.
+  String _latestUserRequest() {
+    for (final message in state.reversed) {
+      if (message.role == MessageRole.user) return message.content;
+    }
+    return '';
   }
 
   /// Reads one raw reply with the protocol the model was given.

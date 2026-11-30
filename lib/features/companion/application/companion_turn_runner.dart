@@ -126,9 +126,9 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
     final registry = ref.read(toolRegistryProvider);
     final lfm2Tools = model.usesLfm2ToolFormat;
     final toolContract = model.supportsToolCalling
-        ? registry.describeCompactForPrompt()
+        ? registry.describeCompactForPrompt(query: transcript)
         : lfm2Tools
-        ? registry.describeForLfm2Prompt()
+        ? registry.describeForLfm2Prompt(query: transcript)
         : '';
     final systemPromptText = [
       withCurrentDateTime(systemPrompt),

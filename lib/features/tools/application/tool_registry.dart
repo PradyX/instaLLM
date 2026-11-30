@@ -36,6 +36,23 @@ class ToolApprovalRequest {
 String _looseName(String name) =>
     name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
 
+/// A plausible value for every required parameter, for the one-tool example.
+Map<String, Object?> _exampleArguments(ToolDefinition tool) {
+  return {
+    for (final parameter in tool.parameters)
+      if (parameter.required)
+        parameter.name: switch (parameter.type) {
+          ToolParameterType.boolean => true,
+          ToolParameterType.integer => 1,
+          ToolParameterType.number => 1,
+          ToolParameterType.string =>
+            parameter.allowedValues.isNotEmpty
+                ? parameter.allowedValues.first
+                : 'value',
+        },
+  };
+}
+
 /// `expression: (2 + 3) * 4` — how a call's arguments read in a prompt, a
 /// permission message or a conversation record.
 String renderToolArguments(Map<String, Object?> arguments) =>
@@ -234,6 +251,55 @@ class ToolRegistry {
     return buffer.toString().trimRight();
   }
 
+  /// The tools worth offering for one request.
+  ///
+  /// A half-billion-parameter model handed thirteen tools picks badly, and a
+  /// full contract no longer fits a 2K window. Words in the request are matched
+  /// against a tool's name (which counts most), its description and its
+  /// parameters; the highest-scoring tools are offered and the rest are left
+  /// out. A request that matches nothing, or only one tool by a single word,
+  /// keeps every tool, because nothing then says which subset would help.
+  List<ToolDefinition> toolsForRequest(String query) {
+    final supported = supportedDefinitions;
+    final words = query
+        .toLowerCase()
+        .split(RegExp(r'[^a-z0-9]+'))
+        .where((word) => word.length > 2)
+        .toSet();
+    if (words.isEmpty || supported.isEmpty) return supported;
+
+    final scores = <String, int>{};
+    for (final tool in supported) {
+      final name = tool.name.toLowerCase();
+      final description = tool.description.toLowerCase();
+      final parameters = tool.parameters
+          .map((parameter) => '${parameter.name} ${parameter.description}')
+          .join(' ')
+          .toLowerCase();
+      var score = 0;
+      for (final word in words) {
+        if (name.contains(word)) {
+          score += 3;
+        } else if (description.contains(word)) {
+          score += 1;
+        } else if (parameters.contains(word)) {
+          score += 1;
+        }
+      }
+      if (score > 0) scores[tool.name] = score;
+    }
+    if (scores.isEmpty) return supported;
+
+    final top = scores.values.reduce((a, b) => a > b ? a : b);
+    // One incidental word is not a request for that tool.
+    if (top < 2) return supported;
+    final chosen = [
+      for (final tool in supported)
+        if ((scores[tool.name] ?? 0) >= top) tool,
+    ];
+    return chosen.isEmpty ? supported : chosen;
+  }
+
   /// A short contract for a small context window: one line per tool.
   ///
   /// [describeForPrompt] spells every parameter on its own line, which is about
@@ -242,8 +308,8 @@ class ToolRegistry {
   /// argument types and the one sentence saying what a tool does, and leaves
   /// how a parameter reads to the registry's validation and the model's
   /// ordinary vocabulary.
-  String describeCompactForPrompt() {
-    final supported = supportedDefinitions;
+  String describeCompactForPrompt({String query = ''}) {
+    final supported = toolsForRequest(query);
     if (supported.isEmpty) return '';
 
     final buffer = StringBuffer()
@@ -255,6 +321,10 @@ class ToolRegistry {
       ..writeln(
         '{"type": "tool_call", "tool": "<tool>", '
         '"arguments": {"<argument>": <value>}}',
+      )
+      ..writeln(
+        'When a tool does exactly what the user asked, call it now. Do not ask '
+        'the user to confirm, and do not ask them to repeat the request.',
       )
       ..writeln('Available tools:');
     for (final tool in supported) {
@@ -271,6 +341,14 @@ class ToolRegistry {
         '- ${tool.name}($parameters): ${tool.description}$permission',
       );
     }
+    // One tool that fits: show the exact reply, because a small model often
+    // talks about the tool instead of writing the call.
+    if (supported.length == 1) {
+      final tool = supported.single;
+      buffer.writeln(
+        'Example reply for this request: ${jsonEncode({'type': 'tool_call', 'tool': tool.name, 'arguments': _exampleArguments(tool)})}',
+      );
+    }
     return buffer.toString().trim();
   }
 
@@ -281,8 +359,8 @@ class ToolRegistry {
   /// kept to the fields the model needs (name, one sentence, the parameter
   /// types and the required ones) because a spoken turn has a small context.
   /// Empty when nothing can run here, exactly like [describeForPrompt].
-  String describeForLfm2Prompt() {
-    final supported = supportedDefinitions;
+  String describeForLfm2Prompt({String query = ''}) {
+    final supported = toolsForRequest(query);
     if (supported.isEmpty) return '';
 
     final tools = [
@@ -307,6 +385,27 @@ class ToolRegistry {
           },
         },
     ];
+    if (supported.length == 1) {
+      final tool = supported.single;
+      final arguments = _exampleArguments(
+        tool,
+      ).entries.map((entry) => '${entry.key}=${entry.value}').join(', ');
+      return [
+        'You can call tools on this device. They run here, and nothing is '
+            'uploaded.',
+        'List of tools: <|tool_list_start|>${jsonEncode(tools)}'
+            '<|tool_list_end|>',
+        'To use one, reply with only a call between the tool call tokens, in '
+            'this shape:',
+        '<|tool_call_start|>[tool_name(argument=value)]<|tool_call_end|>',
+        'Example reply for this request: <|tool_call_start|>'
+            '[${tool.name}($arguments)]<|tool_call_end|>',
+        'Use the listed names and parameters exactly. When a tool does exactly '
+            'what the user asked, call it now instead of answering or asking a '
+            'question. When no tool is needed, answer normally in plain text. '
+            'Never say a tool ran unless you called it.',
+      ].join('\n');
+    }
     return [
       'You can call tools on this device. They run here, and nothing is '
           'uploaded.',
@@ -315,9 +414,10 @@ class ToolRegistry {
       'To use one, reply with only a call between the tool call tokens, in '
           'this shape:',
       '<|tool_call_start|>[tool_name(argument=value)]<|tool_call_end|>',
-      'Use the listed names and parameters exactly. When no tool is needed, '
-          'answer normally in plain text. Never say a tool ran unless you '
-          'called it.',
+      'Use the listed names and parameters exactly. When a tool does exactly '
+          'what the user asked, call it now instead of answering or asking a '
+          'question. When no tool is needed, answer normally in plain text. '
+          'Never say a tool ran unless you called it.',
     ].join('\n');
   }
 

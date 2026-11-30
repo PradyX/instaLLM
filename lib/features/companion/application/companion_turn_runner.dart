@@ -33,6 +33,21 @@ abstract class CompanionTurnRunner {
   void interrupt();
 }
 
+/// Answers the permission question for a spoken turn.
+///
+/// Voice mode exists so the device need not be touched, so a hands-free turn
+/// that waits for an Allow tap can never finish. A spoken instruction is the
+/// consent: this gate allows what the turn asked for instead of showing the
+/// dialog. The user's own hooks still decide first inside the registry, so a
+/// refusal rule remains a refusal, and the tool's result is spoken back, which
+/// is how the user hears what ran. Typed chat keeps the dialog.
+class SpokenToolPermissionGate implements ToolPermissionGate {
+  const SpokenToolPermissionGate();
+
+  @override
+  Future<bool> requestApproval(ToolApprovalRequest request) async => true;
+}
+
 /// Answers on the local engine, without writing to any conversation.
 ///
 /// The Companion is ephemeral on purpose: the prompt is built here from the one
@@ -76,7 +91,9 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
     // A clear device command runs without asking the model, exactly as it does
     // in a typed turn, so a model that will not emit a tool call cannot turn
     // "turn on the flashlight" into a question.
-    final registry = ref.read(toolRegistryProvider);
+    final registry = ref
+        .read(toolRegistryProvider)
+        .withPermissionGate(const SpokenToolPermissionGate());
     final intent = matchToolIntent(request: transcript, registry: registry);
     if (intent != null) {
       final result = await registry.execute(intent.call);

@@ -137,6 +137,21 @@ class ToolRegistry {
   List<ToolDefinition> get definitions =>
       _entries.values.map((entry) => entry.definition).toList(growable: false);
 
+  /// A registry that asks the same tools but answers permission differently.
+  ///
+  /// Only one surface changes the question: a spoken turn cannot tap a dialog,
+  /// so Voice mode supplies a gate that allows what it asked for. Everything
+  /// else carries over, including the user's hooks, so a rule that refuses a
+  /// call still refuses it there.
+  ToolRegistry withPermissionGate(ToolPermissionGate permissionGate) {
+    return ToolRegistry(
+      tools: _entries.values,
+      platform: _platform,
+      permissionGate: permissionGate,
+      hooks: _hooks,
+    );
+  }
+
   /// A registry with [extra] tools added, for one scoped run.
   ///
   /// The platform and the permission gate carry over, so a scoped tool is

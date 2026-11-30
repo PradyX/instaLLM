@@ -50,32 +50,77 @@ LlmStructuredResponse? tryParseLlmStructuredResponse(String raw) {
 
     final payload = Map<String, dynamic>.from(decoded);
     final type = (payload['type'] as String?)?.trim();
-    switch (type) {
-      case 'message':
-        final content = (payload['content'] as String?)?.trim();
-        if (content == null || content.isEmpty) return null;
-        return LlmStructuredResponse.message(
-          rawJson: normalized,
-          content: content,
-        );
-      case 'tool_call':
-        final toolName = (payload['tool'] as String?)?.trim() ?? '';
-        final arguments = payload['arguments'];
-        return LlmStructuredResponse.toolCall(
-          rawJson: normalized,
-          toolName: toolName,
-          arguments: arguments is Map<String, dynamic>
-              ? arguments
-              : arguments is Map
-              ? Map<String, dynamic>.from(arguments)
-              : const {},
-        );
-      default:
-        return null;
+    if (type == 'message') {
+      final content = (payload['content'] as String?)?.trim();
+      if (content == null || content.isEmpty) return null;
+      return LlmStructuredResponse.message(
+        rawJson: normalized,
+        content: content,
+      );
     }
+
+    // The tool name is what makes a reply a call. Local models write it under
+    // several keys, and a small one may put the name in `type` instead of
+    // `tool_call`; reading the name first keeps such a call from being shown
+    // or read aloud as prose.
+    final toolName = _toolNameFrom(payload);
+    if (toolName != null) {
+      return LlmStructuredResponse.toolCall(
+        rawJson: normalized,
+        toolName: toolName,
+        arguments: _argumentsFrom(payload['arguments']),
+      );
+    }
+    if (type == 'tool_call') {
+      // No name at all: the registry reports the unknown call instead of the
+      // raw JSON reaching the user.
+      return LlmStructuredResponse.toolCall(rawJson: normalized, toolName: '');
+    }
+    return null;
   } catch (_) {
     return null;
   }
+}
+
+String? _toolNameFrom(Map<String, dynamic> payload) {
+  for (final key in const ['tool', 'name', 'tool_name']) {
+    final value = payload[key];
+    if (value is String && value.trim().isNotEmpty) return value.trim();
+  }
+  final function = payload['function'];
+  if (function is Map) {
+    final name = function['name'];
+    if (name is String && name.trim().isNotEmpty) return name.trim();
+  }
+  // `{"type": "toggle_flashlight", "arguments": {...}}`: a name where the
+  // envelope type belongs. Only taken when there are arguments to run, so a
+  // one-key object cannot become a bogus call.
+  final type = payload['type'];
+  if (type is String &&
+      type.trim().isNotEmpty &&
+      type != 'tool_call' &&
+      type != 'message' &&
+      payload['arguments'] != null) {
+    return type.trim();
+  }
+  return null;
+}
+
+Map<String, dynamic> _argumentsFrom(Object? raw) {
+  if (raw is Map<String, dynamic>) return raw;
+  if (raw is Map) return Map<String, dynamic>.from(raw);
+  if (raw is String) {
+    final text = raw.trim();
+    if (text.isEmpty) return const {};
+    try {
+      final decoded = jsonDecode(text);
+      if (decoded is Map) return Map<String, dynamic>.from(decoded);
+    } catch (_) {
+      // Not JSON: an empty argument map is what the registry validates and
+      // reports, instead of the whole reply failing.
+    }
+  }
+  return const {};
 }
 
 String? _normalizeStructuredCandidate(String raw) {

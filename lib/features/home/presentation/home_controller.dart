@@ -51,6 +51,7 @@ import 'package:installm/features/personas/domain/persona_prompt.dart';
 import 'package:installm/features/model_selection/domain/llm_model.dart';
 import 'package:installm/features/model_selection/presentation/model_selection_controller.dart';
 import 'package:installm/features/tools/application/assistant_reply.dart';
+import 'package:installm/features/tools/application/lfm2_tool_call.dart';
 import 'package:installm/features/tools/application/tool_activity_mapping.dart';
 import 'package:installm/features/tools/application/tool_follow_up_prompt.dart';
 import 'package:installm/features/tools/application/tool_registry.dart';
@@ -403,16 +404,16 @@ class HomeController extends _$HomeController {
     return profiles.profileById(pinnedId) ?? profiles.activeProfile;
   }
 
-  /// System prompt for one request: the persona, and nothing else.
+  /// System prompt for one request: the persona, and the tool contract for a
+  /// model that can carry one.
   ///
-  /// The tool contract used to ride along here, and it was most of the prompt: a
-  /// contract for the 13 tools a phone advertises costs ~1,070 tokens, so a
-  /// two-message chat paid over a thousand tokens before the first word. A
-  /// small local model rarely turned that into a call, and the prompt cost was
-  /// paid on every request whether it did or not. Chat now sends only the
-  /// persona and the conversation itself; bots and agent runs, which exist to
-  /// use tools, still get their own contract.
-  String _systemPromptFor() {
+  /// Chat and Voice mode are two surfaces of one assistant, so a model that can
+  /// call tools is sent the same contract in both; without it a typed turn
+  /// could never ask for one. The contract is not sent to a model with no tool
+  /// protocol, because thousands of tokens of instructions it was not trained
+  /// to follow are wasted there, and a contract for a phone's tools costs about
+  /// 1,070 tokens before the first word.
+  String _systemPromptFor(LlmModel model, {bool includeTools = true}) {
     final memory = ref.read(memoryProvider.notifier);
     final facts = memory.promptFacts(
       scope: BotMemoryScope.global,
@@ -425,6 +426,14 @@ class HomeController extends _$HomeController {
       composePersonaSystemPrompt(persona: _activePersona),
       facts,
     );
+    final registry = _turnRegistry;
+    final toolContract = !includeTools
+        ? ''
+        : model.supportsToolCalling
+        ? registry.describeCompactForPrompt()
+        : model.usesLfm2ToolFormat
+        ? registry.describeForLfm2Prompt()
+        : '';
     // A local model has no clock of its own, so a question about today's date
     // can only be answered if the request carries it.
     return withCurrentDateTime(
@@ -432,7 +441,34 @@ class HomeController extends _$HomeController {
         base,
         ...?_turnSkills?.sections,
         ...?_turnSkills?.resourceSections,
+        if (toolContract.isNotEmpty) toolContract,
       ].join('\n\n'),
+    );
+  }
+
+  /// Reads one raw reply with the protocol the model was given.
+  ///
+  /// LFM2 answers in its own format; every other model answers with the JSON
+  /// envelope the registry's contract asks for. Both are normalised to the
+  /// declared tool name so a dropped underscore still runs the tool.
+  AssistantReply _replyFor(String raw, ToolRegistry registry, LlmModel model) {
+    if (model.usesLfm2ToolFormat) {
+      var call = parseLfm2ToolCall(raw);
+      if (call != null) {
+        final resolved = registry.resolveToolName(call.toolName);
+        if (resolved != null) {
+          return RegistryToolReply(call.copyWith(toolName: resolved));
+        }
+        // With its tokens, an unknown name is still a call the registry can
+        // report; bare prose that happens to look like one is not.
+        if (raw.contains('<|tool_call_start|>')) {
+          return RegistryToolReply(call);
+        }
+      }
+    }
+    return resolveAssistantReply(
+      buildFinalResponseText(raw),
+      registry: registry,
     );
   }
 
@@ -1074,7 +1110,7 @@ class HomeController extends _$HomeController {
           for (final message in state)
             if (message.id != aiMessageId) message,
         ],
-        systemPrompt: _systemPromptFor(),
+        systemPrompt: _systemPromptFor(selectedModel),
         policy: contextPolicy,
         documentContext: documentContext,
         memory: _conversationMemory,
@@ -1246,9 +1282,10 @@ class HomeController extends _$HomeController {
         return;
       }
 
-      final firstReply = resolveAssistantReply(
-        buildFinalResponseText(firstCompletion.rawText),
-        registry: registry,
+      final firstReply = _replyFor(
+        firstCompletion.rawText,
+        registry,
+        selectedModel,
       );
 
       if (firstReply is AssistantTextReply) {
@@ -1445,7 +1482,10 @@ class HomeController extends _$HomeController {
       history: _promptMessagesFor(assembly.messages),
       rawToolCall: firstCompletion.rawText,
       result: result,
-      systemPrompt: assembly.systemPrompt,
+      // The call already ran, so the follow-up needs no tool contract. Keeping
+      // it would spend the whole window on instructions the answer must not
+      // follow (one tool per turn), leaving no room for the result.
+      systemPrompt: _systemPromptFor(selectedModel, includeTools: false),
       promptFormatId: promptFormatId,
       assistantPrefill: await _reasoningPrefillFor(selectedModel),
       inputLimit: assembly.usage.limitTokens,
@@ -1509,9 +1549,10 @@ class HomeController extends _$HomeController {
       return;
     }
 
-    final secondReply = resolveAssistantReply(
-      buildFinalResponseText(secondCompletion.rawText),
-      registry: registry,
+    final secondReply = _replyFor(
+      secondCompletion.rawText,
+      registry,
+      selectedModel,
     );
     // One tool per turn: if the follow-up asks for another, its raw text is
     // shown instead of running a second call.

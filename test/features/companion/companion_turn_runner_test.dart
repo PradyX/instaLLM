@@ -121,6 +121,29 @@ void main() {
     expect(prompts.single.prompt, contains('6 * 7 = 42'));
   });
 
+  test('a call with a loose envelope and name still runs', () async {
+    final prompts = <BuiltLlmPrompt>[];
+
+    final spoken = await completeSpokenTurn(
+      firstReply:
+          '{"type": "Calculator", "tool": "Calculator", '
+          '"arguments": {"expression": "6 * 7"}}',
+      history: const [LlmPromptMessage.user(_question)],
+      registry: _registry(),
+      systemPrompt: 'You are a friendly voice companion.',
+      promptFormatId: 'chatml',
+      assistantPrefill: '',
+      inputLimit: 1800,
+      complete: (prompt) async {
+        prompts.add(prompt);
+        return 'Six times seven is 42.';
+      },
+    );
+
+    expect(spoken, 'Six times seven is 42.');
+    expect(prompts.single.prompt, contains('6 * 7 = 42'));
+  });
+
   test('a model that keeps asking for tools is stopped', () async {
     await expectLater(
       _turn(

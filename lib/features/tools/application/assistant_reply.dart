@@ -48,9 +48,11 @@ AssistantReply resolveAssistantReply(
       final content = structured.content?.trim() ?? '';
       return AssistantTextReply(content.isEmpty ? raw : content);
     case LlmStructuredResponseType.toolCall:
+      final requested = structured.toolName ?? '';
       return RegistryToolReply(
         ToolCall(
-          toolName: structured.toolName ?? '',
+          // `toggleflashlight` is the same request as `toggle_flashlight`.
+          toolName: registry.resolveToolName(requested) ?? requested,
           arguments: structured.arguments,
           rawJson: structured.rawJson,
         ),

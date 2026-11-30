@@ -964,6 +964,60 @@ class HomeController extends _$HomeController {
     );
   }
 
+  /// Opens the empty chat a summon asks for.
+  ///
+  /// A summon is its own question rather than a continuation of the chat that
+  /// happened to be open, so the floating composer's question must not be
+  /// added to it. The active conversation is already empty when nothing was
+  /// ever said in it, and that one is reused: creating another every time a
+  /// summon is sent would fill the history with empty chats.
+  ///
+  /// The switch is completed here rather than left to the conversation
+  /// listener, because the question is sent as soon as this returns.
+  Future<void> startAssistChat() async {
+    final conversationController = ref.read(
+      conversationControllerProvider.notifier,
+    );
+    // The list loads from disk at launch, and a chat created before it
+    // finishes is replaced by the most recent stored one.
+    for (var attempt = 0; attempt < 150; attempt++) {
+      if (ref.read(conversationControllerProvider).isInitialized) break;
+      if (_disposed) return;
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+
+    final activeId = ref
+        .read(conversationControllerProvider)
+        .activeConversationId;
+    if (activeId != null && _activeConversationId == activeId) {
+      final stored = await ref
+          .read(conversationRepositoryProvider)
+          .loadMessages(activeId);
+      if (stored.isEmpty) return;
+    }
+
+    // A reply still streaming belongs to the chat it came from; the summon
+    // waits for it instead of moving the screen out from under it.
+    if (ref.read(homeGenerationStatusProvider).isGenerating) return;
+
+    final newId = IdGenerator.conversation();
+    _suppressNextConversationLoad = true;
+    try {
+      await conversationController.createConversation(
+        id: newId,
+        activeModelId: ref
+            .read(modelSelectionControllerProvider)
+            .selectedModelId,
+        personaId: ref.read(personasProvider).defaultPersonaId,
+      );
+      _activeConversationId = newId;
+    } finally {
+      _suppressNextConversationLoad = false;
+    }
+    if (_disposed) return;
+    state = const [];
+  }
+
   /// Returns the active conversation id, creating a conversation when none is
   /// active yet.
   Future<String?> _ensureActiveConversation() async {

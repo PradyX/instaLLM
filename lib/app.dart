@@ -15,6 +15,7 @@ import 'package:installm/features/share/application/share_providers.dart';
 import 'package:installm/features/share/application/process_text_provider.dart';
 import 'package:installm/core/play_update/update_prompt.dart';
 import 'package:installm/features/share/application/share_target_provider.dart';
+import 'package:installm/features/share/domain/assist_staging.dart';
 import 'package:installm/features/share/domain/shared_payload.dart';
 import 'package:installm/core/theme/theme.dart';
 import 'package:installm/core/theme/theme_provider.dart';
@@ -122,25 +123,16 @@ class _ShareInboxBridgeState extends ConsumerState<_ShareInboxBridge> {
 
   void _stage(SharedPayload payload) {
     if (!mounted) return;
-    // A summon's screen is one thing described twice: a picture for a model
-    // that can read one, and the screen's text for a model that cannot.
-    // Sending both would ask about the same screen twice.
-    final screenText = payload.screenText;
-    final keepsPicture =
-        screenText != null && payload.images.isNotEmpty && _readsPictures();
-    final text = screenText != null && !keepsPicture
-        ? _withScreenText(payload.text, screenText)
-        : payload.text;
+    // A summon's screen is one thing described twice: the picture the device
+    // captured for a model that can read one, and the screen's text for a
+    // model that cannot. Only one of them is used, and which one is decided
+    // by the model that is selected when the question is sent.
+    final staging = AssistStaging.of(payload, readsPictures: _readsPictures());
+    final text = staging.text;
     if (text != null && text.trim().isNotEmpty) {
       ref.read(composerDraftProvider.notifier).setDraft(text);
     }
-    ref
-        .read(draftAttachmentsProvider.notifier)
-        .stage(
-          screenText != null && !keepsPicture
-              ? const <SharedAttachment>[]
-              : payload.attachments,
-        );
+    ref.read(draftAttachmentsProvider.notifier).stage(staging.attachments);
     final readOnly = payload.processTextReadOnly;
     if (readOnly != null) {
       ref.read(processTextRequestProvider.notifier).begin(readOnly: readOnly);
@@ -165,14 +157,6 @@ class _ShareInboxBridgeState extends ConsumerState<_ShareInboxBridge> {
   bool _readsPictures() {
     final model = ref.read(modelSelectionControllerProvider).selectedModel;
     return model != null && model.isDownloaded && model.supportsVision;
-  }
-
-  /// The question, followed by what the screen says.
-  static String _withScreenText(String? question, String screenText) {
-    final asked = question?.trim() ?? '';
-    final screen = screenText.trim();
-    if (screen.isEmpty) return asked;
-    return asked.isEmpty ? 'Screen:\n$screen' : '$asked\n\nScreen:\n$screen';
   }
 
   @override

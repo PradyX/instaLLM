@@ -66,6 +66,17 @@ extension DictationMicrophone on DictationState {
   };
 }
 
+/// The composer mic's recording timer, or null when nothing is being recorded.
+///
+/// Read beside the mic so a running capture says how long it has been open,
+/// the same `0:07` Voice mode shows in its pill.
+final composerMicElapsedProvider = Provider<Duration?>((ref) {
+  if (ref.watch(composerDictationProvider).stage != DictationStage.recording) {
+    return null;
+  }
+  return ref.watch(recordingControllerProvider).elapsed;
+});
+
 final composerDictationProvider =
     NotifierProvider<ComposerDictationController, DictationState>(
       ComposerDictationController.new,

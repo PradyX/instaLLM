@@ -267,6 +267,7 @@ class _RoomChatViewState extends ConsumerState<RoomChatView> {
                       .toggle(_inputController),
                 ),
                 micState: dictation.microphone,
+                micElapsed: ref.watch(composerMicElapsedProvider),
               ),
             ),
           ),

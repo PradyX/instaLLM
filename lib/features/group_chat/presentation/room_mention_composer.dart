@@ -73,6 +73,7 @@ class RoomMentionComposer extends StatelessWidget {
     this.leading,
     this.onMicPressed,
     this.micState = ComposerMicState.idle,
+    this.micElapsed,
     this.commands = const [],
   });
   final TextEditingController controller;
@@ -83,6 +84,7 @@ class RoomMentionComposer extends StatelessWidget {
   final Widget? leading;
   final VoidCallback? onMicPressed;
   final ComposerMicState micState;
+  final Duration? micElapsed;
   final List<ComposerCommand> commands;
 
   @override
@@ -95,6 +97,7 @@ class RoomMentionComposer extends StatelessWidget {
     leading: leading,
     onMicPressed: onMicPressed,
     micState: micState,
+    micElapsed: micElapsed,
     additionalQuery: (value) {
       final query = BotMentionQuery.atCaret(value, members);
       if (query == null) return null;

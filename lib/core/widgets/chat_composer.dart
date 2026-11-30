@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:installm/core/services/reduce_motion.dart';
 import 'package:installm/core/widgets/composer_command_picker.dart';
 import 'package:installm/core/theme/appearance_surfaces.dart';
 import 'package:installm/features/home/presentation/composer_shortcuts.dart';
@@ -40,6 +41,7 @@ class ChatComposer extends StatelessWidget {
     this.middle,
     this.onMicPressed,
     this.micState = ComposerMicState.idle,
+    this.micElapsed,
     this.focusNode,
     this.onKeyEvent,
     this.commands = const [],
@@ -76,6 +78,11 @@ class ChatComposer extends StatelessWidget {
 
   /// What the mic shows; see [ComposerMicState].
   final ComposerMicState micState;
+
+  /// How long a running capture has been open, shown beside the mic while
+  /// [micState] is active. Null when the engine hears the user without
+  /// recording a clip, where no clock is honest.
+  final Duration? micElapsed;
 
   final List<ComposerCommand> commands;
   final ComposerCommandQuery? Function(TextEditingValue)? additionalQuery;
@@ -184,30 +191,32 @@ class ChatComposer extends StatelessWidget {
                   ],
                   const SizedBox(width: 4),
                   if (micHandler != null)
-                    SizedBox.square(
-                      dimension: 40,
-                      child: switch (micState) {
-                        // Only work the user cannot finish by tapping hides the
-                        // control; listening and recording keep a tappable mic,
-                        // because the tap is what ends them.
-                        ComposerMicState.transcribing => const Padding(
+                    switch (micState) {
+                      // Only work the user cannot finish by tapping hides the
+                      // control; listening and recording keep a tappable mic,
+                      // because the tap is what ends them.
+                      ComposerMicState.transcribing => const SizedBox.square(
+                        dimension: 40,
+                        child: Padding(
                           padding: EdgeInsets.all(10),
                           child: CircularProgressIndicator(strokeWidth: 2),
                         ),
-                        ComposerMicState.active => IconButton.filledTonal(
-                          tooltip: 'Finish dictation',
-                          onPressed: enabled ? micHandler : null,
-                          padding: EdgeInsets.zero,
-                          icon: const Icon(Icons.mic_rounded, size: 20),
-                        ),
-                        ComposerMicState.idle => IconButton(
+                      ),
+                      ComposerMicState.active => _ActiveMic(
+                        enabled: enabled,
+                        elapsed: micElapsed,
+                        onPressed: micHandler,
+                      ),
+                      ComposerMicState.idle => SizedBox.square(
+                        dimension: 40,
+                        child: IconButton(
                           tooltip: 'Voice input',
                           onPressed: enabled ? micHandler : null,
                           padding: EdgeInsets.zero,
                           icon: const Icon(Icons.mic_none_rounded, size: 20),
                         ),
-                      },
-                    ),
+                      ),
+                    },
                   if (micHandler != null) const SizedBox(width: 4),
                   SizedBox.square(
                     dimension: 40,
@@ -230,4 +239,132 @@ class ChatComposer extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The mic while a turn is open: a filled circle inside a ring that keeps
+/// pulsing outward, with the capture's clock beside it.
+///
+/// Voice mode's pill is the reference: a filled control and a live clock are
+/// what say the microphone is open. The composer's mic used to stay an outline
+/// while it listened, so nothing on screen said a second tap was what ended it.
+class _ActiveMic extends StatefulWidget {
+  const _ActiveMic({
+    required this.enabled,
+    required this.elapsed,
+    required this.onPressed,
+  });
+
+  final bool enabled;
+
+  /// Null when the engine hears the user without recording a clip.
+  final Duration? elapsed;
+
+  final VoidCallback onPressed;
+
+  @override
+  State<_ActiveMic> createState() => _ActiveMicState();
+}
+
+class _ActiveMicState extends State<_ActiveMic>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _pulse.repeat();
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final reduceMotion =
+        (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ||
+        ReduceMotion.enabled.value;
+    final elapsed = widget.elapsed;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (elapsed != null)
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Text(
+              _elapsedLabel(elapsed),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: colors.onSurfaceVariant,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+        Tooltip(
+          message: 'Finish dictation',
+          child: InkResponse(
+            onTap: widget.enabled ? widget.onPressed : null,
+            radius: 20,
+            child: SizedBox.square(
+              dimension: 40,
+              child: AnimatedBuilder(
+                animation: _pulse,
+                builder: (context, child) {
+                  // Reduce Motion leaves the filled circle and the clock, which
+                  // are the state; only the sweep of the ring is decoration.
+                  final t = reduceMotion ? 0.0 : _pulse.value;
+                  return Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Container(
+                        width: 32 + 8 * t,
+                        height: 32 + 8 * t,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: colors.primary.withValues(
+                              alpha: 0.45 * (1 - t),
+                            ),
+                            width: 2,
+                          ),
+                        ),
+                      ),
+                      child!,
+                    ],
+                  );
+                },
+                child: Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: widget.enabled
+                        ? colors.primary
+                        : colors.primary.withValues(alpha: 0.4),
+                  ),
+                  child: Icon(
+                    Icons.mic_rounded,
+                    size: 18,
+                    color: colors.onPrimary,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// How long the microphone has been open, as `0:07`.
+String _elapsedLabel(Duration elapsed) {
+  final seconds = elapsed.inSeconds;
+  final minutes = seconds ~/ 60;
+  return '$minutes:${(seconds % 60).toString().padLeft(2, '0')}';
 }

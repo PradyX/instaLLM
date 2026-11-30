@@ -1522,6 +1522,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   .toggle(_messageController),
             ),
             micState: dictation.microphone,
+            micElapsed: ref.watch(composerMicElapsedProvider),
           ),
           if (_attachNotice != null)
             Padding(

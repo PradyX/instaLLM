@@ -44,6 +44,59 @@ class ToolApprovalRequest {
 String _looseName(String name) =>
     name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
 
+/// Words that name no action.
+///
+/// They appear in nearly every description ("on this device", "the user"),
+/// so counting them scored an ordinary sentence against tools it never
+/// mentioned: `What is this animal in the picture ?` reached `open_app` on
+/// "this" and "the" alone.
+const Set<String> _fillerWords = {
+  'the',
+  'this',
+  'that',
+  'these',
+  'those',
+  'and',
+  'but',
+  'for',
+  'with',
+  'from',
+  'into',
+  'about',
+  'you',
+  'your',
+  'please',
+  'can',
+  'could',
+  'would',
+  'should',
+  'will',
+  'have',
+  'has',
+  'was',
+  'were',
+  'are',
+  'what',
+  'how',
+  'why',
+  'when',
+  'where',
+  'which',
+  'who',
+  'there',
+  'here',
+  'just',
+  'very',
+  'some',
+  'any',
+  'all',
+  'not',
+  'now',
+  'then',
+  'them',
+  'they',
+};
+
 /// A plausible value for every required parameter, for the one-tool example.
 Map<String, Object?> _exampleArguments(ToolDefinition tool) {
   return {
@@ -285,7 +338,7 @@ class ToolRegistry {
     final words = query
         .toLowerCase()
         .split(RegExp(r'[^a-z0-9]+'))
-        .where((word) => word.length > 2)
+        .where((word) => word.length > 2 && !_fillerWords.contains(word))
         .toSet();
     if (words.isEmpty) {
       return [for (final tool in supported) ScoredTool(tool, 0)];
@@ -318,15 +371,20 @@ class ToolRegistry {
   /// The tools worth offering for one request.
   ///
   /// A half-billion-parameter model handed thirteen tools picks badly, and a
-  /// full contract no longer fits a 2K window. A request that matches nothing,
-  /// or only one tool by a single word, keeps every tool, because nothing then
-  /// says which subset would help.
+  /// full contract no longer fits a 2K window. Only a sentence that names one
+  /// of these tools, by its name or an alias, is offered a contract: that is
+  /// the same evidence the intent matcher needs, and it keeps an ordinary
+  /// message a plain chat turn. Sending a contract for every request made a
+  /// 0.8B model answer `hi` with a tool call and `What is this animal in the
+  /// picture ?` with `open_app`.
   List<ToolDefinition> toolsForRequest(String query) {
+    // No request at all has nothing to narrow by, so everything is described.
+    if (query.trim().isEmpty) return supportedDefinitions;
     final scored = scoreTools(query);
     if (scored.isEmpty) return const [];
     final top = scored.first.score;
-    // One incidental word is not a request for that tool.
-    if (top < 2) return supportedDefinitions;
+    // Nothing in the sentence named a tool, so it is asking for an answer.
+    if (top < 3) return const [];
     final chosen = [
       for (final tool in scored)
         if (tool.score == top) tool.tool,

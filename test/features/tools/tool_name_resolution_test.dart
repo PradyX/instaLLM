@@ -51,17 +51,54 @@ void main() {
     expect(contract, isNot(contains('current_datetime')));
   });
 
-  test('a request no tool fits still offers every tool', () {
+  test('a sentence that names no tool is sent no contract', () {
     final registry = ToolRegistry(
       tools: [buildCalculatorTool()],
       platform: ToolPlatform.android,
     );
 
-    final contract = registry.describeCompactForPrompt(
-      query: 'what is the meaning of life',
+    expect(
+      registry.describeCompactForPrompt(query: 'what is the meaning of life'),
+      isEmpty,
+    );
+    expect(
+      registry.describeCompactForPrompt(query: 'hi'),
+      isEmpty,
+      reason: 'a greeting is a conversation, not a request to act',
+    );
+  });
+
+  test('filler words in a description do not offer its tool', () {
+    final registry = ToolRegistry(
+      tools: [
+        ToolEntry(
+          definition: const ToolDefinition(
+            name: 'open_app',
+            description:
+                'Opens an installed app on this device by the name the user '
+                'calls it.',
+            parameters: [],
+            risk: ToolRiskLevel.sensitive,
+            aliases: ['launch', 'app'],
+          ),
+          handler: (arguments) async => '',
+        ),
+      ],
+      platform: ToolPlatform.android,
     );
 
-    expect(contract, contains('calculator'));
+    // "this" and "the" are in the description, so this sentence used to be
+    // handed a one-tool contract with an example call to `open_app`.
+    expect(
+      registry.describeCompactForPrompt(
+        query: 'What is this animal in the picture ?',
+      ),
+      isEmpty,
+    );
+    expect(
+      registry.describeCompactForPrompt(query: 'open WhatsApp'),
+      isNotEmpty,
+    );
   });
 
   test('the compact contract is shorter than the full one', () {

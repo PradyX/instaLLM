@@ -413,7 +413,9 @@ class HomeController extends _$HomeController {
   /// could never ask for one. The contract is not sent to a model with no tool
   /// protocol, because thousands of tokens of instructions it was not trained
   /// to follow are wasted there, and a contract for a phone's tools costs about
-  /// 1,070 tokens before the first word.
+  /// 1,070 tokens before the first word. It is also left out when the request
+  /// names none of the tools: an ordinary message is a conversation, and a
+  /// small model handed a contract anyway answered `hi` with a tool call.
   String _systemPromptFor(LlmModel model, {bool includeTools = true}) {
     final memory = ref.read(memoryProvider.notifier);
     final facts = memory.promptFacts(

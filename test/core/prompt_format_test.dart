@@ -136,6 +136,28 @@ void main() {
         contains('<|im_start|>user\nSay hello<|im_end|>'),
       );
     });
+
+    test('chatml marks every image so the projector receives it', () {
+      final prompt = buildModelChatPrompt([
+        const LlmPromptMessage.user(
+          'What is this animal?',
+          imagePaths: ['/data/a.png'],
+        ),
+      ], promptFormatId: 'chatml');
+
+      expect(
+        prompt.prompt,
+        contains('<|im_start|>user\n<image>\nWhat is this animal?<|im_end|>'),
+      );
+      expect(prompt.imagePaths, ['/data/a.png']);
+    });
+
+    test('a chatml prompt with no image carries no marker', () {
+      final prompt = buildModelChatPrompt(messages, promptFormatId: 'chatml');
+
+      expect(prompt.prompt, isNot(contains('<image>')));
+      expect(prompt.imagePaths, isEmpty);
+    });
   });
 
   test('each format stops on its own end-of-turn marker', () {

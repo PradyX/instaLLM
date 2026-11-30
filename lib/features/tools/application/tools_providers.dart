@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:installm/core/services/service_providers.dart';
+import 'package:installm/core/settings/tool_permission_settings_provider.dart';
 import 'package:installm/features/agents/application/hooks_controller.dart';
 import 'package:installm/features/conversations/presentation/conversation_controller.dart';
 import 'package:installm/features/documents/application/documents_controller.dart';
@@ -214,6 +215,11 @@ final toolRegistryProvider = Provider<ToolRegistry>((ref) {
     platform: currentToolPlatform(),
     permissionGate: ChatToolPermissionGate(
       ref.read(toolApprovalControllerProvider.notifier),
+      // The composer's switch answers ahead of time; reading it per call keeps
+      // one flipped switch from needing a new registry.
+      allowsAll: () =>
+          ref.read(toolPermissionSettingsProvider) ==
+          ToolPermissionMode.allowAll,
     ),
     hooks: ref.watch(hooksProvider).policy,
     androidActions: (toolName, arguments) => ref

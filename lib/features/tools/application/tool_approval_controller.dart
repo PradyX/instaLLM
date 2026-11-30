@@ -72,12 +72,24 @@ class ToolApprovalController extends Notifier<ToolApprovalRequest?> {
 }
 
 /// Permission gate the registry asks: the chat's approval prompt.
+///
+/// The composer's switch can answer the question ahead of time. When it is on
+/// "Allow all", the call runs without a dialog; the hooks and validation still
+/// run first, so the switch changes only who answers the question, never
+/// whether the rules apply.
 class ChatToolPermissionGate implements ToolPermissionGate {
-  const ChatToolPermissionGate(this._controller);
+  const ChatToolPermissionGate(this._controller, {bool Function()? allowsAll})
+    : _allowsAll = allowsAll;
 
   final ToolApprovalController _controller;
 
+  /// Read on every call, so flipping the switch takes effect immediately
+  /// instead of only for registries built after it.
+  final bool Function()? _allowsAll;
+
   @override
-  Future<bool> requestApproval(ToolApprovalRequest request) =>
-      _controller.requestApproval(request);
+  Future<bool> requestApproval(ToolApprovalRequest request) async {
+    if (_allowsAll?.call() ?? false) return true;
+    return _controller.requestApproval(request);
+  }
 }

@@ -60,14 +60,11 @@ class AssistPopupChannel {
     }
   }
 
-  /// Hands the question to the chat and closes the popup. [imagePath] replaces
-  /// the screen's picture when the user attached one instead.
-  Future<void> send({required String text, String? imagePath}) async {
+  /// Hands the question to the chat and closes the popup. The screen's picture
+  /// travels on its own: the popup offers no other attachment.
+  Future<void> send({required String text}) async {
     try {
-      await _channel.invokeMethod('send', {
-        'text': text,
-        'imagePath': ?imagePath,
-      });
+      await _channel.invokeMethod('send', {'text': text});
     } on MissingPluginException {
       // Nothing to hand off to: the popup is being torn down already.
     } on PlatformException {

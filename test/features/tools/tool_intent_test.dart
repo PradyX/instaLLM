@@ -56,6 +56,30 @@ void main() {
       expect(intent?.tool.name, 'open_app');
       expect(intent?.call.arguments, {'app': 'WhatsApp'});
     });
+
+    test('reads an evening alarm as 24-hour time', () {
+      final intent = _match('set an alarm for 7 pm');
+      expect(intent?.tool.name, 'set_alarm');
+      expect(intent?.call.arguments, {'hour': 19, 'minute': 0});
+    });
+
+    test('reads a timer given in hours', () {
+      final intent = _match('set a timer for 1 hour');
+      expect(intent?.tool.name, 'set_timer');
+      expect(intent?.call.arguments, {'minutes': 60});
+    });
+
+    test('reads where to navigate', () {
+      final intent = _match('navigate to Central Park');
+      expect(intent?.tool.name, 'navigate_to');
+      expect(intent?.call.arguments, {'destination': 'Central Park'});
+    });
+
+    test('reads what to play', () {
+      final intent = _match('play some jazz');
+      expect(intent?.tool.name, 'play_media');
+      expect(intent?.call.arguments, {'query': 'some jazz'});
+    });
   });
 
   group('matchToolIntent leaves everything else to the model', () {
@@ -72,6 +96,8 @@ void main() {
     test('a missing required argument is left alone', () {
       // No time, so the alarm cannot be built from the sentence.
       expect(_match('set an alarm'), isNull);
+      // No number to dial, so the dialer is not opened.
+      expect(_match('call mom'), isNull);
     });
   });
 

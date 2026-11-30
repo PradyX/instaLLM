@@ -44,9 +44,10 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
 
   final Ref ref;
 
-  /// Room for the transcript plus the reply. A spoken turn is short, so this
-  /// keeps the load cheap and does not reserve a whole chat window.
-  static const int contextTokens = 2048;
+  /// Room for a tool contract, the transcript and the reply. A spoken turn is
+  /// short, but a phone's tool contract alone is close to 1.7K tokens, so a
+  /// 2K window would leave no room for the answer.
+  static const int contextTokens = 4096;
 
   static const int maxReplyTokens = 220;
 
@@ -125,7 +126,7 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
     final registry = ref.read(toolRegistryProvider);
     final lfm2Tools = model.usesLfm2ToolFormat;
     final toolContract = model.supportsToolCalling
-        ? registry.describeForPrompt()
+        ? registry.describeCompactForPrompt()
         : lfm2Tools
         ? registry.describeForLfm2Prompt()
         : '';
@@ -133,6 +134,9 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
       withCurrentDateTime(systemPrompt),
       if (toolContract.isNotEmpty) toolContract,
     ].join('\n\n');
+    // The follow-up runs after the call, so it carries no tool contract: the
+    // window has to hold the call, the result and the answer instead.
+    final followUpSystemPrompt = withCurrentDateTime(systemPrompt);
 
     final history = <LlmPromptMessage>[LlmPromptMessage.user(transcript)];
     final prompt = buildModelChatPrompt(
@@ -147,7 +151,7 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
       firstReply: firstReply,
       history: history,
       registry: registry,
-      systemPrompt: systemPromptText,
+      systemPrompt: followUpSystemPrompt,
       promptFormatId: model.promptFormatId,
       assistantPrefill: assistantPrefill,
       inputLimit: contextTokens - maxReplyTokens,
@@ -215,12 +219,15 @@ Future<String?> completeSpokenTurn({
 
   for (var toolCall = 0; ; toolCall++) {
     var nativeCall = nativeToolFormat ? parseLfm2ToolCall(raw) : null;
-    // Without its tokens, a bare call is only believed when the registry knows
-    // the tool: ordinary prose such as `note(see below)` must stay prose.
-    if (nativeCall != null &&
-        !raw.contains('<|tool_call_start|>') &&
-        registry.definitionFor(nativeCall.toolName) == null) {
-      nativeCall = null;
+    if (nativeCall != null) {
+      final resolved = registry.resolveToolName(nativeCall.toolName);
+      if (resolved != null) {
+        nativeCall = nativeCall.copyWith(toolName: resolved);
+      } else if (!raw.contains('<|tool_call_start|>')) {
+        // Without its tokens, a bare call is only believed when the registry
+        // knows the tool: ordinary prose such as `note(see below)` stays prose.
+        nativeCall = null;
+      }
     }
     final reply = nativeCall != null
         ? RegistryToolReply(nativeCall)

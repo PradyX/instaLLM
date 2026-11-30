@@ -33,6 +33,9 @@ class ToolApprovalRequest {
   String get summary => '${tool.name}(${renderToolArguments(arguments)})';
 }
 
+String _looseName(String name) =>
+    name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
+
 /// `expression: (2 + 3) * 4` — how a call's arguments read in a prompt, a
 /// permission message or a conversation record.
 String renderToolArguments(Map<String, Object?> arguments) =>
@@ -169,6 +172,24 @@ class ToolRegistry {
 
   ToolDefinition? definitionFor(String name) => _entries[name]?.definition;
 
+  /// The declared name [raw] means, tolerating case and separators.
+  ///
+  /// Small models write `toggleflashlight`, `ToggleFlashlight` or
+  /// `toggle-flashlight` for `toggle_flashlight`. Comparing letters and digits
+  /// only keeps a call from failing over punctuation while still refusing a
+  /// name no tool has.
+  String? resolveToolName(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) return null;
+    if (_entries.containsKey(trimmed)) return trimmed;
+    final wanted = _looseName(trimmed);
+    if (wanted.isEmpty) return null;
+    for (final name in _entries.keys) {
+      if (_looseName(name) == wanted) return name;
+    }
+    return null;
+  }
+
   /// The contract sent to the model: what exists, how to call it and what not
   /// to do. Empty when nothing can run here, so no prompt is sent about tools
   /// that do not exist on the device.
@@ -213,6 +234,46 @@ class ToolRegistry {
     return buffer.toString().trimRight();
   }
 
+  /// A short contract for a small context window: one line per tool.
+  ///
+  /// [describeForPrompt] spells every parameter on its own line, which is about
+  /// 1.7K tokens for a phone's tools; a 2K chat window then has no room for the
+  /// answer and generation fails with `context full`. This keeps the name, the
+  /// argument types and the one sentence saying what a tool does, and leaves
+  /// how a parameter reads to the registry's validation and the model's
+  /// ordinary vocabulary.
+  String describeCompactForPrompt() {
+    final supported = supportedDefinitions;
+    if (supported.isEmpty) return '';
+
+    final buffer = StringBuffer()
+      ..writeln(
+        'You can call tools on this device. They run here, and nothing is '
+        'uploaded.',
+      )
+      ..writeln('To use one, reply with only this JSON and nothing else:')
+      ..writeln(
+        '{"type": "tool_call", "tool": "<tool>", '
+        '"arguments": {"<argument>": <value>}}',
+      )
+      ..writeln('Available tools:');
+    for (final tool in supported) {
+      final parameters = tool.parameters
+          .map(
+            (parameter) =>
+                '${parameter.name}${parameter.required ? '' : '?'}: '
+                '${parameter.type.jsonName}'
+                '${parameter.allowedValues.isEmpty ? '' : ' (${parameter.allowedValues.join('/')})'}',
+          )
+          .join(', ');
+      final permission = tool.risk.needsPermission ? ' Asks first.' : '';
+      buffer.writeln(
+        '- ${tool.name}($parameters): ${tool.description}$permission',
+      );
+    }
+    return buffer.toString().trim();
+  }
+
   /// The contract for LFM2, which writes calls in its own format.
   ///
   /// LFM2 takes the tools as a JSON list between its tool-list tokens and
@@ -235,7 +296,6 @@ class ToolRegistry {
               for (final parameter in tool.parameters)
                 parameter.name: {
                   'type': parameter.type.jsonName,
-                  'description': parameter.description,
                   if (parameter.allowedValues.isNotEmpty)
                     'enum': parameter.allowedValues,
                 },

@@ -52,6 +52,14 @@ enum ToolRiskLevel {
     'Reads local data on this device and never changes it.',
   ),
 
+  /// Acts on the device immediately because that is the whole request, such as
+  /// turning the flashlight on. The user already said what to do, so there is
+  /// no separate confirmation prompt.
+  deviceAction(
+    'Device action',
+    'Acts on this device when asked, without a confirmation prompt.',
+  ),
+
   /// Only the dedicated bot journal uses this; its handler fixes the destination
   /// to that bot's bounded summary/decision files and checks edit conflicts.
   scopedWrite(

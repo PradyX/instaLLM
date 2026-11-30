@@ -261,11 +261,13 @@ ToolEntry _mediaTool(AndroidActionRunner runAction) {
 }
 
 ToolEntry _flashlightTool(AndroidActionRunner runAction) {
-  return _sensitiveTool(
+  // A torch is the whole request: confirming it would only repeat the user.
+  return _androidTool(
     name: 'toggle_flashlight',
     description:
         'Turns the camera flashlight on or off immediately, without opening '
         'another app.',
+    risk: ToolRiskLevel.deviceAction,
     parameters: const [
       ToolParameter(
         name: 'on',

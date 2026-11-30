@@ -106,6 +106,13 @@ class _HomePageState extends ConsumerState<HomePage> {
   /// still streaming, or no model was ready). The request waits for the field
   /// to be usable instead of being dropped.
   bool _pendingComposerFocus = false;
+
+  /// The chat a summon is opening, while that is still in progress.
+  ///
+  /// One summon reaches this page as two signals, the launch and the question,
+  /// and both need the same chat: the second waits for this instead of opening
+  /// another one.
+  Future<void>? _assistChatStart;
   final List<XFile> _draftImages = [];
 
   /// Documents (a PDF another app shared) waiting to travel with the next
@@ -187,7 +194,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       _,
       next,
     ) {
-      if (next > 0) _focusComposer();
+      if (next > 0) unawaited(_ensureAssistChat());
     });
     // A question sent from the assistant's floating panel has already been
     // asked, so the chat asks it once its draft is in the composer.
@@ -199,7 +206,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       final pendingDraft = ref.read(composerDraftProvider);
       if (pendingDraft != null) _applyComposerDraft(pendingDraft);
       _consumeStagedAttachments();
-      if (ref.read(assistLaunchProvider) > 0) _focusComposer();
+      if (ref.read(assistLaunchProvider) > 0) unawaited(_ensureAssistChat());
       if (ref.read(assistAskProvider) > 0) unawaited(_askFromAssistant());
     });
 
@@ -309,7 +316,38 @@ class _HomePageState extends ConsumerState<HomePage> {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     }
     if (!mounted) return;
+    // The chat is opened before the question is sent, so the question starts a
+    // chat of its own instead of joining whichever one was left open.
+    await _ensureAssistChat();
+    if (!mounted) return;
     await _sendMessage();
+  }
+
+  /// Opens the chat a summon asks for, once per summon.
+  Future<void> _ensureAssistChat() async {
+    final pending = _assistChatStart;
+    if (pending != null) {
+      await pending;
+      return;
+    }
+    final starting = _beginAssistChat();
+    _assistChatStart = starting;
+    try {
+      await starting;
+    } finally {
+      _assistChatStart = null;
+    }
+  }
+
+  /// Starts the empty chat a summon opens and puts the caret in it.
+  Future<void> _beginAssistChat() async {
+    if (!mounted) return;
+    // A room is not a conversation: the summon opens a conversation, as the
+    // chat panel's own new chat does.
+    showConversation(ref);
+    await ref.read(homeControllerProvider.notifier).startAssistChat();
+    if (!mounted) return;
+    _focusComposer();
   }
 
   Future<void> _sendMessage() async {

@@ -27,6 +27,7 @@ import 'package:installm/core/utils/llm_prompt_utils.dart';
 import 'package:installm/features/home/domain/readable_reply.dart';
 import 'package:installm/features/conversations/presentation/conversation_controller.dart';
 
+import 'package:installm/core/settings/tool_permission_settings_provider.dart';
 import 'package:installm/core/settings/voice_settings_provider.dart';
 import 'package:installm/features/documents/application/documents_controller.dart';
 import 'package:installm/core/widgets/chat_bubble.dart';
@@ -54,6 +55,7 @@ import 'package:installm/features/model_selection/presentation/model_selection_s
 import 'package:installm/features/tools/application/tool_approval_controller.dart';
 import 'package:installm/features/tools/application/tool_registry.dart';
 import 'package:installm/features/tools/presentation/tool_approval_dialog.dart';
+import 'package:installm/features/tools/presentation/tool_permission_switch.dart';
 import 'package:installm/i18n/strings.g.dart';
 
 /// What tapping an empty-state suggestion does before its prompt is prepared.
@@ -1387,6 +1389,9 @@ class _HomePageState extends ConsumerState<HomePage> {
     final meterUsage = isGenerating
         ? generationUsage ?? projection?.usage
         : projection?.usage;
+    // Whether a device action asks first: the switch under the composer
+    // answers the same question the dialog would.
+    final toolPermissionMode = ref.watch(toolPermissionSettingsProvider);
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -1523,22 +1528,32 @@ class _HomePageState extends ConsumerState<HomePage> {
               padding: const EdgeInsets.only(top: 8),
               child: _buildAttachNotice(context, colorScheme, textTheme),
             ),
-          if (hasDownloadedModel && meterUsage != null)
+          if (hasDownloadedModel)
             Padding(
-              padding: const EdgeInsets.only(top: 6, right: 4),
+              padding: const EdgeInsets.only(top: 6, left: 4, right: 4),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  SkillContextDetails(
-                    sessionKey:
-                        'conversation:${ref.watch(conversationControllerProvider).activeConversationId}',
-                    child: Text(
-                      'Context: ${_formatTokens(meterUsage.usedTokens)}',
-                      style: textTheme.labelSmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
+                  ToolPermissionSwitch(
+                    mode: toolPermissionMode,
+                    enabled: canCompose,
+                    onChanged: (mode) => unawaited(
+                      ref
+                          .read(toolPermissionSettingsProvider.notifier)
+                          .setMode(mode),
                     ),
                   ),
+                  const Spacer(),
+                  if (meterUsage != null)
+                    SkillContextDetails(
+                      sessionKey:
+                          'conversation:${ref.watch(conversationControllerProvider).activeConversationId}',
+                      child: Text(
+                        'Context: ${_formatTokens(meterUsage.usedTokens)}',
+                        style: textTheme.labelSmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ),

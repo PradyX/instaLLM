@@ -176,7 +176,12 @@ class ChatComposer extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (middle case final Widget widget) widget,
+                  // A gap of its own: the attach circle sitting flush against
+                  // the model pill read as one control split in two.
+                  if (middle case final Widget widget) ...[
+                    const SizedBox(width: 8),
+                    widget,
+                  ],
                   const SizedBox(width: 4),
                   if (micHandler != null)
                     SizedBox.square(

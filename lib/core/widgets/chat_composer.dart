@@ -241,12 +241,14 @@ class ChatComposer extends StatelessWidget {
   }
 }
 
-/// The mic while a turn is open: a filled circle inside a ring that keeps
+/// The mic while a turn is open: a red stop circle inside a ring that keeps
 /// pulsing outward, with the capture's clock beside it.
 ///
 /// Voice mode's pill is the reference: a filled control and a live clock are
 /// what say the microphone is open. The composer's mic used to stay an outline
 /// while it listened, so nothing on screen said a second tap was what ended it.
+/// Red and a stop square rather than red and a mic: the control ends the turn,
+/// and an accent-coloured mic still read as the button that starts one.
 class _ActiveMic extends StatefulWidget {
   const _ActiveMic({
     required this.enabled,
@@ -327,7 +329,7 @@ class _ActiveMicState extends State<_ActiveMic>
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: colors.primary.withValues(
+                            color: colors.error.withValues(
                               alpha: 0.45 * (1 - t),
                             ),
                             width: 2,
@@ -344,13 +346,13 @@ class _ActiveMicState extends State<_ActiveMic>
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: widget.enabled
-                        ? colors.primary
-                        : colors.primary.withValues(alpha: 0.4),
+                        ? colors.error
+                        : colors.error.withValues(alpha: 0.4),
                   ),
                   child: Icon(
-                    Icons.mic_rounded,
-                    size: 18,
-                    color: colors.onPrimary,
+                    Icons.stop_rounded,
+                    size: 20,
+                    color: colors.onError,
                   ),
                 ),
               ),

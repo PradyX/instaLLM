@@ -5,9 +5,9 @@ import 'package:flutter/services.dart';
 import 'package:installm/core/navigation/app_router.dart';
 import 'package:installm/features/home/application/reply_notice_service.dart';
 import 'package:installm/features/home/presentation/home_controller.dart';
-import 'package:installm/features/model_selection/presentation/model_selection_controller.dart';
 import 'package:installm/features/reminders/application/scheduled_job_service.dart';
 import 'package:installm/features/share/application/assist_ask_provider.dart';
+import 'package:installm/features/share/application/assist_screen_provider.dart';
 import 'package:installm/features/share/application/assist_launch_provider.dart';
 import 'package:installm/features/share/application/draft_attachments_provider.dart';
 import 'package:installm/features/share/application/share_inbox.dart';
@@ -124,10 +124,24 @@ class _ShareInboxBridgeState extends ConsumerState<_ShareInboxBridge> {
   void _stage(SharedPayload payload) {
     if (!mounted) return;
     // A summon's screen is one thing described twice: the picture the device
-    // captured for a model that can read one, and the screen's text for a
-    // model that cannot. Only one of them is used, and which one is decided
-    // by the model that is selected when the question is sent.
-    final staging = AssistStaging.of(payload, readsPictures: _readsPictures());
+    // captured, and the text the platform read out of it. The picture is what
+    // is staged, exactly as it arrived. The text is kept beside it for the
+    // model that sends the question, and used instead only when that model
+    // cannot read pictures.
+    final staging = AssistStaging.of(payload);
+    final screenText = payload.screenText;
+    if (payload.assist && screenText != null) {
+      ref
+          .read(assistScreenProvider.notifier)
+          .remember(
+            AssistScreen(
+              text: screenText,
+              picturePath: payload.images.isEmpty
+                  ? null
+                  : payload.images.first.path,
+            ),
+          );
+    }
     final text = staging.text;
     if (text != null && text.trim().isNotEmpty) {
       ref.read(composerDraftProvider.notifier).setDraft(text);
@@ -148,15 +162,6 @@ class _ShareInboxBridgeState extends ConsumerState<_ShareInboxBridge> {
       }
     }
     ref.read(appRouterProvider).go(AppRoutes.home);
-  }
-
-  /// Whether the selected model can actually take a picture.
-  ///
-  /// An image attached to a text-only model is dropped by the composer, so
-  /// asking here is what decides between the picture and the screen's text.
-  bool _readsPictures() {
-    final model = ref.read(modelSelectionControllerProvider).selectedModel;
-    return model != null && model.isDownloaded && model.supportsVision;
   }
 
   @override

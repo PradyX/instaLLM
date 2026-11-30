@@ -4,12 +4,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:installm/core/settings/tool_permission_settings_provider.dart';
 import 'package:installm/core/widgets/chat_composer.dart';
 import 'package:installm/core/widgets/composer_model_pill.dart';
 import 'package:installm/features/assist/data/assist_popup_channel.dart';
-import 'package:installm/features/home/presentation/composer_attach_button.dart';
 import 'package:installm/features/model_selection/presentation/chat_models_provider.dart';
 import 'package:installm/features/model_selection/presentation/model_selection_controller.dart';
 import 'package:installm/features/tools/presentation/tool_permission_switch.dart';
@@ -34,7 +32,6 @@ class _AssistPopupPageState extends ConsumerState<AssistPopupPage> {
   final _channel = AssistPopupChannel();
 
   AssistPayload _payload = const AssistPayload();
-  String? _attachedImage;
   bool _sending = false;
 
   @override
@@ -86,19 +83,10 @@ class _AssistPopupPageState extends ConsumerState<AssistPopupPage> {
   Future<void> _send() async {
     if (_sending) return;
     setState(() => _sending = true);
-    await _channel.send(
-      text: _controller.text.trim(),
-      imagePath: _attachedImage,
-    );
+    await _channel.send(text: _controller.text.trim());
   }
 
   Future<void> _close() => _channel.close();
-
-  Future<void> _attach() async {
-    final picked = await ImagePicker().pickImage(source: ImageSource.gallery);
-    if (picked == null || !mounted) return;
-    setState(() => _attachedImage = picked.path);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -108,7 +96,7 @@ class _AssistPopupPageState extends ConsumerState<AssistPopupPage> {
     final selected = ref.watch(selectedChatModelProvider);
     final dictation = ref.watch(composerDictationProvider);
     final permissionMode = ref.watch(toolPermissionSettingsProvider);
-    final picture = _attachedImage ?? _payload.screenshotPath;
+    final picture = _payload.screenshotPath;
 
     return ColoredBox(
       color: Colors.black.withValues(alpha: 0.34),
@@ -151,16 +139,6 @@ class _AssistPopupPageState extends ConsumerState<AssistPopupPage> {
                               .read(modelSelectionControllerProvider.notifier)
                               .selectModel(next),
                           onEmptyPressed: _close,
-                        ),
-                        middle: ComposerAttachButton(
-                          enabled: !_sending,
-                          canAttachImage: true,
-                          // The popup has no chat history to draw from, so the
-                          // one image it can show is the one picked here.
-                          hasHistoryImages: false,
-                          onPickImage: _attach,
-                          onPickHistory: _attach,
-                          onAttachFiles: _attach,
                         ),
                         onMicPressed: () => unawaited(
                           ref
@@ -213,9 +191,7 @@ class _AssistPopupPageState extends ConsumerState<AssistPopupPage> {
     String? picture,
   ) {
     final hasText = _payload.screenText != null;
-    final label = _attachedImage != null
-        ? 'Image attached'
-        : picture != null
+    final label = picture != null
         ? 'Screenshot'
         : hasText
         ? 'Screen text'

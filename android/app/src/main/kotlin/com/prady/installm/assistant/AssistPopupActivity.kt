@@ -71,10 +71,7 @@ class AssistPopupActivity : FlutterActivity() {
                     result.success(null)
                 }
                 "send" -> {
-                    handOff(
-                        text = call.argument<String>("text").orEmpty(),
-                        imagePath = call.argument<String>("imagePath"),
-                    )
+                    handOff(text = call.argument<String>("text").orEmpty())
                     result.success(null)
                 }
                 "close" -> {
@@ -94,7 +91,7 @@ class AssistPopupActivity : FlutterActivity() {
     }
 
     /** Opens the chat with the question, the screen's text and its picture. */
-    private fun handOff(text: String, imagePath: String?) {
+    private fun handOff(text: String) {
         val intent = Intent(this, MainActivity::class.java).apply {
             action = Intent.ACTION_ASSIST
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -103,9 +100,9 @@ class AssistPopupActivity : FlutterActivity() {
             AssistPayload.screenText?.let {
                 putExtra(MainActivity.EXTRA_ASSIST_SCREEN_TEXT, it)
             }
-            val picture = imagePath?.let { adoptPickedImage(it) }
-                ?: AssistPayload.screenshotPath
-            picture?.let { putExtra(MainActivity.EXTRA_ASSIST_SCREENSHOT, it) }
+            AssistPayload.screenshotPath?.let {
+                putExtra(MainActivity.EXTRA_ASSIST_SCREENSHOT, it)
+            }
         }
         try {
             startActivity(intent)
@@ -115,29 +112,6 @@ class AssistPopupActivity : FlutterActivity() {
             return
         }
         finish()
-    }
-
-    /**
-     * Copies a picture the user attached into the app's own shared folder.
-     *
-     * The chat only accepts a screen file it wrote itself, which is what keeps
-     * an intent from naming any file on the device, so the picker's cache file
-     * is adopted here instead of being trusted.
-     */
-    private fun adoptPickedImage(source: String): String? {
-        return try {
-            val original = File(source)
-            if (!original.isFile) return null
-            val directory = File(filesDir, AssistSession.SHARED_DIRECTORY)
-            if (!directory.exists() && !directory.mkdirs()) return null
-            val target = File(directory, "screen-${System.currentTimeMillis()}.png")
-            original.inputStream().use { input ->
-                target.outputStream().use { output -> input.copyTo(output) }
-            }
-            target.absolutePath
-        } catch (e: Exception) {
-            null
-        }
     }
 
     companion object {

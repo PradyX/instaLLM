@@ -121,7 +121,7 @@ void main() {
     //    stream, so audible speech has to raise them.
     final store = CompanionSettingsStore(
       File(p.join(tempDir.path, 'companion', 'settings.json')),
-    )..save(const CompanionSettings(enabled: true));
+    )..save(const CompanionSettings());
 
     await tester.pumpWidget(
       ProviderScope(
@@ -242,7 +242,6 @@ void registerPauseAndFollowUpTest() {
             File(p.join(tempDir.path, 'companion', 'settings.json')),
           )..save(
             const CompanionSettings(
-              enabled: true,
               silenceTimeout: Duration(milliseconds: 1200),
             ),
           );

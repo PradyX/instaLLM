@@ -13,7 +13,6 @@ import 'package:path_provider/path_provider.dart';
 /// {
 ///   "version": 1,
 ///   "name": "Ada",
-///   "enabled": false,
 ///   "wakeSensitivity": 0.6,
 ///   "silenceTimeoutMs": 1500
 /// }
@@ -22,7 +21,9 @@ import 'package:path_provider/path_provider.dart';
 /// The rules are the app's shared versioned-document ones: a payload that
 /// cannot be read is copied aside before the first rewrite, and a file written
 /// by a newer build is left untouched and makes the screen read-only. A missing
-/// file means an untouched install: Companion off, called Ada.
+/// file means an untouched install: a Companion called Ada with a 1.5 s pause.
+/// The `enabled` key older builds wrote is ignored, because the page always
+/// asked for the microphone itself.
 class CompanionSettingsStore {
   CompanionSettingsStore(File file)
     : _document = VersionedJsonDocument(

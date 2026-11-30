@@ -141,15 +141,12 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
     // Inside the dock the pill is the brighter surface, so the control that
     // listens reads as the one thing to press.
     final pillFill = colors.surface;
-    final Widget voiceControl = !settingsReady
-        ? _VoicePill(enabled: false, fill: pillFill)
-        : !companionSettings.enabled
-        ? _CompanionOffCard(
-            onEnable: () =>
-                ref.read(companionSettingsProvider.notifier).setEnabled(true),
-            onSettings: () => context.push(AppRoutes.companionSettings),
-          )
-        : _VoicePill(enabled: true, fill: pillFill);
+    // Nothing has to be switched on first: the microphone opens only while this
+    // page is visible and only when the pill is pressed.
+    final Widget voiceControl = _VoicePill(
+      enabled: settingsReady,
+      fill: pillFill,
+    );
 
     return AppShell(
       section: AppSection.companion,
@@ -1059,7 +1056,8 @@ class _VoiceDockState extends ConsumerState<_VoiceDock> {
 class _VoicePill extends ConsumerWidget {
   const _VoicePill({required this.enabled, this.fill});
 
-  /// False while the settings are still loading or the Companion is off.
+  /// False while the settings are still loading, so the pill cannot be pressed
+  /// before the page knows what the Companion is called.
   final bool enabled;
 
   /// Surface behind the pill; the dock gives it the brighter one so the pill
@@ -1215,58 +1213,6 @@ class _PillControl extends StatelessWidget {
                 size: 16,
                 color: colors.onSurfaceVariant,
               ),
-      ),
-    );
-  }
-}
-
-/// Shown in place of the pill while the Companion is switched off.
-///
-/// Turning it on happens here rather than only in Settings, so the page is not
-/// a dead end on a fresh install; the name and tuning stay one tap away.
-class _CompanionOffCard extends StatelessWidget {
-  const _CompanionOffCard({required this.onEnable, required this.onSettings});
-
-  final VoidCallback onEnable;
-  final VoidCallback onSettings;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 12),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'The Companion is off',
-            style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            'Turn it on to speak here. The microphone opens only while this '
-            'page is visible.',
-            style: textTheme.bodySmall?.copyWith(
-              color: colors.onSurfaceVariant,
-              height: 1.4,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Row(
-            children: [
-              FilledButton(onPressed: onEnable, child: const Text('Turn on')),
-              const SizedBox(width: 4),
-              TextButton(onPressed: onSettings, child: const Text('Settings')),
-            ],
-          ),
-        ],
       ),
     );
   }

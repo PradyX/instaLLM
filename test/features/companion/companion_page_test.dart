@@ -151,12 +151,12 @@ late CompanionSettingsStore _store;
 ///
 /// The directory is created synchronously: a widget test's body runs inside the
 /// fake clock, where a real asynchronous file-system future never completes.
-void _useSettings({bool enabled = true, String name = 'Ada'}) {
+void _useSettings({String name = 'Ada'}) {
   _tempDir = Directory.systemTemp.createTempSync('companion-page-');
   _store = CompanionSettingsStore(
     File(p.join(_tempDir.path, 'companion', 'settings.json')),
   );
-  _store.save(CompanionSettings(name: name, enabled: enabled));
+  _store.save(CompanionSettings(name: name));
 }
 
 /// The orb breathes forever, so the page never settles. Pump a bounded number
@@ -516,25 +516,6 @@ void main() {
       find.textContaining('InstaLLM needs microphone access'),
       findsOneWidget,
     );
-  });
-
-  testWidgets('a switched-off Companion keeps the microphone shut', (
-    tester,
-  ) async {
-    _useSettings(enabled: false);
-    final recorder = _FakeRecorder();
-    await _pumpPage(tester, recorder);
-
-    expect(find.text('The Companion is off'), findsOneWidget);
-    expect(find.text('Ready'), findsNothing);
-    expect(recorder.startCalls, 0);
-
-    await tester.tap(find.text('Turn on'));
-    await _settle(tester);
-
-    expect(_store.load().enabled, isTrue);
-    expect(find.text('Ready'), findsOneWidget);
-    expect(recorder.startCalls, 0);
   });
 
   testWidgets('a long session scrolls while the orb stays put', (tester) async {

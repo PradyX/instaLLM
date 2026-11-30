@@ -83,23 +83,6 @@ void main() {
     expect(saved.controller?.text, 'Kai');
   });
 
-  testWidgets('the switch is off by default and turns the Companion on', (
-    tester,
-  ) async {
-    await _pumpPage(tester);
-
-    final before = tester.widget<SwitchListTile>(find.byType(SwitchListTile));
-    expect(before.value, isFalse);
-    expect(_store.load().enabled, isFalse);
-
-    await tester.tap(find.byType(SwitchListTile));
-    await tester.pumpAndSettle();
-
-    expect(_store.load().enabled, isTrue);
-    final after = tester.widget<SwitchListTile>(find.byType(SwitchListTile));
-    expect(after.value, isTrue);
-  });
-
   testWidgets('offers the Whisper model Voice mode hears with', (tester) async {
     await _pumpPage(tester);
 

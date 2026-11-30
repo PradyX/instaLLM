@@ -1,37 +1,31 @@
 import 'package:installm/features/share/domain/shared_payload.dart';
 
-/// What a summon puts into the composer for the model that is selected.
+/// What a summon puts into the composer.
 ///
 /// The screen is carried twice, as the picture the device captured and as the
-/// text the platform read out of it, and only one of them is used. A model that
-/// can read pictures gets the captured file exactly as it arrived, because the
-/// text was a lossy reading of it; a model that cannot gets the text, and the
-/// picture is not attached at all, since the composer would drop it and the
-/// question would arrive with no screen to look at.
+/// text the platform read out of it, and the picture always wins here: the
+/// exact file the device captured is what a vision model reads, and the text
+/// was a lossy reading of the same screen. The text is staged only when there
+/// is no picture at all, and it is kept for the model that sends the question:
+/// a model that cannot read pictures gets it instead of the picture, decided
+/// when the question is sent rather than when the summon arrived.
 class AssistStaging {
   const AssistStaging({this.text, this.attachments = const []});
 
   /// The question as it should be written, with the screen's text appended
-  /// only when the model cannot see the picture.
+  /// only when no picture came with the summon.
   final String? text;
 
-  /// Files the message should carry: the screen's picture for a vision model,
-  /// nothing when the text above already describes the screen.
+  /// Files the message should carry: the screen's picture exactly as it
+  /// arrived, and anything else the summon brought.
   final List<SharedAttachment> attachments;
 
   /// True when the composer is holding the screen as a picture.
   bool get hasScreenPicture => attachments.any((file) => file.isImage);
 
-  /// [readsPictures] asks the selected model, not the payload: the same summon
-  /// goes to whichever model is picked when the question is sent.
-  factory AssistStaging.of(
-    SharedPayload payload, {
-    required bool readsPictures,
-  }) {
+  factory AssistStaging.of(SharedPayload payload) {
     final screenText = payload.screenText;
-    final keepsPicture =
-        screenText != null && payload.images.isNotEmpty && readsPictures;
-    if (screenText == null || keepsPicture) {
+    if (screenText == null || payload.images.isNotEmpty) {
       return AssistStaging(
         text: payload.text,
         attachments: payload.attachments,

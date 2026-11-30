@@ -17,8 +17,8 @@ SharedPayload _summon({String? text = 'what is this'}) => SharedPayload(
 
 void main() {
   group('AssistStaging', () {
-    test('a vision model gets the captured picture, not its text', () {
-      final staging = AssistStaging.of(_summon(), readsPictures: true);
+    test('a summon stages the captured picture, not its text', () {
+      final staging = AssistStaging.of(_summon());
 
       // The exact file the device captured: same path, not a re-encoding and
       // not a description of it.
@@ -29,30 +29,22 @@ void main() {
       expect(staging.text, isNot(contains('Screen:')));
     });
 
-    test('a text-only model gets the screen text and no picture', () {
-      final staging = AssistStaging.of(_summon(), readsPictures: false);
+    test('the screen text waits for the model that sends the question', () {
+      // A bare summon keeps the picture and an empty question; the text is
+      // applied only at send time, by a model that cannot read pictures.
+      final staging = AssistStaging.of(_summon(text: null));
 
-      expect(staging.attachments, isEmpty);
-      expect(staging.hasScreenPicture, isFalse);
-      expect(staging.text, 'what is this\n\nScreen:\nGuests 21\nAll running');
-    });
-
-    test('a bare summon leaves the composer empty either way', () {
-      final summon = _summon(text: null);
-
-      for (final readsPictures in [true, false]) {
-        final staging = AssistStaging.of(summon, readsPictures: readsPictures);
-        expect(
-          staging.text,
-          readsPictures ? isNull : 'Screen:\nGuests 21\nAll running',
-        );
-      }
+      expect(staging.attachments.single.path, _screenshot.path);
+      expect(staging.text, isNull);
+      expect(
+        AssistStaging.withScreenText(staging.text, 'Guests 21\nAll running'),
+        'Screen:\nGuests 21\nAll running',
+      );
     });
 
     test('a screen with no picture falls back to its text', () {
       final staging = AssistStaging.of(
         const SharedPayload(assist: true, screenText: 'Only words here'),
-        readsPictures: true,
       );
 
       expect(staging.attachments, isEmpty);
@@ -72,7 +64,6 @@ void main() {
           assist: true,
           screenText: 'Guests 21',
         ),
-        readsPictures: true,
       );
 
       expect(staging.attachments.single.path, photo.path);

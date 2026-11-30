@@ -44,7 +44,9 @@ import 'package:installm/features/voice/application/voice_conversation_controlle
 import 'package:installm/features/model_selection/domain/llm_model.dart';
 import 'package:installm/features/share/application/assist_ask_provider.dart';
 import 'package:installm/features/share/application/assist_launch_provider.dart';
+import 'package:installm/features/share/application/assist_screen_provider.dart';
 import 'package:installm/features/share/application/draft_attachments_provider.dart';
+import 'package:installm/features/share/domain/assist_staging.dart';
 import 'package:installm/features/share/application/process_text_provider.dart';
 import 'package:installm/features/share/application/share_providers.dart';
 import 'package:installm/features/share/domain/shared_payload.dart';
@@ -357,13 +359,30 @@ class _HomePageState extends ConsumerState<HomePage> {
     final selectionState = ref.read(modelSelectionControllerProvider);
 
     final selectedModel = selectionState.selectedModel;
-    final text = _messageController.text.trim();
+    var text = _messageController.text.trim();
     final draftImages = List<XFile>.of(_draftImages);
     final draftDocuments = List<SharedAttachment>.of(_draftDocuments);
 
     if (draftImages.isNotEmpty && !_isVisionReady(selectedModel)) {
-      _showVisionRequiredMessage();
-      return;
+      // A summon stages the screen as the exact picture. A model that cannot
+      // read pictures gets the screen's text instead, exactly as a summon
+      // without a capture would; a picture the user picked themselves has no
+      // text to fall back to.
+      final screen = ref.read(assistScreenProvider);
+      final screenPicture = screen?.picturePath;
+      final carriesScreen =
+          screenPicture != null &&
+          draftImages.any((file) => file.path == screenPicture);
+      if (!carriesScreen) {
+        _showVisionRequiredMessage();
+        return;
+      }
+      text = AssistStaging.withScreenText(text, screen!.text);
+      draftImages.removeWhere((file) => file.path == screenPicture);
+      if (draftImages.isNotEmpty) {
+        _showVisionRequiredMessage();
+        return;
+      }
     }
 
     if (text.isEmpty) {
@@ -396,6 +415,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     };
     _clearDraftImages();
     _clearDraftDocuments();
+    ref.read(assistScreenProvider.notifier).forget();
     _scheduleScrollToBottom(animated: true);
 
     // The file is indexed first so the reply to this very message can retrieve

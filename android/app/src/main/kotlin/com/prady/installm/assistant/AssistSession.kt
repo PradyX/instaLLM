@@ -40,6 +40,12 @@ class AssistSession(context: Context) : VoiceInteractionSession(context) {
         super.onDestroy()
     }
 
+    override fun onHide() {
+        super.onHide()
+        // The platform may show this same session again for a later summon.
+        opened = false
+    }
+
     override fun onShow(args: Bundle?, showFlags: Int) {
         super.onShow(args, showFlags)
         if (opened) return

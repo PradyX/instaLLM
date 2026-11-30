@@ -87,6 +87,10 @@ class AssistPopupActivity : FlutterActivity() {
         if (AssistPayload.listener != null) AssistPayload.listener = null
         channel?.setMethodCallHandler(null)
         channel = null
+        // The session has nothing left to show once its popup is gone, and a
+        // session window that outlives it keeps the focus and stops the next
+        // summon from opening anything.
+        AssistSession.hideActive()
         super.onDestroy()
     }
 

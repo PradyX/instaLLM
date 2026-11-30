@@ -17,6 +17,21 @@ typedef AndroidActionRunner =
 /// exception: the camera service allows it without a permission, so it runs
 /// inside the app. The contact lookup only reads, so it carries no approval
 /// step, but it needs the Contacts permission and says so when it is missing.
+/// Words people use for the Android actions when they do not name the tool.
+const Map<String, List<String>> _androidAliases = {
+  'set_alarm': ['alarm', 'wake up'],
+  'set_timer': ['timer', 'countdown'],
+  'create_event': ['calendar', 'event', 'appointment', 'meeting'],
+  'send_sms': ['text', 'sms', 'message'],
+  'find_contact': ['contact'],
+  'open_app': ['launch', 'app'],
+  'call': ['dial', 'phone'],
+  'send_email': ['email', 'mail'],
+  'navigate_to': ['directions', 'map', 'route'],
+  'play_media': ['play', 'music', 'song'],
+  'toggle_flashlight': ['torch', 'light', 'lamp'],
+};
+
 List<ToolEntry> buildAndroidActionTools({
   required AndroidActionRunner runAction,
 }) {
@@ -309,6 +324,7 @@ ToolEntry _androidTool({
       platforms: const {ToolPlatform.android},
       timeout: const Duration(seconds: 20),
       parameters: parameters,
+      aliases: _androidAliases[name] ?? const [],
     ),
     handler: (arguments) async {
       final result = await runAction(name, arguments);

@@ -20,6 +20,14 @@ class ToolEntry {
   final ToolHandler handler;
 }
 
+/// One tool and how well a request fits it.
+class ScoredTool {
+  const ScoredTool(this.tool, this.score);
+
+  final ToolDefinition tool;
+  final int score;
+}
+
 /// A request to run a sensitive tool, for the user to decide on.
 class ToolApprovalRequest {
   const ToolApprovalRequest({required this.tool, required this.arguments});
@@ -251,26 +259,26 @@ class ToolRegistry {
     return buffer.toString().trimRight();
   }
 
-  /// The tools worth offering for one request.
+  /// Every supported tool with how well [query] fits it, best first.
   ///
-  /// A half-billion-parameter model handed thirteen tools picks badly, and a
-  /// full contract no longer fits a 2K window. Words in the request are matched
-  /// against a tool's name (which counts most), its description and its
-  /// parameters; the highest-scoring tools are offered and the rest are left
-  /// out. A request that matches nothing, or only one tool by a single word,
-  /// keeps every tool, because nothing then says which subset would help.
-  List<ToolDefinition> toolsForRequest(String query) {
+  /// Words are matched against a tool's name and aliases (worth most), its
+  /// description and its parameters. The same score serves two decisions: which
+  /// tools a model is offered, and whether one tool is such a clear match that
+  /// it can run without a model at all.
+  List<ScoredTool> scoreTools(String query) {
     final supported = supportedDefinitions;
     final words = query
         .toLowerCase()
         .split(RegExp(r'[^a-z0-9]+'))
         .where((word) => word.length > 2)
         .toSet();
-    if (words.isEmpty || supported.isEmpty) return supported;
+    if (words.isEmpty) {
+      return [for (final tool in supported) ScoredTool(tool, 0)];
+    }
 
-    final scores = <String, int>{};
+    final scored = <ScoredTool>[];
     for (final tool in supported) {
-      final name = tool.name.toLowerCase();
+      final names = ['${tool.name} ${tool.aliases.join(' ')}'.toLowerCase()];
       final description = tool.description.toLowerCase();
       final parameters = tool.parameters
           .map((parameter) => '${parameter.name} ${parameter.description}')
@@ -278,7 +286,7 @@ class ToolRegistry {
           .toLowerCase();
       var score = 0;
       for (final word in words) {
-        if (name.contains(word)) {
+        if (names.any((name) => name.contains(word))) {
           score += 3;
         } else if (description.contains(word)) {
           score += 1;
@@ -286,18 +294,29 @@ class ToolRegistry {
           score += 1;
         }
       }
-      if (score > 0) scores[tool.name] = score;
+      scored.add(ScoredTool(tool, score));
     }
-    if (scores.isEmpty) return supported;
+    scored.sort((a, b) => b.score.compareTo(a.score));
+    return scored;
+  }
 
-    final top = scores.values.reduce((a, b) => a > b ? a : b);
+  /// The tools worth offering for one request.
+  ///
+  /// A half-billion-parameter model handed thirteen tools picks badly, and a
+  /// full contract no longer fits a 2K window. A request that matches nothing,
+  /// or only one tool by a single word, keeps every tool, because nothing then
+  /// says which subset would help.
+  List<ToolDefinition> toolsForRequest(String query) {
+    final scored = scoreTools(query);
+    if (scored.isEmpty) return const [];
+    final top = scored.first.score;
     // One incidental word is not a request for that tool.
-    if (top < 2) return supported;
+    if (top < 2) return supportedDefinitions;
     final chosen = [
-      for (final tool in supported)
-        if ((scores[tool.name] ?? 0) >= top) tool,
+      for (final tool in scored)
+        if (tool.score == top) tool.tool,
     ];
-    return chosen.isEmpty ? supported : chosen;
+    return chosen.isEmpty ? supportedDefinitions : chosen;
   }
 
   /// A short contract for a small context window: one line per tool.

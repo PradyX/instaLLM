@@ -160,6 +160,7 @@ class ToolDefinition {
     this.platforms = ToolPlatform.all,
     this.timeout = const Duration(seconds: 10),
     this.resourceArguments = const [],
+    this.aliases = const [],
   });
 
   /// Stable identifier the model asks for; never localized.
@@ -186,6 +187,12 @@ class ToolDefinition {
   /// and can only be matched by tool name.
   final List<String> resourceArguments;
 
+  /// Other words a request may use for this tool, matched when choosing tools.
+  ///
+  /// `toggle_flashlight` adds `torch` and `light`, so a sentence that never
+  /// contains the tool's name can still reach it without a model.
+  final List<String> aliases;
+
   /// False on a platform the app does not target, so a tool can never run
   /// where its implementation is unknown.
   bool isSupportedOn(ToolPlatform? platform) =>
@@ -202,6 +209,7 @@ class ToolDefinition {
       'parameters': parameters.map((parameter) => parameter.toJson()).toList(),
       'risk': risk.name,
       'platforms': platforms.map((platform) => platform.name).toList(),
+      if (aliases.isNotEmpty) 'aliases': aliases,
     };
   }
 }

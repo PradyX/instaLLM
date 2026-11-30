@@ -54,6 +54,7 @@ import 'package:installm/features/tools/application/assistant_reply.dart';
 import 'package:installm/features/tools/application/lfm2_tool_call.dart';
 import 'package:installm/features/tools/application/tool_activity_mapping.dart';
 import 'package:installm/features/tools/application/tool_follow_up_prompt.dart';
+import 'package:installm/features/tools/application/tool_intent.dart';
 import 'package:installm/features/tools/application/tool_registry.dart';
 import 'package:installm/features/tools/application/tools_providers.dart';
 import 'package:installm/features/web_research/application/web_research_service.dart';
@@ -1008,6 +1009,18 @@ class HomeController extends _$HomeController {
   }
 
   Future<void> _generateNativeResponse(LlmModel selectedModel) async {
+    // A sentence that names one tool and carries its arguments runs here, so a
+    // model that will not emit a tool call is never asked to. Questions and
+    // everything ambiguous fall through to the model below.
+    final intent = matchToolIntent(
+      request: _latestUserRequest(),
+      registry: _turnRegistry,
+    );
+    if (intent != null) {
+      await _runToolIntent(selectedModel, intent);
+      return;
+    }
+
     final modelPath = await _storageService.resolveModelPath(selectedModel);
     if (modelPath == null ||
         !await _storageService.isModelPathDownloaded(modelPath)) {
@@ -1331,6 +1344,50 @@ class HomeController extends _$HomeController {
       }
     } catch (e) {
       _replaceAiMessage(aiMessageId, 'Error generating response: $e');
+    }
+  }
+
+  /// Runs a tool the sentence itself asked for, without a completion.
+  ///
+  /// The tool's own output is the answer, so a model that refuses to call tools
+  /// cannot turn a device command into a question. The permission gate and the
+  /// tool result flow are the same ones the model path uses.
+  Future<void> _runToolIntent(LlmModel selectedModel, ToolIntent intent) async {
+    final aiMessageId = IdGenerator.message();
+    state = [
+      ...state,
+      Message(
+        id: aiMessageId,
+        conversationId: _activeConversationId ?? '',
+        role: MessageRole.assistant,
+        content: 'Using ${intent.tool.name}...',
+        createdAt: DateTime.now(),
+        modelId: selectedModel.id,
+        modelName: selectedModel.name,
+      ),
+    ];
+    _setStatus(text: 'Using ${intent.tool.name}...', isGenerating: true);
+    try {
+      final result = await _turnRegistry.execute(intent.call);
+      final activity = messageToolActivityFrom(
+        call: intent.call,
+        result: result,
+      );
+      final text = result.output.trim().isEmpty
+          ? '${intent.tool.name} finished.'
+          : result.output;
+      _replaceAiMessage(aiMessageId, text, toolActivity: [activity]);
+      _announceReply(aiMessageId, text);
+    } catch (error) {
+      _replaceAiMessage(
+        aiMessageId,
+        'Could not run ${intent.tool.name}: $error',
+      );
+    } finally {
+      if (!_disposed) {
+        _setStatus(text: '', isGenerating: false);
+        unawaited(_persistConversation());
+      }
     }
   }
 

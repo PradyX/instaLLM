@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:installm/app.dart';
 import 'package:installm/core/services/local_notification_service.dart';
 import 'package:installm/core/utils/logger.dart';
+import 'package:installm/features/assist/presentation/assist_popup_app.dart';
 import 'package:installm/i18n/strings.g.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -35,6 +36,34 @@ Future<void> main() async {
   runApp(
     TranslationProvider(
       child: ProviderScope(retry: _noProviderRetry, child: const MyApp()),
+    ),
+  );
+}
+
+/// The assistant popup's entrypoint, for the floating composer a screen-edge
+/// summon opens.
+///
+/// It lives in this file rather than its own because a debug build compiles
+/// only what `main.dart` reaches: a second entrypoint in an unreferenced file
+/// is not in the kernel, and the engine fails with "Could not resolve main
+/// entrypoint function". Only what the composer needs is started here — no
+/// notifications, no store cleanup, no router — so the panel appears fast over
+/// the app it was summoned from.
+// The engine closurizes this from native code, which keeps it from being
+// tree-shaken; without the annotation the run fails with "To closurize ... it
+// must be annotated".
+@pragma('vm:entry-point')
+Future<void> assistMain() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  LocaleSettings.useDeviceLocale();
+  runApp(
+    TranslationProvider(
+      child: ProviderScope(
+        retry: _noProviderRetry,
+        child: const AssistPopupApp(),
+      ),
     ),
   );
 }

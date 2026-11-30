@@ -51,6 +51,23 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- The floating composer a summon opens. It is translucent so the app
+             the user was in stays visible behind it, and it runs its own
+             Flutter entrypoint (`assistMain`) so the popup is the chat's own
+             composer rather than a native copy of it. -->
+        <activity
+            android:name=".assistant.AssistPopupActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/AssistPopupTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/AssistPopupTheme" />
+        </activity>
         <!-- Share to InstaLLM (Road Map 5 Phase 5.1): text another app shares,
              and a link another app opens, are staged in the composer and never
              sent to a model on their own. It is one alias rather than filters

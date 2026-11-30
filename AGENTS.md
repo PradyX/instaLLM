@@ -25,6 +25,16 @@
 - Return actionable errors. Check dependency maintenance, platform support, size, license, and existing alternatives. Treat runtime/binding migrations as separate work and retain the stable path until verified.
 - Keep defaults simple and advanced controls discoverable. Local APIs default to `127.0.0.1`; validate tool requests through permission boundaries. Do not introduce arbitrary execution, autonomous features, or unrelated redesigns without an explicit request; consult the Product Principles and Local API and Tools sections in `Reference.md` for scope limits.
 
+## Tool calling
+
+This is the contract for every tool call, in chat and in Voice mode. Keep it when adding a tool; do not add a second execution route.
+
+1. **A clear command runs without the model.** `matchToolIntent` (`lib/features/tools/application/tool_intent.dart`) reads the sentence against the registry's tools before any completion. It runs a tool directly only when the request is an instruction rather than a question, exactly one tool wins on name or `aliases` (score 3 or more, no tie), and every required argument can be read from the sentence. The tool's own output becomes the reply, so a model that will not emit a tool call cannot turn a device command into a question. Anything unclear falls through to the model path unchanged.
+2. **The model path is a request, never an execution.** A model may only ask with the JSON call or LFM2's token form; `ToolRegistry` looks the tool up, checks the platform, validates and coerces arguments, asks the permission gate, honours hook rules, runs the handler under a timeout, and returns a `ToolExecutionResult`. One tool runs per chat turn and one follow-up completion writes the prose answer.
+3. **Both paths end in the same place.** Direct calls go through the same `ToolRegistry.execute`, so risk levels, `DenySensitiveTools` and the user's hooks decide identically. Never let the intent matcher bypass a permission boundary.
+4. **The call is recorded, not displayed.** `MessageToolActivity` stores the tool name, rendered arguments, status and output so history survives a restart or export. The chat bubble shows only a quiet `Ran on this device` line and repeats an error only when the call did not run. Never render `name(argument: value)` in the UI, in a status line or in the interim assistant text; use neutral wording such as `Working on it...`. Voice mode speaks only `result.output`.
+5. **Adding a tool** means: declare `name`, one-sentence `description`, typed `parameters`, `risk`, `platforms` and the words people actually use as `aliases`; parse its required arguments in `tool_intent.dart`; and cover both the matcher and the permission gate in `test/features/tools/tool_intent_test.dart`.
+
 ## Running and building
 
 - Look in `scripts/` before running or building the app, and use the script for that target instead of an ad-hoc `flutter run`/`flutter build` command.

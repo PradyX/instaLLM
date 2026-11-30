@@ -1360,29 +1360,24 @@ class HomeController extends _$HomeController {
         id: aiMessageId,
         conversationId: _activeConversationId ?? '',
         role: MessageRole.assistant,
-        content: 'Using ${intent.tool.name}...',
+        content: 'Working on it...',
         createdAt: DateTime.now(),
         modelId: selectedModel.id,
         modelName: selectedModel.name,
       ),
     ];
-    _setStatus(text: 'Using ${intent.tool.name}...', isGenerating: true);
+    _setStatus(text: 'Working on it...', isGenerating: true);
     try {
       final result = await _turnRegistry.execute(intent.call);
       final activity = messageToolActivityFrom(
         call: intent.call,
         result: result,
       );
-      final text = result.output.trim().isEmpty
-          ? '${intent.tool.name} finished.'
-          : result.output;
+      final text = result.output.trim().isEmpty ? 'Done.' : result.output;
       _replaceAiMessage(aiMessageId, text, toolActivity: [activity]);
       _announceReply(aiMessageId, text);
     } catch (error) {
-      _replaceAiMessage(
-        aiMessageId,
-        'Could not run ${intent.tool.name}: $error',
-      );
+      _replaceAiMessage(aiMessageId, 'Could not do that: $error');
     } finally {
       if (!_disposed) {
         _setStatus(text: '', isGenerating: false);
@@ -1522,7 +1517,7 @@ class HomeController extends _$HomeController {
       // happened yet.
       _replaceAiMessage(
         aiMessageId,
-        'Waiting for permission to use ${reply.call.toolName}...',
+        'Waiting for permission...',
         generatedTokens: firstCompletion.generatedTokens,
         elapsed: firstCompletion.elapsed,
         tokensPerSecond: firstCompletion.tokensPerSecond,
@@ -1538,13 +1533,13 @@ class HomeController extends _$HomeController {
     // generation is stopped or the app closes mid-turn.
     _replaceAiMessage(
       aiMessageId,
-      'Using ${result.toolName}...',
+      'Working on it...',
       generatedTokens: firstCompletion.generatedTokens,
       elapsed: firstCompletion.elapsed,
       tokensPerSecond: firstCompletion.tokensPerSecond,
       toolActivity: toolActivity,
     );
-    _setStatus(text: 'Using ${result.toolName}...', isGenerating: true);
+    _setStatus(text: 'Working on it...', isGenerating: true);
 
     if (_stopRequestedByUser || _disposed) return;
     final promptFormatId = await _promptFormatIdFor(selectedModel);

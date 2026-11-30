@@ -231,6 +231,7 @@ class _ChatBubbleState extends State<ChatBubble> {
               padding: const EdgeInsets.only(top: 8),
               child: _MessageToolActivityList(
                 activities: widget.message.toolActivity,
+                messageText: text,
               ),
             ),
           if (!isUser && widget.message.webSources.isNotEmpty)
@@ -339,79 +340,87 @@ class _ChatBubbleState extends State<ChatBubble> {
   }
 }
 
-/// Tool calls an answer used: what ran on this device and what came back.
+/// Tool calls an answer used, reported without the call itself.
 ///
-/// The record is stored with the message, so this reads the same after a
-/// restart or an import on another device. Nothing here runs a tool; it only
-/// reports what the registry already did.
+/// A stored activity keeps the tool name and its arguments for the record, but
+/// the bubble must not read like a log: `toggle_flashlight(on: true)` tells the
+/// user nothing they did not already ask for. A completed call therefore shows
+/// one quiet line, and only a call that did not run repeats its reason, because
+/// that is the one thing the user has to know. Nothing here runs a tool; it
+/// only reports what the registry already did.
 class _MessageToolActivityList extends StatelessWidget {
-  const _MessageToolActivityList({required this.activities});
+  const _MessageToolActivityList({
+    required this.activities,
+    required this.messageText,
+  });
 
   final List<MessageToolActivity> activities;
+
+  /// The answer above this line, so a failure reason it already states is not
+  /// printed twice.
+  final String messageText;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final finished = activities.where((activity) => activity.isSuccess).length;
+    final unfinished = [
+      for (final activity in activities)
+        if (!activity.isSuccess) activity,
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Icon(Icons.build_outlined, size: 14, color: colorScheme.primary),
-            const SizedBox(width: 6),
-            Text(
-              activities.length == 1 ? 'Local tool' : 'Local tools',
-              style: textTheme.labelSmall?.copyWith(
+        if (finished > 0)
+          Row(
+            children: [
+              Icon(
+                Icons.check_circle_outline_rounded,
+                size: 14,
                 color: colorScheme.primary,
-                fontWeight: FontWeight.w600,
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        for (final activity in activities)
+              const SizedBox(width: 6),
+              Text(
+                finished == 1
+                    ? 'Ran on this device'
+                    : '$finished actions ran on this device',
+                style: textTheme.labelSmall?.copyWith(
+                  color: colorScheme.primary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        for (final activity in unfinished)
           Padding(
-            padding: const EdgeInsets.only(bottom: 2),
-            child: Column(
+            padding: const EdgeInsets.only(top: 4),
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  activity.callLabel,
+                  activity.status.label,
                   style: textTheme.labelSmall?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
+                    color: colorScheme.error,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      activity.status.label,
-                      style: textTheme.labelSmall?.copyWith(
-                        color: activity.isSuccess
-                            ? colorScheme.primary
-                            : colorScheme.error,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    if (activity.output.trim().isNotEmpty)
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 6),
-                          child: Text(
-                            activity.output.trim(),
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                            style: textTheme.labelSmall?.copyWith(
-                              color: colorScheme.onSurfaceVariant,
-                            ),
-                          ),
+                if (activity.output.trim().isNotEmpty &&
+                    !messageText.contains(activity.output.trim()))
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 6),
+                      child: Text(
+                        activity.output.trim(),
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.labelSmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
                         ),
                       ),
-                  ],
-                ),
+                    ),
+                  ),
               ],
             ),
           ),

@@ -7,6 +7,7 @@ import 'package:installm/features/model_selection/presentation/chat_models_provi
 import 'package:installm/features/tools/application/assistant_reply.dart';
 import 'package:installm/features/tools/application/lfm2_tool_call.dart';
 import 'package:installm/features/tools/application/tool_follow_up_prompt.dart';
+import 'package:installm/features/tools/application/tool_intent.dart';
 import 'package:installm/features/tools/application/tool_registry.dart';
 import 'package:installm/features/tools/application/tools_providers.dart';
 
@@ -72,6 +73,17 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
 
   @override
   Future<String?> answer(String transcript) async {
+    // A clear device command runs without asking the model, exactly as it does
+    // in a typed turn, so a model that will not emit a tool call cannot turn
+    // "turn on the flashlight" into a question.
+    final registry = ref.read(toolRegistryProvider);
+    final intent = matchToolIntent(request: transcript, registry: registry);
+    if (intent != null) {
+      final result = await registry.execute(intent.call);
+      final spoken = _forSpeaking(result.output);
+      return spoken.isEmpty ? null : spoken;
+    }
+
     final model = ref.read(selectedChatModelProvider);
     if (model == null) {
       throw const CompanionTurnException(
@@ -123,7 +135,6 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
     // back as one more message so the reply is still spoken prose. LFM2 files
     // converted with a plain ChatML template are post-trained for tool calls in
     // their own format, so they get that contract rather than none.
-    final registry = ref.read(toolRegistryProvider);
     final lfm2Tools = model.usesLfm2ToolFormat;
     final toolContract = model.supportsToolCalling
         ? registry.describeCompactForPrompt(query: transcript)

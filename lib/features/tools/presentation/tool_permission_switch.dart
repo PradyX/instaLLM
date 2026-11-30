@@ -37,7 +37,9 @@ class ToolPermissionSwitch extends StatelessWidget {
           : 'Ask before a device action runs',
       child: Container(
         key: toolPermissionSwitchKey,
-        padding: const EdgeInsets.all(2),
+        // The icon is the first thing in the pill, so it carries the leading
+        // inset itself: flush against the rounded edge it read as clipped.
+        padding: const EdgeInsets.fromLTRB(9, 2, 2, 2),
         decoration: BoxDecoration(
           color: colorScheme.surfaceContainerLow,
           borderRadius: BorderRadius.circular(999),
@@ -53,7 +55,7 @@ class ToolPermissionSwitch extends StatelessWidget {
               size: 14,
               color: colorScheme.onSurfaceVariant,
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 4),
             _Segment(
               label: 'Ask',
               selected: !allowAll,

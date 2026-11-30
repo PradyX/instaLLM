@@ -70,25 +70,6 @@ class CompanionSettingsPage extends ConsumerWidget {
                   ),
                   const SizedBox(height: 12),
                 ],
-                Card(
-                  clipBehavior: Clip.antiAlias,
-                  child: SwitchListTile(
-                    secondary: const Icon(Icons.auto_awesome_outlined),
-                    title: const Text('Companion'),
-                    subtitle: const Text(
-                      'When on, the Companion page can open the microphone. '
-                      'It only opens while that page is visible, and nothing '
-                      'is uploaded.',
-                    ),
-                    value: settings.enabled,
-                    onChanged: state.isReadOnly
-                        ? null
-                        : (value) {
-                            notifier.setEnabled(value);
-                          },
-                  ),
-                ),
-                const SizedBox(height: 12),
                 _NameCard(settings: settings, readOnly: state.isReadOnly),
                 const SizedBox(height: 12),
                 _WhisperCard(readOnly: state.isReadOnly),

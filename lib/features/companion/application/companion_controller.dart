@@ -204,17 +204,6 @@ class CompanionController extends Notifier<CompanionState> {
   Future<void> start({bool automatic = false}) async {
     if (state.isListening || state.isBusy) return;
 
-    // The Companion is off until the user turns it on, and the page is not the
-    // only way in: a stored switch has to be able to refuse the microphone.
-    if (!ref.read(companionSettingsProvider).settings.enabled) {
-      state = state.copyWith(
-        errorMessage:
-            'The Companion is off. Turn it on in Settings › Companion, then '
-            'try again.',
-      );
-      return;
-    }
-
     // One capture at a time: dictation and the voice loop use the same device.
     if (ref.read(recordingControllerProvider).isRecording) {
       state = state.copyWith(
@@ -420,8 +409,7 @@ class CompanionController extends Notifier<CompanionState> {
 
     // Hands-free: the next turn starts by itself, bounded by the follow-up
     // window and the pause, so the user can simply keep talking.
-    if (_resumeAfterTurn &&
-        ref.read(companionSettingsProvider).settings.enabled) {
+    if (_resumeAfterTurn) {
       _resumeAfterTurn = false;
       await start(automatic: true);
     }

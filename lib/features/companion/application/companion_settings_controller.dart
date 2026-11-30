@@ -81,11 +81,6 @@ class CompanionSettingsNotifier extends Notifier<CompanionSettingsState> {
     }
   }
 
-  /// Turns the Companion on or off.
-  Future<bool> setEnabled(bool enabled) {
-    return _apply(state.settings.copyWith(enabled: enabled));
-  }
-
   /// Stores a name, refusing one the app cannot use.
   Future<bool> setName(String raw) {
     if (CompanionSettings.validateName(raw) != null) return Future.value(false);

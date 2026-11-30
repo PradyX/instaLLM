@@ -1,5 +1,9 @@
-/// The user's Companion preferences: what it is called, whether it is on, and
-/// how long a pause ends a spoken turn.
+/// The user's Companion preferences: what it is called and how long a pause
+/// ends a spoken turn.
+///
+/// There is no on/off switch: the microphone opens only while the Companion
+/// page is visible and only when the pill is pressed, so a stored switch would
+/// have been a second gate the page itself always cleared.
 ///
 /// [wakeSensitivity] is kept in the stored document so files written while the
 /// wake word was planned still read cleanly; the wake word was descoped after
@@ -8,7 +12,6 @@
 class CompanionSettings {
   const CompanionSettings({
     this.name = defaultName,
-    this.enabled = false,
     this.wakeSensitivity = defaultWakeSensitivity,
     this.silenceTimeout = defaultSilenceTimeout,
   });
@@ -33,9 +36,6 @@ class CompanionSettings {
 
   final String name;
 
-  /// Off until the user turns it on, so nothing listens on a fresh install.
-  final bool enabled;
-
   /// Legacy wake-word tuning. Kept for stored files; no screen reads it.
   final double wakeSensitivity;
 
@@ -49,13 +49,11 @@ class CompanionSettings {
 
   CompanionSettings copyWith({
     String? name,
-    bool? enabled,
     double? wakeSensitivity,
     Duration? silenceTimeout,
   }) {
     return CompanionSettings(
       name: name ?? this.name,
-      enabled: enabled ?? this.enabled,
       wakeSensitivity: wakeSensitivity ?? this.wakeSensitivity,
       silenceTimeout: silenceTimeout ?? this.silenceTimeout,
     );
@@ -86,7 +84,6 @@ class CompanionSettings {
 
     return CompanionSettings(
       name: resolvedName,
-      enabled: enabled,
       wakeSensitivity: sensitivity,
       silenceTimeout: Duration(milliseconds: stepped),
     );
@@ -95,7 +92,6 @@ class CompanionSettings {
   Map<String, dynamic> toJson() {
     return {
       'name': name,
-      'enabled': enabled,
       'wakeSensitivity': wakeSensitivity,
       'silenceTimeoutMs': silenceTimeout.inMilliseconds,
     };
@@ -107,13 +103,11 @@ class CompanionSettings {
   /// every other stored choice instead of resetting the whole companion.
   factory CompanionSettings.fromJson(Map<String, dynamic> json) {
     final name = json['name'];
-    final enabled = json['enabled'];
     final sensitivity = json['wakeSensitivity'];
     final silenceMs = json['silenceTimeoutMs'];
 
     return CompanionSettings(
       name: name is String ? name : defaultName,
-      enabled: enabled is bool ? enabled : false,
       wakeSensitivity: sensitivity is num
           ? sensitivity.toDouble()
           : defaultWakeSensitivity,

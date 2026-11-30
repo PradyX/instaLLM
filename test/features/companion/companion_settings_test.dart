@@ -24,10 +24,9 @@ void main() {
   });
 
   group('CompanionSettings', () {
-    test('an untouched install is called Ada and switched off', () {
+    test('an untouched install is called Ada', () {
       const settings = CompanionSettings();
       expect(settings.name, 'Ada');
-      expect(settings.enabled, isFalse);
       expect(settings.wakeSensitivity, 0.6);
       expect(settings.silenceTimeout, const Duration(milliseconds: 1500));
       expect(settings.wakePhrase, 'Hey Ada');
@@ -72,7 +71,6 @@ void main() {
         'name': 'Nova',
       });
       expect(settings.name, 'Nova');
-      expect(settings.enabled, isFalse);
       expect(
         settings.wakeSensitivity,
         CompanionSettings.defaultWakeSensitivity,
@@ -94,7 +92,6 @@ void main() {
 
   group('CompanionSettingsStore', () {
     test('a missing file means the defaults', () {
-      expect(store.load().enabled, isFalse);
       expect(store.load().name, CompanionSettings.defaultName);
       expect(store.isReadOnly, isFalse);
     });
@@ -102,7 +99,6 @@ void main() {
     test('round-trips every field', () {
       final saved = CompanionSettings(
         name: 'Nova',
-        enabled: true,
         wakeSensitivity: 0.9,
         silenceTimeout: const Duration(milliseconds: 2200),
       );
@@ -110,7 +106,6 @@ void main() {
 
       final loaded = store.load();
       expect(loaded.name, 'Nova');
-      expect(loaded.enabled, isTrue);
       expect(loaded.wakeSensitivity, 0.9);
       expect(loaded.silenceTimeout, const Duration(milliseconds: 2200));
       expect(jsonDecode(File(store.filePath).readAsStringSync())['version'], 1);
@@ -120,7 +115,7 @@ void main() {
       final file = File(store.filePath)..createSync(recursive: true);
       file.writeAsStringSync('{not json');
 
-      expect(store.load().enabled, isFalse);
+      expect(store.load().name, CompanionSettings.defaultName);
       expect(store.save(const CompanionSettings(name: 'Kai')), isTrue);
 
       final backups = Directory(
@@ -136,7 +131,7 @@ void main() {
 
       expect(store.load().name, CompanionSettings.defaultName);
       expect(store.isReadOnly, isTrue);
-      expect(store.save(const CompanionSettings(enabled: true)), isFalse);
+      expect(store.save(const CompanionSettings(name: 'Kai')), isFalse);
       expect(File(store.filePath).readAsStringSync(), contains('"version":2'));
     });
   });
@@ -160,25 +155,6 @@ void main() {
       }
       fail('the Companion settings never loaded');
     }
-
-    test('loads what is stored and writes a switch straight away', () async {
-      store.save(const CompanionSettings(name: 'Nova'));
-      final container = containerFor(store);
-      final loaded = await ready(container);
-
-      expect(loaded.settings.name, 'Nova');
-      expect(loaded.settings.enabled, isFalse);
-
-      final saved = await container
-          .read(companionSettingsProvider.notifier)
-          .setEnabled(true);
-      expect(saved, isTrue);
-      expect(
-        container.read(companionSettingsProvider).settings.enabled,
-        isTrue,
-      );
-      expect(store.load().enabled, isTrue);
-    });
 
     test('refuses an invalid name and keeps the stored one', () async {
       final container = containerFor(store);
@@ -212,16 +188,11 @@ void main() {
       final container = containerFor(store);
       final loaded = await ready(container);
       expect(loaded.isReadOnly, isTrue);
-      expect(loaded.settings.enabled, isFalse);
 
       final saved = await container
           .read(companionSettingsProvider.notifier)
-          .setEnabled(true);
+          .setName('Kai');
       expect(saved, isFalse);
-      expect(
-        container.read(companionSettingsProvider).settings.enabled,
-        isFalse,
-      );
       expect(File(store.filePath).readAsStringSync(), contains('"version":2'));
     });
   });

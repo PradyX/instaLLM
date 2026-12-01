@@ -25,13 +25,13 @@ still signs every release, and a lost upload key needs a Play Console reset.
 
 ## 2. Version
 
-`pubspec.yaml` holds `version: 1.7.2+6`. Play's highest version code is `5`
-(`1.7.1`) and it rejects a repeated one, so every upload bumps the number
+`pubspec.yaml` holds `version: 1.8.0+7`. Play's highest version code is `6`
+(`1.7.2`) and it rejects a repeated one, so every upload bumps the number
 after `+`; the bundles built since then carry codes `3` (`1.6.2`), `4`
-(`1.7.0`), `5` (`1.7.1`) and `6` (`1.7.2`):
+(`1.7.0`), `5` (`1.7.1`), `6` (`1.7.2`) and `7` (`1.8.0`):
 
 ```yaml
-version: 1.7.2+6
+version: 1.8.0+7
 ```
 
 The name before `+` is what users see; the number after `+` is `versionCode`.
@@ -40,11 +40,25 @@ release from the next, so bump both.
 
 ## 3. Verified in this repository
 
-Checked on 27 November 2026 against the working tree that carries `1.7.2+6`
-(and on 26 November 2026 against the tree that carried `1.7.1+5`), built with
+Checked on 1 December 2026 against the working tree that carries `1.8.0+7`
+(and on 27 November 2026 against the tree that carried `1.7.2+6`, and on
+26 November 2026 against the tree that carried `1.7.1+5`), built with
 `scripts/build_android_bundle.sh`:
 
 - Bundles built from this repository, all signed with the same upload key:
+  - `1.8.0+7` (versionCode 7), built on 1 December 2026 from `1e13364`,
+    155,576,751 bytes (155.6 MB as Gradle reports it), SHA-256
+    `1f332152409a3535aa5ea7a1df724942756fce2abce49572ee2ed2a4a07e2c89`,
+    `scripts/build_android_bundle.sh` exited 0 and `jarsigner -verify` prints
+    `jar verified.`; the sideload APK of the same build reports
+    `versionCode='7' versionName='1.8.0'`, `minSdkVersion 24`,
+    `targetSdkVersion 36` through `aapt2 dump badging`, and `apksigner` names
+    the V2 signer `CN=pocketllm`. It is the newest bundle on this machine;
+    GitHub release `v1.8.0` carries that APK, the macOS DMG (`1.8.0`/`7`) and
+    the Linux archive, not this file. It carries agentic web search with
+    sources, one device-wide web setting, saved memory and the local tools in
+    Voice mode, workspaces removed, the Hugging Face catalog cached in SQLite
+    and the summon composer that carries the screen.
   - `1.7.2+6` (versionCode 6), built on 27 November 2026 from `f024095`,
     142 MB on disk (148,825,843 bytes; 143 MB as Gradle reports it), SHA-256
     `4215c2ed3822ab063a3b74801e187f7008e65684a36efa13cd2a3aabfa6ed93b`,
@@ -277,8 +291,8 @@ Play review sheet cannot be observed until an install comes from Play.
    file is all this repository does; the console work, including enabling Play
    App Signing, happens outside these steps.
    - Release notes ("What's new in this release"): `release_notes.txt`, one
-     bullet per user-visible change for 1.7.2 — a 320/500-character block with
-     a 154-character variant below it, each heading carrying its own count.
+     bullet per user-visible change for 1.8.0 — a 395/500-character block with
+     a 122-character variant below it, each heading carrying its own count.
 5. **Promote Alpha to production** — a closed-testing release moves to
    production without rebuilding. Open **Test and release → Testing → Closed
    testing → Alpha → Releases**, open the release to publish and use **Promote
@@ -318,11 +332,12 @@ published privacy policy URL (`https://prady.website/privacy/insta-llm/`), the
 the `1.6.2+3` bundle built from this tree, the `1.7.0+4` bundle built from it
 afterwards, the `1.7.1+5` bundle released on GitHub as `v1.7.1`, and the
 `1.7.2+6` bundle released on GitHub as `v1.7.2` with every screenshot set
-refreshed: phone, 7-inch, 10-inch and desktop.
+refreshed: phone, 7-inch, 10-inch and desktop, and the `1.8.0+7` bundle
+released on GitHub as `v1.8.0` with its APK, macOS DMG and Linux archive.
 
 1. Add an in-app way to report offensive AI output, or record why the
    AI-generated content policy does not apply, before the production review.
-2. Promote `1.7.2+6` to production (section 4, steps 4 and 5). Once that build
+2. Promote `1.8.0+7` to production (section 4, steps 4 and 5). Once that build
    is on a testing track, install it from the Play link and confirm the update
    prompt appears on the next launch against an even newer build.
 

@@ -18,7 +18,7 @@ import 'package:url_launcher/url_launcher.dart';
 /// actions. The room supplies what its own lines carry: [authorLabel] names the
 /// bot that spoke where home says "Assistant", and [below] holds the room's
 /// pending-reply card under the text.
-class ChatBubble extends StatefulWidget {
+class ChatBubble extends StatelessWidget {
   final Message message;
 
   /// Who this bubble is from, above the text. Home says "Assistant"; a room
@@ -65,30 +65,18 @@ class ChatBubble extends StatefulWidget {
   });
 
   @override
-  State<ChatBubble> createState() => _ChatBubbleState();
-}
-
-class _ChatBubbleState extends State<ChatBubble> {
-  bool _isExpanded = false;
-
-  @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final isUser = widget.message.isUser;
+    final isUser = message.isUser;
     final hasExternalUserEdit =
-        isUser &&
-        widget.onEditResend != null &&
-        widget.message.attachments.isEmpty;
-    final text = widget.message.content;
+        isUser && onEditResend != null && message.attachments.isEmpty;
+    final text = message.content;
     final actionForeground = isUser
         ? colorScheme.onPrimary
         : colorScheme.primary;
 
     final hasCodeFences = !isUser && text.contains('```');
-    final isLongMessage =
-        !hasCodeFences &&
-        (text.length > 1000 || '\n'.allMatches(text).length > 50);
 
     final bubble = Container(
       margin: EdgeInsets.only(
@@ -126,7 +114,7 @@ class _ChatBubbleState extends State<ChatBubble> {
                   ),
                   const SizedBox(width: 4),
                   Text(
-                    widget.authorLabel,
+                    authorLabel,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: textTheme.labelSmall?.copyWith(
@@ -139,28 +127,28 @@ class _ChatBubbleState extends State<ChatBubble> {
             ),
           for (
             var index = 0;
-            index < widget.message.imageAttachments.length;
+            index < message.imageAttachments.length;
             index++
           ) ...[
             _MessageImage(
-              imagePath: widget.message.imageAttachments[index].path,
-              imageLabel: widget.message.imageAttachments[index].label,
+              imagePath: message.imageAttachments[index].path,
+              imageLabel: message.imageAttachments[index].label,
               isUser: isUser,
             ),
-            if (index < widget.message.imageAttachments.length - 1 ||
+            if (index < message.imageAttachments.length - 1 ||
                 text.trim().isNotEmpty)
               const SizedBox(height: 12),
           ],
           for (
             var index = 0;
-            index < widget.message.documentAttachments.length;
+            index < message.documentAttachments.length;
             index++
           ) ...[
             _MessageDocument(
-              document: widget.message.documentAttachments[index],
+              document: message.documentAttachments[index],
               isUser: isUser,
             ),
-            if (index < widget.message.documentAttachments.length - 1 ||
+            if (index < message.documentAttachments.length - 1 ||
                 text.trim().isNotEmpty)
               const SizedBox(height: 8),
           ],
@@ -174,82 +162,47 @@ class _ChatBubbleState extends State<ChatBubble> {
           else if (text.trim().isNotEmpty)
             SelectableText(
               text,
-              maxLines: (isLongMessage && !_isExpanded) ? 15 : null,
               style: textTheme.bodyMedium?.copyWith(
                 color: isUser ? colorScheme.onPrimary : colorScheme.onSurface,
               ),
             ),
-          if (isLongMessage)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: InkWell(
-                onTap: () => setState(() => _isExpanded = !_isExpanded),
-                borderRadius: BorderRadius.circular(8),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        _isExpanded ? 'Show less' : 'Show more',
-                        style: textTheme.labelMedium?.copyWith(
-                          color: isUser
-                              ? colorScheme.onPrimary.withValues(alpha: 0.8)
-                              : colorScheme.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Icon(
-                        _isExpanded
-                            ? Icons.expand_less_rounded
-                            : Icons.expand_more_rounded,
-                        size: 16,
-                        color: isUser
-                            ? colorScheme.onPrimary.withValues(alpha: 0.8)
-                            : colorScheme.primary,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
           if (!isUser &&
-              widget.message.generationStats?.tokensPerSecond != null &&
-              widget.message.generationStats?.elapsedMs != null)
+              message.generationStats?.tokensPerSecond != null &&
+              message.generationStats?.elapsedMs != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                _formatAssistantStats(widget.message),
+                _formatAssistantStats(message),
                 style: textTheme.labelSmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ),
-          if (!isUser && widget.message.toolActivity.isNotEmpty)
+          if (!isUser && message.toolActivity.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: _MessageToolActivityList(
-                activities: widget.message.toolActivity,
+                activities: message.toolActivity,
                 messageText: text,
               ),
             ),
-          if (!isUser && widget.message.webSources.isNotEmpty)
+          if (!isUser && message.webSources.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: _MessageWebSources(
-                sources: widget.message.webSources,
-                cited: citedMarkers(widget.message.content),
+                sources: message.webSources,
+                cited: citedMarkers(message.content),
               ),
             ),
-          if (!isUser && widget.message.sources.isNotEmpty)
+          if (!isUser && message.sources.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: _MessageSources(sources: widget.message.sources),
+              child: _MessageSources(sources: message.sources),
             ),
-          if (widget.onRegenerate != null ||
-              widget.onReadAloud != null ||
-              widget.extraActions.isNotEmpty)
+          if (onRegenerate != null ||
+              onReadAloud != null ||
+              extraActions.isNotEmpty)
             // Icon buttons with the label on the tooltip: the words made the
             // row read as furniture under a reply, while the outline keeps the
             // controls legible without them.
@@ -259,38 +212,38 @@ class _ChatBubbleState extends State<ChatBubble> {
                 spacing: 6,
                 runSpacing: 6,
                 children: [
-                  if (widget.onReadAloud != null)
+                  if (onReadAloud != null)
                     _ReplyActionButton(
-                      icon: widget.isReading
+                      icon: isReading
                           ? Icons.stop_circle_outlined
                           : Icons.volume_up_outlined,
-                      tooltip: widget.isReading ? 'Stop reading' : 'Read aloud',
-                      onPressed: widget.onReadAloud,
+                      tooltip: isReading ? 'Stop reading' : 'Read aloud',
+                      onPressed: onReadAloud,
                       color: actionForeground,
                     ),
                   // Pausing only exists while something is being read, so the
                   // row never offers a control that would do nothing.
-                  if (widget.isReading && widget.onPauseReading != null)
+                  if (isReading && onPauseReading != null)
                     _ReplyActionButton(
-                      icon: widget.isPaused
+                      icon: isPaused
                           ? Icons.play_arrow_rounded
                           : Icons.pause_circle_outline,
-                      tooltip: widget.isPaused ? 'Resume' : 'Pause',
-                      onPressed: widget.onPauseReading,
+                      tooltip: isPaused ? 'Resume' : 'Pause',
+                      onPressed: onPauseReading,
                       color: actionForeground,
                     ),
-                  if (widget.onRegenerate != null)
+                  if (onRegenerate != null)
                     _ReplyActionButton(
                       icon: Icons.refresh_rounded,
                       tooltip: 'Regenerate',
-                      onPressed: widget.onRegenerate,
+                      onPressed: onRegenerate,
                       color: actionForeground,
                     ),
-                  ...widget.extraActions,
+                  ...extraActions,
                 ],
               ),
             ),
-          if (widget.below case final Widget below)
+          if (below case final Widget below)
             Padding(padding: const EdgeInsets.only(top: 8), child: below),
         ],
       ),
@@ -305,7 +258,7 @@ class _ChatBubbleState extends State<ChatBubble> {
           children: [
             IconButton(
               tooltip: 'Edit & Resend',
-              onPressed: widget.onEditResend,
+              onPressed: onEditResend,
               icon: const Icon(Icons.edit_outlined),
               iconSize: 18,
               visualDensity: VisualDensity.compact,

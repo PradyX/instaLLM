@@ -170,8 +170,8 @@ class Translations$memory$en {
 	/// en: 'No saved facts yet.'
 	String get empty => 'No saved facts yet.';
 
-	/// en: 'In chat: remember X or forget X. For every chat: remember globally: X, or use the explicit choice below.'
-	String get help => 'In chat: remember X or forget X. For every chat: remember globally: X, or use the explicit choice below.';
+	/// en: 'Anywhere: remember X or forget X. Typed in a chat, the fact stays in that chat; spoken in Voice mode, or typed as remember globally: X, it is saved for every chat. Or use the explicit choice below.'
+	String get help => 'Anywhere: remember X or forget X. Typed in a chat, the fact stays in that chat; spoken in Voice mode, or typed as remember globally: X, it is saved for every chat. Or use the explicit choice below.';
 
 	/// en: 'Add fact'
 	String get add => 'Add fact';
@@ -1053,7 +1053,7 @@ extension on Translations {
 			'memory.title' => 'Memory',
 			'memory.subtitle' => 'Facts you choose to remember on this device',
 			'memory.empty' => 'No saved facts yet.',
-			'memory.help' => 'In chat: remember X or forget X. For every chat: remember globally: X, or use the explicit choice below.',
+			'memory.help' => 'Anywhere: remember X or forget X. Typed in a chat, the fact stays in that chat; spoken in Voice mode, or typed as remember globally: X, it is saved for every chat. Or use the explicit choice below.',
 			'memory.add' => 'Add fact',
 			'memory.edit' => 'Edit fact',
 			'memory.save' => 'Save',

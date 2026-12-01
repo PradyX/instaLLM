@@ -84,7 +84,6 @@ void main() {
     // first read has landed would be overwritten by that read.
     await _until(() => container.read(groupChatsProvider).isReady);
     final room = await rooms.createChat(
-      workspaceId: 'smoke',
       name: 'Smoke background run',
       memberBotIds: [bot.id],
     );

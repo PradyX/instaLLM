@@ -9,20 +9,21 @@ import 'package:installm/features/vault/application/vault_notes_service.dart';
 import 'package:installm/features/vault/domain/vault_paths.dart';
 import 'package:installm/features/vault/domain/vault_registration.dart';
 
-/// Where one workspace's tasks live, whichever side holds them.
+/// Where the device's tasks live, whichever side holds them.
 abstract class TaskRepository {
-  Future<List<ProjectTask>> load(String workspaceId);
-  Future<void> save(String workspaceId, List<ProjectTask> tasks);
+  Future<List<ProjectTask>> load();
+  Future<void> save(List<ProjectTask> tasks);
 
   /// Next human-readable number for a `PL-<n>` id, or null when numbering
   /// is not supported.
-  Future<int?> nextNumber(String workspaceId);
+  Future<int?> nextNumber();
 }
 
-/// Local JSON fallback: `kanban/<workspace>/tasks.json` (version 2).
+/// Local JSON store: `kanban/tasks.json` (version 3).
 ///
-/// Used until a workspace links its vault folder; the vault then becomes
-/// the readable side and this file stops receiving writes.
+/// Used until the vault is linked; the vault then becomes the readable side
+/// and this file stops receiving writes. Version 3 holds one board: tasks
+/// written by earlier builds per workspace are merged in on first read.
 class LocalTaskRepository implements TaskRepository {
   LocalTaskRepository(this._baseDir);
 
@@ -32,53 +33,42 @@ class LocalTaskRepository implements TaskRepository {
   }
 
   final Directory _baseDir;
-  static const currentVersion = 2;
+  static const currentVersion = 3;
 
-  VersionedJsonDocument _documentFor(String workspaceId) =>
-      VersionedJsonDocument(
-        file: _fileFor(workspaceId),
-        currentVersion: currentVersion,
-        label: 'TaskStore',
-        isPayloadUsable: (payload) => payload['tasks'] is List,
-      );
+  File get _file => File(p.join(_baseDir.path, 'tasks.json'));
 
-  File _fileFor(String workspaceId) {
-    final safe = workspaceId.replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_');
-    return File(p.join(_baseDir.path, safe, 'tasks.json'));
-  }
+  VersionedJsonDocument get _document => VersionedJsonDocument(
+    file: _file,
+    currentVersion: currentVersion,
+    label: 'TaskStore',
+    isPayloadUsable: (payload) => payload['tasks'] is List,
+  );
 
   @override
-  Future<List<ProjectTask>> load(String workspaceId) async {
-    final document = _documentFor(workspaceId);
+  Future<List<ProjectTask>> load() async {
+    final document = _document;
     final decoded = document.read();
     if (document.isReadOnly) {
       throw const FileSystemException(
         'Tasks were written by a newer app version. Update the app to edit this board.',
       );
     }
-    if (decoded == null) return const [];
-    final raw = decoded['tasks'];
-    if (raw is! List) return const [];
-    final tasks = <ProjectTask>[];
-    for (final entry in raw) {
-      final map = entry is Map<String, dynamic>
-          ? entry
-          : entry is Map
-          ? Map<String, dynamic>.from(entry)
-          : null;
-      if (map == null) continue;
-      final task = ProjectTask.fromJson(map);
-      if (task != null && task.workspaceId == workspaceId) tasks.add(task);
+    if (decoded == null) {
+      // Nothing at the current path yet: a board written per workspace by an
+      // earlier build is still the user's work, so carry it over.
+      final legacy = _readLegacyBoards();
+      if (legacy.isNotEmpty) await save(legacy);
+      return legacy;
     }
-    return tasks;
+    return _readTasks(decoded);
   }
 
   @override
-  Future<void> save(String workspaceId, List<ProjectTask> tasks) async {
-    final document = _documentFor(workspaceId);
+  Future<void> save(List<ProjectTask> tasks) async {
+    final document = _document;
     document
         .read(); // Protect newer data even when save is the first operation.
-    await _fileFor(workspaceId).parent.create(recursive: true);
+    await _file.parent.create(recursive: true);
     final saved = document.write({
       'version': currentVersion,
       'tasks': tasks.map((task) => task.toJson()).toList(),
@@ -91,9 +81,52 @@ class LocalTaskRepository implements TaskRepository {
   }
 
   @override
-  Future<int?> nextNumber(String workspaceId) async {
-    final tasks = await load(workspaceId);
+  Future<int?> nextNumber() async {
+    final tasks = await load();
     return _nextFreeNumber(tasks.map((task) => task.id));
+  }
+
+  List<ProjectTask> _readTasks(Map<String, dynamic> decoded) {
+    final raw = decoded['tasks'];
+    if (raw is! List) return const [];
+    final tasks = <ProjectTask>[];
+    final seen = <String>{};
+    for (final entry in raw) {
+      final map = entry is Map<String, dynamic>
+          ? entry
+          : entry is Map
+          ? Map<String, dynamic>.from(entry)
+          : null;
+      if (map == null) continue;
+      final task = ProjectTask.fromJson(map);
+      if (task != null && seen.add(task.id)) tasks.add(task);
+    }
+    return tasks;
+  }
+
+  /// Merges every `kanban/<old workspace>/tasks.json` left by an earlier
+  /// build into one list, keeping the first task seen for a repeated id.
+  List<ProjectTask> _readLegacyBoards() {
+    if (!_baseDir.existsSync()) return const [];
+    final tasks = <ProjectTask>[];
+    final seen = <String>{};
+    for (final entry in _baseDir.listSync()) {
+      if (entry is! Directory) continue;
+      final file = File(p.join(entry.path, 'tasks.json'));
+      if (!file.existsSync()) continue;
+      final document = VersionedJsonDocument(
+        file: file,
+        currentVersion: currentVersion,
+        label: 'TaskStore',
+        isPayloadUsable: (payload) => payload['tasks'] is List,
+      );
+      final decoded = document.read();
+      if (decoded == null) continue;
+      for (final task in _readTasks(decoded)) {
+        if (seen.add(task.id)) tasks.add(task);
+      }
+    }
+    return tasks;
   }
 
   static int _nextFreeNumber(Iterable<String> ids) {
@@ -128,7 +161,7 @@ class VaultTaskRepository implements TaskRepository {
   String _notePath(ProjectTask task) => 'Tasks/${TaskNoteCodec.fileName(task)}';
 
   @override
-  Future<List<ProjectTask>> load(String workspaceId) async {
+  Future<List<ProjectTask>> load() async {
     final names = await notes.listNotes(
       paths: paths,
       permissions: permissions,
@@ -147,7 +180,7 @@ class VaultTaskRepository implements TaskRepository {
           'A task note was written by a newer app version. Update the app to edit this board.',
         );
       }
-      final task = TaskNoteCodec.decode(note.content, workspaceId: workspaceId);
+      final task = TaskNoteCodec.decode(note.content);
       if (task != null) tasks.add(task);
     }
     tasks.sort((a, b) => a.createdAt.compareTo(b.createdAt));
@@ -155,7 +188,7 @@ class VaultTaskRepository implements TaskRepository {
   }
 
   @override
-  Future<void> save(String workspaceId, List<ProjectTask> tasks) async {
+  Future<void> save(List<ProjectTask> tasks) async {
     for (final task in tasks) {
       final (existing, readError) = await notes.readNote(
         paths: paths,
@@ -191,8 +224,8 @@ class VaultTaskRepository implements TaskRepository {
   }
 
   @override
-  Future<int?> nextNumber(String workspaceId) async {
-    final tasks = await load(workspaceId);
+  Future<int?> nextNumber() async {
+    final tasks = await load();
     return LocalTaskRepository._nextFreeNumber(tasks.map((task) => task.id));
   }
 }

@@ -15,7 +15,7 @@ class MemoryCommand {
 
   static MemoryCommand? parse(String input) {
     final match = RegExp(
-      r'^(remember|forget)(?:\s+(in (?:this )?(?:workspace|chat)|globally)\s*:|\s*:|\s+)\s*(.+)$',
+      r'^(remember|forget)(?:\s+(in (?:this )?chat|globally)\s*:|\s*:|\s+)\s*(.+)$',
       caseSensitive: false,
     ).firstMatch(input.trim());
     if (match == null) return null;
@@ -24,8 +24,6 @@ class MemoryCommand {
       forget: match.group(1)!.toLowerCase() == 'forget',
       scope: qualifier == 'globally'
           ? MemoryScope.global
-          : qualifier?.contains('workspace') == true
-          ? MemoryScope.workspace
           : MemoryScope.conversation,
       text: match.group(3)!.trim(),
     );

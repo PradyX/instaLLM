@@ -2,8 +2,6 @@ import 'package:installm/features/skills/presentation/skill_context_details.dart
 import 'package:installm/features/skills/application/skill_choices.dart';
 import 'package:installm/features/skills/application/skills_controller.dart';
 import 'package:installm/features/memory/application/memory_controller.dart';
-import 'package:installm/features/kanban/application/kanban_controller.dart'
-    show activeWorkspaceIdProvider;
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -1405,15 +1403,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     List<LlmModel> downloadedModels,
   ) {
     final skills = ref.watch(skillsProvider);
-    final memory = ref.watch(memoryProvider);
-    final conversationId = ref
-        .watch(conversationControllerProvider)
-        .activeConversationId;
-    final workspaceId =
-        memory.conversationWorkspaces[conversationId] ??
-        (memory.isReady && memory.errorMessage == null && !memory.isReadOnly
-            ? ref.watch(activeWorkspaceIdProvider)
-            : null);
+    ref.watch(memoryProvider);
     final canCompose = !isGenerating;
     final progressText = generationText.isEmpty
         ? 'Assistant is responding...'
@@ -1467,10 +1457,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                 ? const []
                 : SkillCommand.options(
                     skills.skills
-                        .where(
-                          (skill) =>
-                              eligibleSkill(skill, workspaceId: workspaceId),
-                        )
+                        .where((skill) => eligibleSkill(skill))
                         .toList(),
                   ),
             controller: _messageController,

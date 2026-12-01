@@ -4,7 +4,6 @@ import 'package:installm/features/vault/application/vault_notes_service.dart';
 import 'package:installm/features/vault/data/vault_store.dart';
 import 'package:installm/features/vault/domain/vault_paths.dart';
 import 'package:installm/features/vault/domain/vault_registration.dart';
-import 'package:installm/features/workspaces/application/workspaces_controller.dart';
 
 /// Vault registry file, opened once per session.
 final vaultStoreProvider = FutureProvider<VaultStore>(
@@ -49,11 +48,10 @@ final vaultsProvider = NotifierProvider<VaultsNotifier, VaultsState>(
   VaultsNotifier.new,
 );
 
-/// Owns vault registrations and workspace bindings.
+/// Owns vault registrations and the device's vault link.
 ///
-/// Registering a vault only records its root; linking a workspace records
-/// the vault id plus the project folder on both the binding and the
-/// workspace itself, so the workspace keeps working when the vault is
+/// Registering a vault only records its root; the link records the vault id
+/// plus the project folder, so the app keeps working when the vault is
 /// re-pointed at another device path.
 class VaultsNotifier extends Notifier<VaultsState> {
   @override
@@ -158,7 +156,7 @@ class VaultsNotifier extends Notifier<VaultsState> {
   }
 
   /// Explicit first use prepares the app-owned Vault. Existing external links
-  /// and permissions remain untouched; no workspace is silently re-bound.
+  /// and permissions remain untouched.
   Future<VaultRegistration?> ensureManagedVault() async {
     await whenReady;
     if (!state.isReady || state.isReadOnly) return null;
@@ -209,10 +207,8 @@ class VaultsNotifier extends Notifier<VaultsState> {
     );
   }
 
-  /// Links [workspaceId] to [vaultId] at [projectPath], scaffolds the
-  /// standard folders and mirrors the link onto the workspace entity.
-  Future<List<String>> linkWorkspace({
-    required String workspaceId,
+  /// Links [vaultId] at [projectPath] and scaffolds the standard folders.
+  Future<List<String>> link({
     required String vaultId,
     required String projectPath,
     VaultPermissions permissions = VaultPermissions.defaults,
@@ -221,28 +217,13 @@ class VaultsNotifier extends Notifier<VaultsState> {
     if (!ref.mounted) return const [];
     final vault = state.snapshot.vaultById(vaultId);
     if (vault == null) return const [];
-    final binding = WorkspaceVaultBinding(
-      workspaceId: workspaceId,
+    final binding = VaultBinding(
       vaultId: vaultId,
       projectPath: projectPath.trim(),
       permissions: permissions,
     );
-    final snapshot = state.snapshot.upsertBinding(binding);
+    final snapshot = state.snapshot.withBinding(binding);
     if (!await _persist(snapshot) || !ref.mounted) return const [];
-
-    final workspaces = ref.read(workspacesProvider);
-    for (final workspace in workspaces.workspaces) {
-      if (workspace.id == workspaceId) {
-        await ref
-            .read(workspacesProvider.notifier)
-            .updateWorkspace(
-              workspace.copyWith(
-                vaultId: vaultId,
-                vaultProjectPath: projectPath.trim(),
-              ),
-            );
-      }
-    }
 
     try {
       return await _notes.ensureProjectStructure(
@@ -257,30 +238,27 @@ class VaultsNotifier extends Notifier<VaultsState> {
     }
   }
 
-  Future<void> unlinkWorkspace(String workspaceId) async {
+  Future<void> unlink() async {
     await whenReady;
     if (!ref.mounted) return;
-    final snapshot = state.snapshot.removeBinding(workspaceId);
+    final snapshot = state.snapshot.withBinding(null);
     if (!await _persist(snapshot) || !ref.mounted) return;
   }
 
-  Future<void> setPermissions(
-    String workspaceId,
-    VaultPermissions permissions,
-  ) async {
+  Future<void> setPermissions(VaultPermissions permissions) async {
     await whenReady;
     if (!ref.mounted) return;
-    final binding = state.snapshot.bindingFor(workspaceId);
+    final binding = state.snapshot.binding;
     if (binding == null) return;
-    final snapshot = state.snapshot.upsertBinding(
+    final snapshot = state.snapshot.withBinding(
       binding.copyWith(permissions: permissions),
     );
     if (!await _persist(snapshot) || !ref.mounted) return;
   }
 
-  /// Resolved paths for [workspaceId]'s vault link, or null when unlinked.
-  VaultPaths? pathsFor(String workspaceId) {
-    final binding = state.snapshot.bindingFor(workspaceId);
+  /// Resolved paths for the device's vault link, or null when unlinked.
+  VaultPaths? pathsFor() {
+    final binding = state.snapshot.binding;
     if (binding == null) return null;
     final vault = state.snapshot.vaultById(binding.vaultId);
     if (vault == null) return null;

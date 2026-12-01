@@ -7,14 +7,9 @@ Future<String> applyMemoryCommand(
   MemoryNotifier memory,
   MemoryCommand command, {
   required String conversationId,
-  String? workspaceId,
 }) async {
-  if (command.scope == MemoryScope.workspace && workspaceId == null) {
-    return t.memory.workspaceRequired;
-  }
   final owner = switch (command.scope) {
     MemoryScope.conversation => conversationId,
-    MemoryScope.workspace => workspaceId,
     MemoryScope.global => null,
   };
   if (command.forget) {
@@ -35,7 +30,6 @@ Future<String> applyMemoryCommand(
       ? memory.errorMessage ?? t.memory.saveError
       : '${t.memory.remembered} (${switch (command.scope) {
           MemoryScope.conversation => t.memory.conversation,
-          MemoryScope.workspace => t.memory.workspace,
           MemoryScope.global => t.memory.global,
         }})';
 }

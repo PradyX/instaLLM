@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:installm/features/skills/domain/skill.dart';
-import 'package:installm/core/permissions/workspace_permission.dart';
+import 'package:installm/core/permissions/permission_policy.dart';
 import 'package:installm/i18n/strings.g.dart';
 
 /// Separate versioned session preferences preserve model-independent history.
@@ -165,13 +165,11 @@ class SkillChoicesNotifier extends Notifier<Map<String, SkillChoice>> {
 
 bool eligibleSkill(
   Skill skill, {
-  String? workspaceId,
   String? botId,
   Set<String> capabilities = const {'filesystem:read'},
   List<String>? assignedSkillIds,
 }) {
   return skill.enabled &&
-      (skill.workspaceId == null || skill.workspaceId == workspaceId) &&
       (skill.assignedBotIds.isEmpty ||
           (botId != null && skill.assignedBotIds.contains(botId))) &&
       (assignedSkillIds == null || assignedSkillIds.contains(skill.id)) &&

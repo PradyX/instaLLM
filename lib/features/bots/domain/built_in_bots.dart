@@ -28,7 +28,6 @@ abstract final class BuiltInBots {
         description: description,
         soul: soul,
         skillIds: skillIds,
-        memoryScope: BotMemoryScope.workspace,
         isBuiltIn: true,
         createdAt: epoch,
         updatedAt: epoch,

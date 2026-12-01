@@ -3,7 +3,7 @@ import 'package:installm/features/skills/application/skill_usage.dart';
 import 'package:installm/features/model_selection/data/model_compatibility_service.dart';
 import 'package:installm/features/skills/application/skill_choices.dart';
 import 'package:installm/features/skills/application/skill_script_runner.dart';
-import 'package:installm/core/permissions/workspace_permission.dart';
+import 'package:installm/core/permissions/permission_policy.dart';
 import 'package:installm/features/skills/application/skill_session.dart';
 import 'package:installm/features/context/application/context_budget_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -91,11 +91,7 @@ class GroupChatsState {
   final bool isReadOnly;
   final Set<String> runningChatIds;
 
-  List<GroupChat> chatsFor(String workspaceId) {
-    return snapshot.chats
-        .where((chat) => chat.workspaceId == workspaceId)
-        .toList();
-  }
+  List<GroupChat> get chats => snapshot.chats;
 
   GroupChatsState copyWith({
     GroupChatsSnapshot? snapshot,
@@ -125,7 +121,7 @@ final groupChatsProvider =
 /// A turn is bounded on every axis (§11.2): at most the chat's maxRounds bot
 /// answers follow one user line, every answer shares the user's context
 /// budget, and a run can be cancelled mid-turn. Each bot hears its Soul,
-/// the relevant skills, shared workspace memory, the recent room history
+/// the relevant skills, saved memory, the recent room history
 /// and its assigned task — never the whole room history, and never another
 /// bot's private reasoning.
 class GroupChatsNotifier extends Notifier<GroupChatsState> {
@@ -199,13 +195,11 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
   }
 
   Future<GroupChat?> createChat({
-    required String workspaceId,
     required String name,
     List<String> memberBotIds = const [],
     String? directBotId,
   }) async {
     final chat = GroupChat.create(
-      workspaceId: workspaceId,
       name: name,
       memberBotIds: memberBotIds,
       directBotId: directBotId,
@@ -297,7 +291,7 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
   /// Reopens a linked room; seeds a new discussion once without starting an
   /// inference turn. Double clicks share the same opening operation.
   Future<String?> discussTaskInRoom(ProjectTask task) {
-    final key = '${task.workspaceId}/${task.id}';
+    final key = task.id;
     return _openingTaskRooms.putIfAbsent(
       key,
       () => _openTaskRoom(task).whenComplete(() {
@@ -307,18 +301,15 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
   }
 
   Future<String?> _openTaskRoom(ProjectTask requested) async {
-    final repository = await resolveTaskRepository(
-      ref.read,
-      requested.workspaceId,
-    );
-    final tasks = await repository.load(requested.workspaceId);
+    final repository = await resolveTaskRepository(ref.read);
+    final tasks = await repository.load();
     final task = tasks
         .where((candidate) => candidate.id == requested.id)
         .firstOrNull;
     if (task == null) {
       throw StateError('This task no longer exists.');
     }
-    final candidates = state.chatsFor(task.workspaceId);
+    final candidates = state.chats;
     for (final id in task.relatedRoomIds) {
       final room = candidates.where((chat) => chat.id == id).firstOrNull;
       if (room != null) return room.id;
@@ -344,7 +335,6 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
         ? [task.assignedBotId!]
         : const <String>[];
     final chat = await createChat(
-      workspaceId: task.workspaceId,
       name: '${task.id} ${task.title}',
       memberBotIds: members,
     );
@@ -357,22 +347,16 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
     return chat.id;
   }
 
-  /// Opens (or finds) one bot's canonical 1:1 room in the workspace.
+  /// Opens (or finds) one bot's canonical 1:1 room.
   ///
   /// Tapping a bot always lands in the same room, Hermes-style: the room
   /// is created once, then reused, so the bot keeps one shared history
   /// with the user next to its group-room life.
-  Future<GroupChat?> directChatWith({
-    required String workspaceId,
-    required String botId,
-  }) async {
+  Future<GroupChat?> directChatWith({required String botId}) async {
     for (final chat in state.snapshot.chats) {
-      if (chat.workspaceId == workspaceId && chat.directBotId == botId) {
-        return chat;
-      }
+      if (chat.directBotId == botId) return chat;
     }
     return createChat(
-      workspaceId: workspaceId,
       name: _botById(botId)?.name ?? 'Bot',
       memberBotIds: [botId],
       directBotId: botId,
@@ -425,7 +409,6 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
           ref.read(memoryProvider.notifier),
           command,
           conversationId: chatId,
-          workspaceId: commandChat.workspaceId,
         );
         _append(GroupMessage.user(chatId: chatId, text: trimmed));
         _append(
@@ -461,7 +444,6 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
             (skill) => _membersOf(chat).any(
               (bot) => eligibleSkill(
                 skill,
-                workspaceId: chat.workspaceId,
                 botId: bot.id,
                 capabilities: bot.toolPermissions,
                 assignedSkillIds: bot.skillIds,
@@ -501,7 +483,7 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
   ///
   /// Listing is the default: the runs of this room and the exact command that
   /// puts one back, so a restore is a decision rather than a guess. The files
-  /// go back through the vault service, under the same workspace link and
+  /// go back through the vault service, under the same vault link and
   /// permissions as every other write, and nothing else is touched.
   Future<void> _handleRewind(
     GroupChat chat,
@@ -538,15 +520,12 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
       }
       final vaults = ref.read(vaultsProvider.notifier);
       await vaults.whenReady;
-      final paths = vaults.pathsFor(chat.workspaceId);
-      final binding = ref
-          .read(vaultsProvider)
-          .snapshot
-          .bindingFor(chat.workspaceId);
+      final paths = vaults.pathsFor();
+      final binding = ref.read(vaultsProvider).snapshot.binding;
       if (paths == null || binding == null) {
         await _sayRewind(
           chat.id,
-          'This workspace has no project folder linked, so there is nowhere '
+          'This device has no vault folder linked, so there is nowhere '
           'to put the files back.',
         );
         return;
@@ -769,15 +748,12 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
   ) async {
     final vaults = ref.read(vaultsProvider.notifier);
     await vaults.whenReady;
-    final paths = vaults.pathsFor(chat.workspaceId);
-    final binding = ref
-        .read(vaultsProvider)
-        .snapshot
-        .bindingFor(chat.workspaceId);
+    final paths = vaults.pathsFor();
+    final binding = ref.read(vaultsProvider).snapshot.binding;
     if (paths == null || binding == null) {
       await _sayReview(
         chat.id,
-        'This chat’s workspace is not linked to a folder, so there are no '
+        'This device is not linked to a vault folder, so there are no '
         'changes to review.',
       );
       return;
@@ -1103,7 +1079,6 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
           for (final member in _membersOf(chat)) {
             if (eligibleSkill(
               skill,
-              workspaceId: chat.workspaceId,
               botId: member.id,
               capabilities: member.toolPermissions,
               assignedSkillIds: member.skillIds,
@@ -1213,11 +1188,8 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
     // and moving ask the user first.
     final vaults = ref.read(vaultsProvider.notifier);
     await vaults.whenReady;
-    final paths = vaults.pathsFor(chat.workspaceId);
-    final binding = ref
-        .read(vaultsProvider)
-        .snapshot
-        .bindingFor(chat.workspaceId);
+    final paths = vaults.pathsFor();
+    final binding = ref.read(vaultsProvider).snapshot.binding;
     // What this run writes is snapshotted, so `/rewind` can put those files
     // back. A run that writes nothing never appears in the store, and a
     // snapshot that cannot be stored does not stop the work.
@@ -1240,12 +1212,9 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
           botId: bot.id,
           checkpoints: await ref.read(journalCheckpointStoreProvider.future),
           runCheckpoints: runCheckpoints,
-          contextKey: '${binding.vaultId}|${chat.workspaceId}',
+          contextKey: binding.vaultId,
           resolvePermissions: () {
-            final current = ref
-                .read(vaultsProvider)
-                .snapshot
-                .bindingFor(chat.workspaceId);
+            final current = ref.read(vaultsProvider).snapshot.binding;
             return current?.vaultId == binding.vaultId &&
                     current?.projectPath == binding.projectPath
                 ? current?.permissions
@@ -1290,7 +1259,7 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
               readSlice: (requested) {
                 if (paths == null || binding == null) {
                   return Future.value(
-                    'No workspace folder is linked, so no files could be '
+                    'No vault folder is linked, so no files could be '
                     'passed along.',
                   );
                 }
@@ -1382,7 +1351,6 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
       projectMemory = memory.promptFacts(
         scope: bot.memoryScope,
         conversationId: chat.id,
-        workspaceId: chat.workspaceId,
       );
     }
     final messages = state.snapshot.messagesFor(chat.id);
@@ -1407,7 +1375,6 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
       taskText: rankText,
       botId: bot.id,
       botCapabilities: bot.toolPermissions.map(Capability.new).toSet(),
-      workspaceId: chat.workspaceId,
     );
     // The same window a chat request would get; without a model selected
     // the selector still works against a conservative fallback.
@@ -1434,7 +1401,6 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
         if (explicit != null &&
             eligibleSkill(
               explicit,
-              workspaceId: chat.workspaceId,
               botId: bot.id,
               capabilities: bot.toolPermissions,
               assignedSkillIds: bot.skillIds,
@@ -1449,7 +1415,6 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
     if (explicit != null &&
         eligibleSkill(
           explicit,
-          workspaceId: chat.workspaceId,
           botId: bot.id,
           capabilities: bot.toolPermissions,
           assignedSkillIds: bot.skillIds,
@@ -1470,12 +1435,9 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
             currentBot.skillIds.contains(skill.id) &&
             (skill.assignedBotIds.isEmpty ||
                 skill.assignedBotIds.contains(bot.id)) &&
-            _chatById(chat.id)?.workspaceId == chat.workspaceId &&
             skill.allowedFor(
               currentBot.toolPermissions.map(Capability.new).toSet(),
             ) &&
-            (skill.workspaceId == null ||
-                skill.workspaceId == chat.workspaceId) &&
             !_cancelRequested.contains(chat.id);
       },
     );
@@ -1495,11 +1457,8 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
     ];
 
     var memory = '';
-    final paths = ref.read(vaultsProvider.notifier).pathsFor(chat.workspaceId);
-    final binding = ref
-        .read(vaultsProvider)
-        .snapshot
-        .bindingFor(chat.workspaceId);
+    final paths = ref.read(vaultsProvider.notifier).pathsFor();
+    final binding = ref.read(vaultsProvider).snapshot.binding;
     if (paths != null && binding != null) {
       try {
         final lines = room.toString().split('\n');
@@ -1519,11 +1478,8 @@ class GroupChatsNotifier extends Notifier<GroupChatsState> {
 
     List<ProjectTask> boardTasks = const [];
     try {
-      final repository = await resolveTaskRepository(
-        ref.read,
-        chat.workspaceId,
-      );
-      boardTasks = await repository.load(chat.workspaceId);
+      final repository = await resolveTaskRepository(ref.read);
+      boardTasks = await repository.load();
     } catch (_) {
       /* An unavailable board must not prevent local chat. */
     }

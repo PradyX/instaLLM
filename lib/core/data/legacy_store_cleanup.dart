@@ -6,8 +6,8 @@ import 'package:path_provider/path_provider.dart';
 /// One-shot cleanup for store files of removed features.
 ///
 /// Workflows and the activity feed were deleted (the room turn loop keeps
-/// agentic behavior in bots instead). Their files — `workflows/` and every
-/// workspace's `activity.json` — are never read again, so this removes them
+/// agentic behavior in bots instead), and so were workspaces: their files —
+/// `workflows/` and `workspaces/` — are never read again, so this removes them
 /// once at startup. Best-effort: a cleanup failure never blocks launch.
 class LegacyStoreCleanup {
   LegacyStoreCleanup._();
@@ -27,13 +27,7 @@ class LegacyStoreCleanup {
       }
       final workspacesDir = Directory(p.join(support.path, 'workspaces'));
       if (await workspacesDir.exists()) {
-        await for (final entry in workspacesDir.list()) {
-          if (entry is! Directory) continue;
-          final activity = File(p.join(entry.path, 'activity.json'));
-          if (await activity.exists()) {
-            await activity.delete();
-          }
-        }
+        await workspacesDir.delete(recursive: true);
       }
     } catch (_) {}
   }

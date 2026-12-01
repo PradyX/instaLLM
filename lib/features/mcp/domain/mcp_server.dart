@@ -47,7 +47,6 @@ class McpServer {
     this.enabled = true,
     this.defaultPermission = McpPermission.ask,
     this.toolPermissions = const {},
-    this.workspaceIds = const [],
     required this.createdAt,
     required this.updatedAt,
   });
@@ -92,17 +91,8 @@ class McpServer {
   /// Per-tool overrides, keyed by tool name.
   final Map<String, McpPermission> toolPermissions;
 
-  /// Workspaces this server is visible in; empty means every workspace.
-  final List<String> workspaceIds;
-
   final DateTime createdAt;
   final DateTime updatedAt;
-
-  /// True when this server may appear in [workspaceId]'s toolset.
-  bool visibleIn(String? workspaceId) {
-    if (workspaceId == null) return true;
-    return workspaceIds.isEmpty || workspaceIds.contains(workspaceId);
-  }
 
   McpPermission permissionFor(String toolName) {
     return toolPermissions[toolName] ?? defaultPermission;
@@ -136,7 +126,6 @@ class McpServer {
       enabled: enabled,
       defaultPermission: defaultPermission,
       toolPermissions: Map.unmodifiable(toolPermissions),
-      workspaceIds: List.unmodifiable(workspaceIds),
       createdAt: createdAt,
       updatedAt: updatedAt,
     );
@@ -151,7 +140,6 @@ class McpServer {
     bool? enabled,
     McpPermission? defaultPermission,
     Map<String, McpPermission>? toolPermissions,
-    List<String>? workspaceIds,
     DateTime? updatedAt,
   }) {
     return McpServer(
@@ -164,7 +152,6 @@ class McpServer {
       enabled: enabled ?? this.enabled,
       defaultPermission: defaultPermission ?? this.defaultPermission,
       toolPermissions: toolPermissions ?? this.toolPermissions,
-      workspaceIds: workspaceIds ?? this.workspaceIds,
       createdAt: createdAt,
       updatedAt: updatedAt ?? DateTime.now(),
     ).normalized();
@@ -184,7 +171,6 @@ class McpServer {
         for (final entry in toolPermissions.entries)
           entry.key: entry.value.name,
       },
-      'workspaceIds': workspaceIds,
       'createdAt': createdAt.toIso8601String(),
       'updatedAt': updatedAt.toIso8601String(),
     };
@@ -238,7 +224,6 @@ class McpServer {
       enabled: json['enabled'] is bool ? json['enabled'] as bool : true,
       defaultPermission: defaultPermission,
       toolPermissions: toolPermissions,
-      workspaceIds: readStrings(json['workspaceIds']),
       createdAt: parseDate(json['createdAt']),
       updatedAt: parseDate(json['updatedAt']),
     ).normalized();

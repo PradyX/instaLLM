@@ -52,7 +52,7 @@ final botsProvider = NotifierProvider<BotsNotifier, BotsState>(
 ///
 /// Only user-created bots enter the registry. Optional templates create
 /// editable copies. Bots are full records: soul, model and profile choice,
-/// skills, MCP servers, tool permissions, memory scope and workspaces.
+/// skills, MCP servers, tool permissions and memory scope.
 class BotsNotifier extends Notifier<BotsState> {
   @override
   BotsState build() {
@@ -142,8 +142,7 @@ class BotsNotifier extends Notifier<BotsState> {
           skillIds: template?.skillIds ?? const [],
           mcpServerIds: template?.mcpServerIds ?? const [],
           toolPermissions: template?.toolPermissions ?? const {},
-          memoryScope: template?.memoryScope ?? BotMemoryScope.workspace,
-          workspaceIds: template?.workspaceIds ?? const [],
+          memoryScope: template?.memoryScope ?? BotMemoryScope.global,
         );
         final saved = await _persist([...state.bots, bot]);
         return saved ? bot : null;

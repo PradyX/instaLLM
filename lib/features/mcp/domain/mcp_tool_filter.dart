@@ -34,7 +34,6 @@ abstract final class McpToolFilter {
     required List<McpServer> servers,
     required Map<String, McpCapabilities> capabilities,
     required String taskText,
-    String? workspaceId,
     bool allowReadOnly = true,
     int maxTools = maxToolsPerTask,
     int usableInputTokens = 0,
@@ -42,7 +41,7 @@ abstract final class McpToolFilter {
     final words = _keywords(taskText);
     final scored = <({McpToolChoice choice, int score, int cost})>[];
     for (final server in servers) {
-      if (!server.enabled || !server.visibleIn(workspaceId)) continue;
+      if (!server.enabled) continue;
       final caps = capabilities[server.id];
       if (caps == null) continue;
       for (final tool in caps.tools) {

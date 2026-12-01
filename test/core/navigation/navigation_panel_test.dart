@@ -9,18 +9,6 @@ import 'package:installm/features/conversations/domain/conversation.dart';
 import 'package:installm/features/group_chat/application/group_chat_controller.dart';
 import 'package:installm/features/group_chat/data/group_chat_store.dart';
 import 'package:installm/features/group_chat/domain/group_chat.dart';
-import 'package:installm/features/workspaces/application/workspaces_controller.dart';
-import 'package:installm/features/workspaces/data/workspace_store.dart';
-import 'package:installm/features/workspaces/domain/workspace.dart';
-
-class _FakeWorkspaces extends WorkspacesNotifier {
-  _FakeWorkspaces(this.value);
-
-  final WorkspacesState value;
-
-  @override
-  WorkspacesState build() => value;
-}
 
 class _FakeBots extends BotsNotifier {
   _FakeBots(this.value);
@@ -39,11 +27,6 @@ class _FakeRooms extends GroupChatsNotifier {
   @override
   GroupChatsState build() => value;
 }
-
-const _workspaceId = 'ws-1';
-
-Workspace _workspace() =>
-    Workspace.create(id: _workspaceId, name: 'My workspace');
 
 List<ConversationSummary> _chats(int count) {
   final now = DateTime(2026, 1, 1);
@@ -100,7 +83,6 @@ List<GroupChat> _rooms(int count) => [
   for (var i = 0; i < count; i++)
     GroupChat.create(
       id: 'room-$i',
-      workspaceId: _workspaceId,
       name: 'Room number $i with a long name for the sidebar',
       now: DateTime(2026, 1, 1),
     ),
@@ -131,17 +113,6 @@ Widget _harness({
   final panel = AppNavigationPanel(section: section, fixture: fixture);
   return ProviderScope(
     overrides: [
-      workspacesProvider.overrideWith(
-        () => _FakeWorkspaces(
-          WorkspacesState(
-            snapshot: WorkspacesSnapshot(
-              workspaces: [_workspace()],
-              activeWorkspaceId: _workspaceId,
-            ),
-            isReady: true,
-          ),
-        ),
-      ),
       botsProvider.overrideWith(
         () =>
             _FakeBots(BotsState(bots: fixture.bots ?? const [], isReady: true)),
@@ -367,17 +338,6 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          workspacesProvider.overrideWith(
-            () => _FakeWorkspaces(
-              WorkspacesState(
-                snapshot: WorkspacesSnapshot(
-                  workspaces: [_workspace()],
-                  activeWorkspaceId: _workspaceId,
-                ),
-                isReady: true,
-              ),
-            ),
-          ),
           botsProvider.overrideWith(
             () => _FakeBots(
               BotsState(bots: fixture.bots ?? const [], isReady: true),

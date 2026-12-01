@@ -227,13 +227,11 @@ class BackupService {
               {...vault.toJson()}
                 ..removeWhere((key, _) => vault.isManaged && key == 'rootPath'),
           ],
-          'bindings': [
-            for (final binding in snapshot.bindings) binding.toJson(),
-          ],
+          'binding': snapshot.binding?.toJson(),
         };
         if (snapshot.vaults.any((vault) => !vault.isManaged)) {
           notes.add(
-            'The notes registry includes external folder paths and workspace links; Markdown files are not included.',
+            'The notes registry includes external folder paths and the vault link; Markdown files are not included.',
           );
         }
         return snapshot.vaults.length;
@@ -555,7 +553,7 @@ class BackupService {
         }
         final payload = Map<String, dynamic>.from(vaultsSection);
         final raw = payload['vaults'];
-        if (raw is! List || payload['bindings'] is! List) {
+        if (raw is! List) {
           throw StateError('The notes backup is incomplete.');
         }
         final prepared = <Map<String, dynamic>>[];
@@ -574,11 +572,8 @@ class BackupService {
         payload['vaults'] = prepared;
         final incoming = VaultsSnapshot.fromJson(payload);
         if (incoming.vaults.length != raw.length ||
-            incoming.bindings.length != (payload['bindings'] as List).length ||
             incoming.vaults.map((v) => v.id).toSet().length !=
                 incoming.vaults.length ||
-            incoming.bindings.map((b) => b.workspaceId).toSet().length !=
-                incoming.bindings.length ||
             incoming.vaults.where((v) => v.isManaged).length > 1) {
           throw StateError('The notes backup contains invalid records.');
         }
@@ -612,13 +607,15 @@ class BackupService {
             );
           }
         }
-        for (final binding in incoming.bindings) {
-          if (usable.contains(binding.vaultId) &&
-              current.bindingFor(binding.workspaceId) == null) {
-            merged = merged.upsertBinding(
-              binding.copyWith(vaultId: remapped[binding.vaultId]),
-            );
-          }
+        final incomingBinding = incoming.binding;
+        if (incomingBinding != null &&
+            usable.contains(incomingBinding.vaultId) &&
+            current.binding == null) {
+          merged = merged.withBinding(
+            incomingBinding.copyWith(
+              vaultId: remapped[incomingBinding.vaultId],
+            ),
+          );
         }
         if (!store.save(merged)) {
           throw StateError(
@@ -626,9 +623,9 @@ class BackupService {
           );
         }
         vaultsImported = imported;
-        if (incoming.vaults.isNotEmpty || incoming.bindings.isNotEmpty) {
+        if (incoming.vaults.isNotEmpty || incoming.binding != null) {
           notes.add(
-            'Vault folder registrations restored. External folders must exist on this device; no Markdown files were copied. Existing workspace permissions were kept.',
+            'Vault folder registrations restored. External folders must exist on this device; no Markdown files were copied. Existing vault permissions were kept.',
           );
         }
       } catch (_) {

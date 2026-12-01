@@ -1,6 +1,6 @@
 import 'package:installm/features/conversations/domain/context_policy.dart';
 import 'package:installm/features/skills/domain/skill.dart';
-import 'package:installm/core/permissions/workspace_permission.dart';
+import 'package:installm/core/permissions/permission_policy.dart';
 
 /// One skill selected for the current task, with the prompt section to inject.
 class SelectedSkill {
@@ -23,23 +23,18 @@ abstract final class SkillSelector {
   /// Ranks [skills] against [taskText], most relevant first.
   ///
   /// Only enabled skills assigned to [botId] (or unassigned, which means
-  /// available to every bot) in [workspaceId] (or global, when null) are
-  /// candidates. A zero score never selects: installing an unrelated skill
-  /// must not tax the prompt.
+  /// available to every bot) are candidates. A zero score never selects:
+  /// installing an unrelated skill must not tax the prompt.
   static List<Skill> rank({
     required List<Skill> skills,
     required String taskText,
     String? botId,
-    String? workspaceId,
     Set<Capability>? botCapabilities,
   }) {
     final words = _keywords(taskText);
     final scored = <({Skill skill, int score})>[];
     for (final skill in skills) {
       if (!skill.enabled) continue;
-      if (skill.workspaceId != null && skill.workspaceId != workspaceId) {
-        continue;
-      }
       if (botId != null &&
           skill.assignedBotIds.isNotEmpty &&
           !skill.assignedBotIds.contains(botId)) {

@@ -20,7 +20,6 @@ enum SpeakerMode {
 class GroupChat {
   const GroupChat({
     required this.id,
-    required this.workspaceId,
     required this.name,
     this.memberBotIds = const [],
     this.directBotId,
@@ -39,7 +38,6 @@ class GroupChat {
 
   factory GroupChat.create({
     String? id,
-    required String workspaceId,
     required String name,
     List<String> memberBotIds = const [],
     String? directBotId,
@@ -49,7 +47,6 @@ class GroupChat {
     final timestamp = now ?? DateTime.now();
     return GroupChat(
       id: id ?? IdGenerator.generate('groupchat'),
-      workspaceId: workspaceId,
       name: name.trim().isEmpty ? 'Group chat' : name.trim(),
       memberBotIds: memberBotIds,
       directBotId: directBotId,
@@ -60,7 +57,6 @@ class GroupChat {
   }
 
   final String id;
-  final String workspaceId;
   final String name;
   final List<String> memberBotIds;
 
@@ -98,7 +94,6 @@ class GroupChat {
   }) {
     return GroupChat(
       id: id,
-      workspaceId: workspaceId,
       name: (name ?? this.name).trim().isEmpty
           ? 'Group chat'
           : (name ?? this.name).trim(),
@@ -118,7 +113,6 @@ class GroupChat {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'workspaceId': workspaceId,
       'name': name,
       'memberBotIds': memberBotIds,
       'directBotId': directBotId,
@@ -132,9 +126,8 @@ class GroupChat {
 
   static GroupChat? fromJson(Map<String, dynamic> json) {
     final id = json['id'];
-    final workspaceId = json['workspaceId'];
     final name = json['name'];
-    if (id is! String || workspaceId is! String || name is! String) {
+    if (id is! String || name is! String) {
       return null;
     }
     List<String> readStrings(Object? value) {
@@ -153,7 +146,6 @@ class GroupChat {
     String? readOpt(Object? value) => value is String ? value : null;
     return GroupChat(
       id: id,
-      workspaceId: workspaceId,
       name: name,
       memberBotIds: readStrings(json['memberBotIds']),
       directBotId: readOpt(json['directBotId']),

@@ -10,28 +10,26 @@ import 'package:installm/features/memory/domain/memory_fact.dart';
 class MemoryStore {
   MemoryStore(this.file);
 
-  static const int currentVersion = 2;
+  static const int currentVersion = 3;
   final File file;
   bool _readOnly = false;
   bool _needsBackup = false;
-  Map<String, String> _conversationWorkspaces = const {};
 
   bool get isReadOnly => _readOnly;
-  Map<String, String> get conversationWorkspaces => _conversationWorkspaces;
 
   static Future<MemoryStore> open() async {
     final support = await getApplicationSupportDirectory();
     return MemoryStore(File(p.join(support.path, 'memory', 'facts.json')));
   }
 
-  /// Reads v1/v2 or an unversioned fact list (v0). Version 2 adds stable
-  /// workspace bindings for ordinary chats; facts and consent are unchanged.
-  /// Invalid entries are skipped
-  /// for recall, with the original payload backed up before any rewrite.
+  /// Reads v1/v2/v3 or an unversioned fact list (v0). Version 3 drops the
+  /// conversation-to-workspace map and the facts that were taught with
+  /// workspace scope: both referred to workspaces, which no longer exist.
+  /// Invalid or unreachable entries are skipped for recall, with the original
+  /// payload backed up before any rewrite.
   List<MemoryFact> load() {
     _needsBackup = false;
     _readOnly = false;
-    _conversationWorkspaces = const {};
     final type = FileSystemEntity.typeSync(file.path);
     if (type == FileSystemEntityType.notFound) return const [];
     if (type != FileSystemEntityType.file) {
@@ -61,23 +59,7 @@ class MemoryStore {
       return const [];
     }
     _needsBackup = version != currentVersion;
-    final bindings = decoded['conversationWorkspaces'];
-    final usableBindings = <String, String>{};
-    if (bindings is Map) {
-      for (final entry in bindings.entries) {
-        if (entry.key is String &&
-            (entry.key as String).trim().isNotEmpty &&
-            entry.value is String &&
-            (entry.value as String).trim().isNotEmpty) {
-          usableBindings[entry.key as String] = entry.value as String;
-        } else {
-          _needsBackup = true;
-        }
-      }
-    } else if (bindings != null || version == currentVersion) {
-      _needsBackup = true;
-    }
-    _conversationWorkspaces = Map.unmodifiable(usableBindings);
+    if (decoded.containsKey('conversationWorkspaces')) _needsBackup = true;
     final entries = decoded['facts'];
     if (entries is! List) {
       _needsBackup = true;
@@ -98,21 +80,12 @@ class MemoryStore {
 
   /// Writes atomically. A failed preservation copy stops the write. Re-read
   /// first so even save-before-load cannot overwrite a newer schema.
-  bool save(
-    List<MemoryFact> facts, {
-    Map<String, String>? conversationWorkspaces,
-  }) {
+  bool save(List<MemoryFact> facts) {
     File? temporary;
     try {
       load();
       if (_readOnly) return false;
       if (facts.map((fact) => fact.id).toSet().length != facts.length) {
-        return false;
-      }
-      if (conversationWorkspaces != null &&
-          conversationWorkspaces.entries.any(
-            (entry) => entry.key.trim().isEmpty || entry.value.trim().isEmpty,
-          )) {
         return false;
       }
       file.parent.createSync(recursive: true);
@@ -128,8 +101,6 @@ class MemoryStore {
         const JsonEncoder.withIndent('  ').convert({
           'version': currentVersion,
           'facts': facts.map((fact) => fact.toJson()).toList(),
-          'conversationWorkspaces':
-              conversationWorkspaces ?? _conversationWorkspaces,
         }),
         flush: true,
       );

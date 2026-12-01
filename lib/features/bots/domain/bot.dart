@@ -3,7 +3,7 @@ import 'package:installm/core/utils/id_generator.dart';
 /// How far a bot's learned facts travel (Road Map 2 §7.4).
 ///
 /// Bots share project facts, never hidden internal reasoning. The default
-/// for every template is workspace scope.
+/// for every template is device scope.
 enum BotMemoryScope {
   /// Learns nothing between turns.
   none('None'),
@@ -11,10 +11,7 @@ enum BotMemoryScope {
   /// Remembers inside one conversation only.
   conversation('Conversation'),
 
-  /// Shares facts across the workspace's chats.
-  workspace('Workspace'),
-
-  /// Shares facts across every workspace on this device.
+  /// Shares facts across every chat on this device.
   global('Global');
 
   const BotMemoryScope(this.label);
@@ -53,8 +50,7 @@ class Bot {
     this.skillIds = const [],
     this.mcpServerIds = const [],
     this.toolPermissions = const {},
-    this.memoryScope = BotMemoryScope.workspace,
-    this.workspaceIds = const [],
+    this.memoryScope = BotMemoryScope.global,
     this.isBuiltIn = false,
     required this.createdAt,
     required this.updatedAt,
@@ -72,8 +68,7 @@ class Bot {
     List<String> skillIds = const [],
     List<String> mcpServerIds = const [],
     Set<String> toolPermissions = const {},
-    BotMemoryScope memoryScope = BotMemoryScope.workspace,
-    List<String> workspaceIds = const [],
+    BotMemoryScope memoryScope = BotMemoryScope.global,
     DateTime? now,
   }) {
     final timestamp = now ?? DateTime.now();
@@ -90,7 +85,6 @@ class Bot {
       mcpServerIds: mcpServerIds,
       toolPermissions: toolPermissions,
       memoryScope: memoryScope,
-      workspaceIds: workspaceIds,
       createdAt: timestamp,
       updatedAt: timestamp,
     ).normalized();
@@ -118,20 +112,12 @@ class Bot {
   /// Capability values (`filesystem:read`) this bot may exercise.
   final Set<String> toolPermissions;
   final BotMemoryScope memoryScope;
-
-  /// Workspaces this bot belongs to; empty means every workspace.
-  final List<String> workspaceIds;
   final bool isBuiltIn;
 
   final DateTime createdAt;
   final DateTime updatedAt;
 
   bool get hasSoul => soul.trim().isNotEmpty;
-
-  bool visibleIn(String? workspaceId) {
-    if (workspaceId == null) return true;
-    return workspaceIds.isEmpty || workspaceIds.contains(workspaceId);
-  }
 
   Bot normalized() {
     String clamp(String value, int max) =>
@@ -157,7 +143,6 @@ class Bot {
           .where((permission) => permission.isNotEmpty)
           .toSet(),
       memoryScope: memoryScope,
-      workspaceIds: List.unmodifiable(workspaceIds),
       isBuiltIn: isBuiltIn,
       createdAt: createdAt,
       updatedAt: updatedAt,
@@ -178,7 +163,6 @@ class Bot {
     List<String>? mcpServerIds,
     Set<String>? toolPermissions,
     BotMemoryScope? memoryScope,
-    List<String>? workspaceIds,
     DateTime? updatedAt,
   }) {
     return Bot(
@@ -196,7 +180,6 @@ class Bot {
       mcpServerIds: mcpServerIds ?? this.mcpServerIds,
       toolPermissions: toolPermissions ?? this.toolPermissions,
       memoryScope: memoryScope ?? this.memoryScope,
-      workspaceIds: workspaceIds ?? this.workspaceIds,
       isBuiltIn: isBuiltIn,
       createdAt: createdAt,
       updatedAt: updatedAt ?? DateTime.now(),
@@ -217,7 +200,6 @@ class Bot {
       'mcpServerIds': mcpServerIds,
       'toolPermissions': toolPermissions.toList()..sort(),
       'memoryScope': memoryScope.name,
-      'workspaceIds': workspaceIds,
       'createdAt': createdAt.toIso8601String(),
       'updatedAt': updatedAt.toIso8601String(),
     };
@@ -254,11 +236,13 @@ class Bot {
       skillIds: readStrings(json['skillIds']),
       mcpServerIds: readStrings(json['mcpServerIds']),
       toolPermissions: readStrings(json['toolPermissions']).toSet(),
+      // Bots written before workspaces were removed stored `workspace`
+      // scope. With one device there is nothing narrower to fall back to, so
+      // they keep the reach they had.
       memoryScope: BotMemoryScope.values.firstWhere(
         (candidate) => candidate.name == json['memoryScope'],
-        orElse: () => BotMemoryScope.workspace,
+        orElse: () => BotMemoryScope.global,
       ),
-      workspaceIds: readStrings(json['workspaceIds']),
       isBuiltIn: builtIn,
       createdAt: parseDate(json['createdAt']),
       updatedAt: parseDate(json['updatedAt']),

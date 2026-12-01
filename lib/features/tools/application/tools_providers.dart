@@ -8,10 +8,7 @@ import 'package:installm/features/documents/application/documents_controller.dar
 import 'package:installm/features/documents/application/network_policy_controller.dart';
 import 'package:installm/features/documents/data/duckduckgo_search.dart';
 import 'package:installm/features/documents/data/web_fetch_service.dart';
-import 'package:installm/features/workspaces/application/workspaces_controller.dart';
 import 'package:installm/features/documents/domain/network_policy.dart';
-import 'package:installm/features/kanban/application/kanban_controller.dart'
-    show activeWorkspaceIdProvider;
 import 'package:installm/features/model_selection/presentation/model_selection_controller.dart';
 import 'package:installm/features/tools/application/built_in_tools.dart';
 import 'package:installm/features/tools/application/tool_approval_controller.dart';
@@ -25,7 +22,7 @@ import 'package:installm/features/tools/data/read_document_tool.dart';
 import 'package:installm/features/tools/data/web_tools.dart';
 import 'package:installm/features/tools/domain/tool_definition.dart';
 
-/// Web results for one query through the workspace's provider plus key.
+/// Web results for one query through the configured provider plus key.
 ///
 /// No built-in backend: the key lives in secure storage and the provider is
 /// named by the policy file. Unknown providers answer empty rather than
@@ -140,11 +137,8 @@ typedef WebSearchRunner = Future<WebSearchOutcome> Function(String query);
 /// policy refuses, and the research step cannot either. `duckduckgo` needs no
 /// key; `tavily` and `brave` read theirs from secure storage.
 Future<WebSearchOutcome> runWebSearch(Ref ref, String query) async {
-  final policy = await resolveNetworkPolicyForActiveWorkspace(ref);
-  if (policy == null || !policy.allowsWebSearch) {
-    return const WebSearchOutcome();
-  }
-  final workspaceId = ref.read(activeWorkspaceIdProvider)!;
+  final policy = await resolveAppNetworkPolicy(ref);
+  if (!policy.allowsWebSearch) return const WebSearchOutcome();
   final provider = policy.webSearchProvider.trim().toLowerCase();
   if (provider == 'duckduckgo') {
     final result = await KeylessWebSearch().search(query);
@@ -152,14 +146,9 @@ Future<WebSearchOutcome> runWebSearch(Ref ref, String query) async {
   }
   final key = await ref
       .read(networkPolicyControllerProvider.notifier)
-      .readSearchKey(
-        workspaceId: workspaceId,
-        provider: policy.webSearchProvider,
-      );
+      .readSearchKey(provider: policy.webSearchProvider);
   if (key == null || key.trim().isEmpty) {
-    return WebSearchOutcome(
-      error: 'no API key is stored for "$provider" in this workspace',
-    );
+    return WebSearchOutcome(error: 'no API key is stored for "$provider"');
   }
   final service = WebFetchService(
     searchBackend: (q) => searchWebWithProvider(
@@ -171,33 +160,21 @@ Future<WebSearchOutcome> runWebSearch(Ref ref, String query) async {
   return WebSearchOutcome(snippets: await service.search(query, policy));
 }
 
-/// The network policy in force for the active workspace, or null when there is
-/// no workspace to scope it to.
+/// The network policy this device runs under.
 ///
-/// A plain `read` of the workspaces and policy controllers answers with their
-/// empty first build when nothing else is watching them, which is exactly the
-/// state that produced a false "web search is off" on the device (the turn ran
-/// before either file had been read). This waits for both loads instead, and
-/// falls back to reading the policy file directly when the controller has not
-/// been opened yet.
-Future<NetworkPolicy?> resolveNetworkPolicyForActiveWorkspace(Ref ref) async {
-  final workspaces = ref.read(workspacesProvider);
-  if (!workspaces.isReady) {
-    try {
-      await ref.read(workspacesProvider.notifier).whenReady;
-    } catch (_) {
-      return null;
-    }
-  }
-  final workspaceId = ref.read(activeWorkspaceIdProvider);
-  if (workspaceId == null || workspaceId.trim().isEmpty) return null;
+/// A plain `read` of the controller answers with its empty first build when
+/// nothing else is watching it, which is the state that produced a false "web
+/// search is off" on the device (a turn ran before the file had been read).
+/// This waits for the load instead, and reads the policy file directly when the
+/// controller has not been opened yet.
+Future<NetworkPolicy> resolveAppNetworkPolicy(Ref ref) async {
   try {
     final state = ref.read(networkPolicyControllerProvider);
-    if (state.isOpen) return state.snapshot.forWorkspace(workspaceId);
+    if (state.isOpen) return state.policy;
     final store = await ref.read(networkPolicyStoreProvider.future);
-    return store.load().forWorkspace(workspaceId);
+    return store.load().policy;
   } catch (_) {
-    return null;
+    return NetworkPolicy.closed;
   }
 }
 
@@ -255,24 +232,11 @@ final toolRegistryProvider = Provider<ToolRegistry>((ref) {
       );
     },
   );
-  NetworkPolicy policyForActiveWorkspace() {
-    final workspaceId = ref.read(activeWorkspaceIdProvider);
-    if (workspaceId == null) return NetworkPolicy.closed;
-    try {
-      return ref
-          .read(networkPolicyControllerProvider)
-          .snapshot
-          .forWorkspace(workspaceId);
-    } catch (_) {
-      return NetworkPolicy.closed;
-    }
-  }
-
   return base.extendedWith([
     buildFetchUrlTool(
-      policyForActiveWorkspace: policyForActiveWorkspace,
-      fetch: (url) =>
-          WebFetchService().fetchUrl(url, policyForActiveWorkspace()),
+      networkPolicy: () => resolveAppNetworkPolicy(ref),
+      fetch: (url) async =>
+          WebFetchService().fetchUrl(url, await resolveAppNetworkPolicy(ref)),
     ),
     buildCalendarTool(
       icsPaths: () {
@@ -293,7 +257,7 @@ final toolRegistryProvider = Provider<ToolRegistry>((ref) {
       },
     ),
     buildWebSearchTool(
-      policyForActiveWorkspace: policyForActiveWorkspace,
+      networkPolicy: () => resolveAppNetworkPolicy(ref),
       search: (query) async =>
           (await ref.read(webSearchRunnerProvider)(query)).snippets,
     ),

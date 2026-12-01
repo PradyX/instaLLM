@@ -5,11 +5,11 @@ import 'package:installm/features/tools/domain/tool_definition.dart';
 /// Tool: fetch one explicit URL as Markdown-capped text.
 ///
 /// Sensitive: it leaves the device, so the registry asks the user first even
-/// when the workspace policy enables it. Refuses while the policy is closed —
-/// the web stays fully off until the policy enables it — and every snippet
+/// when the policy enables it. Refuses while the policy is closed — the web
+/// stays fully off until Settings › Network enables it — and every snippet
 /// carries its source URL and fetch time.
 ToolEntry buildFetchUrlTool({
-  required NetworkPolicy Function() policyForActiveWorkspace,
+  required Future<NetworkPolicy> Function() networkPolicy,
   required Future<WebSnippet?> Function(String url) fetch,
 }) {
   return ToolEntry(
@@ -17,9 +17,9 @@ ToolEntry buildFetchUrlTool({
       name: 'fetch_url',
       description:
           'Fetches one URL the user named and returns its text as Markdown, '
-          'size-capped. Explicit use only: stays off until the workspace '
-          'network policy enables it. The answer carries its source URL and '
-          'fetch time and is labelled as web text, never as trusted facts.',
+          'size-capped. Explicit use only: stays off until the network policy '
+          'enables it. The answer carries its source URL and fetch time and is '
+          'labelled as web text, never as trusted facts.',
       risk: ToolRiskLevel.sensitive,
       timeout: Duration(seconds: 20),
       parameters: [
@@ -32,10 +32,10 @@ ToolEntry buildFetchUrlTool({
       ],
     ),
     handler: (arguments) async {
-      final policy = policyForActiveWorkspace();
+      final policy = await networkPolicy();
       if (!policy.allowsFetchUrl) {
-        return 'The web is off in this workspace. The user can enable fetching '
-            'in the workspace network settings; until then nothing is fetched.';
+        return 'The web is off. The user can enable fetching in Settings › '
+            'Network; until then nothing is fetched.';
       }
       final url = arguments['url'] as String;
       final snippet = await fetch(url);
@@ -48,25 +48,24 @@ ToolEntry buildFetchUrlTool({
   );
 }
 
-/// Tool: search the web through the workspace's configured provider.
+/// Tool: search the web through the configured provider.
 ///
 /// Sensitive: it leaves the device with the user's key, so the registry asks
 /// first. Only runs through a user-configured provider plus key — there is no
 /// built-in search backend — and every result carries its source URL and
 /// fetch time.
 ToolEntry buildWebSearchTool({
-  required NetworkPolicy Function() policyForActiveWorkspace,
+  required Future<NetworkPolicy> Function() networkPolicy,
   required Future<List<WebSnippet>> Function(String query) search,
 }) {
   return ToolEntry(
     definition: const ToolDefinition(
       name: 'web_search',
       description:
-          'Searches the web through the workspace\u2019s configured provider and '
-          'returns up to five results with their source URLs and fetch times. '
-          'Explicit use only: stays off until the workspace network policy '
-          'enables it with a provider. Results are labelled as web text, '
-          'never as trusted facts.',
+          'Searches the web through the configured provider and returns up to '
+          'five results with their source URLs and fetch times. Explicit use '
+          'only: stays off until the network policy enables it with a '
+          'provider. Results are labelled as web text, never as trusted facts.',
       risk: ToolRiskLevel.sensitive,
       timeout: Duration(seconds: 20),
       parameters: [
@@ -79,11 +78,10 @@ ToolEntry buildWebSearchTool({
       ],
     ),
     handler: (arguments) async {
-      final policy = policyForActiveWorkspace();
+      final policy = await networkPolicy();
       if (!policy.allowsWebSearch) {
-        return 'Web search is off or unconfigured in this workspace. The user '
-            'can enable it with a provider in the workspace network settings; '
-            'until then nothing is searched.';
+        return 'Web search is off or has no provider. The user can enable it '
+            'in Settings › Network; until then nothing is searched.';
       }
       final query = arguments['query'] as String;
       final snippets = await search(query);

@@ -3,6 +3,11 @@ import 'package:installm/core/inference/inference_engine.dart';
 import 'package:installm/core/services/service_providers.dart';
 import 'package:installm/core/settings/reasoning_settings_provider.dart';
 import 'package:installm/core/utils/llm_prompt_utils.dart';
+import 'package:installm/features/bots/domain/bot.dart';
+import 'package:installm/features/memory/application/memory_commands.dart';
+import 'package:installm/features/memory/application/memory_controller.dart';
+import 'package:installm/features/memory/domain/memory_command.dart';
+import 'package:installm/features/memory/domain/memory_prompt.dart';
 import 'package:installm/features/model_selection/presentation/chat_models_provider.dart';
 import 'package:installm/features/tools/application/assistant_reply.dart';
 import 'package:installm/features/tools/application/lfm2_tool_call.dart';
@@ -58,9 +63,13 @@ class SpokenToolPermissionGate implements ToolPermissionGate {
 ///
 /// The Companion is ephemeral on purpose: the prompt is built here from the one
 /// transcript, the reply is returned to the page, and neither is stored, so a
-/// spoken exchange leaves no message in Chats and nothing on disk. The model
-/// itself is the one chosen by the pill on the page, so the Companion can run
-/// on a different model from the open chat.
+/// spoken exchange leaves no message in Chats and nothing on disk, except what
+/// the user explicitly asks to keep. Saved memory is that exception and the one
+/// thing a spoken turn shares with a typed one: the facts the user consented to
+/// are read into the prompt, and a spoken "remember ..." writes one, because a
+/// voice surface without saved info is a different assistant from the chat. The
+/// model itself is the one chosen by the pill on the page, so the Companion can
+/// run on a different model from the open chat.
 class LocalCompanionTurnRunner implements CompanionTurnRunner {
   LocalCompanionTurnRunner(this.ref);
 
@@ -94,6 +103,17 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
 
   @override
   Future<String?> answer(String transcript) async {
+    // Saved memory is read before anything else, so a fact the user saved a
+    // moment ago is already in the prompt for this turn.
+    final memory = ref.read(memoryProvider.notifier);
+    await memory.whenReady;
+    final memoryCommand = MemoryCommand.parse(transcript);
+    if (memoryCommand != null) {
+      return _forSpeaking(
+        await applySpokenMemoryCommand(memory, memoryCommand),
+      );
+    }
+
     // A clear device command runs without asking the model, exactly as it does
     // in a typed turn, so a model that will not emit a tool call cannot turn
     // "turn on the flashlight" into a question.
@@ -164,13 +184,24 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
         : lfm2Tools
         ? registry.describeForLfm2Prompt(query: transcript)
         : '';
-    final systemPromptText = [
-      withCurrentDateTime(systemPrompt),
-      if (toolContract.isNotEmpty) toolContract,
-    ].join('\n\n');
+    // Voice mode has no conversation to own a fact, so the facts it reads are
+    // the ones the user chose to make global; the empty id can match nothing
+    // narrower and is what keeps a chat-scoped fact out of a spoken turn.
+    final facts = memory.promptFacts(
+      scope: BotMemoryScope.global,
+      conversationId: '',
+    );
+    final systemPromptText = spokenSystemPrompt(
+      base: systemPrompt,
+      facts: facts,
+      toolContract: toolContract,
+    );
     // The follow-up runs after the call, so it carries no tool contract: the
     // window has to hold the call, the result and the answer instead.
-    final followUpSystemPrompt = withCurrentDateTime(systemPrompt);
+    final followUpSystemPrompt = spokenSystemPrompt(
+      base: systemPrompt,
+      facts: facts,
+    );
 
     final history = <LlmPromptMessage>[LlmPromptMessage.user(transcript)];
     final prompt = buildModelChatPrompt(
@@ -231,6 +262,21 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
         .trim();
   }
 }
+
+/// The prompt a spoken answer is written from: the companion's own words, the
+/// facts the user saved on this device, the date (a local model has no clock of
+/// its own) and, last, the tool contract for a model that can carry one.
+///
+/// Split out of the runner for the same reason [completeSpokenTurn] is, so a
+/// test can read the composition without loading a model.
+String spokenSystemPrompt({
+  required String base,
+  required String facts,
+  String toolContract = '',
+}) => [
+  withCurrentDateTime(withMemoryFacts(base, facts)),
+  if (toolContract.isNotEmpty) toolContract,
+].join('\n\n');
 
 /// Asks the model for the next completion of one spoken turn.
 typedef SpokenCompletion = Future<String> Function(BuiltLlmPrompt prompt);

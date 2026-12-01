@@ -107,8 +107,24 @@ void main() {
     final compact = registry.describeCompactForPrompt();
 
     expect(compact, contains('calculator'));
-    expect(compact, contains('"type": "tool_call"'));
+    expect(compact, contains('"type":"tool_call"'));
+    // A placeholder is copied literally by a small model and then fails
+    // validation, so the contract shows a real call instead.
+    expect(compact, isNot(contains('<argument>')));
+    expect(compact, isNot(contains('<tool>')));
     expect(compact.length, lessThan(registry.describeForPrompt().length));
+  });
+
+  test('a narrowed contract names the user\'s own words in the example', () {
+    final contract = _registry().describeCompactForPrompt(
+      query: 'use the calculator for 2 plus 2',
+    );
+
+    expect(
+      contract,
+      contains('"tool":"calculator","arguments":{"expression":'),
+    );
+    expect(contract, contains('use the calculator for 2 plus 2'));
   });
 
   test('a call is normalised before it reaches the registry', () {

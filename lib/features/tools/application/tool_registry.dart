@@ -99,7 +99,24 @@ const Set<String> _fillerWords = {
 };
 
 /// A plausible value for every required parameter, for the one-tool example.
-Map<String, Object?> _exampleArguments(ToolDefinition tool) {
+Map<String, Object?> _exampleArguments(
+  ToolDefinition tool, {
+  String query = '',
+}) {
+  String stringValue(ToolParameter parameter) {
+    if (parameter.allowedValues.isNotEmpty) {
+      return parameter.allowedValues.first;
+    }
+    // The user's own request is a better example than a bare `value`, and one
+    // a model may copy without turning a real question into nonsense.
+    final text = query.trim();
+    if (text.isEmpty) return 'value';
+    final limit = parameter.maxLength;
+    return limit != null && text.length > limit
+        ? text.substring(0, limit)
+        : text;
+  }
+
   return {
     for (final parameter in tool.parameters)
       if (parameter.required)
@@ -107,10 +124,7 @@ Map<String, Object?> _exampleArguments(ToolDefinition tool) {
           ToolParameterType.boolean => true,
           ToolParameterType.integer => 1,
           ToolParameterType.number => 1,
-          ToolParameterType.string =>
-            parameter.allowedValues.isNotEmpty
-                ? parameter.allowedValues.first
-                : 'value',
+          ToolParameterType.string => stringValue(parameter),
         },
   };
 }
@@ -386,10 +400,16 @@ class ToolRegistry {
     // the two tools that can find out. This is the same evidence the research
     // step used before the model could search for itself, so that step is not
     // asked to guess twice.
+    // Search first, then reading a page: that is the order a web turn takes,
+    // and the contract's example is written from the first tool.
     final webTools = WebSearchIntent.needsLiveInformation(query)
         ? [
-            for (final tool in supportedDefinitions)
-              if (WebAgentTools.contains(tool.name)) tool,
+            for (final name in const [
+              WebAgentTools.search,
+              WebAgentTools.fetch,
+            ])
+              for (final tool in supportedDefinitions)
+                if (tool.name == name) tool,
           ]
         : const <ToolDefinition>[];
     final scored = scoreTools(query);
@@ -426,10 +446,16 @@ class ToolRegistry {
         'You can call tools on this device. They run here, and nothing is '
         'uploaded.',
       )
-      ..writeln('To use one, reply with only this JSON and nothing else:')
+      // A placeholder such as `"<argument>"` is copied literally by a small
+      // model, which then fails validation; the example below always names a
+      // real tool and its real parameter, filled with the user's own words.
       ..writeln(
-        '{"type": "tool_call", "tool": "<tool>", '
-        '"arguments": {"<argument>": <value>}}',
+        'To use one, reply with only this JSON and nothing else, with the '
+        'argument names exactly as listed:',
+      )
+      ..writeln(
+        'Example reply: '
+        '${jsonEncode({'type': 'tool_call', 'tool': supported.first.name, 'arguments': _exampleArguments(supported.first, query: query)})}',
       )
       ..writeln(
         'When a tool does exactly what the user asked, call it now. Do not ask '
@@ -448,14 +474,6 @@ class ToolRegistry {
       final permission = tool.risk.needsPermission ? ' Asks first.' : '';
       buffer.writeln(
         '- ${tool.name}($parameters): ${tool.description}$permission',
-      );
-    }
-    // One tool that fits: show the exact reply, because a small model often
-    // talks about the tool instead of writing the call.
-    if (supported.length == 1) {
-      final tool = supported.single;
-      buffer.writeln(
-        'Example reply for this request: ${jsonEncode({'type': 'tool_call', 'tool': tool.name, 'arguments': _exampleArguments(tool)})}',
       );
     }
     return buffer.toString().trim();

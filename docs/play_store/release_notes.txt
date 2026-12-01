@@ -6,17 +6,16 @@
 - Play allows 500 characters per language; each heading counts its own block.
 - One bullet per user-visible change, one line each, newest version only.
 
-## Long block — versionName 1.7.2 · versionCode 6 · 320/500 characters
+## Long block — versionName 1.8.0 · versionCode 7 · 395/500 characters
 
-What's new in 1.7.2
+What's new in 1.8.0
 
-• Models are a Hugging Face-style list that unfolds in place
-• The model and thinking controls are one pill
-• Voice mode keeps its controls in one dock
-• Replies are read aloud without the thinking text
-• Read aloud and Regenerate are outlined buttons
-• Liquid AI LFM2 and MiniCPM3 join the catalog
+• Ask about today and the model searches the web, reads the pages, and answers with numbered sources
+• Voice mode saves and recalls what you ask it to remember
+• Workspaces are gone: bots, chats and documents live once on the device
+• A clear command runs the device tool without asking the model
+• The model catalog streams from Hugging Face and shows each model's disk use
 
-## Shorter variant — 154/500 characters
+## Shorter variant — 122/500 characters
 
-• 1.7.2: models are a Hugging Face-style list, the model and thinking controls are one pill, and replies are read aloud without the thinking text.
+• 1.8.0: the model searches the web and cites its sources, Voice mode remembers what you tell it, and workspaces are gone.

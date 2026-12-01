@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.8.0] - 2026-12-01
+
+### Added
+
+- **The model searches the web, reads the pages and answers with sources** (`02b4b8b`): a question about the present always offers `web_search` and `fetch_url`, and `WebAgentLoop` caps a turn at three calls and three pages.
+  - The app reads the search's top results itself through `WebResearchService.readPages` and hands them to the model as numbered pages, so a small model that stops after the search still answers with sources.
+  - Streaming stops when a structured reply closes, and a repeated or prose-trailed call parses as one call, so a model that repeats its call no longer stalls the turn.
+  - The pages travel as `WebResearch.promptBlock` in the follow-up prompt, in chat and in Voice mode, and the message keeps its `webSources`.
+- **Web use is one setting for the device** (`68ec813`): Settings › Network decides for every chat, bot and spoken turn, and the policy loads at launch so a cold session no longer answers "web search is off" on a device that has it on.
+- **Voice mode saves and recalls memory the way the chat does** (`430f4e6`): a spoken "remember that ..." stores a global fact that the spoken command itself consents to, a spoken "forget ..." removes it, and the first prompt and every follow-up carry the saved facts.
+  - Reading stays narrower than writing: a spoken turn reads global facts only, so a chat-scoped fact never leaks into it.
+- **A clear tool command runs without the model** (`c0b7e2a`): `matchToolIntent` runs a tool directly when the sentence is an instruction, exactly one tool wins and every required argument is present; both paths still end in `ToolRegistry.execute`.
+- **Seven more Android actions** (`9187f44`) joined the alarm, calendar and SMS tools, each checked on a phone behind the approval prompt, and tool calling across installed models can be benchmarked (`13c76cd`).
+- **The model catalog is read from Hugging Face and cached in SQLite** (`18ef091`, `5171280`): a page is loaded 50 models at a time, the size filter asks for a real parameter range and reads true counts, a second request finishes a page, throttling is named, and installed files stay listed while the catalog comes from the network.
+  - An optional Hugging Face token is offered in the Add a model sheet and in Settings, and the storage sheet shows each model's disk use.
+- **A summoned question starts its own chat and carries the screen** (`53bf945`, `9828581`, `f9cfd56`): the assistant popup is drawn with the app's own composer, the capture ends with a red stop, the microphone shows its state, and the screenshot reaches a model that can see.
+
+### Changed
+
+- **Workspaces are gone** (`f1453e4`): bots, chats, documents and tasks live once on the device, and the stored data is migrated in place instead of dropped.
+- **Images reach vision models in chat** (`0c61771`): a ChatML prompt carries each image in order instead of dropping it, and long chat bubbles grow instead of clipping (`4f39805`).
+- **A tool call is recorded, not displayed** (`5ed1449`): the bubble shows a quiet `Ran on this device` line, the permission question names what will actually happen, and only the tools a request can use are offered (`6549cc8`).
+- **The permission question can be answered up front** (`bf4c161`): the composer's Ask / Allow all switch is read by the chat gate on every call, while validation, the platform check and the user's hooks still run first.
+- **Voice mode keeps every tool and its own settings** (`39e6601`, `9af9c96`, `8e404e7`): a spoken turn runs the local tools through the spoken gate, an LFM2 file gets its native tool protocol, and a missing Whisper model is reported in the voice settings.
+- **The model page keeps its filters and a way back** (`700123e`, `0492c61`): the capability filters stay visible with a Clear control, and the wide page stays clear of the system bars.
+
+### Removed
+
+- The Companion on/off switch, so the microphone is always offered (`bc461f6`), and the attach button from the assistant popup (`2f8a92c`).
+
 ## [1.7.2] - 2026-11-27
 
 ### Added

@@ -18,17 +18,15 @@ class WebResearchResult {
 
 /// The research step's policy, read fresh for each turn.
 ///
-/// It is deliberately not a cached provider: the workspace switch is read
-/// while the user is looking at the chat, so a value captured at first build
-/// would keep answering with the old policy (that staleness is what turned a
-/// disabled switch into "no results" on the device). The read goes through the
-/// same helper the `web_search` tool uses, which waits for the workspace and
-/// policy files instead of reading a controller that has not been opened.
+/// It is deliberately not a cached provider: the switch is read while the user
+/// is looking at the chat, so a value captured at first build would keep
+/// answering with the old policy (that staleness is what turned a disabled
+/// switch into "no results" on the device). The read goes through the same
+/// helper the `web_search` tool uses, which waits for the policy file instead
+/// of reading a controller that has not been opened.
 final webResearchServiceProvider = Provider<WebResearchService>(
   (ref) => WebResearchService(
-    policy: () async =>
-        await resolveNetworkPolicyForActiveWorkspace(ref) ??
-        NetworkPolicy.closed,
+    policy: () => resolveAppNetworkPolicy(ref),
     search: ref.read(webSearchRunnerProvider),
   ),
 );

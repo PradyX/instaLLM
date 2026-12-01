@@ -342,7 +342,7 @@ void main() {
     ToolRegistry registry() => ToolRegistry(
       tools: [
         buildWebSearchTool(
-          policyForActiveWorkspace: () => _openSearch,
+          networkPolicy: () async => _openSearch,
           search: (query) async => [
             WebSnippet(
               url: 'https://a.example/one',
@@ -352,7 +352,7 @@ void main() {
           ],
         ),
         buildFetchUrlTool(
-          policyForActiveWorkspace: () => _openSearch,
+          networkPolicy: () async => _openSearch,
           fetch: (url) async =>
               WebSnippet(url: url, fetchedAt: _readAt, text: 'page'),
         ),

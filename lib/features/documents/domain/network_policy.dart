@@ -1,12 +1,12 @@
 /// Opt-in network policy for explicit web use (Road Map 3 Phase 3.4).
 ///
-/// Part 2 deliberately deferred browsing. Part 3 allows explicit web use only:
-/// off by default, per-workspace, per-tool. No background fetching, no link
-/// prefetching, no telemetry.
+/// One policy for the whole app: web use is off by default and switched on per
+/// tool in Settings › Network. No background fetching, no link prefetching, no
+/// telemetry.
 ///
-/// Every field defaults to the closed posture, so a collection stored before
-/// the policy existed answers exactly as it always has: nothing leaves the
-/// device until the user enables one tool in one workspace.
+/// Every field defaults to the closed posture, so a file stored before the
+/// policy existed answers exactly as it always has: nothing leaves the device
+/// until the user enables one tool.
 class NetworkPolicy {
   const NetworkPolicy({
     this.fetchUrlEnabled = false,
@@ -15,17 +15,15 @@ class NetworkPolicy {
     this.youtubeEnabled = false,
   });
 
-  /// Whether `fetch_url` may run in this workspace.
+  /// Whether `fetch_url` may run.
   final bool fetchUrlEnabled;
 
-  /// Whether `web_search` may run in this workspace. Requires a
-  /// user-configured provider plus key (the key itself lives in secure
-  /// storage, never in this file).
+  /// Whether `web_search` may run. Requires a user-configured provider plus key
+  /// (the key itself lives in secure storage, never in this file).
   final bool webSearchEnabled;
 
-  /// Which search provider the workspace uses (`duckduckgo`, `tavily`,
-  /// `brave`). Empty means unconfigured, which refuses `web_search` like
-  /// disabled.
+  /// Which search provider the device uses (`duckduckgo`, `tavily`, `brave`).
+  /// Empty means unconfigured, which refuses `web_search` like disabled.
   final String webSearchProvider;
 
   /// Whether YouTube transcript ingest may fetch captions for an explicit URL.
@@ -97,12 +95,6 @@ class NetworkPolicy {
 abstract final class NetworkPolicyLimits {
   /// Longest provider id stored; longer values are truncated.
   static const int maxProviderId = 40;
-
-  /// Longest workspace id keyed in the file.
-  static const int maxWorkspaceIdLength = 120;
-
-  /// Most workspace overrides one file holds; older files never had any.
-  static const int maxWorkspaces = 200;
 }
 
 /// Explicit web text, labelled at the source (Road Map 3 Phase 3.4).

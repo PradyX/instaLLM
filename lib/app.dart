@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:installm/core/navigation/app_router.dart';
-import 'package:installm/features/documents/application/network_policy_controller.dart';
 import 'package:installm/features/home/application/reply_notice_service.dart';
 import 'package:installm/features/home/presentation/home_controller.dart';
 import 'package:installm/features/reminders/application/scheduled_job_service.dart';
@@ -29,12 +28,6 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // The web tools gate on this policy with a synchronous read, so the file
-    // has to be loaded before the first question of a session. Building the
-    // provider here starts that read at launch; left to the first tool call, a
-    // cold start answered "web search is off" for a workspace that had it on.
-    ref.watch(networkPolicyControllerProvider);
-
     final router = ref.watch(appRouterProvider);
     final themeMode = ref.watch(themeModeProvider);
     final textTheme = Theme.of(context).textTheme;

@@ -23,7 +23,7 @@ CHAT
 • Context readout above the composer, with a note when older turns are trimmed
 • Markdown and code blocks with one-tap copy
 • Personas: reusable system prompts chosen per conversation
-• Memory: facts you choose to remember, in a chat or a whole workspace
+• Memory: facts you choose to remember, in one chat or in every chat
 • Read aloud and Regenerate on every reply
 
 MODELS
@@ -46,9 +46,8 @@ KNOWLEDGE ON THE DEVICE
 • Read ICS calendars and mbox inboxes locally, with no account and no sync
 • Scheduled tasks and reminders that fire offline
 
-WORKSPACES, BOTS AND ROOMS
-• Workspaces link bots, chats and skills to one project
-• Bots with their own instructions, model, skills and workspaces, including Researcher, Planner, Coder and Tester
+BOTS AND ROOMS
+• Bots with their own instructions, model and skills, including Researcher, Planner, Coder and Tester
 • Rooms for group conversations between bots, routed by @mention
 • Skills: reusable procedures a bot loads when it needs them
 • MCP servers, so a bot can call external tools under per-tool permissions
@@ -67,5 +66,5 @@ YOUR DATA
 • No account, no analytics, no advertising, no telemetry
 • Back up chats, personas, profiles, settings and benchmarks to one file, and restore it
 • Delete chats, models and attachments from inside the app
-• Network use stays off until you enable it per workspace; the only other request is a download you start
+• Network use stays off until you enable it; the only other request is a download you start
 • Open source under the GNU GPL v3

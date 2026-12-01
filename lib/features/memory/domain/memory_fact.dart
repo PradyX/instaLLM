@@ -1,4 +1,4 @@
-enum MemoryScope { conversation, workspace, global }
+enum MemoryScope { conversation, global }
 
 enum MemorySource { userStated, inferred, botRecorded }
 
@@ -32,7 +32,7 @@ class MemoryFact {
   final String id;
   final MemoryScope scope;
 
-  /// Conversation/room ID or workspace ID; global facts have no owner.
+  /// Conversation/room ID; global facts have no owner.
   final String? ownerId;
   final String text;
   final MemorySource source;
@@ -87,6 +87,10 @@ class MemoryFact {
         raw is String ? DateTime.tryParse(raw) : null;
     final id = value['id'];
     final text = value['text'];
+    // Facts taught inside a workspace had no meaning once workspaces were
+    // removed: their scope held a workspace id nothing can match now. They are
+    // skipped on read and the untouched file is preserved before the rewrite.
+    if (value['scope'] == 'workspace') return null;
     final scope = enumValue(MemoryScope.values, value['scope']);
     final source = enumValue(MemorySource.values, value['source']);
     final createdAt = date(value['createdAt']);

@@ -9,12 +9,11 @@ import 'package:installm/features/model_selection/presentation/model_selection_c
 import 'package:installm/features/profile_images/domain/petdex_pet.dart';
 import 'package:installm/features/profile_images/presentation/profile_image_picker.dart';
 import 'package:installm/features/skills/application/skills_controller.dart';
-import 'package:installm/features/workspaces/application/workspaces_controller.dart';
 import 'package:installm/features/group_chat/application/group_chat_controller.dart';
 import 'package:installm/i18n/strings.g.dart';
 
 /// Edits one custom bot: identity, soul, model and profile choice, skills,
-/// MCP servers, tool permissions, memory scope and workspaces.
+/// MCP servers, tool permissions and memory scope.
 class BotEditorPage extends ConsumerStatefulWidget {
   const BotEditorPage({super.key, required this.botId});
 
@@ -112,10 +111,8 @@ class _BotEditorPageState extends ConsumerState<BotEditorPage> {
     _initFrom(bot);
 
     final textTheme = Theme.of(context).textTheme;
-    final colorScheme = Theme.of(context).colorScheme;
     final skills = ref.watch(skillsProvider);
     final mcp = ref.watch(mcpProvider);
-    final workspaces = ref.watch(workspacesProvider);
     final profiles = ref.watch(inferenceProfilesProvider);
     final downloadedModels = ref
         .watch(modelSelectionControllerProvider)
@@ -319,30 +316,6 @@ class _BotEditorPageState extends ConsumerState<BotEditorPage> {
             ),
           ),
           const SizedBox(height: 16),
-          Text('Workspaces', style: textTheme.titleSmall),
-          Text(
-            'Empty means every workspace. Otherwise the bot only sees the '
-            'checked ones.',
-            style: textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-          if (workspaces.isReady)
-            for (final workspace in workspaces.workspaces)
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(workspace.name),
-                value: bot.workspaceIds.contains(workspace.id),
-                onChanged: (selected) {
-                  final ids = bot.workspaceIds.toSet();
-                  if (selected == true) {
-                    ids.add(workspace.id);
-                  } else {
-                    ids.remove(workspace.id);
-                  }
-                  update(bot.copyWith(workspaceIds: ids.toList()));
-                },
-              ),
         ],
       ),
     );

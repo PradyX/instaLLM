@@ -119,14 +119,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   onTap: () => context.push(AppRoutes.memory),
                 ),
                 ListTile(
-                  leading: const Icon(Icons.folder_copy_outlined),
-                  title: const Text('Workspaces'),
-                  subtitle: const Text(
-                    'Projects linking bots, chats and skills',
-                  ),
-                  onTap: () => context.push(AppRoutes.workspaces),
-                ),
-                ListTile(
                   leading: const Icon(Icons.extension_outlined),
                   title: const Text('Skills'),
                   subtitle: const Text('Reusable procedures bots can follow'),
@@ -170,7 +162,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   leading: const Icon(Icons.language_outlined),
                   title: const Text('Network'),
                   subtitle: const Text(
-                    'Explicit web use, off until enabled per workspace',
+                    'Explicit web use, off until you enable it',
                   ),
                   onTap: () => context.push(AppRoutes.networkPolicy),
                 ),

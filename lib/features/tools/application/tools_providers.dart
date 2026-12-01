@@ -130,7 +130,7 @@ class WebSearchOutcome {
 
 typedef WebSearchRunner = Future<WebSearchOutcome> Function(String query);
 
-/// One search, through the workspace policy and the configured provider.
+/// One search, through the network policy and the configured provider.
 ///
 /// This is the single seam both the `web_search` tool and the chat's research
 /// step call (Road Map 5 Phase 5.5): the tool cannot reach a provider the
@@ -184,7 +184,7 @@ final webSearchRunnerProvider = Provider<WebSearchRunner>(
       (query) => runWebSearch(ref, query),
 );
 
-/// The user's hooks and the workspace network policy are read here too, so
+/// The user's hooks and the network policy are read here too, so
 /// every surface that runs a tool — chat, rooms and agent runs — obeys the
 /// same rules.
 final toolRegistryProvider = Provider<ToolRegistry>((ref) {

@@ -48,7 +48,6 @@ enum TaskPriority {
 class ProjectTask {
   const ProjectTask({
     required this.id,
-    required this.workspaceId,
     required this.title,
     this.description = '',
     this.status = TaskStatus.todo,
@@ -68,7 +67,6 @@ class ProjectTask {
 
   factory ProjectTask.create({
     String? id,
-    required String workspaceId,
     required String title,
     String description = '',
     TaskStatus status = TaskStatus.todo,
@@ -79,7 +77,6 @@ class ProjectTask {
     final timestamp = now ?? DateTime.now();
     return ProjectTask(
       id: id ?? IdGenerator.generate('task'),
-      workspaceId: workspaceId,
       title: title.trim().isEmpty ? 'Untitled task' : title.trim(),
       description: description.trim(),
       status: status,
@@ -91,7 +88,6 @@ class ProjectTask {
   }
 
   final String id;
-  final String workspaceId;
   final String title;
   final String description;
   final TaskStatus status;
@@ -147,7 +143,6 @@ class ProjectTask {
     final nextStatus = status ?? this.status;
     return ProjectTask(
       id: id,
-      workspaceId: workspaceId,
       title: (title ?? this.title).trim().isEmpty
           ? 'Untitled task'
           : (title ?? this.title).trim(),
@@ -178,7 +173,6 @@ class ProjectTask {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'workspaceId': workspaceId,
       'title': title,
       'description': description,
       'status': status.key,
@@ -199,12 +193,8 @@ class ProjectTask {
 
   static ProjectTask? fromJson(Map<String, dynamic> json) {
     final id = json['id'];
-    final workspaceId = json['workspaceId'];
     final title = json['title'];
-    if (id is! String ||
-        id.isEmpty ||
-        workspaceId is! String ||
-        title is! String) {
+    if (id is! String || id.isEmpty || title is! String) {
       return null;
     }
     List<String> readStrings(Object? value) {
@@ -242,7 +232,6 @@ class ProjectTask {
     String? readOpt(Object? value) => value is String ? value : null;
     return ProjectTask(
       id: id,
-      workspaceId: workspaceId,
       title: title,
       description: readOpt(json['description']) ?? '',
       status: TaskStatus.fromKey(readOpt(json['status'])),

@@ -1,19 +1,19 @@
-/// One shared permission system for native tools, skills, MCP, bots,
-/// The vault, Kanban and workflows (Road Map 2 §15).
+/// One shared permission system for native tools, skills, MCP, bots and
+/// The vault and Kanban (Road Map 2 §15).
 ///
-/// A decision always considers bot + workspace + capability + resource, and
-/// resolves to a single level. The ordering is Denied < Ask < Allowed.
+/// A decision always considers bot + capability + resource, and resolves to a
+/// single level. The ordering is Denied < Ask < Allowed.
 enum PermissionLevel {
   denied('Denied'),
   ask('Ask every time'),
-  workspace('Allowed in workspace'),
+  allowed('Allowed'),
   always('Always allowed');
 
   const PermissionLevel(this.label);
   final String label;
 
   bool get allows =>
-      this == PermissionLevel.workspace || this == PermissionLevel.always;
+      this == PermissionLevel.allowed || this == PermissionLevel.always;
   bool get asks => this == PermissionLevel.ask;
 }
 
@@ -35,15 +35,13 @@ class Capability {
 class PermissionRule {
   const PermissionRule({
     required this.botId,
-    required this.workspaceId,
     required this.capability,
     this.resourcePattern,
     required this.level,
   });
 
-  /// `*` matches any bot; empty workspace matches every workspace.
+  /// `*` matches any bot.
   final String botId;
-  final String workspaceId;
   final Capability capability;
 
   /// Glob-ish prefix: `Projects/installm/**` or null for any resource.
@@ -52,14 +50,10 @@ class PermissionRule {
 
   bool matches({
     required String botId,
-    required String workspaceId,
     required Capability capability,
     String? resource,
   }) {
     if (this.botId != '*' && this.botId != botId) return false;
-    if (this.workspaceId.isNotEmpty && this.workspaceId != workspaceId) {
-      return false;
-    }
     if (this.capability != capability) return false;
     final pattern = resourcePattern;
     if (pattern == null || pattern.isEmpty) return true;
@@ -72,7 +66,6 @@ class PermissionRule {
 
   Map<String, dynamic> toJson() => {
     'botId': botId,
-    'workspaceId': workspaceId,
     'capability': capability.value,
     'resourcePattern': resourcePattern,
     'level': level.name,
@@ -80,22 +73,22 @@ class PermissionRule {
 
   static PermissionRule? fromJson(Map<String, dynamic> json) {
     final botId = json['botId'];
-    final workspaceId = json['workspaceId'];
     final capability = json['capability'];
     final levelName = json['level'];
-    if (botId is! String || workspaceId is! String || capability is! String) {
-      return null;
-    }
+    if (botId is! String || capability is! String) return null;
+    // Rules written while the app had workspaces carry `workspaceId` and the
+    // `workspace` level. The rule keeps its reach, now device-wide.
     final level = PermissionLevel.values.firstWhere(
       (candidate) => candidate.name == levelName,
-      orElse: () => PermissionLevel.denied,
+      orElse: () => levelName == 'workspace'
+          ? PermissionLevel.allowed
+          : PermissionLevel.denied,
     );
     final pattern = json['resourcePattern'] is String
         ? json['resourcePattern'] as String
         : null;
     return PermissionRule(
       botId: botId,
-      workspaceId: workspaceId,
       capability: Capability(capability),
       resourcePattern: pattern,
       level: level,
@@ -115,14 +108,12 @@ class PermissionPolicy {
 
   PermissionLevel decide({
     required String botId,
-    required String workspaceId,
     required Capability capability,
     String? resource,
   }) {
     for (final rule in rules) {
       if (rule.matches(
         botId: botId,
-        workspaceId: workspaceId,
         capability: capability,
         resource: resource,
       )) {
@@ -145,13 +136,11 @@ class PermissionPolicy {
       rules: [
         PermissionRule(
           botId: '*',
-          workspaceId: '',
           capability: Capability('shell.execute'),
           level: PermissionLevel.ask,
         ),
         PermissionRule(
           botId: '*',
-          workspaceId: '',
           capability: Capability('vault.delete'),
           level: PermissionLevel.ask,
         ),

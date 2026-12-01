@@ -1,4 +1,4 @@
-import 'package:installm/core/permissions/workspace_permission.dart';
+import 'package:installm/core/permissions/permission_policy.dart';
 import 'package:installm/core/utils/id_generator.dart';
 
 /// Where a skill came from (Road Map 2 §5.2).
@@ -10,10 +10,7 @@ enum SkillSource {
   local('Local'),
 
   /// Copied into the app from a file or folder the user chose.
-  imported('Imported'),
-
-  /// Lives inside a workspace folder (and may sync with it).
-  workspace('Workspace');
+  imported('Imported');
 
   const SkillSource(this.label);
   final String label;
@@ -45,7 +42,6 @@ class Skill {
     this.body = '',
     this.source = SkillSource.imported,
     this.localPath,
-    this.workspaceId,
     this.enabled = true,
     this.assignedBotIds = const [],
     this.resourceNames = const [],
@@ -64,7 +60,6 @@ class Skill {
     String body = '',
     SkillSource source = SkillSource.imported,
     String? localPath,
-    String? workspaceId,
     bool enabled = true,
     List<String> assignedBotIds = const [],
     List<String> resourceNames = const [],
@@ -82,7 +77,6 @@ class Skill {
       body: body,
       source: source,
       localPath: localPath,
-      workspaceId: workspaceId,
       enabled: enabled,
       assignedBotIds: assignedBotIds,
       resourceNames: resourceNames,
@@ -108,11 +102,8 @@ class Skill {
   final String body;
   final SkillSource source;
 
-  /// Folder holding SKILL.md for local/workspace skills, if any.
+  /// Folder holding SKILL.md for local skills, if any.
   final String? localPath;
-
-  /// Workspace this skill belongs to, if any.
-  final String? workspaceId;
   final bool enabled;
   final List<String> assignedBotIds;
 
@@ -158,7 +149,6 @@ class Skill {
       body: clamp(body, SkillLimits.maxBodyCharacters),
       source: source,
       localPath: localPath,
-      workspaceId: workspaceId,
       enabled: enabled,
       assignedBotIds: List.unmodifiable(assignedBotIds),
       resourceNames: List.unmodifiable(resourceNames),
@@ -176,7 +166,6 @@ class Skill {
     Set<String>? requiredCapabilities,
     String? body,
     String? localPath,
-    String? workspaceId,
     bool? enabled,
     List<String>? assignedBotIds,
     List<String>? resourceNames,
@@ -193,7 +182,6 @@ class Skill {
       body: body ?? this.body,
       source: source,
       localPath: localPath ?? this.localPath,
-      workspaceId: workspaceId ?? this.workspaceId,
       enabled: enabled ?? this.enabled,
       assignedBotIds: assignedBotIds ?? this.assignedBotIds,
       resourceNames: resourceNames ?? this.resourceNames,
@@ -214,7 +202,6 @@ class Skill {
       'body': body,
       'source': source.name,
       'localPath': localPath,
-      'workspaceId': workspaceId,
       'enabled': enabled,
       'assignedBotIds': assignedBotIds,
       'resourceNames': resourceNames,
@@ -229,9 +216,13 @@ class Skill {
     final id = json['id'];
     final name = json['name'];
     if (id is! String || id.isEmpty || name is! String) return null;
+    // Skills stored inside a workspace folder were read from a local path, so
+    // they come back as local skills rather than losing their source.
     final source = SkillSource.values.firstWhere(
       (candidate) => candidate.name == json['source'],
-      orElse: () => SkillSource.imported,
+      orElse: () => json['source'] == 'workspace'
+          ? SkillSource.local
+          : SkillSource.imported,
     );
     Set<String> readCapabilities(Object? value) {
       if (value is! List) return const {};
@@ -262,9 +253,6 @@ class Skill {
       source: source,
       localPath: json['localPath'] is String
           ? json['localPath'] as String
-          : null,
-      workspaceId: json['workspaceId'] is String
-          ? json['workspaceId'] as String
           : null,
       enabled: json['enabled'] is bool ? json['enabled'] as bool : true,
       assignedBotIds: readStrings(json['assignedBotIds']),

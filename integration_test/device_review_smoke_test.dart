@@ -85,8 +85,7 @@ void main() {
     await vaults.whenReady;
     final vault = await vaults.registerVault('Smoke review', root.path);
     expect(vault, isNotNull, reason: 'the temp folder was registered');
-    final linked = await vaults.linkWorkspace(
-      workspaceId: 'smoke-review',
+    final linked = await vaults.link(
       vaultId: vault!.id,
       projectPath: 'Project',
     );
@@ -96,7 +95,6 @@ void main() {
     final rooms = container.read(groupChatsProvider.notifier);
     await _until(() => container.read(groupChatsProvider).isReady);
     final room = await rooms.createChat(
-      workspaceId: 'smoke-review',
       name: 'Smoke review',
       memberBotIds: [bot.id],
     );

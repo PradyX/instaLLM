@@ -6,14 +6,10 @@ import 'package:installm/features/group_chat/application/active_room.dart';
 import 'package:installm/features/group_chat/application/group_chat_controller.dart';
 import 'package:installm/features/memory/application/memory_controller.dart';
 import 'package:installm/features/memory/domain/memory_fact.dart';
-import 'package:installm/features/workspaces/application/workspaces_controller.dart';
-import 'package:installm/features/kanban/application/kanban_controller.dart'
-    show activeWorkspaceIdProvider;
 import 'package:installm/i18n/strings.g.dart';
 
 String memoryScopeLabel(MemoryScope scope) => switch (scope) {
   MemoryScope.conversation => t.memory.conversation,
-  MemoryScope.workspace => t.memory.workspace,
   MemoryScope.global => t.memory.global,
 };
 
@@ -30,10 +26,6 @@ Map<String, String> _owners(WidgetRef ref, MemoryScope scope) =>
           item.conversation.id: item.conversation.title,
         for (final room in ref.watch(groupChatsProvider).snapshot.chats)
           room.id: room.name,
-      },
-      MemoryScope.workspace => {
-        for (final workspace in ref.watch(workspacesProvider).workspaces)
-          workspace.id: workspace.name,
       },
       MemoryScope.global => {},
     };
@@ -81,7 +73,6 @@ class MemoryPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final memory = ref.watch(memoryProvider);
     final conversationOwners = _owners(ref, MemoryScope.conversation);
-    final workspaceOwners = _owners(ref, MemoryScope.workspace);
     final editable = memory.isReady && !memory.isReadOnly;
     final facts = [...memory.facts]
       ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
@@ -146,9 +137,7 @@ class MemoryPage extends ConsumerWidget {
                     [
                       memoryScopeLabel(fact.scope),
                       if (fact.ownerId != null)
-                        (fact.scope == MemoryScope.workspace
-                                ? workspaceOwners
-                                : conversationOwners)[fact.ownerId] ??
+                        conversationOwners[fact.ownerId] ??
                             t.memory.unavailableOwner,
                       memorySourceLabel(fact.source),
                       if (fact.isExpired(DateTime.now())) t.memory.expired,
@@ -293,10 +282,9 @@ class _FactEditorState extends ConsumerState<_FactEditor> {
   @override
   Widget build(BuildContext context) {
     final owners = _owners(ref, _scope);
-    final activeOwner = _scope == MemoryScope.workspace
-        ? ref.watch(activeWorkspaceIdProvider)
-        : ref.watch(activeRoomIdProvider) ??
-              ref.watch(conversationControllerProvider).activeConversationId;
+    final activeOwner =
+        ref.watch(activeRoomIdProvider) ??
+        ref.watch(conversationControllerProvider).activeConversationId;
     final owner = _scope == MemoryScope.global
         ? null
         : _ownerId ?? (owners.containsKey(activeOwner) ? activeOwner : null);

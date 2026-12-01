@@ -170,8 +170,8 @@ class Translations$memory$en {
 	/// en: 'No saved facts yet.'
 	String get empty => 'No saved facts yet.';
 
-	/// en: 'In chat: remember X or forget X. For workspace facts: remember in workspace: X. Global recording requires remember globally: X or the explicit choice below.'
-	String get help => 'In chat: remember X or forget X. For workspace facts: remember in workspace: X. Global recording requires remember globally: X or the explicit choice below.';
+	/// en: 'In chat: remember X or forget X. For every chat: remember globally: X, or use the explicit choice below.'
+	String get help => 'In chat: remember X or forget X. For every chat: remember globally: X, or use the explicit choice below.';
 
 	/// en: 'Add fact'
 	String get add => 'Add fact';
@@ -200,9 +200,6 @@ class Translations$memory$en {
 	/// en: 'Conversation'
 	String get conversation => 'Conversation';
 
-	/// en: 'Workspace'
-	String get workspace => 'Workspace';
-
 	/// en: 'Global'
 	String get global => 'Global';
 
@@ -224,8 +221,8 @@ class Translations$memory$en {
 	/// en: 'Global recall off'
 	String get globalDisabled => 'Global recall off';
 
-	/// en: 'Use this fact across all workspaces'
-	String get globalConsent => 'Use this fact across all workspaces';
+	/// en: 'Use this fact in every chat'
+	String get globalConsent => 'Use this fact in every chat';
 
 	/// en: 'This choice applies only to this fact. Bots also need Global memory scope to recall it.'
 	String get globalHint => 'This choice applies only to this fact. Bots also need Global memory scope to recall it.';
@@ -239,8 +236,8 @@ class Translations$memory$en {
 	/// en: 'Enter one fact of up to 1000 characters.'
 	String get textError => 'Enter one fact of up to 1000 characters.';
 
-	/// en: 'Choose a conversation or workspace.'
-	String get ownerError => 'Choose a conversation or workspace.';
+	/// en: 'Choose a conversation.'
+	String get ownerError => 'Choose a conversation.';
 
 	/// en: 'Could not save memory. Check available storage and try again.'
 	String get saveError => 'Could not save memory. Check available storage and try again.';
@@ -260,14 +257,8 @@ class Translations$memory$en {
 	/// en: 'Choose global use for this fact before saving it.'
 	String get globalRequired => 'Choose global use for this fact before saving it.';
 
-	/// en: 'Choose a workspace before saving a workspace fact.'
-	String get workspaceRequired => 'Choose a workspace before saving a workspace fact.';
-
 	/// en: 'Remember a fact, or install a model to chat…'
 	String get noModelHint => 'Remember a fact, or install a model to chat…';
-
-	/// en: 'Workspace memory is unavailable. Check Settings → Workspaces.'
-	String get noWorkspace => 'Workspace memory is unavailable. Check Settings → Workspaces.';
 
 	/// en: 'Saved scope'
 	String get unavailableOwner => 'Saved scope';
@@ -293,11 +284,11 @@ class Translations$memory$en {
 	/// en: 'Could not save memory. Check free space and access to the app support folder, then try again. Existing facts were kept.'
 	String get storageError => 'Could not save memory. Check free space and access to the app support folder, then try again. Existing facts were kept.';
 
-	/// en: 'Confirm sharing this fact across all workspaces before saving it.'
-	String get consentError => 'Confirm sharing this fact across all workspaces before saving it.';
+	/// en: 'Confirm sharing this fact in every chat before saving it.'
+	String get consentError => 'Confirm sharing this fact in every chat before saving it.';
 
-	/// en: 'Enter one fact of up to 1000 characters and choose its conversation or workspace.'
-	String get ownerTextError => 'Enter one fact of up to 1000 characters and choose its conversation or workspace.';
+	/// en: 'Enter one fact of up to 1000 characters and choose its conversation.'
+	String get ownerTextError => 'Enter one fact of up to 1000 characters and choose its conversation.';
 
 	/// en: 'This memory fact no longer exists.'
 	String get missingFact => 'This memory fact no longer exists.';
@@ -491,8 +482,8 @@ class Translations$roomBoard$en {
 	/// en: 'Change task status'
 	String get changeStatus => 'Change task status';
 
-	/// en: 'No unlinked tasks in this workspace. Create one on the Board or from a room message.'
-	String get noTasks => 'No unlinked tasks in this workspace. Create one on the Board or from a room message.';
+	/// en: 'No unlinked tasks yet. Create one on the Board or from a room message.'
+	String get noTasks => 'No unlinked tasks yet. Create one on the Board or from a room message.';
 
 	/// en: 'Could not load linked tasks.'
 	String get loadError => 'Could not load linked tasks.';
@@ -595,15 +586,6 @@ class Translations$navigation$en {
 
 	/// en: 'Rooms'
 	String get rooms => 'Rooms';
-
-	/// en: 'Switch workspace'
-	String get switchWorkspace => 'Switch workspace';
-
-	/// en: 'Manage workspaces'
-	String get manageWorkspaces => 'Manage workspaces';
-
-	/// en: 'No workspace'
-	String get noWorkspace => 'No workspace';
 
 	/// en: 'Search chats'
 	String get searchChats => 'Search chats';
@@ -830,8 +812,8 @@ class Translations$vault$en {
 	/// en: 'Remove vault registration?'
 	String get removeTitle => 'Remove vault registration?';
 
-	/// en: 'Remove ${name} and its workspace links from the app? All files in its folder are kept.'
-	String removeDescription({required Object name}) => 'Remove ${name} and its workspace links from the app? All files in its folder are kept.';
+	/// en: 'Remove ${name} from the app? All files in its folder are kept.'
+	String removeDescription({required Object name}) => 'Remove ${name} from the app? All files in its folder are kept.';
 
 	/// en: 'Link'
 	String get link => 'Link';
@@ -839,8 +821,8 @@ class Translations$vault$en {
 	/// en: 'Unlink'
 	String get unlink => 'Unlink';
 
-	/// en: 'Link workspace folder'
-	String get linkTitle => 'Link workspace folder';
+	/// en: 'Link vault folder'
+	String get linkTitle => 'Link vault folder';
 
 	/// en: 'Folder inside the vault'
 	String get folder => 'Folder inside the vault';
@@ -857,8 +839,8 @@ class Translations$vault$en {
 	/// en: 'Could not link this folder. Check its path and permissions.'
 	String get linkError => 'Could not link this folder. Check its path and permissions.';
 
-	/// en: 'Workspace linked.'
-	String get linked => 'Workspace linked.';
+	/// en: 'Vault linked.'
+	String get linked => 'Vault linked.';
 
 	/// en: 'Registered ${name}.'
 	String registered({required Object name}) => 'Registered ${name}.';
@@ -872,8 +854,8 @@ class Translations$vault$en {
 	/// en: 'Vault registry'
 	String get backupTitle => 'Vault registry';
 
-	/// en: 'Folder registrations, external folder paths and workspace links; Markdown files stay in their folders'
-	String get backupDescription => 'Folder registrations, external folder paths and workspace links; Markdown files stay in their folders';
+	/// en: 'Folder registrations, external folder paths and the vault link; Markdown files stay in their folders'
+	String get backupDescription => 'Folder registrations, external folder paths and the vault link; Markdown files stay in their folders';
 
 	/// en: '${count} Vault registration(s) restored'
 	String restored({required Object count}) => '${count} Vault registration(s) restored';
@@ -899,8 +881,8 @@ class Translations$skills$en {
 	/// en: 'Ordinary chat; no session skill selected.'
 	String get normalChat => 'Ordinary chat; no session skill selected.';
 
-	/// en: 'This skill is unavailable here. Send / to list enabled skills for this workspace and bot.'
-	String get unavailable => 'This skill is unavailable here. Send / to list enabled skills for this workspace and bot.';
+	/// en: 'This skill is unavailable here. Send / to list enabled skills for this bot.'
+	String get unavailable => 'This skill is unavailable here. Send / to list enabled skills for this bot.';
 
 	/// en: 'More than one eligible skill has this name. Send / and use its full command.'
 	String get ambiguous => 'More than one eligible skill has this name. Send / and use its full command.';
@@ -1071,7 +1053,7 @@ extension on Translations {
 			'memory.title' => 'Memory',
 			'memory.subtitle' => 'Facts you choose to remember on this device',
 			'memory.empty' => 'No saved facts yet.',
-			'memory.help' => 'In chat: remember X or forget X. For workspace facts: remember in workspace: X. Global recording requires remember globally: X or the explicit choice below.',
+			'memory.help' => 'In chat: remember X or forget X. For every chat: remember globally: X, or use the explicit choice below.',
 			'memory.add' => 'Add fact',
 			'memory.edit' => 'Edit fact',
 			'memory.save' => 'Save',
@@ -1081,7 +1063,6 @@ extension on Translations {
 			'memory.fact' => 'Fact',
 			'memory.scope' => 'Scope',
 			'memory.conversation' => 'Conversation',
-			'memory.workspace' => 'Workspace',
 			'memory.global' => 'Global',
 			'memory.owner' => 'Save in',
 			'memory.userStated' => 'User-stated',
@@ -1089,21 +1070,19 @@ extension on Translations {
 			'memory.botRecorded' => 'Bot-recorded',
 			'memory.expired' => 'Expired',
 			'memory.globalDisabled' => 'Global recall off',
-			'memory.globalConsent' => 'Use this fact across all workspaces',
+			'memory.globalConsent' => 'Use this fact in every chat',
 			'memory.globalHint' => 'This choice applies only to this fact. Bots also need Global memory scope to recall it.',
 			'memory.expires' => 'Expires on (optional, YYYY-MM-DD)',
 			'memory.dateError' => 'Enter a valid date as YYYY-MM-DD.',
 			'memory.textError' => 'Enter one fact of up to 1000 characters.',
-			'memory.ownerError' => 'Choose a conversation or workspace.',
+			'memory.ownerError' => 'Choose a conversation.',
 			'memory.saveError' => 'Could not save memory. Check available storage and try again.',
 			'memory.noMatch' => 'No exact saved fact matches in this scope. Check Settings → Memory.',
 			'memory.ambiguous' => 'Several saved facts match. Delete the one you mean in Settings → Memory.',
 			'memory.remembered' => 'Saved in memory.',
 			'memory.forgotten' => 'Removed from saved memory. Chat history and summaries are kept.',
 			'memory.globalRequired' => 'Choose global use for this fact before saving it.',
-			'memory.workspaceRequired' => 'Choose a workspace before saving a workspace fact.',
 			'memory.noModelHint' => 'Remember a fact, or install a model to chat…',
-			'memory.noWorkspace' => 'Workspace memory is unavailable. Check Settings → Workspaces.',
 			'memory.unavailableOwner' => 'Saved scope',
 			'memory.retry' => 'Try again',
 			'memory.commands' => 'Chat commands',
@@ -1112,8 +1091,8 @@ extension on Translations {
 			'memory.unsupportedEdit' => 'Saved memory uses an unsupported format. Update InstaLLM before editing it.',
 			'memory.readError' => 'Could not read saved memory. Check access to the app support folder and try again. Local chat remains available.',
 			'memory.storageError' => 'Could not save memory. Check free space and access to the app support folder, then try again. Existing facts were kept.',
-			'memory.consentError' => 'Confirm sharing this fact across all workspaces before saving it.',
-			'memory.ownerTextError' => 'Enter one fact of up to 1000 characters and choose its conversation or workspace.',
+			'memory.consentError' => 'Confirm sharing this fact in every chat before saving it.',
+			'memory.ownerTextError' => 'Enter one fact of up to 1000 characters and choose its conversation.',
 			'memory.missingFact' => 'This memory fact no longer exists.',
 			'botCreation.title' => 'New bot',
 			'botCreation.name' => 'Name',
@@ -1160,7 +1139,7 @@ extension on Translations {
 			'roomBoard.linkTask' => 'Link task',
 			'roomBoard.openBoard' => 'Open board',
 			'roomBoard.changeStatus' => 'Change task status',
-			'roomBoard.noTasks' => 'No unlinked tasks in this workspace. Create one on the Board or from a room message.',
+			'roomBoard.noTasks' => 'No unlinked tasks yet. Create one on the Board or from a room message.',
 			'roomBoard.loadError' => 'Could not load linked tasks.',
 			'roomBoard.saveError' => 'Could not save the task change',
 			'roomBoard.openError' => 'Could not open a room for the task',
@@ -1189,9 +1168,6 @@ extension on Translations {
 			'navigation.chats' => 'Chats',
 			'navigation.bots' => 'Bots',
 			'navigation.rooms' => 'Rooms',
-			'navigation.switchWorkspace' => 'Switch workspace',
-			'navigation.manageWorkspaces' => 'Manage workspaces',
-			'navigation.noWorkspace' => 'No workspace',
 			'navigation.searchChats' => 'Search chats',
 			'navigation.seeAll' => 'See all',
 			'appearance.themeMode' => 'Theme mode',
@@ -1261,27 +1237,27 @@ extension on Translations {
 			'vault.name' => 'Name',
 			'vault.remove' => 'Remove registration',
 			'vault.removeTitle' => 'Remove vault registration?',
-			'vault.removeDescription' => ({required Object name}) => 'Remove ${name} and its workspace links from the app? All files in its folder are kept.',
+			'vault.removeDescription' => ({required Object name}) => 'Remove ${name} from the app? All files in its folder are kept.',
 			'vault.link' => 'Link',
 			'vault.unlink' => 'Unlink',
-			'vault.linkTitle' => 'Link workspace folder',
+			'vault.linkTitle' => 'Link vault folder',
 			'vault.folder' => 'Folder inside the vault',
 			'vault.notLinked' => 'Not linked',
 			'vault.noVaults' => 'No vaults registered yet.',
 			'vault.registryError' => 'Could not save the vault registry. Your previous records are kept.',
 			'vault.linkError' => 'Could not link this folder. Check its path and permissions.',
-			'vault.linked' => 'Workspace linked.',
+			'vault.linked' => 'Vault linked.',
 			'vault.registered' => ({required Object name}) => 'Registered ${name}.',
 			'vault.renamed' => 'Vault renamed.',
 			'vault.removed' => 'Registration removed. Files are kept.',
 			'vault.backupTitle' => 'Vault registry',
-			'vault.backupDescription' => 'Folder registrations, external folder paths and workspace links; Markdown files stay in their folders',
+			'vault.backupDescription' => 'Folder registrations, external folder paths and the vault link; Markdown files stay in their folders',
 			'vault.restored' => ({required Object count}) => '${count} Vault registration(s) restored',
 			'skills.title' => 'Skills',
 			'skills.commands' => 'Available skill commands (send /skill-name followed by your task):',
 			'skills.listCommands' => 'List available skill commands',
 			'skills.normalChat' => 'Ordinary chat; no session skill selected.',
-			'skills.unavailable' => 'This skill is unavailable here. Send / to list enabled skills for this workspace and bot.',
+			'skills.unavailable' => 'This skill is unavailable here. Send / to list enabled skills for this bot.',
 			'skills.ambiguous' => 'More than one eligible skill has this name. Send / and use its full command.',
 			'skills.selected' => ({required Object name}) => 'Selected ${name} for this chat. Add --resource=path after the command to include a declared reference/template. Send /chat to clear.',
 			'skills.resourceUnavailable' => 'Choose a declared resource from this skill (at most eight). Re-import missing files before using it.',

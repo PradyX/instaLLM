@@ -17,10 +17,8 @@ import 'package:installm/features/personas/presentation/personas_page.dart';
 import 'package:installm/features/settings/presentation/settings_page.dart';
 import 'package:installm/features/voice/presentation/voice_conversation_page.dart';
 import 'package:installm/features/about/presentation/about_page.dart';
-import 'package:installm/features/workspaces/presentation/workspace_detail_page.dart';
 import 'package:installm/features/mcp/presentation/mcp_page.dart';
 import 'package:installm/features/skills/presentation/skills_page.dart';
-import 'package:installm/features/workspaces/presentation/workspaces_page.dart';
 import 'package:installm/features/backup/presentation/backup_page.dart';
 import 'package:installm/features/memory/presentation/memory_page.dart';
 import 'package:go_router/go_router.dart';
@@ -43,17 +41,9 @@ abstract class AppRoutes {
   static const memory = '/memory';
   static const personas = '/personas';
   static const voiceConversation = '/voice/conversation';
-  static const workspaces = '/workspaces';
   static const skills = '/skills';
   static const hooks = '/hooks';
   static const mcp = '/mcp';
-  static const workspace = '/workspace';
-
-  /// Route to one workspace's detail screen.
-  static String workspaceFor(String workspaceId) {
-    return '$workspace?id=${Uri.encodeQueryComponent(workspaceId)}';
-  }
-
   static const backup = '/backup';
   static const modelDetails = '/model-details';
   static const networkPolicy = '/network';
@@ -141,10 +131,6 @@ GoRouter appRouter(Ref ref) {
         builder: (context, state) => const AboutPage(),
       ),
       GoRoute(
-        path: AppRoutes.workspaces,
-        builder: (context, state) => const WorkspacesPage(),
-      ),
-      GoRoute(
         path: AppRoutes.skills,
         builder: (context, state) => const SkillsPage(),
       ),
@@ -178,12 +164,6 @@ GoRouter appRouter(Ref ref) {
         path: AppRoutes.collectionTuning,
         builder: (context, state) => CollectionTuningPage(
           collectionId: state.uri.queryParameters['id'] ?? '',
-        ),
-      ),
-      GoRoute(
-        path: AppRoutes.workspace,
-        builder: (context, state) => WorkspaceDetailPage(
-          workspaceId: state.uri.queryParameters['id'] ?? '',
         ),
       ),
     ],

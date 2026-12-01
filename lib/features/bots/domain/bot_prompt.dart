@@ -13,7 +13,7 @@ import 'package:installm/features/bots/domain/bot.dart';
 /// the context builder; this produces the stable prefix that compaction
 /// always preserves.
 abstract final class BotPrompt {
-  /// The stable prefix for [bot]: soul, then skill sections, then workspace
+  /// The stable prefix for [bot]: soul, then skill sections, then saved
   /// memory. Empty parts are skipped so a bot without skills or memory
   /// still gets a clean prompt.
   static String assemble({

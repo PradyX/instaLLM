@@ -225,7 +225,7 @@ class ToolRegistry {
   /// The platform and the permission gate carry over, so a scoped tool is
   /// still validated, platform-checked and permission-gated exactly like a
   /// built-in. Names from [extra] win on collision, which is what lets a
-  /// workspace-scoped tool shadow a generic one deliberately.
+  /// specific tool shadow a generic one deliberately.
   ToolRegistry extendedWith(Iterable<ToolEntry> extra) {
     return ToolRegistry(
       tools: [..._entries.values, ...extra],

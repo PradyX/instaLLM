@@ -70,9 +70,6 @@ import 'package:installm/features/memory/application/memory_controller.dart';
 import 'package:installm/features/memory/application/memory_commands.dart';
 import 'package:installm/features/memory/domain/memory_command.dart';
 import 'package:installm/features/memory/domain/memory_prompt.dart';
-import 'package:installm/features/workspaces/application/workspaces_controller.dart';
-import 'package:installm/features/kanban/application/kanban_controller.dart'
-    show activeWorkspaceIdProvider;
 import 'package:installm/i18n/strings.g.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -281,7 +278,7 @@ final homeContextProjectionProvider = Provider.autoDispose<ContextProjection?>((
   // Chat sends no tool contract, so the projection charges for none: what a
   // request will cost is the persona, the memory facts and the messages.
   const toolContractIncluded = false;
-  final savedMemory = ref.watch(memoryProvider);
+  ref.watch(memoryProvider);
   final conversation = ref
       .watch(conversationControllerProvider)
       .activeConversation;
@@ -290,15 +287,7 @@ final homeContextProjectionProvider = Provider.autoDispose<ContextProjection?>((
       .promptFacts(
         scope: BotMemoryScope.global,
         conversationId: conversation?.id ?? '',
-        workspaceId:
-            savedMemory.conversationWorkspaces[conversation?.id] ??
-            (savedMemory.errorMessage == null && !savedMemory.isReadOnly
-                ? ref.watch(activeWorkspaceIdProvider)
-                : null),
       );
-  final workspace =
-      savedMemory.conversationWorkspaces[conversation?.id] ??
-      ref.watch(activeWorkspaceIdProvider);
   final choice = ref.watch(
     skillChoicesProvider,
   )['conversation:${conversation?.id}'];
@@ -309,7 +298,7 @@ final homeContextProjectionProvider = Provider.autoDispose<ContextProjection?>((
       eligible: ref
           .watch(skillsProvider)
           .skills
-          .where((skill) => eligibleSkill(skill, workspaceId: workspace))
+          .where((skill) => eligibleSkill(skill))
           .toList(),
       usableInputTokens: policy.usableInputTokens,
       isCurrent: (_) => true,
@@ -427,9 +416,6 @@ class HomeController extends _$HomeController {
     final facts = memory.promptFacts(
       scope: BotMemoryScope.global,
       conversationId: _activeConversationId ?? '',
-      workspaceId: ref
-          .read(memoryProvider)
-          .conversationWorkspaces[_activeConversationId],
     );
     final base = withMemoryFacts(
       composePersonaSystemPrompt(persona: _activePersona),
@@ -494,19 +480,6 @@ class HomeController extends _$HomeController {
     );
   }
 
-  Future<void> _prepareSavedMemory(String conversationId) async {
-    final memory = ref.read(memoryProvider.notifier);
-    await memory.whenReady;
-    if (_disposed) return;
-    final workspaces = ref.read(workspacesProvider.notifier);
-    await workspaces.whenReady;
-    if (!_isCurrentMemoryConversation(conversationId)) return;
-    final workspaceId = ref.read(activeWorkspaceIdProvider);
-    if (workspaceId != null) {
-      await memory.bindConversation(conversationId, workspaceId);
-    }
-  }
-
   bool _isCurrentMemoryConversation(String id) =>
       !_disposed &&
       _activeConversationId == id &&
@@ -523,7 +496,6 @@ class HomeController extends _$HomeController {
       final id = await _ensureActiveConversation();
       if (id == null || _disposed) return;
       await _cancelMemoryRefresh();
-      await _prepareSavedMemory(id);
       if (!_isCurrentMemoryConversation(id)) return;
       if (baseMessages != null) {
         await _deleteRemovedAttachments(
@@ -537,7 +509,6 @@ class HomeController extends _$HomeController {
         ref.read(memoryProvider.notifier),
         command,
         conversationId: id,
-        workspaceId: ref.read(memoryProvider).conversationWorkspaces[id],
       );
       if (!_isCurrentMemoryConversation(id)) return;
       state = [
@@ -645,12 +616,10 @@ class HomeController extends _$HomeController {
       await ref.read(skillChoicesProvider.notifier).whenReady;
       final id = await _ensureActiveConversation();
       if (id == null || _disposed) return;
-      await _prepareSavedMemory(id);
-      final workspace = ref.read(memoryProvider).conversationWorkspaces[id];
       final eligible = ref
           .read(skillsProvider)
           .skills
-          .where((skill) => eligibleSkill(skill, workspaceId: workspace))
+          .where((skill) => eligibleSkill(skill))
           .toList();
       final command = SkillCommand.parse(text, eligible)!;
       if ((command.choice != null || command.clear) &&
@@ -913,7 +882,6 @@ class HomeController extends _$HomeController {
 
       await Future<void>.delayed(const Duration(milliseconds: 220));
 
-      await _prepareSavedMemory(conversationId);
       if (!_isCurrentMemoryConversation(conversationId)) return;
 
       if (selectedModel != null && selectedModel.isDownloaded) {
@@ -1170,16 +1138,13 @@ class HomeController extends _$HomeController {
       await ref.read(skillsProvider.notifier).whenReady;
       await ref.read(skillChoicesProvider.notifier).whenReady;
       final sessionId = _activeConversationId;
-      final workspace = ref
-          .read(memoryProvider)
-          .conversationWorkspaces[sessionId];
       final choice = ref.read(skillChoicesProvider)['conversation:$sessionId'];
       _turnSkills = choiceSession(
         choice: choice,
         eligible: ref
             .read(skillsProvider)
             .skills
-            .where((skill) => eligibleSkill(skill, workspaceId: workspace))
+            .where((skill) => eligibleSkill(skill))
             .toList(),
         usableInputTokens: contextPolicy.usableInputTokens,
         isCurrent: (skill) =>
@@ -1191,7 +1156,7 @@ class HomeController extends _$HomeController {
                     ?.skillId ==
                 skill.id &&
             identical(ref.read(skillsProvider).skillById(skill.id), skill) &&
-            eligibleSkill(skill, workspaceId: workspace),
+            eligibleSkill(skill),
       );
       final assembly = const ConversationContextBuilder().build(
         messages: [
@@ -1794,7 +1759,7 @@ class HomeController extends _$HomeController {
   /// A page it opened gets its citation number. A search that found pages has
   /// its top results read here, because a small model asked to search rarely
   /// takes the second step, and the answer would then cite nothing. The read
-  /// goes through the research service, so the same workspace policy and the
+  /// goes through the research service, so the same network policy and the
   /// same fetch limits apply.
   /// The note goes with the tool result; the block belongs in the system
   /// prompt, which is where the keyword research step put it and where this

@@ -23,7 +23,6 @@ import 'package:installm/features/personas/application/personas_controller.dart'
 import 'package:installm/features/profile_images/domain/petdex_pet.dart';
 import 'package:installm/features/profile_images/application/profile_images_controller.dart';
 import 'package:installm/features/profile_images/presentation/profile_avatar.dart';
-import 'package:installm/features/workspaces/application/workspaces_controller.dart';
 import 'package:installm/i18n/strings.g.dart';
 
 /// Which top-level surface the sidebar highlights.
@@ -311,7 +310,6 @@ class _AppNavigationPanelState extends ConsumerState<AppNavigationPanel> {
     final fixture = widget.fixture;
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final workspace = ref.watch(workspacesProvider).active;
     // Opening a bot or room switches to the tab that owns it, until the user
     // picks a tab themselves.
     final tab =
@@ -367,52 +365,24 @@ class _AppNavigationPanelState extends ConsumerState<AppNavigationPanel> {
                                 16,
                                 16,
                               ),
-                              child: _WorkspacePicker(
-                                onManage: () => navigate(AppRoutes.workspaces),
-                                enabled: !isGenerating,
-                                child: Row(
-                                  children: [
-                                    Image.asset(
-                                      'assets/icons/installm.png',
-                                      width: 34,
-                                      height: 34,
-                                      fit: BoxFit.contain,
-                                    ),
-                                    const SizedBox(width: 10),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            'InstaLLM',
-                                            style: textTheme.titleSmall
-                                                ?.copyWith(
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                          ),
-                                          Text(
-                                            workspace?.name ??
-                                                t.navigation.noWorkspace,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: textTheme.labelSmall
-                                                ?.copyWith(
-                                                  color: colorScheme
-                                                      .onSurfaceVariant,
-                                                ),
-                                          ),
-                                        ],
+                              child: Row(
+                                children: [
+                                  Image.asset(
+                                    'assets/icons/installm.png',
+                                    width: 34,
+                                    height: 34,
+                                    fit: BoxFit.contain,
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Text(
+                                      'InstaLLM',
+                                      style: textTheme.titleSmall?.copyWith(
+                                        fontWeight: FontWeight.bold,
                                       ),
                                     ),
-                                    const SizedBox(width: 8),
-                                    Icon(
-                                      Icons.keyboard_arrow_down_rounded,
-                                      size: 18,
-                                      color: colorScheme.onSurfaceVariant,
-                                    ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
                             ),
                             Padding(
@@ -527,7 +497,6 @@ class _AppNavigationPanelState extends ConsumerState<AppNavigationPanel> {
                                       createTooltip: 'New bot',
                                     ),
                                     BotChatRows(
-                                      workspaceId: workspace?.id,
                                       onOpened: onNavigate,
                                       bots: fixture?.bots,
                                       onOpenBot: fixture?.onOpenBot,
@@ -537,18 +506,14 @@ class _AppNavigationPanelState extends ConsumerState<AppNavigationPanel> {
                                       label: t.navigation.rooms,
                                       onCreate:
                                           fixture?.onCreateRoom ??
-                                          (workspace == null
-                                              ? null
-                                              : () => _createRoom(
-                                                  actionContext,
-                                                  ref,
-                                                  workspace.id,
-                                                  onCreated: onNavigate,
-                                                )),
+                                          () => _createRoom(
+                                            actionContext,
+                                            ref,
+                                            onCreated: onNavigate,
+                                          ),
                                       createTooltip: 'New room',
                                     ),
                                     RoomChatRows(
-                                      workspaceId: workspace?.id,
                                       onOpened: onNavigate,
                                       rooms: fixture?.rooms,
                                       bots: fixture?.bots,
@@ -668,74 +633,6 @@ class _CommunityDockAction extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-typedef _WorkspaceMenuChoice = ({String? id, bool manage});
-
-class _WorkspacePicker extends ConsumerWidget {
-  const _WorkspacePicker({
-    required this.onManage,
-    required this.enabled,
-    required this.child,
-  });
-
-  final VoidCallback onManage;
-  final bool enabled;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(workspacesProvider);
-    return PopupMenuButton<_WorkspaceMenuChoice>(
-      key: const ValueKey('workspace-picker'),
-      tooltip: t.navigation.switchWorkspace,
-      enabled: enabled && state.isReady,
-      onSelected: (choice) async {
-        if (choice.manage) {
-          onManage();
-          return;
-        }
-        await ref.read(workspacesProvider.notifier).setActive(choice.id);
-        if (!context.mounted) return;
-        final error = ref.read(workspacesProvider).errorMessage;
-        if (error != null) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(error)));
-        }
-      },
-      itemBuilder: (context) => [
-        for (final workspace in state.workspaces)
-          PopupMenuItem<_WorkspaceMenuChoice>(
-            value: (id: workspace.id, manage: false),
-            enabled: !state.isReadOnly,
-            child: Row(
-              children: [
-                Icon(
-                  state.active?.id == workspace.id
-                      ? Icons.check_rounded
-                      : Icons.folder_outlined,
-                  size: 18,
-                ),
-                const SizedBox(width: 10),
-                Flexible(
-                  child: Text(
-                    workspace.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        PopupMenuItem<_WorkspaceMenuChoice>(
-          value: (id: null, manage: true),
-          child: Text(t.navigation.manageWorkspaces),
-        ),
-      ],
-      child: child,
     );
   }
 }
@@ -880,7 +777,6 @@ Future<void> _createBot(
   final bots = ref.read(botsProvider.notifier);
   final profiles = ref.read(profileImagesProvider.notifier);
   final chats = ref.read(groupChatsProvider.notifier);
-  final workspaceId = ref.read(workspacesProvider).active?.id;
   final selection = ref.read(activeRoomIdProvider.notifier);
   final router = GoRouter.of(context);
   // Resizing replaces the page Scaffold and its drawer, but the sheet's
@@ -908,27 +804,21 @@ Future<void> _createBot(
       );
     }
   }
-  if (workspaceId != null) {
-    final chat = await chats.directChatWith(
-      workspaceId: workspaceId,
-      botId: bot.id,
-    );
-    if (!navigator.mounted) return;
-    if (chat != null) {
-      selection.select(chat.id);
-    } else {
-      messenger.showSnackBar(SnackBar(content: Text(t.botCreation.chatError)));
-    }
+  final chat = await chats.directChatWith(botId: bot.id);
+  if (!navigator.mounted) return;
+  if (chat != null) {
+    selection.select(chat.id);
+  } else {
+    messenger.showSnackBar(SnackBar(content: Text(t.botCreation.chatError)));
   }
   onCreated?.call();
   router.go(AppRoutes.home);
 }
 
-/// Creates a room in [workspaceId] and opens it on the chat page.
+/// Creates a room and opens it on the chat page.
 Future<void> _createRoom(
   BuildContext context,
-  WidgetRef ref,
-  String workspaceId, {
+  WidgetRef ref, {
   VoidCallback? onCreated,
 }) async {
   final leave = ShellNavigationGuard.check(context);
@@ -942,10 +832,7 @@ Future<void> _createRoom(
     confirmLabel: 'Create',
   );
   if (name == null || name.trim().isEmpty || !context.mounted) return;
-  final room = await rooms.createChat(
-    workspaceId: workspaceId,
-    name: name.trim(),
-  );
+  final room = await rooms.createChat(name: name.trim());
   if (room == null || !context.mounted) return;
   activeRoom.select(room.id);
   onCreated?.call();
@@ -955,15 +842,7 @@ Future<void> _createRoom(
 /// Every bot with its 1:1 room selection; tapping lands in that same room, on
 /// the app's chat page.
 class BotChatRows extends ConsumerWidget {
-  const BotChatRows({
-    super.key,
-    required this.workspaceId,
-    this.onOpened,
-    this.bots,
-    this.onOpenBot,
-  });
-
-  final String? workspaceId;
+  const BotChatRows({super.key, this.onOpened, this.bots, this.onOpenBot});
 
   /// Called after a bot's chat opens; the drawer closes itself with it.
   final VoidCallback? onOpened;
@@ -1003,9 +882,7 @@ class BotChatRows extends ConsumerWidget {
   ) {
     GroupChat? direct;
     for (final chat in snapshot.chats) {
-      if (chat.workspaceId == workspaceId && chat.directBotId == bot.id) {
-        direct = chat;
-      }
+      if (chat.directBotId == bot.id) direct = chat;
     }
     final needsYou = direct != null && roomNeedsUser(snapshot, direct.id);
     return NavigationChatTile(
@@ -1032,8 +909,6 @@ class BotChatRows extends ConsumerWidget {
       title: bot.name,
       onPressed: onOpenBot != null
           ? () => onOpenBot!(bot)
-          : workspaceId == null
-          ? null
           : () async {
               final leave = ShellNavigationGuard.check(context);
               if (leave != null && !await leave || !context.mounted) {
@@ -1041,7 +916,7 @@ class BotChatRows extends ConsumerWidget {
               }
               final chat = await ref
                   .read(groupChatsProvider.notifier)
-                  .directChatWith(workspaceId: workspaceId!, botId: bot.id);
+                  .directChatWith(botId: bot.id);
               if (chat == null || !context.mounted) return;
               // A bot's chat is the app's chat page, not a page of its own.
               showRoom(ref, chat.id);
@@ -1052,18 +927,15 @@ class BotChatRows extends ConsumerWidget {
   }
 }
 
-/// Group rooms of the active workspace with selection and needs-you badges.
+/// Group rooms with selection and needs-you badges.
 class RoomChatRows extends ConsumerWidget {
   const RoomChatRows({
     super.key,
-    required this.workspaceId,
     this.onOpened,
     this.rooms,
     this.bots,
     this.onOpenRoom,
   });
-
-  final String? workspaceId;
 
   /// Called after a room opens; the drawer closes itself with it.
   final VoidCallback? onOpened;
@@ -1081,12 +953,11 @@ class RoomChatRows extends ConsumerWidget {
     final botState = ref.watch(botsProvider);
     final listed = [
       for (final chat in rooms ?? state.snapshot.chats)
-        if (chat.workspaceId == workspaceId &&
-            (!chat.isDirect ||
-                (bots != null
-                    ? !bots!.any((bot) => bot.id == chat.directBotId)
-                    : botState.isReady &&
-                          botState.botById(chat.directBotId) == null)))
+        if (!chat.isDirect ||
+            (bots != null
+                ? !bots!.any((bot) => bot.id == chat.directBotId)
+                : botState.isReady &&
+                      botState.botById(chat.directBotId) == null))
           chat,
     ];
     return Column(

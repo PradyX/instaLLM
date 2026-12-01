@@ -42,7 +42,7 @@ or benchmark results.
 ## Data you control
 
 Chats, models, attachments and settings live in the app's storage and can be
-deleted from inside the app (delete a chat, remove a model, clear the workspace
+deleted from inside the app (delete a chat, remove a model, clear the vault
 or uninstall). Backups you export are written where you choose and contain no
 model weights, credentials or attachment binaries.
 

@@ -115,9 +115,9 @@ abstract final class TaskNoteCodec {
     return buffer.toString();
   }
 
-  /// Parses a note written by [encode] (or by hand) into a task scoped to
-  /// [workspaceId]. Returns null when the note carries no usable id.
-  static ProjectTask? decode(String text, {required String workspaceId}) {
+  /// Parses a note written by [encode] (or by hand) into a task.
+  /// Returns null when the note carries no usable id.
+  static ProjectTask? decode(String text) {
     if (!isSupported(text)) return null;
     var body = text;
     final frontmatter = <String, Object>{};
@@ -217,7 +217,6 @@ abstract final class TaskNoteCodec {
 
     return ProjectTask(
       id: id,
-      workspaceId: workspaceId,
       title: title.isEmpty ? id : title,
       description: description.toString().trim(),
       status: TaskStatus.fromKey(readOpt(frontmatter['status']) ?? 'todo'),

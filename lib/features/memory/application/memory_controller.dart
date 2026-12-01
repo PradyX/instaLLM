@@ -16,14 +16,12 @@ class MemoryState {
     this.isReady = false,
     this.isReadOnly = false,
     this.errorMessage,
-    this.conversationWorkspaces = const {},
   });
 
   final List<MemoryFact> facts;
   final bool isReady;
   final bool isReadOnly;
   final String? errorMessage;
-  final Map<String, String> conversationWorkspaces;
 }
 
 final memoryProvider = NotifierProvider<MemoryNotifier, MemoryState>(
@@ -50,7 +48,6 @@ class MemoryNotifier extends Notifier<MemoryState> {
       if (!ref.mounted) return;
       state = MemoryState(
         facts: facts,
-        conversationWorkspaces: store.conversationWorkspaces,
         isReady: true,
         isReadOnly: store.isReadOnly,
         errorMessage: store.isReadOnly ? t.memory.unsupported : null,
@@ -64,7 +61,6 @@ class MemoryNotifier extends Notifier<MemoryState> {
   bool _error(String message) {
     state = MemoryState(
       facts: state.facts,
-      conversationWorkspaces: state.conversationWorkspaces,
       isReady: state.isReady,
       isReadOnly: _store?.isReadOnly ?? state.isReadOnly,
       errorMessage: message,
@@ -72,24 +68,15 @@ class MemoryNotifier extends Notifier<MemoryState> {
     return false;
   }
 
-  bool _save(
-    List<MemoryFact> facts, {
-    Map<String, String>? conversationWorkspaces,
-  }) {
-    final bindings = conversationWorkspaces ?? state.conversationWorkspaces;
-    if (_store == null ||
-        !_store!.save(facts, conversationWorkspaces: bindings)) {
+  bool _save(List<MemoryFact> facts) {
+    if (_store == null || !_store!.save(facts)) {
       return _error(
         _store?.isReadOnly == true
             ? t.memory.unsupportedEdit
             : t.memory.storageError,
       );
     }
-    state = MemoryState(
-      facts: List.unmodifiable(facts),
-      isReady: true,
-      conversationWorkspaces: Map.unmodifiable(bindings),
-    );
+    state = MemoryState(facts: List.unmodifiable(facts), isReady: true);
     return true;
   }
 
@@ -166,22 +153,6 @@ class MemoryNotifier extends Notifier<MemoryState> {
     return _save(state.facts.where((fact) => fact.id != id).toList());
   }
 
-  /// A conversation keeps the workspace first chosen for memory. Selecting a
-  /// different workspace later never silently changes this boundary.
-  Future<bool> bindConversation(String id, String workspaceId) async {
-    await whenReady;
-    if (!ref.mounted) return false;
-    if (state.conversationWorkspaces.containsKey(id)) return true;
-    if (id.isEmpty || workspaceId.isEmpty) return false;
-    return _save(
-      state.facts,
-      conversationWorkspaces: {
-        ...state.conversationWorkspaces,
-        id: workspaceId,
-      },
-    );
-  }
-
   Future<String> forgetText({
     required String text,
     required MemoryScope scope,
@@ -211,7 +182,6 @@ class MemoryNotifier extends Notifier<MemoryState> {
   String promptFacts({
     required BotMemoryScope scope,
     required String conversationId,
-    String? workspaceId,
     int maxTokens = 256,
     DateTime? now,
   }) {
@@ -221,9 +191,6 @@ class MemoryNotifier extends Notifier<MemoryState> {
       if (fact.isExpired(time)) return false;
       return switch (fact.scope) {
         MemoryScope.conversation => fact.ownerId == conversationId,
-        MemoryScope.workspace =>
-          scope.index >= BotMemoryScope.workspace.index &&
-              fact.ownerId == workspaceId,
         MemoryScope.global =>
           scope == BotMemoryScope.global && fact.globalOptIn,
       };

@@ -221,7 +221,6 @@ class _RoomChatViewState extends ConsumerState<RoomChatView> {
                                   return member != null &&
                                       eligibleSkill(
                                         skill,
-                                        workspaceId: chat.workspaceId,
                                         botId: member.id,
                                         capabilities: member.toolPermissions,
                                         assignedSkillIds: member.skillIds,

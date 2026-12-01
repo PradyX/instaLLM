@@ -11,11 +11,9 @@ class RoomBoardService {
   const RoomBoardService(this._ref);
   final Ref _ref;
 
-  Future<void> _refresh(String workspaceId) async {
-    if (_ref.read(activeWorkspaceIdProvider) == workspaceId) {
-      await _ref.read(kanbanProvider.notifier).reload();
-    }
-    _ref.invalidate(workspaceTasksProvider(workspaceId));
+  Future<void> _refresh() async {
+    await _ref.read(kanbanProvider.notifier).reload();
+    _ref.invalidate(boardTasksProvider);
   }
 
   Future<ProjectTask> createFromMessage(
@@ -28,10 +26,9 @@ class RoomBoardService {
     final text = message.text.trim();
     if (text.isEmpty) throw ArgumentError('The message is empty.');
     final firstLine = text.split('\n').first.trim();
-    final repository = await resolveTaskRepository(_ref.read, room.workspaceId);
+    final repository = await resolveTaskRepository(_ref.read);
     final task = await createBoardTask(
       repository: repository,
-      workspaceId: room.workspaceId,
       title: firstLine.length > 160
           ? '${firstLine.substring(0, 157)}...'
           : firstLine,
@@ -40,15 +37,14 @@ class RoomBoardService {
       relatedRoomIds: [room.id],
       createdBy: 'user',
     );
-    await _refresh(room.workspaceId);
+    await _refresh();
     return task;
   }
 
   Future<void> linkTask(GroupChat room, String taskId) async {
-    final repository = await resolveTaskRepository(_ref.read, room.workspaceId);
+    final repository = await resolveTaskRepository(_ref.read);
     await updateBoardTask(
       repository: repository,
-      workspaceId: room.workspaceId,
       taskId: taskId,
       update: (task) => task.relatedRoomIds.contains(room.id)
           ? task
@@ -64,7 +60,7 @@ class RoomBoardService {
               ],
             ),
     );
-    await _refresh(room.workspaceId);
+    await _refresh();
   }
 
   Future<void> moveTask(
@@ -72,16 +68,15 @@ class RoomBoardService {
     String taskId,
     TaskStatus status,
   ) async {
-    final repository = await resolveTaskRepository(_ref.read, room.workspaceId);
+    final repository = await resolveTaskRepository(_ref.read);
     await updateBoardTask(
       repository: repository,
-      workspaceId: room.workspaceId,
       taskId: taskId,
       update: (task) => task.copyWith(
         status: status,
         relatedRoomIds: {...task.relatedRoomIds, room.id}.toList(),
       ),
     );
-    await _refresh(room.workspaceId);
+    await _refresh();
   }
 }

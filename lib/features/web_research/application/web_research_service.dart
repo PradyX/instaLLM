@@ -57,12 +57,13 @@ class WebResearchService {
 
   /// Pages read per turn. Three is enough to answer a question and small enough
   /// that one turn cannot drain a phone's context window.
-  static const int maxPages = 3;
+  static const int maxPages = WebResearchLimits.maxPages;
 
   /// Characters of each page kept for the prompt. A small on-device model
   /// drowns in three long pages, so the excerpt is the opening of each page
   /// rather than a slice large enough to bury the question.
-  static const int maxExcerptCharacters = 700;
+  static const int maxExcerptCharacters =
+      WebResearchLimits.maxExcerptCharacters;
 
   Future<WebResearchResult> research(String question) async {
     final policy = await _policy();
@@ -96,24 +97,7 @@ class WebResearchService {
       );
     }
 
-    final sources = <WebSource>[];
-    for (final snippet in outcome.snippets.take(maxPages)) {
-      if (snippet.url.trim().isEmpty) continue;
-      WebSnippet? page;
-      if (policy.allowsFetchUrl) {
-        page = await _fetcher.fetchUrl(snippet.url, policy);
-      }
-      final text = (page?.text ?? snippet.text).trim();
-      sources.add(
-        WebSource(
-          marker: sources.length + 1,
-          url: page?.url ?? snippet.url,
-          title: (page?.title ?? snippet.title).trim(),
-          fetchedAt: page?.fetchedAt ?? snippet.fetchedAt,
-          excerpt: _cap(text),
-        ),
-      );
-    }
+    final sources = await readPages(outcome.snippets, policy: policy);
 
     if (sources.isEmpty) {
       return const WebResearchResult.failed(
@@ -126,6 +110,41 @@ class WebResearchService {
     }
 
     return WebResearchResult.ok(WebResearch(query: question, sources: sources));
+  }
+
+  /// Reads [candidates] and returns them as sources numbered from one.
+  ///
+  /// This is the same read the research step does, exposed for the agentic
+  /// turn: a model that searched needs the pages the search found opened for
+  /// it, because a small on-device model rarely asks for a second step on its
+  /// own. Each page still goes through [WebFetchService] and the workspace
+  /// policy, so a workspace that allows search but not reading keeps search
+  /// results only, and nothing is fetched without the switch.
+  Future<List<WebSource>> readPages(
+    List<WebSnippet> candidates, {
+    NetworkPolicy? policy,
+  }) async {
+    final active = policy ?? await _policy();
+    final sources = <WebSource>[];
+    for (final snippet in candidates.take(maxPages)) {
+      if (snippet.url.trim().isEmpty) continue;
+      WebSnippet? page;
+      if (active.allowsFetchUrl) {
+        page = await _fetcher.fetchUrl(snippet.url, active);
+      }
+      final text = (page?.text ?? snippet.text).trim();
+      if (text.isEmpty) continue;
+      sources.add(
+        WebSource(
+          marker: sources.length + 1,
+          url: page?.url ?? snippet.url,
+          title: (page?.title ?? snippet.title).trim(),
+          fetchedAt: page?.fetchedAt ?? snippet.fetchedAt,
+          excerpt: _cap(text),
+        ),
+      );
+    }
+    return sources;
   }
 
   static String _cap(String text) {

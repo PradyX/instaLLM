@@ -18,6 +18,7 @@ import 'package:installm/core/services/model_storage_service.dart';
 import 'package:installm/core/services/service_providers.dart';
 import 'package:installm/core/utils/id_generator.dart';
 import 'package:installm/core/utils/llm_prompt_utils.dart';
+import 'package:installm/core/utils/llm_structured_response.dart';
 import 'package:installm/features/conversations/application/conversation_context_builder.dart';
 import 'package:installm/features/conversations/application/conversation_memory_service.dart';
 import 'package:installm/features/conversations/domain/context_policy.dart';
@@ -51,12 +52,17 @@ import 'package:installm/features/personas/domain/persona_prompt.dart';
 import 'package:installm/features/model_selection/domain/llm_model.dart';
 import 'package:installm/features/model_selection/presentation/model_selection_controller.dart';
 import 'package:installm/features/tools/application/assistant_reply.dart';
+import 'package:installm/features/documents/domain/network_policy.dart'
+    show WebSnippet;
 import 'package:installm/features/tools/application/lfm2_tool_call.dart';
+import 'package:installm/features/tools/domain/tool_call.dart';
 import 'package:installm/features/tools/application/tool_activity_mapping.dart';
 import 'package:installm/features/tools/application/tool_follow_up_prompt.dart';
 import 'package:installm/features/tools/application/tool_intent.dart';
 import 'package:installm/features/tools/application/tool_registry.dart';
 import 'package:installm/features/tools/application/tools_providers.dart';
+import 'package:installm/features/tools/domain/tool_execution_result.dart';
+import 'package:installm/features/web_research/application/web_agent_loop.dart';
 import 'package:installm/features/web_research/application/web_research_service.dart';
 import 'package:installm/features/web_research/domain/web_research.dart';
 import 'package:installm/features/bots/domain/bot.dart';
@@ -1234,7 +1240,15 @@ class HomeController extends _$HomeController {
       // transcript names a URL that was really fetched.
       final question = _lastUserQuestion();
       WebResearch? webResearch;
-      if (question != null && WebSearchIntent.needsLiveInformation(question)) {
+      // A model that can call tools searches for itself: the loop after its
+      // `web_search` call opens the pages it picked, which is what this step
+      // used to guess on its behalf. It stays as the fallback for a model with
+      // no tool protocol, so those answers still have sources.
+      final canDriveWeb =
+          selectedModel.supportsToolCalling || selectedModel.usesLfm2ToolFormat;
+      if (question != null &&
+          !canDriveWeb &&
+          WebSearchIntent.needsLiveInformation(question)) {
         _setStatus(text: 'Searching the web...', isGenerating: true);
         final research = await ref
             .read(webResearchServiceProvider)
@@ -1529,6 +1543,14 @@ class HomeController extends _$HomeController {
         break;
       }
 
+      // A structured reply is finished the moment its object closes. A small
+      // model left running past it repeats the same call, which costs minutes
+      // on a phone and still parses as one call.
+      if (looksStructured() &&
+          tryParseLlmStructuredResponse(responseBuffer.toString()) != null) {
+        break;
+      }
+
       await emit();
     }
 
@@ -1543,14 +1565,16 @@ class HomeController extends _$HomeController {
     );
   }
 
-  /// Runs one tool call, records it on the message, and asks the model once
-  /// more with the result so the visible reply is written in prose.
+  /// Runs a tool call, records it on the message, and asks the model for the
+  /// prose answer.
   ///
-  /// Exactly one tool call runs per user turn: the follow-up is final even if
-  /// it asks for another tool, because a repeated loop belongs to the future
-  /// agent work, not to a chat turn. The activity record keeps the call and its
-  /// result visible after a restart. A sensitive call waits here for the
-  /// approval prompt; the message says so while it waits.
+  /// A web turn is agentic and bounded: after `web_search` the model may open
+  /// the pages it picked, or search once more, up to the caps in
+  /// [WebAgentLoop], and the pages it read become this answer's citations.
+  /// Every other tool keeps the old shape — one call, then one final answer —
+  /// so an ordinary chat turn cannot loop. The activity record keeps each call
+  /// and its result visible after a restart. A sensitive call waits here for
+  /// the approval prompt; the message says so while it waits.
   Future<void> _answerAfterToolCall({
     required String aiMessageId,
     required RegistryToolReply reply,
@@ -1581,9 +1605,11 @@ class HomeController extends _$HomeController {
       _setStatus(text: 'Waiting for permission...', isGenerating: true);
     }
 
+    final webLoop = WebAgentLoop();
     final result = await registry.execute(reply.call);
-    final activity = messageToolActivityFrom(call: reply.call, result: result);
-    final toolActivity = [activity];
+    final activities = [
+      messageToolActivityFrom(call: reply.call, result: result),
+    ];
 
     // The call is shown before the follow-up runs, so it is not lost when
     // generation is stopped or the app closes mid-turn.
@@ -1593,108 +1619,240 @@ class HomeController extends _$HomeController {
       generatedTokens: firstCompletion.generatedTokens,
       elapsed: firstCompletion.elapsed,
       tokensPerSecond: firstCompletion.tokensPerSecond,
-      toolActivity: toolActivity,
+      toolActivity: activities,
     );
     _setStatus(text: 'Working on it...', isGenerating: true);
 
     if (_stopRequestedByUser || _disposed) return;
     final promptFormatId = await _promptFormatIdFor(selectedModel);
-    final followUpPrompt = buildBudgetedToolFollowUp(
-      history: _promptMessagesFor(assembly.messages),
-      rawToolCall: firstCompletion.rawText,
-      result: result,
-      // The call already ran, so the follow-up needs no tool contract. Keeping
-      // it would spend the whole window on instructions the answer must not
-      // follow (one tool per turn), leaving no room for the result.
-      systemPrompt: _systemPromptFor(selectedModel, includeTools: false),
-      promptFormatId: promptFormatId,
-      assistantPrefill: await _reasoningPrefillFor(selectedModel),
-      inputLimit: assembly.usage.limitTokens,
-      retainedImagePaths: promptBundle.imagePaths,
-    );
-    if (followUpPrompt == null) {
+    var history = _promptMessagesFor(assembly.messages);
+    var rawToolCall = firstCompletion.rawText;
+    final firstWebStep = await _webStepFor(webLoop, reply.call, result);
+    var modelResult = _withSourceNote(result, firstWebStep.note);
+    // The pages read for this answer travel in the system prompt, the same
+    // block the research step used, so the reply can cite them inline.
+    var citationBlock = firstWebStep.block ?? '';
+    var lastWasWeb = WebAgentLoop.isWebTool(reply.call.toolName);
+    var generatedTokens = firstCompletion.generatedTokens;
+    var elapsed = firstCompletion.elapsed;
+
+    late String finalText;
+    while (true) {
+      final continueWeb = lastWasWeb && webLoop.canContinue;
+      final followUpPrompt = buildBudgetedToolFollowUp(
+        history: history,
+        rawToolCall: rawToolCall,
+        result: modelResult,
+        // A web turn keeps the tool contract while it may still open a page.
+        // Every other follow-up drops it: the contract would spend the window
+        // on instructions the answer must not follow.
+        systemPrompt: [
+          _systemPromptFor(selectedModel, includeTools: continueWeb),
+          if (citationBlock.isNotEmpty) citationBlock,
+        ].join('\n\n'),
+        promptFormatId: promptFormatId,
+        assistantPrefill: await _reasoningPrefillFor(selectedModel),
+        inputLimit: assembly.usage.limitTokens,
+        retainedImagePaths: promptBundle.imagePaths,
+        allowFurtherTools: continueWeb,
+      );
+      if (followUpPrompt == null) {
+        _replaceAiMessage(
+          aiMessageId,
+          t.skills.followUpBudget,
+          toolActivity: activities,
+        );
+        return;
+      }
+
+      final completion = await _streamCompletion(
+        aiMessageId: aiMessageId,
+        promptBundle: followUpPrompt,
+        promptFormatId: promptFormatId,
+        maxTokens: maxTokens,
+        adaptiveMode: adaptiveMode,
+      );
+      generatedTokens += completion.generatedTokens;
+      elapsed += completion.elapsed;
+      final elapsedSeconds = elapsed.inMilliseconds / 1000.0;
+      final tokensPerSecond = elapsedSeconds > 0
+          ? generatedTokens / elapsedSeconds
+          : 0.0;
+
+      if (completion.stoppedByUser) {
+        final partial = completion.rawText;
+        _replaceAiMessage(
+          aiMessageId,
+          partial.trim().isEmpty || partial.trimLeft().startsWith('{')
+              ? 'Generation stopped.'
+              : '${buildStreamingResponseText(partial)}\n\n[Stopped]',
+          generatedTokens: generatedTokens,
+          elapsed: elapsed,
+          tokensPerSecond: tokensPerSecond,
+          promptTokens: promptTokens,
+          contextTokens: contextTokens,
+          sources: sources,
+          toolActivity: activities,
+        );
+        return;
+      }
+
+      if (!completion.sawToken) {
+        _replaceAiMessage(
+          aiMessageId,
+          'No response generated.',
+          generatedTokens: generatedTokens,
+          elapsed: elapsed,
+          tokensPerSecond: tokensPerSecond,
+          promptTokens: promptTokens,
+          contextTokens: contextTokens,
+          sources: sources,
+          toolActivity: activities,
+        );
+        return;
+      }
+
+      final nextReply = _replyFor(completion.rawText, registry, selectedModel);
+      final nextCall = nextReply is RegistryToolReply ? nextReply.call : null;
+      // A web call continues the turn only while the loop allows it. Anything
+      // else is answered now, with the text it wrote, exactly as before.
+      if (nextCall == null ||
+          !continueWeb ||
+          !webLoop.mayRun(nextCall.toolName)) {
+        finalText = switch (nextReply) {
+          AssistantTextReply(:final text) => text,
+          RegistryToolReply() => buildFinalResponseText(completion.rawText),
+        };
+        break;
+      }
+
       _replaceAiMessage(
         aiMessageId,
-        t.skills.followUpBudget,
-        toolActivity: toolActivity,
+        'Working on it...',
+        generatedTokens: generatedTokens,
+        elapsed: elapsed,
+        tokensPerSecond: tokensPerSecond,
+        toolActivity: activities,
       );
-      return;
+      if (registry.definitionFor(nextCall.toolName)?.risk.needsPermission ??
+          false) {
+        _replaceAiMessage(
+          aiMessageId,
+          'Waiting for permission...',
+          generatedTokens: generatedTokens,
+          elapsed: elapsed,
+          tokensPerSecond: tokensPerSecond,
+          toolActivity: activities,
+        );
+        _setStatus(text: 'Waiting for permission...', isGenerating: true);
+      }
+
+      final nextResult = await registry.execute(nextCall);
+      activities.add(
+        messageToolActivityFrom(call: nextCall, result: nextResult),
+      );
+      history = buildToolFollowUpMessages(
+        history: history,
+        rawToolCall: rawToolCall,
+        result: modelResult,
+        allowFurtherTools: true,
+      );
+      rawToolCall = completion.rawText;
+      final nextStep = await _webStepFor(webLoop, nextCall, nextResult);
+      modelResult = _withSourceNote(nextResult, nextStep.note);
+      if (nextStep.block != null) citationBlock = nextStep.block!;
+      lastWasWeb = WebAgentLoop.isWebTool(nextCall.toolName);
+      if (_stopRequestedByUser || _disposed) return;
+      _setStatus(text: 'Working on it...', isGenerating: true);
     }
 
-    final secondCompletion = await _streamCompletion(
-      aiMessageId: aiMessageId,
-      promptBundle: followUpPrompt,
-      promptFormatId: promptFormatId,
-      maxTokens: maxTokens,
-      adaptiveMode: adaptiveMode,
-    );
-
-    final generatedTokens =
-        firstCompletion.generatedTokens + secondCompletion.generatedTokens;
-    final elapsed = firstCompletion.elapsed + secondCompletion.elapsed;
     final elapsedSeconds = elapsed.inMilliseconds / 1000.0;
-    final tokensPerSecond = elapsedSeconds > 0
-        ? generatedTokens / elapsedSeconds
-        : 0.0;
-
-    if (secondCompletion.stoppedByUser) {
-      final partial = secondCompletion.rawText;
-      _replaceAiMessage(
-        aiMessageId,
-        partial.trim().isEmpty || partial.trimLeft().startsWith('{')
-            ? 'Generation stopped.'
-            : '${buildStreamingResponseText(partial)}\n\n[Stopped]',
-        generatedTokens: generatedTokens,
-        elapsed: elapsed,
-        tokensPerSecond: tokensPerSecond,
-        promptTokens: promptTokens,
-        contextTokens: contextTokens,
-        sources: sources,
-        toolActivity: toolActivity,
-      );
-      return;
-    }
-
-    if (!secondCompletion.sawToken) {
-      _replaceAiMessage(
-        aiMessageId,
-        'No response generated.',
-        generatedTokens: generatedTokens,
-        elapsed: elapsed,
-        tokensPerSecond: tokensPerSecond,
-        promptTokens: promptTokens,
-        contextTokens: contextTokens,
-        sources: sources,
-        toolActivity: toolActivity,
-      );
-      return;
-    }
-
-    final secondReply = _replyFor(
-      secondCompletion.rawText,
-      registry,
-      selectedModel,
-    );
-    // One tool per turn: if the follow-up asks for another, its raw text is
-    // shown instead of running a second call.
-    final finalText = switch (secondReply) {
-      AssistantTextReply(:final text) => text,
-      RegistryToolReply() => buildFinalResponseText(secondCompletion.rawText),
-    };
-
     _replaceAiMessage(
       aiMessageId,
       finalText,
       generatedTokens: generatedTokens,
       elapsed: elapsed,
-      tokensPerSecond: tokensPerSecond,
+      tokensPerSecond: elapsedSeconds > 0
+          ? generatedTokens / elapsedSeconds
+          : 0.0,
       promptTokens: promptTokens,
       contextTokens: contextTokens,
       sources: sources,
-      toolActivity: toolActivity,
+      toolActivity: activities,
     );
+    // The pages this turn read are the answer's citations, whatever the model
+    // decided to open, so the transcript can show them after a restart.
+    if (webLoop.sources.isNotEmpty) {
+      _setWebSources(aiMessageId, webLoop.sources);
+    }
     _announceReply(aiMessageId, finalText);
     _startMemoryRefresh(assembly: assembly, model: selectedModel);
+  }
+
+  /// What the model should know about the web step it just took.
+  ///
+  /// A page it opened gets its citation number. A search that found pages has
+  /// its top results read here, because a small model asked to search rarely
+  /// takes the second step, and the answer would then cite nothing. The read
+  /// goes through the research service, so the same workspace policy and the
+  /// same fetch limits apply.
+  /// The note goes with the tool result; the block belongs in the system
+  /// prompt, which is where the keyword research step put it and where this
+  /// model actually answers with a marker.
+  Future<({String? note, String? block})> _webStepFor(
+    WebAgentLoop loop,
+    ToolCall call,
+    ToolExecutionResult result,
+  ) async {
+    final recorded = loop.record(call, result);
+    if (recorded != null) return (note: recorded, block: null);
+    if (call.toolName != WebAgentLoop.searchTool || !result.isSuccess) {
+      return (note: null, block: null);
+    }
+    final urls = urlsFromSearchOutput(result.output).take(loop.remainingPages);
+    if (urls.isEmpty) return (note: null, block: null);
+    _setStatus(text: 'Reading pages...', isGenerating: true);
+    final titles = titlesFromSearchOutput(result.output, urls.toList());
+    final candidates = [
+      for (final (index, url) in urls.indexed)
+        WebSnippet(
+          url: url,
+          fetchedAt: DateTime.now(),
+          text: '',
+          title: index < titles.length ? titles[index] : '',
+        ),
+    ];
+    final pages = await ref
+        .read(webResearchServiceProvider)
+        .readPages(candidates);
+    if (loop.adopt(pages) == 0) return (note: null, block: null);
+    final query = call.arguments['query'];
+    return (
+      note: null,
+      block: loop.citationNote(
+        query is String && query.trim().isNotEmpty
+            ? query.trim()
+            : _latestUserRequest(),
+      ),
+    );
+  }
+
+  /// The same result with the citation note for a page this turn just read.
+  ///
+  /// The note tells the model which marker to cite. It is added to the text the
+  /// model sees only: the stored activity keeps the tool's own output, because
+  /// the note is for the prompt, not for the user.
+  static ToolExecutionResult _withSourceNote(
+    ToolExecutionResult result,
+    String? note,
+  ) {
+    if (note == null) return result;
+    return ToolExecutionResult(
+      toolName: result.toolName,
+      status: result.status,
+      output: '${result.output}\n\n$note',
+      duration: result.duration,
+    );
   }
 
   /// Condenses the turns this request could not fit, in the background.

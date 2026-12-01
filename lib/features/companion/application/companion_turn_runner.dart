@@ -10,6 +10,12 @@ import 'package:installm/features/tools/application/tool_follow_up_prompt.dart';
 import 'package:installm/features/tools/application/tool_intent.dart';
 import 'package:installm/features/tools/application/tool_registry.dart';
 import 'package:installm/features/tools/application/tools_providers.dart';
+import 'package:installm/features/tools/domain/tool_execution_result.dart';
+import 'package:installm/features/documents/domain/network_policy.dart'
+    show WebSnippet;
+import 'package:installm/features/web_research/application/web_agent_loop.dart';
+import 'package:installm/features/web_research/application/web_research_service.dart';
+import 'package:installm/features/web_research/domain/web_research.dart';
 
 /// A spoken turn that cannot continue, in words the Companion page can show.
 class CompanionTurnException implements Exception {
@@ -180,10 +186,19 @@ class LocalCompanionTurnRunner implements CompanionTurnRunner {
       history: history,
       registry: registry,
       systemPrompt: followUpSystemPrompt,
+      // A spoken web turn has to carry the contract on its later prompts too,
+      // or the model could not ask to open a page it found.
+      continueSystemPrompt: systemPromptText,
       promptFormatId: model.promptFormatId,
       assistantPrefill: assistantPrefill,
       inputLimit: contextTokens - maxReplyTokens,
       nativeToolFormat: lfm2Tools,
+      // A spoken turn opens the pages its search found, exactly as a typed one
+      // does, so the spoken answer can cite what was read.
+      readPages: (urls) => ref.read(webResearchServiceProvider).readPages([
+        for (final url in urls)
+          WebSnippet(url: url, fetchedAt: DateTime.now(), text: ''),
+      ]),
       complete: (prompt) => _complete(engine, prompt, model.promptFormatId),
     );
   }
@@ -227,10 +242,12 @@ typedef SpokenCompletion = Future<String> Function(BuiltLlmPrompt prompt);
 /// [LocalCompanionTurnRunner.maxToolCalls] — is a function a test can drive
 /// with a scripted reply instead of a model.
 ///
-/// Exactly the chat's shape: one call is followed by one answer, and that
-/// answer is final even if it asks for another tool. A spoken turn adds
-/// nothing to a conversation, so the call and its result live only in this
-/// prompt.
+/// A web turn is the one shape that may go further: `web_search`, then the
+/// pages it picked through `fetch_url`, up to [WebAgentLoop]'s caps, exactly as
+/// a typed turn does, so a spoken question can be answered from what was read.
+/// Any other call is followed by one answer, and that answer is final even if
+/// it asks for another tool. A spoken turn adds nothing to a conversation, so
+/// the call and its result live only in this prompt.
 Future<String?> completeSpokenTurn({
   required String firstReply,
   required List<LlmPromptMessage> history,
@@ -241,9 +258,12 @@ Future<String?> completeSpokenTurn({
   required int inputLimit,
   required SpokenCompletion complete,
   bool nativeToolFormat = false,
+  String? continueSystemPrompt,
+  Future<List<WebSource>> Function(List<String> urls)? readPages,
 }) async {
   var messages = history;
   var raw = firstReply;
+  final web = WebAgentLoop();
 
   for (var toolCall = 0; ; toolCall++) {
     var nativeCall = nativeToolFormat ? parseLfm2ToolCall(raw) : null;
@@ -270,24 +290,61 @@ Future<String?> completeSpokenTurn({
     }
     if (reply is! RegistryToolReply) return null;
 
-    if (toolCall >= LocalCompanionTurnRunner.maxToolCalls) {
+    final isWeb = WebAgentLoop.isWebTool(reply.call.toolName);
+    final outOfSteps = isWeb
+        ? !web.mayRun(reply.call.toolName)
+        : toolCall >= LocalCompanionTurnRunner.maxToolCalls;
+    if (outOfSteps) {
       throw CompanionTurnException(
-        'That needs more than ${LocalCompanionTurnRunner.maxToolCalls} tools, '
-        'which a spoken turn does not do. Ask me in the chat and I can keep '
-        'going there.',
+        'That needs more steps than a spoken turn takes. Ask me in the chat '
+        'and I can keep going there.',
       );
     }
 
     final result = await registry.execute(reply.call);
+    var note = web.record(reply.call, result);
+    // A search only names candidates. Reading its top results here is what
+    // gives a spoken answer something to cite, for the same reason a typed
+    // turn does it: a small model rarely takes the second step on its own.
+    if (note == null &&
+        readPages != null &&
+        isWeb &&
+        reply.call.toolName == WebAgentLoop.searchTool &&
+        result.isSuccess) {
+      final urls = urlsFromSearchOutput(
+        result.output,
+      ).take(web.remainingPages).toList();
+      if (urls.isNotEmpty && web.adopt(await readPages(urls)) > 0) {
+        final query = reply.call.arguments['query'];
+        note = web.citationNote(
+          query is String && query.trim().isNotEmpty
+              ? query.trim()
+              : (messages.isEmpty ? '' : messages.first.text),
+        );
+      }
+    }
+    final continueWeb = isWeb && web.canContinue;
     final followUp = buildBudgetedToolFollowUp(
       history: messages,
       rawToolCall: raw,
-      result: result,
-      systemPrompt: systemPrompt,
+      result: note == null
+          ? result
+          : ToolExecutionResult(
+              toolName: result.toolName,
+              status: result.status,
+              output: '${result.output}\n\n$note',
+              duration: result.duration,
+            ),
+      // A web turn keeps the contract while it may still open a page; every
+      // other follow-up drops it so the answer has room.
+      systemPrompt: continueWeb
+          ? (continueSystemPrompt ?? systemPrompt)
+          : systemPrompt,
       promptFormatId: promptFormatId,
       assistantPrefill: assistantPrefill,
       // The answer still has to fit beside the tool result.
       inputLimit: inputLimit,
+      allowFurtherTools: continueWeb,
     );
     if (followUp == null) {
       throw const CompanionTurnException(
@@ -299,6 +356,7 @@ Future<String?> completeSpokenTurn({
       history: messages,
       rawToolCall: raw,
       result: result,
+      allowFurtherTools: continueWeb,
     );
     raw = await complete(followUp);
   }

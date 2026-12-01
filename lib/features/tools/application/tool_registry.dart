@@ -5,6 +5,7 @@ import 'package:installm/features/agents/domain/agent_hook.dart';
 import 'package:installm/features/tools/domain/tool_call.dart';
 import 'package:installm/features/tools/domain/tool_definition.dart';
 import 'package:installm/features/tools/domain/tool_execution_result.dart';
+import 'package:installm/features/web_research/domain/web_research.dart';
 
 /// Runs one validated tool call and returns what the tool produced.
 ///
@@ -380,15 +381,31 @@ class ToolRegistry {
   List<ToolDefinition> toolsForRequest(String query) {
     // No request at all has nothing to narrow by, so everything is described.
     if (query.trim().isEmpty) return supportedDefinitions;
+    // A question about the present is a web question even when it names no
+    // tool: "who won yesterday" names none of them, and the model still needs
+    // the two tools that can find out. This is the same evidence the research
+    // step used before the model could search for itself, so that step is not
+    // asked to guess twice.
+    final webTools = WebSearchIntent.needsLiveInformation(query)
+        ? [
+            for (final tool in supportedDefinitions)
+              if (WebAgentTools.contains(tool.name)) tool,
+          ]
+        : const <ToolDefinition>[];
     final scored = scoreTools(query);
-    if (scored.isEmpty) return const [];
+    if (scored.isEmpty) return webTools;
     final top = scored.first.score;
     // Nothing in the sentence named a tool, so it is asking for an answer.
-    if (top < 3) return const [];
+    if (top < 3) return webTools;
     final chosen = [
       for (final tool in scored)
         if (tool.score == top) tool.tool,
     ];
+    for (final tool in webTools) {
+      if (chosen.every((candidate) => candidate.name != tool.name)) {
+        chosen.add(tool);
+      }
+    }
     return chosen.isEmpty ? supportedDefinitions : chosen;
   }
 

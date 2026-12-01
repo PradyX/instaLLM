@@ -71,4 +71,32 @@ void main() {
   test('plain JSON is not a call', () {
     expect(tryParseLlmStructuredResponse('{"city": "Paris"}'), isNull);
   });
+
+  test('a call the model wrote twice still reads as one call', () {
+    const call =
+        '{"type": "tool_call", "tool": "web_search", '
+        '"arguments": {"query": "who won yesterday"}}';
+    final parsed = tryParseLlmStructuredResponse('$call\n\n$call');
+
+    expect(parsed?.type, LlmStructuredResponseType.toolCall);
+    expect(parsed?.toolName, 'web_search');
+    expect(parsed?.arguments, {'query': 'who won yesterday'});
+  });
+
+  test('a call followed by prose still reads as a call', () {
+    final parsed = tryParseLlmStructuredResponse(
+      '{"tool": "calculator", "arguments": {"expression": "2 + 2"}}\n'
+      'Let me know if that helped.',
+    );
+
+    expect(parsed?.toolName, 'calculator');
+  });
+
+  test('a brace inside an argument does not end the call early', () {
+    final parsed = tryParseLlmStructuredResponse(
+      '{"tool": "calculator", "arguments": {"expression": "{2 + 2}"}}',
+    );
+
+    expect(parsed?.arguments, {'expression': '{2 + 2}'});
+  });
 }

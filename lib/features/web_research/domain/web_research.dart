@@ -165,6 +165,32 @@ abstract final class WebSearchIntent {
   }
 }
 
+/// The two tools a web turn drives.
+///
+/// Named here rather than in either caller so the loop, the registry's tool
+/// choice and the transcript's source list agree on one spelling.
+abstract final class WebAgentTools {
+  /// Finds candidate pages.
+  static const String search = 'web_search';
+
+  /// Reads one page.
+  static const String fetch = 'fetch_url';
+
+  /// Whether [name] is one of the two.
+  static bool contains(String name) => name == search || name == fetch;
+}
+
+/// What one answer keeps from a page it read.
+abstract final class WebResearchLimits {
+  /// Characters of a page kept for the prompt and the citation chip. A small
+  /// on-device model drowns in long pages, so this is the opening of the page
+  /// rather than a slice large enough to bury the question.
+  static const int maxExcerptCharacters = 700;
+
+  /// Pages one turn may read, whether a keyword rule or the model drives it.
+  static const int maxPages = 3;
+}
+
 /// Marker numbers an answer actually used, in order, without duplicates.
 List<int> citedMarkers(String answer) {
   final seen = <int>{};

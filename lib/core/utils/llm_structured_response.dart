@@ -45,7 +45,9 @@ LlmStructuredResponse? tryParseLlmStructuredResponse(String raw) {
   if (normalized == null) return null;
 
   try {
-    final decoded = jsonDecode(normalized);
+    // A small model sometimes writes the same call twice, or adds a line after
+    // it. The first object is still exactly one call, so it is the reply.
+    final decoded = _decodeFirstObject(normalized);
     if (decoded is! Map) return null;
 
     final payload = Map<String, dynamic>.from(decoded);
@@ -123,6 +125,53 @@ Map<String, dynamic> _argumentsFrom(Object? raw) {
   return const {};
 }
 
+/// The first JSON object in [text], or null when the text does not open one.
+///
+/// Braces inside strings are counted as text, so a URL or a snippet in an
+/// argument cannot end the object early.
+Object? _decodeFirstObject(String text) {
+  try {
+    return jsonDecode(text);
+  } on FormatException {
+    final end = _closingBrace(text);
+    if (end == null) return null;
+    try {
+      return jsonDecode(text.substring(0, end + 1));
+    } on FormatException {
+      return null;
+    }
+  }
+}
+
+/// Index of the brace that closes the object opened at the first character.
+int? _closingBrace(String text) {
+  var depth = 0;
+  var inString = false;
+  var escaped = false;
+  for (var index = 0; index < text.length; index++) {
+    final char = text[index];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (char == r'\') {
+        escaped = true;
+      } else if (char == '"') {
+        inString = false;
+      }
+      continue;
+    }
+    if (char == '"') {
+      inString = true;
+    } else if (char == '{') {
+      depth++;
+    } else if (char == '}') {
+      depth--;
+      if (depth == 0) return index;
+    }
+  }
+  return null;
+}
+
 String? _normalizeStructuredCandidate(String raw) {
   var candidate = raw.trim();
   if (candidate.isEmpty) return null;
@@ -143,9 +192,10 @@ String? _normalizeStructuredCandidate(String raw) {
     }
   }
 
-  if (!candidate.startsWith('{') || !candidate.endsWith('}')) {
-    return null;
-  }
+  // Only the opening brace is required: the object may be followed by a
+  // repeated call or a line of prose, and [_decodeFirstObject] stops at its
+  // own closing brace.
+  if (!candidate.startsWith('{')) return null;
 
   return candidate;
 }

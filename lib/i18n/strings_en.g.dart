@@ -41,28 +41,29 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
 
 	// Translations
-	late final Translations$login$en login = Translations$login$en._(_root);
-	late final Translations$home$en home = Translations$home$en._(_root);
-	late final Translations$common$en common = Translations$common$en._(_root);
-	late final Translations$memory$en memory = Translations$memory$en._(_root);
-	late final Translations$botCreation$en botCreation = Translations$botCreation$en._(_root);
-	late final Translations$botManagement$en botManagement = Translations$botManagement$en._(_root);
-	late final Translations$roomMentions$en roomMentions = Translations$roomMentions$en._(_root);
-	late final Translations$roomManagement$en roomManagement = Translations$roomManagement$en._(_root);
-	late final Translations$modelRepository$en modelRepository = Translations$modelRepository$en._(_root);
-	late final Translations$roomBoard$en roomBoard = Translations$roomBoard$en._(_root);
-	late final Translations$profileImages$en profileImages = Translations$profileImages$en._(_root);
-	late final Translations$navigation$en navigation = Translations$navigation$en._(_root);
-	late final Translations$appearance$en appearance = Translations$appearance$en._(_root);
-	late final Translations$vault$en vault = Translations$vault$en._(_root);
-	late final Translations$skills$en skills = Translations$skills$en._(_root);
-	late final Translations$star$en star = Translations$star$en._(_root);
-	late final Translations$update$en update = Translations$update$en._(_root);
+	late final Translations$login$en login = Translations$login$en.internal(_root);
+	late final Translations$home$en home = Translations$home$en.internal(_root);
+	late final Translations$common$en common = Translations$common$en.internal(_root);
+	late final Translations$memory$en memory = Translations$memory$en.internal(_root);
+	late final Translations$botCreation$en botCreation = Translations$botCreation$en.internal(_root);
+	late final Translations$botManagement$en botManagement = Translations$botManagement$en.internal(_root);
+	late final Translations$roomMentions$en roomMentions = Translations$roomMentions$en.internal(_root);
+	late final Translations$roomManagement$en roomManagement = Translations$roomManagement$en.internal(_root);
+	late final Translations$modelRepository$en modelRepository = Translations$modelRepository$en.internal(_root);
+	late final Translations$roomBoard$en roomBoard = Translations$roomBoard$en.internal(_root);
+	late final Translations$profileImages$en profileImages = Translations$profileImages$en.internal(_root);
+	late final Translations$navigation$en navigation = Translations$navigation$en.internal(_root);
+	late final Translations$appearance$en appearance = Translations$appearance$en.internal(_root);
+	late final Translations$vault$en vault = Translations$vault$en.internal(_root);
+	late final Translations$skills$en skills = Translations$skills$en.internal(_root);
+	late final Translations$star$en star = Translations$star$en.internal(_root);
+	late final Translations$update$en update = Translations$update$en.internal(_root);
+	late final Translations$language$en language = Translations$language$en.internal(_root);
 }
 
 // Path: login
 class Translations$login$en {
-	Translations$login$en._(this._root);
+	Translations$login$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -104,7 +105,7 @@ class Translations$login$en {
 
 // Path: home
 class Translations$home$en {
-	Translations$home$en._(this._root);
+	Translations$home$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -122,7 +123,7 @@ class Translations$home$en {
 
 // Path: common
 class Translations$common$en {
-	Translations$common$en._(this._root);
+	Translations$common$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -155,7 +156,7 @@ class Translations$common$en {
 
 // Path: memory
 class Translations$memory$en {
-	Translations$memory$en._(this._root);
+	Translations$memory$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -296,7 +297,7 @@ class Translations$memory$en {
 
 // Path: botCreation
 class Translations$botCreation$en {
-	Translations$botCreation$en._(this._root);
+	Translations$botCreation$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -359,7 +360,7 @@ class Translations$botCreation$en {
 
 // Path: botManagement
 class Translations$botManagement$en {
-	Translations$botManagement$en._(this._root);
+	Translations$botManagement$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -401,7 +402,7 @@ class Translations$botManagement$en {
 
 // Path: roomMentions
 class Translations$roomMentions$en {
-	Translations$roomMentions$en._(this._root);
+	Translations$roomMentions$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -413,7 +414,7 @@ class Translations$roomMentions$en {
 
 // Path: roomManagement
 class Translations$roomManagement$en {
-	Translations$roomManagement$en._(this._root);
+	Translations$roomManagement$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -446,7 +447,7 @@ class Translations$roomManagement$en {
 
 // Path: modelRepository
 class Translations$modelRepository$en {
-	Translations$modelRepository$en._(this._root);
+	Translations$modelRepository$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -458,7 +459,7 @@ class Translations$modelRepository$en {
 
 // Path: roomBoard
 class Translations$roomBoard$en {
-	Translations$roomBoard$en._(this._root);
+	Translations$roomBoard$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -503,7 +504,7 @@ class Translations$roomBoard$en {
 
 // Path: profileImages
 class Translations$profileImages$en {
-	Translations$profileImages$en._(this._root);
+	Translations$profileImages$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -560,7 +561,7 @@ class Translations$profileImages$en {
 
 // Path: navigation
 class Translations$navigation$en {
-	Translations$navigation$en._(this._root);
+	Translations$navigation$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -596,7 +597,7 @@ class Translations$navigation$en {
 
 // Path: appearance
 class Translations$appearance$en {
-	Translations$appearance$en._(this._root);
+	Translations$appearance$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -686,7 +687,7 @@ class Translations$appearance$en {
 
 // Path: vault
 class Translations$vault$en {
-	Translations$vault$en._(this._root);
+	Translations$vault$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -863,7 +864,7 @@ class Translations$vault$en {
 
 // Path: skills
 class Translations$skills$en {
-	Translations$skills$en._(this._root);
+	Translations$skills$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -947,7 +948,7 @@ class Translations$skills$en {
 
 // Path: star
 class Translations$star$en {
-	Translations$star$en._(this._root);
+	Translations$star$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -980,7 +981,7 @@ class Translations$star$en {
 
 // Path: update
 class Translations$update$en {
-	Translations$update$en._(this._root);
+	Translations$update$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -1018,6 +1019,57 @@ class Translations$update$en {
 
 	/// en: 'Restart'
 	String get restart => 'Restart';
+}
+
+// Path: language
+class Translations$language$en {
+	Translations$language$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Language'
+	String get title => 'Language';
+
+	/// en: 'App language'
+	String get subtitle => 'App language';
+
+	/// en: 'Device language'
+	String get system => 'Device language';
+
+	/// en: 'Follow the device's language setting.'
+	String get systemHint => 'Follow the device\'s language setting.';
+
+	/// en: 'English'
+	String get english => 'English';
+
+	/// en: 'हिन्दी'
+	String get hindi => 'हिन्दी';
+
+	/// en: 'বাংলা'
+	String get bengali => 'বাংলা';
+
+	/// en: 'தமிழ்'
+	String get tamil => 'தமிழ்';
+
+	/// en: 'తెలుగు'
+	String get telugu => 'తెలుగు';
+
+	/// en: 'ಕನ್ನಡ'
+	String get kannada => 'ಕನ್ನಡ';
+
+	/// en: 'मराठी'
+	String get marathi => 'मराठी';
+
+	/// en: 'ગુજરાતી'
+	String get gujarati => 'ગુજરાતી';
+
+	/// en: 'Could not save the language. Check available storage and try again.'
+	String get saveError => 'Could not save the language. Check available storage and try again.';
+
+	/// en: 'Language changed.'
+	String get changed => 'Language changed.';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -1297,6 +1349,20 @@ extension on Translations {
 			'update.readyBody' => 'Restart to finish installing. Your current chat is kept.',
 			'update.later' => 'Later',
 			'update.restart' => 'Restart',
+			'language.title' => 'Language',
+			'language.subtitle' => 'App language',
+			'language.system' => 'Device language',
+			'language.systemHint' => 'Follow the device\'s language setting.',
+			'language.english' => 'English',
+			'language.hindi' => 'हिन्दी',
+			'language.bengali' => 'বাংলা',
+			'language.tamil' => 'தமிழ்',
+			'language.telugu' => 'తెలుగు',
+			'language.kannada' => 'ಕನ್ನಡ',
+			'language.marathi' => 'मराठी',
+			'language.gujarati' => 'ગુજરાતી',
+			'language.saveError' => 'Could not save the language. Check available storage and try again.',
+			'language.changed' => 'Language changed.',
 			_ => null,
 		};
 	}

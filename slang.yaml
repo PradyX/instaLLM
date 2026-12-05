@@ -1,4 +1,7 @@
 base_locale: en
+# A key missing from a translated catalog is read from English instead of
+# throwing, so a language can ship for one screen before the rest.
+fallback_strategy: base_locale
 input_directory: lib/i18n
 input_file_pattern: .i18n.yaml
 output_directory: lib/i18n

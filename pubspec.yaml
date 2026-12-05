@@ -9,7 +9,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  
+  # Material, Cupertino and widget strings the framework draws itself: a
+  # text-field menu, a date picker, text-selection handles. Without this,
+  # those stay English while the app is drawn in another language.
+  flutter_localizations:
+    sdk: flutter
+
   flutter_riverpod: ^3.4.3
   riverpod_annotation: ^4.0.7
   dio: ^5.4.0

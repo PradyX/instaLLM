@@ -1,0 +1,81 @@
+# ಕನ್ನಡ (Kannada)
+# Slang falls back to en.i18n.yaml for any key missing here.
+navigation:
+  benchmark: "ಬೆಂಚ್‌ಮಾರ್ಕ್"
+  about: "ಬಗ್ಗೆ"
+  models: "ಮಾದರಿಗಳು"
+  settings: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+  chats: "ಚಾಟ್‌ಗಳು"
+  bots: "ಬಾಟ್‌ಗಳು"
+  rooms: "ಕೊಠಡಿಗಳು"
+  searchChats: "ಚಾಟ್‌ಗಳನ್ನು ಹುಡುಕಿ"
+  seeAll: "ಎಲ್ಲವನ್ನೂ ನೋಡಿ"
+
+appearance:
+  themeMode: "ಥೀಮ್ ಮೋಡ್"
+  auto: "ಸ್ವಯಂ"
+  light: "ಬೆಳಕು"
+  dark: "ಕಪ್ಪು"
+  surfaceStyle: "ಮೇಲ್ಮೈ ಶೈಲಿ"
+  solid: "ಘನ"
+  translucent: "ಅರೆಪಾರದರ್ಶಕ"
+  accentColor: "ಆಕ್ಸೆಂಟ್ ಬಣ್ಣ"
+  interface: "ಇಂಟರ್‌ಫೇಸ್"
+  contrast: "ಕಾಂಟ್ರಾಸ್ಟ್"
+  contrastHint: "ಬಣ್ಣ, ಪಠ್ಯ ಮತ್ತು ಅಂಚುಗಳ ಕಾಂಟ್ರಾಸ್ಟ್ ಹೆಚ್ಚಿಸಿ."
+  glassOpacity: "ಗ್ಲಾಸ್ ಅಪಾರದರ್ಶಕತೆ"
+  glassOpacityHint: "ಹೆಚ್ಚಿನ ಮೌಲ್ಯಗಳು ಅರೆಪಾರದರ್ಶಕ ಪ್ಯಾನೆಲ್‌ಗಳನ್ನು ಘನವಾಗಿಸುತ್ತವೆ."
+  glassOpacitySolidHint: "ಗ್ಲಾಸ್ ಅಪಾರದರ್ಶಕತೆ ಬದಲಿಸಲು ಅರೆಪಾರದರ್ಶಕ ಆಯ್ಕೆಮಾಡಿ."
+  green: "ಹಸಿರು"
+  blue: "ನೀಲಿ"
+  purple: "ನೇರಳೆ"
+  teal: "ಟೀಲ್"
+  pink: "ಗುಲಾಬಿ"
+  orange: "ಕಿತ್ತಳೆ"
+  red: "ಕೆಂಪು"
+  amber: "ಅಂಬರ್"
+  grey: "ಬೂದು"
+  modeSaveError: "ಥೀಮ್ ಮೋಡ್ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಲಭ್ಯವಿರುವ ಸಂಗ್ರಹಣೆ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  loadError: "ಗೋಚರ ಪ್ರಾಶಸ್ತ್ಯಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಆ್ಯಪ್ ಮರುಪ್ರಾರಂಭಿಸಿ."
+  saveError: "ಗೋಚರ ಪ್ರಾಶಸ್ತ್ಯಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಲಭ್ಯವಿರುವ ಸಂಗ್ರಹಣೆ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  newerVersion: "ಈ ಗೋಚರ ಪ್ರಾಶಸ್ತ್ಯಗಳಿಗೆ ಆ್ಯಪ್‌ನ ಹೊಸ ಆವೃತ್ತಿ ಬೇಕು. ಬದಲಿಸಲು ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ."
+
+common:
+  cancel: "ರದ್ದು"
+  manage: "ನಿರ್ವಹಿಸಿ"
+  close: "ಮುಚ್ಚಿ"
+
+star:
+  title: "InstaLLM ಇಷ್ಟವಾಯಿತೇ?"
+  body: "GitHub ನಲ್ಲಿ ಸ್ಟಾರ್ ಮಾಡಿದರೆ ಇತರರು ಇದನ್ನು ಸುಲಭವಾಗಿ ಕಂಡುಕೊಳ್ಳುತ್ತಾರೆ."
+  notNow: "ಈಗ ಬೇಡ"
+  action: "GitHub ನಲ್ಲಿ ಸ್ಟಾರ್ ಮಾಡಿ"
+  settingsTitle: "GitHub ನಲ್ಲಿ InstaLLM ಗೆ ಸ್ಟಾರ್ ಮಾಡಿ"
+  settingsSubtitle: "ಉಚಿತ, ಓಪನ್ ಸೋರ್ಸ್, ಕ್ಲೌಡ್ ಇಲ್ಲ"
+  rateTitle: "Google Play ನಲ್ಲಿ InstaLLM ರೇಟ್ ಮಾಡಿ"
+  rateSubtitle: "Play Store ಪಟ್ಟಿ ತೆರೆಯುತ್ತದೆ"
+
+update:
+  title: "ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿದೆ"
+  meta: "ನಿಮ್ಮಲ್ಲಿ ${version} ಇದೆ · Google Play"
+  body: "Google Play ನಲ್ಲಿ ಹೊಸ InstaLLM ಇದೆ. ನಿಮ್ಮ ಚಾಟ್‌ಗಳು ಮತ್ತು ಮಾದರಿಗಳು ಹಾಗೆಯೇ ಉಳಿಯುತ್ತವೆ."
+  notNow: "ಈಗ ಬೇಡ"
+  updateNow: "ಈಗ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ"
+  downloading: "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ. InstaLLM ಬಳಸುತ್ತಿರಬಹುದು; ಮುಗಿದ ಮೇಲೆ ಮರುಪ್ರಾರಂಭಿಸಲು ಕೇಳುತ್ತದೆ."
+  hide: "ಮರೆಮಾಡಿ"
+  readyTitle: "ಅಪ್‌ಡೇಟ್ ಸಿದ್ಧ"
+  readyBody: "ಸ್ಥಾಪನೆ ಪೂರ್ಣಗೊಳಿಸಲು ಮರುಪ್ರಾರಂಭಿಸಿ. ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಚಾಟ್ ಉಳಿಯುತ್ತದೆ."
+  later: "ನಂತರ"
+  restart: "ಮರುಪ್ರಾರಂಭಿಸಿ"
+
+memory:
+  title: "ಮೆಮೊರಿ"
+  subtitle: "ಈ ಸಾಧನದಲ್ಲಿ ನೀವು ನೆನಪಿಟ್ಟುಕೊಳ್ಳಲು ಆಯ್ಕೆಮಾಡುವ ವಿಷಯಗಳು"
+
+language:
+  title: "ಭಾಷೆ"
+  subtitle: "ಆ್ಯಪ್‌ನ ಭಾಷೆ"
+  system: "ಸಾಧನದ ಭಾಷೆ"
+  systemHint: "ಸಾಧನದ ಭಾಷೆ ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಅನುಸರಿಸಿ."
+  saveError: "ಭಾಷೆ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಲಭ್ಯವಿರುವ ಸಂಗ್ರಹಣೆ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  changed: "ಭಾಷೆ ಬದಲಾಗಿದೆ."

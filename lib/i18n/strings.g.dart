@@ -3,10 +3,10 @@
 /// Source: lib/i18n
 /// To regenerate, run: `dart run slang`
 ///
-/// Locales: 1
-/// Strings: 269
+/// Locales: 8
+/// Strings: 745 (93 per locale)
 ///
-/// Built on 2026-12-01 at 17:05 UTC
+/// Built on 2026-12-05 at 16:24 UTC
 
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
@@ -18,6 +18,13 @@ import 'package:slang/generated.dart';
 import 'package:slang_flutter/slang_flutter.dart';
 export 'package:slang_flutter/slang_flutter.dart';
 
+import 'strings_bn.g.dart' deferred as l_bn;
+import 'strings_gu.g.dart' deferred as l_gu;
+import 'strings_hi.g.dart' deferred as l_hi;
+import 'strings_kn.g.dart' deferred as l_kn;
+import 'strings_mr.g.dart' deferred as l_mr;
+import 'strings_ta.g.dart' deferred as l_ta;
+import 'strings_te.g.dart' deferred as l_te;
 part 'strings_en.g.dart';
 
 /// Supported locales.
@@ -27,7 +34,14 @@ part 'strings_en.g.dart';
 /// - Locale locale = AppLocale.en.flutterLocale // get flutter locale from enum
 /// - if (LocaleSettings.currentLocale == AppLocale.en) // locale check
 enum AppLocale with BaseAppLocale<AppLocale, Translations> {
-	en(languageCode: 'en');
+	en(languageCode: 'en'),
+	bn(languageCode: 'bn'),
+	gu(languageCode: 'gu'),
+	hi(languageCode: 'hi'),
+	kn(languageCode: 'kn'),
+	mr(languageCode: 'mr'),
+	ta(languageCode: 'ta'),
+	te(languageCode: 'te');
 
 	const AppLocale({
 		required this.languageCode,
@@ -52,6 +66,55 @@ enum AppLocale with BaseAppLocale<AppLocale, Translations> {
 					cardinalResolver: cardinalResolver,
 					ordinalResolver: ordinalResolver,
 				);
+			case AppLocale.bn:
+				await l_bn.loadLibrary();
+				return l_bn.TranslationsBn(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
+			case AppLocale.gu:
+				await l_gu.loadLibrary();
+				return l_gu.TranslationsGu(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
+			case AppLocale.hi:
+				await l_hi.loadLibrary();
+				return l_hi.TranslationsHi(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
+			case AppLocale.kn:
+				await l_kn.loadLibrary();
+				return l_kn.TranslationsKn(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
+			case AppLocale.mr:
+				await l_mr.loadLibrary();
+				return l_mr.TranslationsMr(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
+			case AppLocale.ta:
+				await l_ta.loadLibrary();
+				return l_ta.TranslationsTa(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
+			case AppLocale.te:
+				await l_te.loadLibrary();
+				return l_te.TranslationsTe(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
 		}
 	}
 
@@ -64,6 +127,48 @@ enum AppLocale with BaseAppLocale<AppLocale, Translations> {
 		switch (this) {
 			case AppLocale.en:
 				return TranslationsEn(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
+			case AppLocale.bn:
+				return l_bn.TranslationsBn(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
+			case AppLocale.gu:
+				return l_gu.TranslationsGu(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
+			case AppLocale.hi:
+				return l_hi.TranslationsHi(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
+			case AppLocale.kn:
+				return l_kn.TranslationsKn(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
+			case AppLocale.mr:
+				return l_mr.TranslationsMr(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
+			case AppLocale.ta:
+				return l_ta.TranslationsTa(
+					overrides: overrides,
+					cardinalResolver: cardinalResolver,
+					ordinalResolver: ordinalResolver,
+				);
+			case AppLocale.te:
+				return l_te.TranslationsTe(
 					overrides: overrides,
 					cardinalResolver: cardinalResolver,
 					ordinalResolver: ordinalResolver,

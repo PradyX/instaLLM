@@ -12,6 +12,7 @@ import 'package:installm/core/services/attachment_image_service.dart';
 import 'package:installm/features/share/application/assistant_role_provider.dart';
 import 'package:installm/features/share/application/share_target_provider.dart';
 import 'package:installm/features/settings/presentation/appearance_settings_section.dart';
+import 'package:installm/features/settings/presentation/language_settings_section.dart';
 import 'package:installm/features/settings/presentation/hugging_face_token_section.dart';
 import 'package:installm/features/context/application/context_budget_controller.dart';
 import 'package:installm/features/conversations/domain/context_policy.dart'
@@ -74,6 +75,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            const LanguageSettingsTile(),
+            const SizedBox(height: 24),
             Text(
               'Appearance',
               style: Theme.of(context).textTheme.titleMedium?.copyWith(

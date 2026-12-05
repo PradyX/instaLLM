@@ -1,0 +1,81 @@
+# తెలుగు (Telugu)
+# Slang falls back to en.i18n.yaml for any key missing here.
+navigation:
+  benchmark: "బెంచ్‌మార్క్"
+  about: "గురించి"
+  models: "మోడళ్లు"
+  settings: "సెట్టింగ్‌లు"
+  chats: "చాట్‌లు"
+  bots: "బాట్‌లు"
+  rooms: "గదులు"
+  searchChats: "చాట్‌లను వెతకండి"
+  seeAll: "అన్నీ చూడండి"
+
+appearance:
+  themeMode: "థీమ్ మోడ్"
+  auto: "స్వయంచాలక"
+  light: "లైట్"
+  dark: "డార్క్"
+  surfaceStyle: "ఉపరితల శైలి"
+  solid: "ఘన"
+  translucent: "పాక్షిక పారదర్శక"
+  accentColor: "యాక్సెంట్ రంగు"
+  interface: "ఇంటర్‌ఫేస్"
+  contrast: "కాంట్రాస్ట్"
+  contrastHint: "రంగులు, అక్షరాలు మరియు అంచుల కాంట్రాస్ట్‌ను పెంచండి."
+  glassOpacity: "గ్లాస్ అపారదర్శకత"
+  glassOpacityHint: "ఎక్కువ విలువలు పాక్షిక పారదర్శక ప్యానెల్‌లను ఘనంగా మారుస్తాయి."
+  glassOpacitySolidHint: "గ్లాస్ అపారదర్శకత మార్చడానికి పాక్షిక పారదర్శకాన్ని ఎంచుకోండి."
+  green: "ఆకుపచ్చ"
+  blue: "నీలం"
+  purple: "ఊదా"
+  teal: "టీల్"
+  pink: "గులాబీ"
+  orange: "నారింజ"
+  red: "ఎరుపు"
+  amber: "అంబర్"
+  grey: "బూడిద"
+  modeSaveError: "థీమ్ మోడ్ సేవ్ కాలేదు. అందుబాటులో ఉన్న నిల్వను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి."
+  loadError: "రూప ప్రాధాన్యతలు లోడ్ కాలేదు. యాప్‌ను మళ్లీ ప్రారంభించండి."
+  saveError: "రూప ప్రాధాన్యతలు సేవ్ కాలేదు. అందుబాటులో ఉన్న నిల్వను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి."
+  newerVersion: "ఈ రూప ప్రాధాన్యతలకు యాప్ కొత్త వెర్షన్ కావాలి. మార్చడానికి యాప్‌ను అప్‌డేట్ చేయండి."
+
+common:
+  cancel: "రద్దు"
+  manage: "నిర్వహించండి"
+  close: "మూసివేయండి"
+
+star:
+  title: "InstaLLM నచ్చిందా?"
+  body: "GitHub లో స్టార్ ఇస్తే ఇతరులు దీన్ని సులభంగా కనుగొంటారు."
+  notNow: "ఇప్పుడు వద్దు"
+  action: "GitHub లో స్టార్ ఇవ్వండి"
+  settingsTitle: "GitHub లో InstaLLM కు స్టార్ ఇవ్వండి"
+  settingsSubtitle: "ఉచితం, ఓపెన్ సోర్స్, క్లౌడ్ లేదు"
+  rateTitle: "Google Play లో InstaLLM ను రేట్ చేయండి"
+  rateSubtitle: "Play Store జాబితా తెరుస్తుంది"
+
+update:
+  title: "అప్‌డేట్ అందుబాటులో ఉంది"
+  meta: "మీ వద్ద ${version} ఉంది · Google Play"
+  body: "Google Play లో కొత్త InstaLLM ఉంది. మీ చాట్‌లు, మోడళ్లు అలాగే ఉంటాయి."
+  notNow: "ఇప్పుడు వద్దు"
+  updateNow: "ఇప్పుడే అప్‌డేట్ చేయండి"
+  downloading: "నేపథ్యంలో డౌన్‌లోడ్ అవుతోంది. InstaLLM ను వాడుతూనే ఉండవచ్చు; పూర్తయ్యాక రీస్టార్ట్ అడుగుతుంది."
+  hide: "దాచండి"
+  readyTitle: "అప్‌డేట్ సిద్ధం"
+  readyBody: "ఇన్‌స్టాల్ పూర్తి చేయడానికి రీస్టార్ట్ చేయండి. మీ ప్రస్తుత చాట్ భద్రంగా ఉంటుంది."
+  later: "తర్వాత"
+  restart: "రీస్టార్ట్"
+
+memory:
+  title: "మెమరీ"
+  subtitle: "ఈ పరికరంలో మీరు గుర్తుంచుకోవాలని ఎంచుకున్న విషయాలు"
+
+language:
+  title: "భాష"
+  subtitle: "యాప్ భాష"
+  system: "పరికర భాష"
+  systemHint: "పరికర భాష సెట్టింగ్‌ను అనుసరించండి."
+  saveError: "భాష సేవ్ కాలేదు. అందుబాటులో ఉన్న నిల్వను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి."
+  changed: "భాష మార్చబడింది."

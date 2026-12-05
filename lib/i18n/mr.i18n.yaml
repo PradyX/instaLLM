@@ -1,0 +1,81 @@
+# मराठी (Marathi)
+# Slang falls back to en.i18n.yaml for any key missing here.
+navigation:
+  benchmark: "बेंचमार्क"
+  about: "माहिती"
+  models: "मॉडेल्स"
+  settings: "सेटिंग्ज"
+  chats: "चॅट्स"
+  bots: "बॉट्स"
+  rooms: "रूम्स"
+  searchChats: "चॅट्स शोधा"
+  seeAll: "सर्व पाहा"
+
+appearance:
+  themeMode: "थीम मोड"
+  auto: "स्वयंचलित"
+  light: "फिकट"
+  dark: "गडद"
+  surfaceStyle: "सरफेस शैली"
+  solid: "घन"
+  translucent: "अर्धपारदर्शक"
+  accentColor: "अ‍ॅक्सेंट रंग"
+  interface: "इंटरफेस"
+  contrast: "कॉन्ट्रास्ट"
+  contrastHint: "रंग, मजकूर आणि सीमांचा कॉन्ट्रास्ट वाढवा."
+  glassOpacity: "ग्लास अपारदर्शकता"
+  glassOpacityHint: "जास्त मूल्ये अर्धपारदर्शक पॅनेल घन करतात."
+  glassOpacitySolidHint: "ग्लास अपारदर्शकता बदलण्यासाठी अर्धपारदर्शक निवडा."
+  green: "हिरवा"
+  blue: "निळा"
+  purple: "जांभळा"
+  teal: "टील"
+  pink: "गुलाबी"
+  orange: "नारिंगी"
+  red: "लाल"
+  amber: "अंबर"
+  grey: "राखाडी"
+  modeSaveError: "थीम मोड जतन करता आला नाही. उपलब्ध स्टोरेज तपासा आणि पुन्हा प्रयत्न करा."
+  loadError: "स्वरूप प्राधान्ये लोड करता आली नाहीत. अ‍ॅप पुन्हा सुरू करा."
+  saveError: "स्वरूप प्राधान्ये जतन करता आली नाहीत. उपलब्ध स्टोरेज तपासा आणि पुन्हा प्रयत्न करा."
+  newerVersion: "या स्वरूप प्राधान्यांसाठी अ‍ॅपची नवीन आवृत्ती हवी. बदलण्यासाठी अ‍ॅप अपडेट करा."
+
+common:
+  cancel: "रद्द करा"
+  manage: "व्यवस्थापित करा"
+  close: "बंद करा"
+
+star:
+  title: "InstaLLM आवडत आहे?"
+  body: "GitHub वर स्टार दिल्यास इतरांना हे सहज सापडते."
+  notNow: "आत्ता नको"
+  action: "GitHub वर स्टार द्या"
+  settingsTitle: "GitHub वर InstaLLM ला स्टार द्या"
+  settingsSubtitle: "मोफत, ओपन सोर्स, क्लाउड नाही"
+  rateTitle: "Google Play वर InstaLLM ला रेट करा"
+  rateSubtitle: "Play Store लिस्टिंग उघडते"
+
+update:
+  title: "अपडेट उपलब्ध आहे"
+  meta: "तुमच्याकडे ${version} आहे · Google Play"
+  body: "Google Play वर नवीन InstaLLM आहे. तुमच्या चॅट्स आणि मॉडेल्स तशाच राहतील."
+  notNow: "आत्ता नको"
+  updateNow: "आत्ता अपडेट करा"
+  downloading: "पार्श्वभूमीत डाउनलोड होत आहे. तुम्ही InstaLLM वापरत राहू शकता; पूर्ण झाल्यावर रीस्टार्ट विचारेल."
+  hide: "लपवा"
+  readyTitle: "अपडेट तयार"
+  readyBody: "इंस्टॉल पूर्ण करण्यासाठी रीस्टार्ट करा. तुमची सध्याची चॅट जपली जाईल."
+  later: "नंतर"
+  restart: "रीस्टार्ट"
+
+memory:
+  title: "मेमरी"
+  subtitle: "तुम्ही या डिव्हाइसवर लक्षात ठेवण्यासाठी निवडलेली तथ्ये"
+
+language:
+  title: "भाषा"
+  subtitle: "अ‍ॅपची भाषा"
+  system: "डिव्हाइसची भाषा"
+  systemHint: "डिव्हाइसच्या भाषा सेटिंगचे अनुसरण करा."
+  saveError: "भाषा जतन करता आली नाही. उपलब्ध स्टोरेज तपासा आणि पुन्हा प्रयत्न करा."
+  changed: "भाषा बदलली."

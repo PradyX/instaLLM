@@ -1,0 +1,81 @@
+# हिन्दी (Hindi)
+# Slang falls back to en.i18n.yaml for any key missing here.
+navigation:
+  benchmark: "बेंचमार्क"
+  about: "परिचय"
+  models: "मॉडल"
+  settings: "सेटिंग्स"
+  chats: "चैट"
+  bots: "बॉट"
+  rooms: "रूम"
+  searchChats: "चैट खोजें"
+  seeAll: "सभी देखें"
+
+appearance:
+  themeMode: "थीम मोड"
+  auto: "स्वचालित"
+  light: "हल्का"
+  dark: "गहरा"
+  surfaceStyle: "सरफ़ेस शैली"
+  solid: "ठोस"
+  translucent: "पारभासी"
+  accentColor: "एक्सेंट रंग"
+  interface: "इंटरफ़ेस"
+  contrast: "कंट्रास्ट"
+  contrastHint: "रंगों, पाठ और बॉर्डर का कंट्रास्ट बढ़ाएँ।"
+  glassOpacity: "ग्लास अपारदर्शिता"
+  glassOpacityHint: "अधिक मान पारभासी पैनल को अधिक ठोस बनाते हैं।"
+  glassOpacitySolidHint: "ग्लास अपारदर्शिता बदलने के लिए पारभासी चुनें।"
+  green: "हरा"
+  blue: "नीला"
+  purple: "बैंगनी"
+  teal: "टील"
+  pink: "गुलाबी"
+  orange: "नारंगी"
+  red: "लाल"
+  amber: "अंबर"
+  grey: "धूसर"
+  modeSaveError: "थीम मोड सहेजा नहीं जा सका। उपलब्ध स्टोरेज जाँचें और फिर प्रयास करें।"
+  loadError: "दिखावट प्राथमिकताएँ लोड नहीं हो सकीं। ऐप फिर से शुरू करें।"
+  saveError: "दिखावट प्राथमिकताएँ सहेजी नहीं जा सकीं। उपलब्ध स्टोरेज जाँचें और फिर प्रयास करें।"
+  newerVersion: "इन दिखावट प्राथमिकताओं के लिए ऐप का नया संस्करण चाहिए। उन्हें बदलने के लिए ऐप अपडेट करें।"
+
+common:
+  cancel: "रद्द करें"
+  manage: "प्रबंधित करें"
+  close: "बंद करें"
+
+star:
+  title: "InstaLLM पसंद आ रहा है?"
+  body: "GitHub पर स्टार देने से दूसरे लोग इसे आसानी से ढूँढ पाते हैं।"
+  notNow: "अभी नहीं"
+  action: "GitHub पर स्टार दें"
+  settingsTitle: "GitHub पर InstaLLM को स्टार दें"
+  settingsSubtitle: "मुफ़्त, ओपन सोर्स, बिना क्लाउड"
+  rateTitle: "Google Play पर InstaLLM को रेट करें"
+  rateSubtitle: "Play Store लिस्टिंग खुलती है"
+
+update:
+  title: "अपडेट उपलब्ध है"
+  meta: "आपके पास ${version} है · Google Play"
+  body: "Google Play पर InstaLLM का नया संस्करण है। आपकी चैट और मॉडल वैसे ही रहेंगे।"
+  notNow: "अभी नहीं"
+  updateNow: "अभी अपडेट करें"
+  downloading: "बैकग्राउंड में डाउनलोड हो रहा है। आप InstaLLM इस्तेमाल करते रह सकते हैं; डाउनलोड पूरा होने पर यह रीस्टार्ट माँगेगा।"
+  hide: "छिपाएँ"
+  readyTitle: "अपडेट तैयार है"
+  readyBody: "इंस्टॉल पूरा करने के लिए रीस्टार्ट करें। आपकी मौजूदा चैट सुरक्षित रहेगी।"
+  later: "बाद में"
+  restart: "रीस्टार्ट करें"
+
+memory:
+  title: "मेमोरी"
+  subtitle: "वे तथ्य जिन्हें आप इस डिवाइस पर याद रखना चुनते हैं"
+
+language:
+  title: "भाषा"
+  subtitle: "ऐप की भाषा"
+  system: "डिवाइस की भाषा"
+  systemHint: "डिवाइस की भाषा सेटिंग का पालन करें।"
+  saveError: "भाषा सहेजी नहीं जा सकी। उपलब्ध स्टोरेज जाँचें और फिर प्रयास करें।"
+  changed: "भाषा बदल गई।"

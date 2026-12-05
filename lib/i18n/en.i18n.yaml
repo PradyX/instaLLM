@@ -305,3 +305,21 @@ update:
   readyBody: "Restart to finish installing. Your current chat is kept."
   later: "Later"
   restart: "Restart"
+
+# The language the app is drawn in. The language names are written in their
+# own script in every locale, so only the surrounding words are translated.
+language:
+  title: Language
+  subtitle: App language
+  system: Device language
+  systemHint: Follow the device's language setting.
+  english: English
+  hindi: हिन्दी
+  bengali: বাংলা
+  tamil: தமிழ்
+  telugu: తెలుగు
+  kannada: ಕನ್ನಡ
+  marathi: मराठी
+  gujarati: ગુજરાતી
+  saveError: Could not save the language. Check available storage and try again.
+  changed: Language changed.

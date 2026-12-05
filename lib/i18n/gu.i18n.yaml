@@ -1,0 +1,81 @@
+# ગુજરાતી (Gujarati)
+# Slang falls back to en.i18n.yaml for any key missing here.
+navigation:
+  benchmark: "બેન્ચમાર્ક"
+  about: "વિશે"
+  models: "મોડેલ્સ"
+  settings: "સેટિંગ્સ"
+  chats: "ચેટ્સ"
+  bots: "બોટ્સ"
+  rooms: "રૂમ્સ"
+  searchChats: "ચેટ્સ શોધો"
+  seeAll: "બધું જુઓ"
+
+appearance:
+  themeMode: "થીમ મોડ"
+  auto: "ઑટો"
+  light: "હળવું"
+  dark: "ઘેરું"
+  surfaceStyle: "સરફેસ શૈલી"
+  solid: "ઘન"
+  translucent: "અર્ધપારદર્શક"
+  accentColor: "એક્સેન્ટ રંગ"
+  interface: "ઇન્ટરફેસ"
+  contrast: "કોન્ટ્રાસ્ટ"
+  contrastHint: "રંગો, લખાણ અને સીમાઓનો કોન્ટ્રાસ્ટ વધારો."
+  glassOpacity: "ગ્લાસ અપારદર્શકતા"
+  glassOpacityHint: "વધુ મૂલ્યો અર્ધપારદર્શક પેનલને વધુ ઘન બનાવે છે."
+  glassOpacitySolidHint: "ગ્લાસ અપારદર્શકતા બદલવા અર્ધપારદર્શક પસંદ કરો."
+  green: "લીલો"
+  blue: "વાદળી"
+  purple: "જાંબલી"
+  teal: "ટીલ"
+  pink: "ગુલાબી"
+  orange: "નારંગી"
+  red: "લાલ"
+  amber: "એમ્બર"
+  grey: "ભૂખરો"
+  modeSaveError: "થીમ મોડ સાચવી શકાયો નહીં. ઉપલબ્ધ સ્ટોરેજ તપાસો અને ફરી પ્રયાસ કરો."
+  loadError: "દેખાવ પસંદગીઓ લોડ થઈ શકી નહીં. ઍપ ફરી શરૂ કરો."
+  saveError: "દેખાવ પસંદગીઓ સાચવી શકાઈ નહીં. ઉપલબ્ધ સ્ટોરેજ તપાસો અને ફરી પ્રયાસ કરો."
+  newerVersion: "આ દેખાવ પસંદગીઓ માટે ઍપનું નવું સંસ્કરણ જોઈએ. બદલવા ઍપ અપડેટ કરો."
+
+common:
+  cancel: "રદ કરો"
+  manage: "મેનેજ કરો"
+  close: "બંધ કરો"
+
+star:
+  title: "InstaLLM ગમે છે?"
+  body: "GitHub પર સ્ટાર આપવાથી બીજા લોકોને તે સરળતાથી મળે છે."
+  notNow: "હમણાં નહીં"
+  action: "GitHub પર સ્ટાર આપો"
+  settingsTitle: "GitHub પર InstaLLM ને સ્ટાર આપો"
+  settingsSubtitle: "મફત, ઓપન સોર્સ, ક્લાઉડ નહીં"
+  rateTitle: "Google Play પર InstaLLM ને રેટ કરો"
+  rateSubtitle: "Play Store લિસ્ટિંગ ખૂલે છે"
+
+update:
+  title: "અપડેટ ઉપલબ્ધ છે"
+  meta: "તમારી પાસે ${version} છે · Google Play"
+  body: "Google Play પર નવું InstaLLM છે. તમારી ચેટ્સ અને મોડેલ્સ જેમ છે તેમ રહેશે."
+  notNow: "હમણાં નહીં"
+  updateNow: "હમણાં અપડેટ કરો"
+  downloading: "બેકગ્રાઉન્ડમાં ડાઉનલોડ થઈ રહ્યું છે. તમે InstaLLM વાપરતા રહી શકો છો; પૂરું થયે તે રીસ્ટાર્ટ માગશે."
+  hide: "છુપાવો"
+  readyTitle: "અપડેટ તૈયાર"
+  readyBody: "ઇન્સ્ટોલ પૂરું કરવા રીસ્ટાર્ટ કરો. તમારી હાલની ચેટ સચવાયેલી રહેશે."
+  later: "પછી"
+  restart: "રીસ્ટાર્ટ"
+
+memory:
+  title: "મેમરી"
+  subtitle: "તમે આ ઉપકરણ પર યાદ રાખવા પસંદ કરેલી હકીકતો"
+
+language:
+  title: "ભાષા"
+  subtitle: "ઍપની ભાષા"
+  system: "ઉપકરણની ભાષા"
+  systemHint: "ઉપકરણની ભાષા સેટિંગને અનુસરો."
+  saveError: "ભાષા સાચવી શકાઈ નહીં. ઉપલબ્ધ સ્ટોરેજ તપાસો અને ફરી પ્રયાસ કરો."
+  changed: "ભાષા બદલાઈ."

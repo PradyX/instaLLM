@@ -1,0 +1,81 @@
+# বাংলা (Bengali)
+# Slang falls back to en.i18n.yaml for any key missing here.
+navigation:
+  benchmark: "বেঞ্চমার্ক"
+  about: "পরিচিতি"
+  models: "মডেল"
+  settings: "সেটিংস"
+  chats: "চ্যাট"
+  bots: "বট"
+  rooms: "রুম"
+  searchChats: "চ্যাট খুঁজুন"
+  seeAll: "সব দেখুন"
+
+appearance:
+  themeMode: "থিম মোড"
+  auto: "স্বয়ংক্রিয়"
+  light: "হালকা"
+  dark: "গাঢ়"
+  surfaceStyle: "সারফেস স্টাইল"
+  solid: "অস্বচ্ছ"
+  translucent: "আধা-স্বচ্ছ"
+  accentColor: "অ্যাকসেন্ট রঙ"
+  interface: "ইন্টারফেস"
+  contrast: "কনট্রাস্ট"
+  contrastHint: "রঙ, লেখা ও সীমানার কনট্রাস্ট বাড়ান।"
+  glassOpacity: "গ্লাস অস্বচ্ছতা"
+  glassOpacityHint: "বেশি মান আধা-স্বচ্ছ প্যানেলকে আরও ঘন করে।"
+  glassOpacitySolidHint: "গ্লাস অস্বচ্ছতা বদলাতে আধা-স্বচ্ছ বেছে নিন।"
+  green: "সবুজ"
+  blue: "নীল"
+  purple: "বেগুনি"
+  teal: "টিল"
+  pink: "গোলাপি"
+  orange: "কমলা"
+  red: "লাল"
+  amber: "অ্যাম্বার"
+  grey: "ধূসর"
+  modeSaveError: "থিম মোড সংরক্ষণ করা যায়নি। উপলব্ধ স্টোরেজ দেখে আবার চেষ্টা করুন।"
+  loadError: "চেহারার পছন্দ লোড করা যায়নি। অ্যাপটি আবার চালু করুন।"
+  saveError: "চেহারার পছন্দ সংরক্ষণ করা যায়নি। উপলব্ধ স্টোরেজ দেখে আবার চেষ্টা করুন।"
+  newerVersion: "এই চেহারার পছন্দের জন্য অ্যাপের নতুন সংস্করণ দরকার। বদলাতে অ্যাপ আপডেট করুন।"
+
+common:
+  cancel: "বাতিল"
+  manage: "পরিচালনা"
+  close: "বন্ধ করুন"
+
+star:
+  title: "InstaLLM ভালো লাগছে?"
+  body: "GitHub-এ স্টার দিলে অন্যরা এটি সহজে খুঁজে পায়।"
+  notNow: "এখন নয়"
+  action: "GitHub-এ স্টার দিন"
+  settingsTitle: "GitHub-এ InstaLLM-এ স্টার দিন"
+  settingsSubtitle: "বিনামূল্যে, ওপেন সোর্স, ক্লাউড ছাড়া"
+  rateTitle: "Google Play-তে InstaLLM রেট করুন"
+  rateSubtitle: "Play Store লিস্টিং খোলে"
+
+update:
+  title: "আপডেট পাওয়া গেছে"
+  meta: "আপনার কাছে ${version} আছে · Google Play"
+  body: "Google Play-তে InstaLLM-এর নতুন সংস্করণ আছে। আপনার চ্যাট ও মডেল অপরিবর্তিত থাকবে।"
+  notNow: "এখন নয়"
+  updateNow: "এখন আপডেট করুন"
+  downloading: "ব্যাকগ্রাউন্ডে ডাউনলোড হচ্ছে। InstaLLM ব্যবহার চালিয়ে যেতে পারেন; শেষ হলে রিস্টার্টের অনুরোধ আসবে।"
+  hide: "লুকান"
+  readyTitle: "আপডেট প্রস্তুত"
+  readyBody: "ইনস্টল শেষ করতে রিস্টার্ট করুন। আপনার চলতি চ্যাট সংরক্ষিত থাকবে।"
+  later: "পরে"
+  restart: "রিস্টার্ট"
+
+memory:
+  title: "মেমোরি"
+  subtitle: "এই ডিভাইসে আপনি যে তথ্য মনে রাখতে বেছে নেন"
+
+language:
+  title: "ভাষা"
+  subtitle: "অ্যাপের ভাষা"
+  system: "ডিভাইসের ভাষা"
+  systemHint: "ডিভাইসের ভাষা সেটিং অনুসরণ করুন।"
+  saveError: "ভাষা সংরক্ষণ করা যায়নি। উপলব্ধ স্টোরেজ দেখে আবার চেষ্টা করুন।"
+  changed: "ভাষা বদলানো হয়েছে।"

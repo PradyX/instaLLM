@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:installm/core/navigation/app_router.dart';
+import 'package:installm/core/settings/locale_preference_provider.dart';
 import 'package:installm/features/home/application/reply_notice_service.dart';
 import 'package:installm/features/home/presentation/home_controller.dart';
 import 'package:installm/features/reminders/application/scheduled_job_service.dart';
@@ -18,6 +20,7 @@ import 'package:installm/features/share/application/share_target_provider.dart';
 import 'package:installm/features/share/domain/assist_staging.dart';
 import 'package:installm/features/share/domain/shared_payload.dart';
 import 'package:installm/core/theme/theme.dart';
+import 'package:installm/i18n/strings.g.dart';
 import 'package:installm/core/theme/theme_provider.dart';
 import 'package:installm/core/theme/appearance_provider.dart';
 import 'package:installm/core/theme/appearance_surfaces.dart';
@@ -30,6 +33,7 @@ class MyApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
     final themeMode = ref.watch(themeModeProvider);
+    final appLocale = ref.watch(localePreferenceProvider).locale;
     final textTheme = Theme.of(context).textTheme;
     final appearance = ref.watch(appearanceProvider).preferences;
     final theme = MaterialTheme(
@@ -49,6 +53,16 @@ class MyApp extends ConsumerWidget {
       child: MaterialApp.router(
         title: 'InstaLLM',
         debugShowCheckedModeBanner: false,
+        // The language the app is drawn in. Null follows the device. The
+        // framework's own strings (menus, pickers, selection handles) follow
+        // this through the delegates, so they are not left in English.
+        locale: appLocale?.flutterLocale,
+        supportedLocales: AppLocaleUtils.supportedLocales,
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
         theme: theme.light(),
         darkTheme: theme.dark(),
         themeMode: themeMode,

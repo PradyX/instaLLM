@@ -308,6 +308,90 @@ update:
 
 # The language the app is drawn in. The language names are written in their
 # own script in every locale, so only the surrounding words are translated.
+settings:
+  title: Settings
+  appearance: Appearance
+  chat: Chat
+  models: Models
+  sharing: Sharing
+  voice: Voice
+  data: Data
+  images: Images
+  personas: Personas
+  personasSubtitle: "Default: ${name}"
+  inferenceProfiles: Inference Profiles
+  inferenceProfilesSubtitle: "Active: ${name}"
+  context: Context
+  contextSubtitle: "Budget: ${budget}"
+  budgetAutomatic: Automatic
+  budgetLimited: "Limited to ${tokens} tokens"
+  skills: Skills
+  skillsSubtitle: Reusable procedures bots can follow
+  hooks: Hooks
+  hooksSubtitle: Rules that refuse or question what agents may touch
+  mcp: MCP servers
+  mcpSubtitle: External tools bots can use
+  knowledge: Knowledge
+  knowledgeSubtitle: Collections, tuning and retrieval preview
+  reminders: Reminders
+  remindersSubtitle: Scheduled tasks that fire offline
+  connections: Connections
+  connectionsSubtitle: Calendars and inbox, read locally
+  network: Network
+  networkSubtitle: Explicit web use, off until you enable it
+  shareTo: Share to InstaLLM
+  shareToSubtitle: "Other apps can hand InstaLLM text, a link, an image or a PDF, and can offer it when you select text. It waits in the composer until you send it: nothing is uploaded and nothing is sent on its own."
+  defaultAssistant: Default assistant
+  defaultAssistantActive: InstaLLM opens when you summon the assistant. It starts in the composer, and nothing runs until you send.
+  defaultAssistantHint: Choose InstaLLM in the system prompt to answer the assistant button or gesture with an empty composer.
+  active: Active
+  set: Set
+  noAssistantRole: This Android version has no assistant role to grant. InstaLLM still opens from its own icon.
+  backup: Backup and restore
+  backupSubtitle: Save chats, personas, profiles, settings and benchmarks to one file
+  optimizeImages: Optimize Images Before Sending
+  optimizeImagesSubtitle: Downscales large photos and re-encodes them to a size a local model can afford. Re-encoding also removes their metadata.
+  longestEdge: Longest edge
+  pixels: "${pixels} px"
+  removeMetadata: Remove Image Metadata
+  removeMetadataOptimized: Optimizing already stores images without EXIF/GPS.
+  removeMetadataHint: Re-encodes images without EXIF/GPS before they are stored.
+  manage: Manage
+  hfToken: Hugging Face token
+  hfChecking: Checking…
+  hfNotSet: Not set. Downloads share Hugging Face's anonymous rate limit.
+  hfConnected: "Connected as ${account}. Downloads use this account's limits."
+  hfSaved: Saved. Downloads use this account's limits.
+  hfAdd: Add
+  hfRemoved: Token removed. Downloads are anonymous again.
+  hfConnectedShort: "Connected as ${account}."
+  hfUnverified: Token saved. It could not be checked right now.
+
+voice:
+  title: Voice
+  deviceRecognition: Device recognition
+  deviceFast: Fast and lightweight, but the OS may process audio on the vendor's servers.
+  notAllowedYet: "Not allowed yet: allow it below, or use Whisper, which needs no speech-recognition permission."
+  unsupported: This platform has no speech recognizer InstaLLM can use. Whisper runs offline on this device.
+  notAuthorizedOtherApp: macOS only shows this prompt to an app it started itself, and another program started this one. Open InstaLLM from Finder or the Dock to allow it; Whisper needs no speech-recognition permission.
+  checking: Checking whether this device can recognize speech...
+  allowedNow: Device recognition is allowed now.
+  noRecognizer: This device has no speech recognizer InstaLLM can use.
+  refused: macOS did not allow speech recognition. Whisper needs no speech-recognition permission.
+  allowTooltip: Ask the system to let InstaLLM use its speech recognizer.
+  allow: Allow device recognition
+  whisper: Whisper
+  whisperMissing: Fully offline with a Whisper model. Download one from Whisper model below first.
+  whisperReady: "Fully offline, running ${model} (${size}) on this device. Audio never leaves it."
+  whisperModel: Whisper model
+  chooseModel: Choose a model to download
+  modelSummary: "${model} · ${size} · ${detail}"
+  readAloud: Read new replies aloud
+  readAloudHint: Reads a reply once, as soon as it finishes. Every reply also has its own Read aloud action.
+  choose: Choose
+  missingVoice: That voice is not installed any more; the device default is used instead.
+  speed: Speed
+
 language:
   title: Language
   subtitle: App language

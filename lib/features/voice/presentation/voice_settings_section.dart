@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:installm/core/settings/voice_settings_provider.dart';
+import 'package:installm/i18n/strings.g.dart';
 import 'package:installm/features/voice/application/tts_controller.dart';
 import 'package:installm/features/voice/application/whisper_models_controller.dart';
 import 'package:installm/features/voice/data/platform_speech_service.dart';
@@ -17,21 +18,18 @@ import 'package:installm/features/voice/presentation/whisper_model_picker.dart';
 String _platformLimit(
   PlatformSpeechStatus? status, {
   required bool canAskFromHere,
+  required Translations t,
 }) {
   if (status == PlatformSpeechStatus.unsupported) {
-    return 'This platform has no speech recognizer InstaLLM can use. '
-        'Whisper runs offline on this device.';
+    return t.voice.unsupported;
   }
   if (status == PlatformSpeechStatus.notAuthorized) {
     if (!canAskFromHere) {
-      return 'macOS only shows this prompt to an app it started itself, and '
-          'another program started this one. Open InstaLLM from Finder or '
-          'the Dock to allow it; Whisper needs no speech-recognition permission.';
+      return t.voice.notAuthorizedOtherApp;
     }
-    return 'Not allowed yet: allow it below, or use Whisper, which '
-        'needs no speech-recognition permission.';
+    return t.voice.notAllowedYet;
   }
-  return 'Checking whether this device can recognize speech...';
+  return t.voice.checking;
 }
 
 /// Asks macOS for speech recognition.
@@ -62,22 +60,20 @@ class _AllowDeviceRecognitionButtonState
     if (!mounted) return;
     setState(() => _requesting = false);
     ref.invalidate(platformSttStatusProvider);
+    final t = context.t;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(_outcome(status)),
+        content: Text(_outcome(t, status)),
         behavior: SnackBarBehavior.floating,
       ),
     );
   }
 
-  static String _outcome(PlatformSpeechStatus status) {
+  static String _outcome(Translations t, PlatformSpeechStatus status) {
     return switch (status) {
-      PlatformSpeechStatus.ready => 'Device recognition is allowed now.',
-      PlatformSpeechStatus.unsupported =>
-        'This device has no speech recognizer InstaLLM can use.',
-      PlatformSpeechStatus.notAuthorized =>
-        'macOS did not allow speech recognition. Whisper needs '
-            'no speech-recognition permission.',
+      PlatformSpeechStatus.ready => t.voice.allowedNow,
+      PlatformSpeechStatus.unsupported => t.voice.noRecognizer,
+      PlatformSpeechStatus.notAuthorized => t.voice.refused,
     };
   }
 
@@ -88,9 +84,7 @@ class _AllowDeviceRecognitionButtonState
       child: Align(
         alignment: Alignment.centerLeft,
         child: Tooltip(
-          message:
-              'Ask the system to let InstaLLM use its speech '
-              'recognizer.',
+          message: t.voice.allowTooltip,
           child: OutlinedButton.icon(
             onPressed: _requesting ? null : _ask,
             icon: _requesting
@@ -99,7 +93,7 @@ class _AllowDeviceRecognitionButtonState
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.mic_rounded, size: 18),
-            label: const Text('Allow device recognition'),
+            label: Text(t.voice.allow),
           ),
         ),
       ),
@@ -148,28 +142,27 @@ class VoiceSettingsSection extends ConsumerWidget {
                 RadioListTile<SttEngine>(
                   value: SttEngine.platform,
                   enabled: platformAvailable,
-                  title: const Text('Device recognition'),
+                  title: Text(t.voice.deviceRecognition),
                   subtitle: Text(
                     platformAvailable
-                        ? 'Fast and lightweight, but the OS may process '
-                              'audio on the vendor\u2019s servers.'
+                        ? t.voice.deviceFast
                         : _platformLimit(
                             platformStatus,
                             canAskFromHere: canAskFromHere,
+                            t: t,
                           ),
                   ),
                 ),
                 RadioListTile<SttEngine>(
                   value: SttEngine.whisper,
-                  title: const Text('Whisper'),
+                  title: Text(t.voice.whisper),
                   subtitle: Text(
                     whisperModel == null
-                        ? 'Fully offline with a Whisper model. Download '
-                              'one from Whisper model below first.'
-                        : 'Fully offline, running '
-                              '${whisperModel.option.name} '
-                              '(${whisperModel.option.sizeLabel}) on this '
-                              'device. Audio never leaves it.',
+                        ? t.voice.whisperMissing
+                        : t.voice.whisperReady(
+                            model: whisperModel.option.name,
+                            size: whisperModel.option.sizeLabel,
+                          ),
                   ),
                 ),
               ],
@@ -181,52 +174,48 @@ class VoiceSettingsSection extends ConsumerWidget {
           if (settings.sttEngine == SttEngine.whisper) ...[
             ListTile(
               leading: const Icon(Icons.graphic_eq_rounded),
-              title: const Text('Whisper model'),
+              title: Text(t.voice.whisperModel),
               subtitle: Text(
                 whisperModel == null
-                    ? 'Choose a model to download'
-                    : '${whisperModel.option.name} · '
-                          '${whisperModel.option.sizeLabel} · '
-                          '${whisperModel.option.detail}',
+                    ? t.voice.chooseModel
+                    : t.voice.modelSummary(
+                        model: whisperModel.option.name,
+                        size: whisperModel.option.sizeLabel,
+                        detail: whisperModel.option.detail,
+                      ),
               ),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => showWhisperModelPicker(context),
             ),
           ],
           SwitchListTile(
-            title: const Text('Read new replies aloud'),
-            subtitle: const Text(
-              'Reads a reply once, as soon as it finishes. Every reply also '
-              'has its own Read aloud action.',
-            ),
+            title: Text(t.voice.readAloud),
+            subtitle: Text(t.voice.readAloudHint),
             value: settings.readRepliesAloud,
             onChanged: (value) => settingsController.setReadRepliesAloud(value),
           ),
           ListTile(
             leading: const Icon(Icons.record_voice_over_outlined),
-            title: const Text('Voice'),
+            title: Text(t.voice.title),
             subtitle: Text(tts.voiceLabel),
             trailing: TextButton(
               onPressed: () => showSpeechVoicePicker(context),
-              child: const Text('Choose'),
+              child: Text(t.voice.choose),
             ),
           ),
           if (tts.selectedVoiceIsMissing)
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text(
-                  'That voice is not installed any more; the device default '
-                  'is used instead.',
-                ),
+                child: Text(t.voice.missingVoice),
               ),
             ),
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 16, 4),
             child: Row(
               children: [
-                const Expanded(child: Text('Speed')),
+                Expanded(child: Text(t.voice.speed)),
                 Expanded(
                   flex: 3,
                   child: Slider(

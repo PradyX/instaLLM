@@ -41,6 +41,8 @@ class TranslationsTe extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$navigation$te navigation = _Translations$navigation$te._(_root);
 	@override late final _Translations$appearance$te appearance = _Translations$appearance$te._(_root);
+	@override late final _Translations$settings$te settings = _Translations$settings$te._(_root);
+	@override late final _Translations$voice$te voice = _Translations$voice$te._(_root);
 	@override late final _Translations$common$te common = _Translations$common$te._(_root);
 	@override late final _Translations$star$te star = _Translations$star$te._(_root);
 	@override late final _Translations$update$te update = _Translations$update$te._(_root);
@@ -100,6 +102,104 @@ class _Translations$appearance$te extends Translations$appearance$en {
 	@override String get loadError => 'రూప ప్రాధాన్యతలు లోడ్ కాలేదు. యాప్‌ను మళ్లీ ప్రారంభించండి.';
 	@override String get saveError => 'రూప ప్రాధాన్యతలు సేవ్ కాలేదు. అందుబాటులో ఉన్న నిల్వను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.';
 	@override String get newerVersion => 'ఈ రూప ప్రాధాన్యతలకు యాప్ కొత్త వెర్షన్ కావాలి. మార్చడానికి యాప్‌ను అప్‌డేట్ చేయండి.';
+}
+
+// Path: settings
+class _Translations$settings$te extends Translations$settings$en {
+	_Translations$settings$te._(TranslationsTe root) : this._root = root, super.internal(root);
+
+	final TranslationsTe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'సెట్టింగ్‌లు';
+	@override String get appearance => 'రూపం';
+	@override String get chat => 'చాట్';
+	@override String get models => 'మోడళ్లు';
+	@override String get sharing => 'షేరింగ్';
+	@override String get voice => 'వాయిస్';
+	@override String get data => 'డేటా';
+	@override String get images => 'చిత్రాలు';
+	@override String get personas => 'పర్సోనాలు';
+	@override String personasSubtitle({required Object name}) => 'డిఫాల్ట్: ${name}';
+	@override String get inferenceProfiles => 'ఇన్ఫరెన్స్ ప్రొఫైళ్లు';
+	@override String inferenceProfilesSubtitle({required Object name}) => 'యాక్టివ్: ${name}';
+	@override String get context => 'కాంటెక్స్ట్';
+	@override String contextSubtitle({required Object budget}) => 'బడ్జెట్: ${budget}';
+	@override String get budgetAutomatic => 'స్వయంచాలకం';
+	@override String budgetLimited({required Object tokens}) => '${tokens} టోకెన్లకు పరిమితం';
+	@override String get skills => 'స్కిల్స్';
+	@override String get skillsSubtitle => 'బాట్‌లు అనుసరించగల పునర్వినియోగ ప్రక్రియలు';
+	@override String get hooks => 'హుక్స్';
+	@override String get hooksSubtitle => 'ఏజెంట్లు దేన్ని తాకవచ్చో తిరస్కరించే లేదా అడిగే నియమాలు';
+	@override String get mcp => 'MCP సర్వర్లు';
+	@override String get mcpSubtitle => 'బాట్‌లు ఉపయోగించగల బాహ్య సాధనాలు';
+	@override String get knowledge => 'జ్ఞానం';
+	@override String get knowledgeSubtitle => 'సేకరణలు, ట్యూనింగ్ మరియు పునఃప్రాప్తి ప్రివ్యూ';
+	@override String get reminders => 'రిమైండర్లు';
+	@override String get remindersSubtitle => 'ఆఫ్‌లైన్‌లో నడిచే షెడ్యూల్ చేసిన పనులు';
+	@override String get connections => 'కనెక్షన్లు';
+	@override String get connectionsSubtitle => 'క్యాలెండర్లు మరియు ఇన్‌బాక్స్, పరికరంలోనే చదవబడతాయి';
+	@override String get network => 'నెట్‌వర్క్';
+	@override String get networkSubtitle => 'స్పష్టమైన వెబ్ వినియోగం, మీరు ఆన్ చేసే వరకు ఆఫ్';
+	@override String get shareTo => 'InstaLLM కు షేర్ చేయండి';
+	@override String get shareToSubtitle => 'ఇతర యాప్‌లు InstaLLM కు టెక్స్ట్, లింక్, చిత్రం లేదా PDF ఇవ్వగలవు, మరియు టెక్స్ట్ ఎంచుకున్నప్పుడు దాన్ని అందించగలవు. మీరు పంపే వరకు ఇది కంపోజర్‌లో వేచి ఉంటుంది: ఏదీ అప్‌లోడ్ కాదు, తనంతట తానే ఏదీ పంపబడదు.';
+	@override String get defaultAssistant => 'డిఫాల్ట్ అసిస్టెంట్';
+	@override String get defaultAssistantActive => 'అసిస్టెంట్‌ను పిలిచినప్పుడు InstaLLM తెరుచుకుంటుంది. ఇది కంపోజర్‌లో ప్రారంభమవుతుంది, మీరు పంపే వరకు ఏదీ నడవదు.';
+	@override String get defaultAssistantHint => 'అసిస్టెంట్ బటన్ లేదా సంజ్ఞకు ఖాళీ కంపోజర్‌తో సమాధానం ఇవ్వడానికి సిస్టమ్ ప్రాంప్ట్‌లో InstaLLM ఎంచుకోండి.';
+	@override String get active => 'యాక్టివ్';
+	@override String get set => 'సెట్ చేయండి';
+	@override String get noAssistantRole => 'ఈ Android వెర్షన్‌లో ఇవ్వడానికి అసిస్టెంట్ పాత్ర లేదు. InstaLLM ఇప్పటికీ తన ఐకాన్ నుండి తెరుచుకుంటుంది.';
+	@override String get backup => 'బ్యాకప్ మరియు పునరుద్ధరణ';
+	@override String get backupSubtitle => 'చాట్‌లు, పర్సోనాలు, ప్రొఫైళ్లు, సెట్టింగ్‌లు మరియు బెంచ్‌మార్క్‌లను ఒక ఫైల్‌లో సేవ్ చేయండి';
+	@override String get optimizeImages => 'పంపే ముందు చిత్రాలను ఆప్టిమైజ్ చేయండి';
+	@override String get optimizeImagesSubtitle => 'పెద్ద ఫోటోలను చిన్నగా చేసి, స్థానిక మోడల్ భరించగల పరిమాణంలో తిరిగి ఎన్‌కోడ్ చేస్తుంది. తిరిగి ఎన్‌కోడింగ్ వాటి మెటాడేటాను కూడా తీసివేస్తుంది.';
+	@override String get longestEdge => 'పొడవైన అంచు';
+	@override String pixels({required Object pixels}) => '${pixels} px';
+	@override String get removeMetadata => 'చిత్ర మెటాడేటాను తీసివేయండి';
+	@override String get removeMetadataOptimized => 'ఆప్టిమైజేషన్ ఇప్పటికే EXIF/GPS లేకుండా చిత్రాలను నిల్వ చేస్తుంది.';
+	@override String get removeMetadataHint => 'నిల్వ చేసే ముందు చిత్రాలను EXIF/GPS లేకుండా తిరిగి ఎన్‌కోడ్ చేస్తుంది.';
+	@override String get manage => 'నిర్వహించండి';
+	@override String get hfToken => 'Hugging Face టోకెన్';
+	@override String get hfChecking => 'తనిఖీ అవుతోంది…';
+	@override String get hfNotSet => 'సెట్ చేయలేదు. డౌన్‌లోడ్‌లు Hugging Face అనామక రేటు పరిమితిని పంచుకుంటాయి.';
+	@override String hfConnected({required Object account}) => '${account}గా కనెక్ట్ అయింది. డౌన్‌లోడ్‌లు ఈ ఖాతా పరిమితులను ఉపయోగిస్తాయి.';
+	@override String get hfSaved => 'సేవ్ అయింది. డౌన్‌లోడ్‌లు ఈ ఖాతా పరిమితులను ఉపయోగిస్తాయి.';
+	@override String get hfAdd => 'జోడించండి';
+	@override String get hfRemoved => 'టోకెన్ తీసివేయబడింది. డౌన్‌లోడ్‌లు మళ్లీ అనామకం.';
+	@override String hfConnectedShort({required Object account}) => '${account}గా కనెక్ట్ అయింది.';
+	@override String get hfUnverified => 'టోకెన్ సేవ్ అయింది. ఇప్పుడు తనిఖీ చేయలేకపోయింది.';
+}
+
+// Path: voice
+class _Translations$voice$te extends Translations$voice$en {
+	_Translations$voice$te._(TranslationsTe root) : this._root = root, super.internal(root);
+
+	final TranslationsTe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'వాయిస్';
+	@override String get deviceRecognition => 'పరికర గుర్తింపు';
+	@override String get deviceFast => 'వేగవంతం మరియు తేలికైనది, కానీ OS ఆడియోను విక్రేత సర్వర్లలో ప్రాసెస్ చేయవచ్చు.';
+	@override String get notAllowedYet => 'ఇంకా అనుమతి లేదు: క్రింద అనుమతించండి, లేదా స్పీచ్ గుర్తింపు అనుమతి అవసరం లేని Whisper ఉపయోగించండి.';
+	@override String get unsupported => 'ఈ ప్లాట్‌ఫారమ్‌లో InstaLLM ఉపయోగించగల స్పీచ్ గుర్తింపు లేదు. Whisper ఈ పరికరంలో ఆఫ్‌లైన్‌లో నడుస్తుంది.';
+	@override String get notAuthorizedOtherApp => 'macOS ఈ ప్రాంప్ట్‌ను తానే ప్రారంభించిన యాప్‌కే చూపుతుంది, ఈ యాప్‌ను వేరే ప్రోగ్రామ్ ప్రారంభించింది. అనుమతించడానికి InstaLLM ను Finder లేదా Dock నుండి తెరవండి; Whisper కు స్పీచ్ గుర్తింపు అనుమతి అవసరం లేదు.';
+	@override String get checking => 'ఈ పరికరం స్పీచ్ గుర్తించగలదా అని తనిఖీ అవుతోంది...';
+	@override String get allowedNow => 'పరికర గుర్తింపుకు ఇప్పుడు అనుమతి ఉంది.';
+	@override String get noRecognizer => 'ఈ పరికరంలో InstaLLM ఉపయోగించగల స్పీచ్ గుర్తింపు లేదు.';
+	@override String get refused => 'macOS స్పీచ్ గుర్తింపుకు అనుమతి ఇవ్వలేదు. Whisper కు స్పీచ్ గుర్తింపు అనుమతి అవసరం లేదు.';
+	@override String get allowTooltip => 'InstaLLM తన స్పీచ్ గుర్తింపును ఉపయోగించడానికి సిస్టమ్‌ను అడగండి.';
+	@override String get allow => 'పరికర గుర్తింపును అనుమతించండి';
+	@override String get whisper => 'Whisper';
+	@override String get whisperMissing => 'Whisper మోడల్‌తో పూర్తి ఆఫ్‌లైన్. మొదట క్రింద Whisper మోడల్ నుండి ఒకటి డౌన్‌లోడ్ చేయండి.';
+	@override String whisperReady({required Object model, required Object size}) => 'పూర్తి ఆఫ్‌లైన్, ఈ పరికరంలో ${model} (${size}) నడుస్తోంది. ఆడియో దీన్ని వదిలి వెళ్లదు.';
+	@override String get whisperModel => 'Whisper మోడల్';
+	@override String get chooseModel => 'డౌన్‌లోడ్ కోసం మోడల్ ఎంచుకోండి';
+	@override String modelSummary({required Object model, required Object size, required Object detail}) => '${model} · ${size} · ${detail}';
+	@override String get readAloud => 'కొత్త ప్రత్యుత్తరాలను చదివి వినిపించండి';
+	@override String get readAloudHint => 'ప్రత్యుత్తరం పూర్తయిన వెంటనే ఒకసారి చదివి వినిపిస్తుంది. ప్రతి ప్రత్యుత్తరానికి దాని స్వంత చదివి వినిపించు చర్య ఉంది.';
+	@override String get choose => 'ఎంచుకోండి';
+	@override String get missingVoice => 'ఆ వాయిస్ ఇక ఇన్‌స్టాల్ చేయబడలేదు; బదులుగా పరికర డిఫాల్ట్ ఉపయోగించబడుతుంది.';
+	@override String get speed => 'వేగం';
 }
 
 // Path: common
@@ -221,6 +321,86 @@ extension on TranslationsTe {
 			'appearance.loadError' => 'రూప ప్రాధాన్యతలు లోడ్ కాలేదు. యాప్‌ను మళ్లీ ప్రారంభించండి.',
 			'appearance.saveError' => 'రూప ప్రాధాన్యతలు సేవ్ కాలేదు. అందుబాటులో ఉన్న నిల్వను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.',
 			'appearance.newerVersion' => 'ఈ రూప ప్రాధాన్యతలకు యాప్ కొత్త వెర్షన్ కావాలి. మార్చడానికి యాప్‌ను అప్‌డేట్ చేయండి.',
+			'settings.title' => 'సెట్టింగ్‌లు',
+			'settings.appearance' => 'రూపం',
+			'settings.chat' => 'చాట్',
+			'settings.models' => 'మోడళ్లు',
+			'settings.sharing' => 'షేరింగ్',
+			'settings.voice' => 'వాయిస్',
+			'settings.data' => 'డేటా',
+			'settings.images' => 'చిత్రాలు',
+			'settings.personas' => 'పర్సోనాలు',
+			'settings.personasSubtitle' => ({required Object name}) => 'డిఫాల్ట్: ${name}',
+			'settings.inferenceProfiles' => 'ఇన్ఫరెన్స్ ప్రొఫైళ్లు',
+			'settings.inferenceProfilesSubtitle' => ({required Object name}) => 'యాక్టివ్: ${name}',
+			'settings.context' => 'కాంటెక్స్ట్',
+			'settings.contextSubtitle' => ({required Object budget}) => 'బడ్జెట్: ${budget}',
+			'settings.budgetAutomatic' => 'స్వయంచాలకం',
+			'settings.budgetLimited' => ({required Object tokens}) => '${tokens} టోకెన్లకు పరిమితం',
+			'settings.skills' => 'స్కిల్స్',
+			'settings.skillsSubtitle' => 'బాట్‌లు అనుసరించగల పునర్వినియోగ ప్రక్రియలు',
+			'settings.hooks' => 'హుక్స్',
+			'settings.hooksSubtitle' => 'ఏజెంట్లు దేన్ని తాకవచ్చో తిరస్కరించే లేదా అడిగే నియమాలు',
+			'settings.mcp' => 'MCP సర్వర్లు',
+			'settings.mcpSubtitle' => 'బాట్‌లు ఉపయోగించగల బాహ్య సాధనాలు',
+			'settings.knowledge' => 'జ్ఞానం',
+			'settings.knowledgeSubtitle' => 'సేకరణలు, ట్యూనింగ్ మరియు పునఃప్రాప్తి ప్రివ్యూ',
+			'settings.reminders' => 'రిమైండర్లు',
+			'settings.remindersSubtitle' => 'ఆఫ్‌లైన్‌లో నడిచే షెడ్యూల్ చేసిన పనులు',
+			'settings.connections' => 'కనెక్షన్లు',
+			'settings.connectionsSubtitle' => 'క్యాలెండర్లు మరియు ఇన్‌బాక్స్, పరికరంలోనే చదవబడతాయి',
+			'settings.network' => 'నెట్‌వర్క్',
+			'settings.networkSubtitle' => 'స్పష్టమైన వెబ్ వినియోగం, మీరు ఆన్ చేసే వరకు ఆఫ్',
+			'settings.shareTo' => 'InstaLLM కు షేర్ చేయండి',
+			'settings.shareToSubtitle' => 'ఇతర యాప్‌లు InstaLLM కు టెక్స్ట్, లింక్, చిత్రం లేదా PDF ఇవ్వగలవు, మరియు టెక్స్ట్ ఎంచుకున్నప్పుడు దాన్ని అందించగలవు. మీరు పంపే వరకు ఇది కంపోజర్‌లో వేచి ఉంటుంది: ఏదీ అప్‌లోడ్ కాదు, తనంతట తానే ఏదీ పంపబడదు.',
+			'settings.defaultAssistant' => 'డిఫాల్ట్ అసిస్టెంట్',
+			'settings.defaultAssistantActive' => 'అసిస్టెంట్‌ను పిలిచినప్పుడు InstaLLM తెరుచుకుంటుంది. ఇది కంపోజర్‌లో ప్రారంభమవుతుంది, మీరు పంపే వరకు ఏదీ నడవదు.',
+			'settings.defaultAssistantHint' => 'అసిస్టెంట్ బటన్ లేదా సంజ్ఞకు ఖాళీ కంపోజర్‌తో సమాధానం ఇవ్వడానికి సిస్టమ్ ప్రాంప్ట్‌లో InstaLLM ఎంచుకోండి.',
+			'settings.active' => 'యాక్టివ్',
+			'settings.set' => 'సెట్ చేయండి',
+			'settings.noAssistantRole' => 'ఈ Android వెర్షన్‌లో ఇవ్వడానికి అసిస్టెంట్ పాత్ర లేదు. InstaLLM ఇప్పటికీ తన ఐకాన్ నుండి తెరుచుకుంటుంది.',
+			'settings.backup' => 'బ్యాకప్ మరియు పునరుద్ధరణ',
+			'settings.backupSubtitle' => 'చాట్‌లు, పర్సోనాలు, ప్రొఫైళ్లు, సెట్టింగ్‌లు మరియు బెంచ్‌మార్క్‌లను ఒక ఫైల్‌లో సేవ్ చేయండి',
+			'settings.optimizeImages' => 'పంపే ముందు చిత్రాలను ఆప్టిమైజ్ చేయండి',
+			'settings.optimizeImagesSubtitle' => 'పెద్ద ఫోటోలను చిన్నగా చేసి, స్థానిక మోడల్ భరించగల పరిమాణంలో తిరిగి ఎన్‌కోడ్ చేస్తుంది. తిరిగి ఎన్‌కోడింగ్ వాటి మెటాడేటాను కూడా తీసివేస్తుంది.',
+			'settings.longestEdge' => 'పొడవైన అంచు',
+			'settings.pixels' => ({required Object pixels}) => '${pixels} px',
+			'settings.removeMetadata' => 'చిత్ర మెటాడేటాను తీసివేయండి',
+			'settings.removeMetadataOptimized' => 'ఆప్టిమైజేషన్ ఇప్పటికే EXIF/GPS లేకుండా చిత్రాలను నిల్వ చేస్తుంది.',
+			'settings.removeMetadataHint' => 'నిల్వ చేసే ముందు చిత్రాలను EXIF/GPS లేకుండా తిరిగి ఎన్‌కోడ్ చేస్తుంది.',
+			'settings.manage' => 'నిర్వహించండి',
+			'settings.hfToken' => 'Hugging Face టోకెన్',
+			'settings.hfChecking' => 'తనిఖీ అవుతోంది…',
+			'settings.hfNotSet' => 'సెట్ చేయలేదు. డౌన్‌లోడ్‌లు Hugging Face అనామక రేటు పరిమితిని పంచుకుంటాయి.',
+			'settings.hfConnected' => ({required Object account}) => '${account}గా కనెక్ట్ అయింది. డౌన్‌లోడ్‌లు ఈ ఖాతా పరిమితులను ఉపయోగిస్తాయి.',
+			'settings.hfSaved' => 'సేవ్ అయింది. డౌన్‌లోడ్‌లు ఈ ఖాతా పరిమితులను ఉపయోగిస్తాయి.',
+			'settings.hfAdd' => 'జోడించండి',
+			'settings.hfRemoved' => 'టోకెన్ తీసివేయబడింది. డౌన్‌లోడ్‌లు మళ్లీ అనామకం.',
+			'settings.hfConnectedShort' => ({required Object account}) => '${account}గా కనెక్ట్ అయింది.',
+			'settings.hfUnverified' => 'టోకెన్ సేవ్ అయింది. ఇప్పుడు తనిఖీ చేయలేకపోయింది.',
+			'voice.title' => 'వాయిస్',
+			'voice.deviceRecognition' => 'పరికర గుర్తింపు',
+			'voice.deviceFast' => 'వేగవంతం మరియు తేలికైనది, కానీ OS ఆడియోను విక్రేత సర్వర్లలో ప్రాసెస్ చేయవచ్చు.',
+			'voice.notAllowedYet' => 'ఇంకా అనుమతి లేదు: క్రింద అనుమతించండి, లేదా స్పీచ్ గుర్తింపు అనుమతి అవసరం లేని Whisper ఉపయోగించండి.',
+			'voice.unsupported' => 'ఈ ప్లాట్‌ఫారమ్‌లో InstaLLM ఉపయోగించగల స్పీచ్ గుర్తింపు లేదు. Whisper ఈ పరికరంలో ఆఫ్‌లైన్‌లో నడుస్తుంది.',
+			'voice.notAuthorizedOtherApp' => 'macOS ఈ ప్రాంప్ట్‌ను తానే ప్రారంభించిన యాప్‌కే చూపుతుంది, ఈ యాప్‌ను వేరే ప్రోగ్రామ్ ప్రారంభించింది. అనుమతించడానికి InstaLLM ను Finder లేదా Dock నుండి తెరవండి; Whisper కు స్పీచ్ గుర్తింపు అనుమతి అవసరం లేదు.',
+			'voice.checking' => 'ఈ పరికరం స్పీచ్ గుర్తించగలదా అని తనిఖీ అవుతోంది...',
+			'voice.allowedNow' => 'పరికర గుర్తింపుకు ఇప్పుడు అనుమతి ఉంది.',
+			'voice.noRecognizer' => 'ఈ పరికరంలో InstaLLM ఉపయోగించగల స్పీచ్ గుర్తింపు లేదు.',
+			'voice.refused' => 'macOS స్పీచ్ గుర్తింపుకు అనుమతి ఇవ్వలేదు. Whisper కు స్పీచ్ గుర్తింపు అనుమతి అవసరం లేదు.',
+			'voice.allowTooltip' => 'InstaLLM తన స్పీచ్ గుర్తింపును ఉపయోగించడానికి సిస్టమ్‌ను అడగండి.',
+			'voice.allow' => 'పరికర గుర్తింపును అనుమతించండి',
+			'voice.whisper' => 'Whisper',
+			'voice.whisperMissing' => 'Whisper మోడల్‌తో పూర్తి ఆఫ్‌లైన్. మొదట క్రింద Whisper మోడల్ నుండి ఒకటి డౌన్‌లోడ్ చేయండి.',
+			'voice.whisperReady' => ({required Object model, required Object size}) => 'పూర్తి ఆఫ్‌లైన్, ఈ పరికరంలో ${model} (${size}) నడుస్తోంది. ఆడియో దీన్ని వదిలి వెళ్లదు.',
+			'voice.whisperModel' => 'Whisper మోడల్',
+			'voice.chooseModel' => 'డౌన్‌లోడ్ కోసం మోడల్ ఎంచుకోండి',
+			'voice.modelSummary' => ({required Object model, required Object size, required Object detail}) => '${model} · ${size} · ${detail}',
+			'voice.readAloud' => 'కొత్త ప్రత్యుత్తరాలను చదివి వినిపించండి',
+			'voice.readAloudHint' => 'ప్రత్యుత్తరం పూర్తయిన వెంటనే ఒకసారి చదివి వినిపిస్తుంది. ప్రతి ప్రత్యుత్తరానికి దాని స్వంత చదివి వినిపించు చర్య ఉంది.',
+			'voice.choose' => 'ఎంచుకోండి',
+			'voice.missingVoice' => 'ఆ వాయిస్ ఇక ఇన్‌స్టాల్ చేయబడలేదు; బదులుగా పరికర డిఫాల్ట్ ఉపయోగించబడుతుంది.',
+			'voice.speed' => 'వేగం',
 			'common.cancel' => 'రద్దు',
 			'common.manage' => 'నిర్వహించండి',
 			'common.close' => 'మూసివేయండి',

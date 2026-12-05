@@ -63,11 +63,11 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final contextBudget = ref.watch(contextBudgetProvider).budget;
     final contextCap = contextBudget.windowCap;
     final contextBudgetSummary = contextCap == null
-        ? 'Automatic'
-        : 'Limited to ${formatTokens(contextCap)} tokens';
+        ? t.settings.budgetAutomatic
+        : t.settings.budgetLimited(tokens: formatTokens(contextCap));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(t.settings.title)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         // Every section is built at once: a section opened by name has to have
@@ -78,7 +78,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             const LanguageSettingsTile(),
             const SizedBox(height: 24),
             Text(
-              'Appearance',
+              t.settings.appearance,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: Theme.of(context).colorScheme.primary,
@@ -88,7 +88,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             const AppearanceSettingsSection(),
             const SizedBox(height: 24),
             Text(
-              'Chat',
+              t.settings.chat,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: Theme.of(context).colorScheme.primary,
@@ -99,20 +99,28 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               children: [
                 ListTile(
                   leading: const Icon(Icons.face_retouching_natural),
-                  title: const Text('Personas'),
-                  subtitle: Text('Default: $defaultPersonaName'),
+                  title: Text(t.settings.personas),
+                  subtitle: Text(
+                    t.settings.personasSubtitle(name: defaultPersonaName),
+                  ),
                   onTap: () => context.push(AppRoutes.personas),
                 ),
                 ListTile(
                   leading: const Icon(Icons.tune_rounded),
-                  title: const Text('Inference Profiles'),
-                  subtitle: Text('Active: $activeProfileName'),
+                  title: Text(t.settings.inferenceProfiles),
+                  subtitle: Text(
+                    t.settings.inferenceProfilesSubtitle(
+                      name: activeProfileName,
+                    ),
+                  ),
                   onTap: () => context.push(AppRoutes.inferenceProfiles),
                 ),
                 ListTile(
                   leading: const Icon(Icons.pie_chart_outline),
-                  title: const Text('Context'),
-                  subtitle: Text('Budget: $contextBudgetSummary'),
+                  title: Text(t.settings.context),
+                  subtitle: Text(
+                    t.settings.contextSubtitle(budget: contextBudgetSummary),
+                  ),
                   onTap: () => context.push(AppRoutes.contextBudget),
                 ),
                 ListTile(
@@ -123,57 +131,51 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 ),
                 ListTile(
                   leading: const Icon(Icons.extension_outlined),
-                  title: const Text('Skills'),
-                  subtitle: const Text('Reusable procedures bots can follow'),
+                  title: Text(t.settings.skills),
+                  subtitle: Text(t.settings.skillsSubtitle),
                   onTap: () => context.push(AppRoutes.skills),
                 ),
                 ListTile(
                   leading: const Icon(Icons.shield_outlined),
-                  title: const Text('Hooks'),
-                  subtitle: const Text(
-                    'Rules that refuse or question what agents may touch',
-                  ),
+                  title: Text(t.settings.hooks),
+                  subtitle: Text(t.settings.hooksSubtitle),
                   onTap: () => context.push(AppRoutes.hooks),
                 ),
                 ListTile(
                   leading: const Icon(Icons.hub_outlined),
-                  title: const Text('MCP servers'),
-                  subtitle: const Text('External tools bots can use'),
+                  title: Text(t.settings.mcp),
+                  subtitle: Text(t.settings.mcpSubtitle),
                   onTap: () => context.push(AppRoutes.mcp),
                 ),
                 ListTile(
                   leading: const Icon(Icons.library_books_outlined),
-                  title: const Text('Knowledge'),
-                  subtitle: const Text(
-                    'Collections, tuning and retrieval preview',
-                  ),
+                  title: Text(t.settings.knowledge),
+                  subtitle: Text(t.settings.knowledgeSubtitle),
                   onTap: () => context.push(AppRoutes.knowledge),
                 ),
                 ListTile(
                   leading: const Icon(Icons.notifications_outlined),
-                  title: const Text('Reminders'),
-                  subtitle: const Text('Scheduled tasks that fire offline'),
+                  title: Text(t.settings.reminders),
+                  subtitle: Text(t.settings.remindersSubtitle),
                   onTap: () => context.push(AppRoutes.reminders),
                 ),
                 ListTile(
                   leading: const Icon(Icons.calendar_month_outlined),
-                  title: const Text('Connections'),
-                  subtitle: const Text('Calendars and inbox, read locally'),
+                  title: Text(t.settings.connections),
+                  subtitle: Text(t.settings.connectionsSubtitle),
                   onTap: () => context.push(AppRoutes.connections),
                 ),
                 ListTile(
                   leading: const Icon(Icons.language_outlined),
-                  title: const Text('Network'),
-                  subtitle: const Text(
-                    'Explicit web use, off until you enable it',
-                  ),
+                  title: Text(t.settings.network),
+                  subtitle: Text(t.settings.networkSubtitle),
                   onTap: () => context.push(AppRoutes.networkPolicy),
                 ),
               ],
             ),
             const SizedBox(height: 24),
             Text(
-              'Models',
+              t.settings.models,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: Theme.of(context).colorScheme.primary,
@@ -184,7 +186,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             if (defaultTargetPlatform == TargetPlatform.android) ...[
               const SizedBox(height: 24),
               Text(
-                'Sharing',
+                t.settings.sharing,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Theme.of(context).colorScheme.primary,
@@ -195,13 +197,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 clipBehavior: Clip.antiAlias,
                 child: SwitchListTile(
                   secondary: const Icon(Icons.ios_share_rounded),
-                  title: const Text('Share to InstaLLM'),
-                  subtitle: const Text(
-                    'Other apps can hand InstaLLM text, a link, an image or a PDF, '
-                    'and can offer it when you select text. It waits in the '
-                    'composer until you send it: nothing is uploaded and nothing '
-                    'is sent on its own.',
-                  ),
+                  title: Text(t.settings.shareTo),
+                  subtitle: Text(t.settings.shareToSubtitle),
                   value: ref.watch(shareTargetEnabledProvider),
                   onChanged: (value) => ref
                       .read(shareTargetEnabledProvider.notifier)
@@ -217,7 +214,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Voice',
+                  t.settings.voice,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).colorScheme.primary,
@@ -229,7 +226,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             ),
             const SizedBox(height: 24),
             Text(
-              'Data',
+              t.settings.data,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: Theme.of(context).colorScheme.primary,
@@ -240,11 +237,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               children: [
                 ListTile(
                   leading: const Icon(Icons.inventory_2_outlined),
-                  title: const Text('Backup and restore'),
-                  subtitle: const Text(
-                    'Save chats, personas, profiles, settings and benchmarks to '
-                    'one file',
-                  ),
+                  title: Text(t.settings.backup),
+                  subtitle: Text(t.settings.backupSubtitle),
                   onTap: () => context.push(AppRoutes.backup),
                 ),
               ],
@@ -255,7 +249,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             // untouched and still drive the chat runtime.
             const SizedBox(height: 24),
             Text(
-              'Images',
+              t.settings.images,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: Theme.of(context).colorScheme.primary,
@@ -267,12 +261,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               child: Column(
                 children: [
                   SwitchListTile(
-                    title: const Text('Optimize Images Before Sending'),
-                    subtitle: const Text(
-                      'Downscales large photos and re-encodes them to a size a '
-                      'local model can afford. Re-encoding also removes their '
-                      'metadata.',
-                    ),
+                    title: Text(t.settings.optimizeImages),
+                    subtitle: Text(t.settings.optimizeImagesSubtitle),
                     value: attachmentSettings.optimizeImages,
                     onChanged: (value) {
                       ref
@@ -285,7 +275,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                       child: Row(
                         children: [
-                          const Expanded(child: Text('Longest edge')),
+                          Expanded(child: Text(t.settings.longestEdge)),
                           DropdownButton<int>(
                             value: attachmentSettings.maxImageEdge,
                             onChanged: (value) {
@@ -300,7 +290,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                               ))
                                 DropdownMenuItem(
                                   value: edge,
-                                  child: Text('$edge px'),
+                                  child: Text(t.settings.pixels(pixels: edge)),
                                 ),
                             ],
                           ),
@@ -308,12 +298,11 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                       ),
                     ),
                   SwitchListTile(
-                    title: const Text('Remove Image Metadata'),
+                    title: Text(t.settings.removeMetadata),
                     subtitle: Text(
                       attachmentSettings.optimizeImages
-                          ? 'Optimizing already stores images without EXIF/GPS.'
-                          : 'Re-encodes images without EXIF/GPS before they are '
-                                'stored.',
+                          ? t.settings.removeMetadataOptimized
+                          : t.settings.removeMetadataHint,
                     ),
                     // Optimizing implies a re-encode, so the switch reports what
                     // really happens and only the re-encode-only path can change
@@ -410,17 +399,15 @@ class _DefaultAssistantTile extends ConsumerWidget {
       clipBehavior: Clip.antiAlias,
       child: ListTile(
         leading: const Icon(Icons.assistant_rounded),
-        title: const Text('Default assistant'),
+        title: Text(t.settings.defaultAssistant),
         subtitle: Text(
           active
-              ? 'InstaLLM opens when you summon the assistant. It starts in '
-                    'the composer, and nothing runs until you send.'
-              : 'Choose InstaLLM in the system prompt to answer the assistant '
-                    'button or gesture with an empty composer.',
+              ? t.settings.defaultAssistantActive
+              : t.settings.defaultAssistantHint,
         ),
         trailing: active
             ? Text(
-                'Active',
+                t.settings.active,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   color: Theme.of(context).colorScheme.primary,
                 ),
@@ -437,16 +424,13 @@ class _DefaultAssistantTile extends ConsumerWidget {
                             .refresh();
                         if (shown || !context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'This Android version has no assistant role to '
-                              'grant. InstaLLM still opens from its own icon.',
-                            ),
+                          SnackBar(
+                            content: Text(t.settings.noAssistantRole),
                             behavior: SnackBarBehavior.floating,
                           ),
                         );
                       },
-                child: const Text('Set'),
+                child: Text(t.settings.set),
               ),
       ),
     );

@@ -41,6 +41,8 @@ class TranslationsKn extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$navigation$kn navigation = _Translations$navigation$kn._(_root);
 	@override late final _Translations$appearance$kn appearance = _Translations$appearance$kn._(_root);
+	@override late final _Translations$settings$kn settings = _Translations$settings$kn._(_root);
+	@override late final _Translations$voice$kn voice = _Translations$voice$kn._(_root);
 	@override late final _Translations$common$kn common = _Translations$common$kn._(_root);
 	@override late final _Translations$star$kn star = _Translations$star$kn._(_root);
 	@override late final _Translations$update$kn update = _Translations$update$kn._(_root);
@@ -100,6 +102,104 @@ class _Translations$appearance$kn extends Translations$appearance$en {
 	@override String get loadError => 'ಗೋಚರ ಪ್ರಾಶಸ್ತ್ಯಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಆ್ಯಪ್ ಮರುಪ್ರಾರಂಭಿಸಿ.';
 	@override String get saveError => 'ಗೋಚರ ಪ್ರಾಶಸ್ತ್ಯಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಲಭ್ಯವಿರುವ ಸಂಗ್ರಹಣೆ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
 	@override String get newerVersion => 'ಈ ಗೋಚರ ಪ್ರಾಶಸ್ತ್ಯಗಳಿಗೆ ಆ್ಯಪ್‌ನ ಹೊಸ ಆವೃತ್ತಿ ಬೇಕು. ಬದಲಿಸಲು ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.';
+}
+
+// Path: settings
+class _Translations$settings$kn extends Translations$settings$en {
+	_Translations$settings$kn._(TranslationsKn root) : this._root = root, super.internal(root);
+
+	final TranslationsKn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು';
+	@override String get appearance => 'ರೂಪ';
+	@override String get chat => 'ಚಾಟ್';
+	@override String get models => 'ಮಾದರಿಗಳು';
+	@override String get sharing => 'ಹಂಚಿಕೆ';
+	@override String get voice => 'ಧ್ವನಿ';
+	@override String get data => 'ಡೇಟಾ';
+	@override String get images => 'ಚಿತ್ರಗಳು';
+	@override String get personas => 'ಪರ್ಸೋನಾಗಳು';
+	@override String personasSubtitle({required Object name}) => 'ಡೀಫಾಲ್ಟ್: ${name}';
+	@override String get inferenceProfiles => 'ಇನ್ಫರೆನ್ಸ್ ಪ್ರೊಫೈಲ್‌ಗಳು';
+	@override String inferenceProfilesSubtitle({required Object name}) => 'ಸಕ್ರಿಯ: ${name}';
+	@override String get context => 'ಕಾಂಟೆಕ್ಸ್ಟ್';
+	@override String contextSubtitle({required Object budget}) => 'ಬಜೆಟ್: ${budget}';
+	@override String get budgetAutomatic => 'ಸ್ವಯಂ';
+	@override String budgetLimited({required Object tokens}) => '${tokens} ಟೋಕನ್‌ಗಳವರೆಗೆ ಸೀಮಿತ';
+	@override String get skills => 'ಸ್ಕಿಲ್‌ಗಳು';
+	@override String get skillsSubtitle => 'ಬಾಟ್‌ಗಳು ಅನುಸರಿಸಬಹುದಾದ ಮರುಬಳಕೆಯ ವಿಧಾನಗಳು';
+	@override String get hooks => 'ಹುಕ್‌ಗಳು';
+	@override String get hooksSubtitle => 'ಏಜೆಂಟ್‌ಗಳು ಯಾವುದನ್ನು ಮುಟ್ಟಬಹುದು ಎಂಬುದನ್ನು ನಿರಾಕರಿಸುವ ಅಥವಾ ಕೇಳುವ ನಿಯಮಗಳು';
+	@override String get mcp => 'MCP ಸರ್ವರ್‌ಗಳು';
+	@override String get mcpSubtitle => 'ಬಾಟ್‌ಗಳು ಬಳಸಬಹುದಾದ ಬಾಹ್ಯ ಸಾಧನಗಳು';
+	@override String get knowledge => 'ಜ್ಞಾನ';
+	@override String get knowledgeSubtitle => 'ಸಂಗ್ರಹಗಳು, ಟ್ಯೂನಿಂಗ್ ಮತ್ತು ಮರುಪಡೆತದ ಪೂರ್ವವೀಕ್ಷಣೆ';
+	@override String get reminders => 'ನೆನಪುಗಳು';
+	@override String get remindersSubtitle => 'ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಚಲಿಸುವ ನಿಗದಿತ ಕೆಲಸಗಳು';
+	@override String get connections => 'ಸಂಪರ್ಕಗಳು';
+	@override String get connectionsSubtitle => 'ಕ್ಯಾಲೆಂಡರ್‌ಗಳು ಮತ್ತು ಇನ್‌ಬಾಕ್ಸ್, ಸಾಧನದಲ್ಲೇ ಓದಲಾಗುತ್ತದೆ';
+	@override String get network => 'ನೆಟ್‌ವರ್ಕ್';
+	@override String get networkSubtitle => 'ಸ್ಪಷ್ಟ ವೆಬ್ ಬಳಕೆ, ನೀವು ಆನ್ ಮಾಡುವವರೆಗೆ ಆಫ್';
+	@override String get shareTo => 'InstaLLM ಗೆ ಹಂಚಿಕೊಳ್ಳಿ';
+	@override String get shareToSubtitle => 'ಇತರ ಆ್ಯಪ್‌ಗಳು InstaLLM ಗೆ ಪಠ್ಯ, ಲಿಂಕ್, ಚಿತ್ರ ಅಥವಾ PDF ನೀಡಬಹುದು, ಮತ್ತು ಪಠ್ಯ ಆಯ್ಕೆ ಮಾಡಿದಾಗ ಅದನ್ನು ನೀಡಬಹುದು. ನೀವು ಕಳುಹಿಸುವವರೆಗೆ ಇದು ಕಂಪೋಜರ್‌ನಲ್ಲಿ ಕಾಯುತ್ತದೆ: ಏನೂ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ ಮತ್ತು ತಾನಾಗಿ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.';
+	@override String get defaultAssistant => 'ಡೀಫಾಲ್ಟ್ ಸಹಾಯಕ';
+	@override String get defaultAssistantActive => 'ಸಹಾಯಕನನ್ನು ಕರೆದಾಗ InstaLLM ತೆರೆಯುತ್ತದೆ. ಇದು ಕಂಪೋಜರ್‌ನಲ್ಲಿ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ, ನೀವು ಕಳುಹಿಸುವವರೆಗೆ ಏನೂ ಚಲಿಸುವುದಿಲ್ಲ.';
+	@override String get defaultAssistantHint => 'ಸಹಾಯಕ ಬಟನ್ ಅಥವಾ ಸನ್ನೆಗೆ ಖಾಲಿ ಕಂಪೋಜರ್‌ನೊಂದಿಗೆ ಉತ್ತರಿಸಲು ಸಿಸ್ಟಂ ಪ್ರಾಂಪ್ಟ್‌ನಲ್ಲಿ InstaLLM ಆಯ್ಕೆಮಾಡಿ.';
+	@override String get active => 'ಸಕ್ರಿಯ';
+	@override String get set => 'ಸೆಟ್ ಮಾಡಿ';
+	@override String get noAssistantRole => 'ಈ Android ಆವೃತ್ತಿಯಲ್ಲಿ ನೀಡಲು ಸಹಾಯಕ ಪಾತ್ರವಿಲ್ಲ. InstaLLM ತನ್ನದೇ ಐಕಾನ್‌ನಿಂದ ತೆರೆಯುತ್ತದೆ.';
+	@override String get backup => 'ಬ್ಯಾಕಪ್ ಮತ್ತು ಮರುಸ್ಥಾಪನೆ';
+	@override String get backupSubtitle => 'ಚಾಟ್‌ಗಳು, ಪರ್ಸೋನಾಗಳು, ಪ್ರೊಫೈಲ್‌ಗಳು, ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು ಬೆಂಚ್‌ಮಾರ್ಕ್‌ಗಳನ್ನು ಒಂದು ಫೈಲ್‌ನಲ್ಲಿ ಉಳಿಸಿ';
+	@override String get optimizeImages => 'ಕಳುಹಿಸುವ ಮೊದಲು ಚಿತ್ರಗಳನ್ನು ಆಪ್ಟಿಮೈಜ್ ಮಾಡಿ';
+	@override String get optimizeImagesSubtitle => 'ದೊಡ್ಡ ಫೋಟೋಗಳನ್ನು ಚಿಕ್ಕದಾಗಿಸಿ, ಸ್ಥಳೀಯ ಮಾದರಿ ಭರಿಸಬಲ್ಲ ಗಾತ್ರಕ್ಕೆ ಮತ್ತೆ ಎನ್‌ಕೋಡ್ ಮಾಡುತ್ತದೆ. ಮರು ಎನ್‌ಕೋಡಿಂಗ್ ಅವುಗಳ ಮೆಟಾಡೇಟಾವನ್ನೂ ತೆಗೆದುಹಾಕುತ್ತದೆ.';
+	@override String get longestEdge => 'ಉದ್ದವಾದ ಅಂಚು';
+	@override String pixels({required Object pixels}) => '${pixels} px';
+	@override String get removeMetadata => 'ಚಿತ್ರ ಮೆಟಾಡೇಟಾ ತೆಗೆದುಹಾಕಿ';
+	@override String get removeMetadataOptimized => 'ಆಪ್ಟಿಮೈಜೇಶನ್ ಈಗಾಗಲೇ EXIF/GPS ಇಲ್ಲದೆ ಚಿತ್ರಗಳನ್ನು ಸಂಗ್ರಹಿಸುತ್ತದೆ.';
+	@override String get removeMetadataHint => 'ಸಂಗ್ರಹಿಸುವ ಮೊದಲು ಚಿತ್ರಗಳನ್ನು EXIF/GPS ಇಲ್ಲದೆ ಮತ್ತೆ ಎನ್‌ಕೋಡ್ ಮಾಡುತ್ತದೆ.';
+	@override String get manage => 'ನಿರ್ವಹಿಸಿ';
+	@override String get hfToken => 'Hugging Face ಟೋಕನ್';
+	@override String get hfChecking => 'ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…';
+	@override String get hfNotSet => 'ಸೆಟ್ ಮಾಡಿಲ್ಲ. ಡೌನ್‌ಲೋಡ್‌ಗಳು Hugging Face ನ ಅನಾಮಧೇಯ ದರ ಮಿತಿಯನ್ನು ಹಂಚಿಕೊಳ್ಳುತ್ತವೆ.';
+	@override String hfConnected({required Object account}) => '${account} ಆಗಿ ಸಂಪರ್ಕಗೊಂಡಿದೆ. ಡೌನ್‌ಲೋಡ್‌ಗಳು ಈ ಖಾತೆಯ ಮಿತಿಗಳನ್ನು ಬಳಸುತ್ತವೆ.';
+	@override String get hfSaved => 'ಉಳಿಸಲಾಗಿದೆ. ಡೌನ್‌ಲೋಡ್‌ಗಳು ಈ ಖಾತೆಯ ಮಿತಿಗಳನ್ನು ಬಳಸುತ್ತವೆ.';
+	@override String get hfAdd => 'ಸೇರಿಸಿ';
+	@override String get hfRemoved => 'ಟೋಕನ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ. ಡೌನ್‌ಲೋಡ್‌ಗಳು ಮತ್ತೆ ಅನಾಮಧೇಯ.';
+	@override String hfConnectedShort({required Object account}) => '${account} ಆಗಿ ಸಂಪರ್ಕಗೊಂಡಿದೆ.';
+	@override String get hfUnverified => 'ಟೋಕನ್ ಉಳಿಸಲಾಗಿದೆ. ಈಗ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ.';
+}
+
+// Path: voice
+class _Translations$voice$kn extends Translations$voice$en {
+	_Translations$voice$kn._(TranslationsKn root) : this._root = root, super.internal(root);
+
+	final TranslationsKn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ಧ್ವನಿ';
+	@override String get deviceRecognition => 'ಸಾಧನ ಗುರುತಿಸುವಿಕೆ';
+	@override String get deviceFast => 'ವೇಗವಾದುದು ಮತ್ತು ಹಗುರವಾದುದು, ಆದರೆ OS ಆಡಿಯೊವನ್ನು ಮಾರಾಟಗಾರರ ಸರ್ವರ್‌ಗಳಲ್ಲಿ ಸಂಸ್ಕರಿಸಬಹುದು.';
+	@override String get notAllowedYet => 'ಇನ್ನೂ ಅನುಮತಿ ಇಲ್ಲ: ಕೆಳಗೆ ಅನುಮತಿಸಿ, ಅಥವಾ ಮಾತು ಗುರುತಿಸುವ ಅನುಮತಿ ಬೇಕಿಲ್ಲದ Whisper ಬಳಸಿ.';
+	@override String get unsupported => 'ಈ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ನಲ್ಲಿ InstaLLM ಬಳಸಬಹುದಾದ ಮಾತು ಗುರುತಿಸುವಿಕೆ ಇಲ್ಲ. Whisper ಈ ಸಾಧನದಲ್ಲಿ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಚಲಿಸುತ್ತದೆ.';
+	@override String get notAuthorizedOtherApp => 'macOS ಈ ಪ್ರಾಂಪ್ಟ್ ಅನ್ನು ತಾನೇ ಪ್ರಾರಂಭಿಸಿದ ಆ್ಯಪ್‌ಗೆ ಮಾತ್ರ ತೋರಿಸುತ್ತದೆ, ಈ ಆ್ಯಪ್ ಅನ್ನು ಬೇರೆ ಪ್ರೋಗ್ರಾಮ್ ಪ್ರಾರಂಭಿಸಿದೆ. ಅನುಮತಿಸಲು InstaLLM ಅನ್ನು Finder ಅಥವಾ Dock ನಿಂದ ತೆರೆಯಿರಿ; Whisper ಗೆ ಮಾತು ಗುರುತಿಸುವ ಅನುಮತಿ ಬೇಕಿಲ್ಲ.';
+	@override String get checking => 'ಈ ಸಾಧನ ಮಾತನ್ನು ಗುರುತಿಸಬಹುದೇ ಎಂದು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...';
+	@override String get allowedNow => 'ಸಾಧನ ಗುರುತಿಸುವಿಕೆಗೆ ಈಗ ಅನುಮತಿ ಇದೆ.';
+	@override String get noRecognizer => 'ಈ ಸಾಧನದಲ್ಲಿ InstaLLM ಬಳಸಬಹುದಾದ ಮಾತು ಗುರುತಿಸುವಿಕೆ ಇಲ್ಲ.';
+	@override String get refused => 'macOS ಮಾತು ಗುರುತಿಸುವಿಕೆಗೆ ಅನುಮತಿ ನೀಡಲಿಲ್ಲ. Whisper ಗೆ ಮಾತು ಗುರುತಿಸುವ ಅನುಮತಿ ಬೇಕಿಲ್ಲ.';
+	@override String get allowTooltip => 'InstaLLM ತನ್ನ ಮಾತು ಗುರುತಿಸುವಿಕೆಯನ್ನು ಬಳಸಲು ಸಿಸ್ಟಂಗೆ ಕೇಳಿ.';
+	@override String get allow => 'ಸಾಧನ ಗುರುತಿಸುವಿಕೆಗೆ ಅನುಮತಿ';
+	@override String get whisper => 'Whisper';
+	@override String get whisperMissing => 'Whisper ಮಾದರಿಯೊಂದಿಗೆ ಸಂಪೂರ್ಣ ಆಫ್‌ಲೈನ್. ಮೊದಲು ಕೆಳಗಿನ Whisper ಮಾದರಿಯಿಂದ ಒಂದನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.';
+	@override String whisperReady({required Object model, required Object size}) => 'ಸಂಪೂರ್ಣ ಆಫ್‌ಲೈನ್, ಈ ಸಾಧನದಲ್ಲಿ ${model} (${size}) ಚಲಿಸುತ್ತಿದೆ. ಆಡಿಯೊ ಇದನ್ನು ಬಿಟ್ಟು ಹೋಗುವುದಿಲ್ಲ.';
+	@override String get whisperModel => 'Whisper ಮಾದರಿ';
+	@override String get chooseModel => 'ಡೌನ್‌ಲೋಡ್‌ಗೆ ಮಾದರಿ ಆಯ್ಕೆಮಾಡಿ';
+	@override String modelSummary({required Object model, required Object size, required Object detail}) => '${model} · ${size} · ${detail}';
+	@override String get readAloud => 'ಹೊಸ ಉತ್ತರಗಳನ್ನು ಓದಿ ಕೇಳಿಸಿ';
+	@override String get readAloudHint => 'ಉತ್ತರ ಮುಗಿದ ಕೂಡಲೇ ಒಮ್ಮೆ ಓದಿ ಕೇಳಿಸುತ್ತದೆ. ಪ್ರತಿ ಉತ್ತರಕ್ಕೂ ತನ್ನದೇ ಓದಿ ಕೇಳಿಸಿ ಕ್ರಿಯೆ ಇದೆ.';
+	@override String get choose => 'ಆಯ್ಕೆಮಾಡಿ';
+	@override String get missingVoice => 'ಆ ಧ್ವನಿ ಇನ್ನು ಸ್ಥಾಪಿತವಾಗಿಲ್ಲ; ಬದಲಿಗೆ ಸಾಧನದ ಡೀಫಾಲ್ಟ್ ಬಳಸಲಾಗುತ್ತದೆ.';
+	@override String get speed => 'ವೇಗ';
 }
 
 // Path: common
@@ -221,6 +321,86 @@ extension on TranslationsKn {
 			'appearance.loadError' => 'ಗೋಚರ ಪ್ರಾಶಸ್ತ್ಯಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಆ್ಯಪ್ ಮರುಪ್ರಾರಂಭಿಸಿ.',
 			'appearance.saveError' => 'ಗೋಚರ ಪ್ರಾಶಸ್ತ್ಯಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಲಭ್ಯವಿರುವ ಸಂಗ್ರಹಣೆ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
 			'appearance.newerVersion' => 'ಈ ಗೋಚರ ಪ್ರಾಶಸ್ತ್ಯಗಳಿಗೆ ಆ್ಯಪ್‌ನ ಹೊಸ ಆವೃತ್ತಿ ಬೇಕು. ಬದಲಿಸಲು ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.',
+			'settings.title' => 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
+			'settings.appearance' => 'ರೂಪ',
+			'settings.chat' => 'ಚಾಟ್',
+			'settings.models' => 'ಮಾದರಿಗಳು',
+			'settings.sharing' => 'ಹಂಚಿಕೆ',
+			'settings.voice' => 'ಧ್ವನಿ',
+			'settings.data' => 'ಡೇಟಾ',
+			'settings.images' => 'ಚಿತ್ರಗಳು',
+			'settings.personas' => 'ಪರ್ಸೋನಾಗಳು',
+			'settings.personasSubtitle' => ({required Object name}) => 'ಡೀಫಾಲ್ಟ್: ${name}',
+			'settings.inferenceProfiles' => 'ಇನ್ಫರೆನ್ಸ್ ಪ್ರೊಫೈಲ್‌ಗಳು',
+			'settings.inferenceProfilesSubtitle' => ({required Object name}) => 'ಸಕ್ರಿಯ: ${name}',
+			'settings.context' => 'ಕಾಂಟೆಕ್ಸ್ಟ್',
+			'settings.contextSubtitle' => ({required Object budget}) => 'ಬಜೆಟ್: ${budget}',
+			'settings.budgetAutomatic' => 'ಸ್ವಯಂ',
+			'settings.budgetLimited' => ({required Object tokens}) => '${tokens} ಟೋಕನ್‌ಗಳವರೆಗೆ ಸೀಮಿತ',
+			'settings.skills' => 'ಸ್ಕಿಲ್‌ಗಳು',
+			'settings.skillsSubtitle' => 'ಬಾಟ್‌ಗಳು ಅನುಸರಿಸಬಹುದಾದ ಮರುಬಳಕೆಯ ವಿಧಾನಗಳು',
+			'settings.hooks' => 'ಹುಕ್‌ಗಳು',
+			'settings.hooksSubtitle' => 'ಏಜೆಂಟ್‌ಗಳು ಯಾವುದನ್ನು ಮುಟ್ಟಬಹುದು ಎಂಬುದನ್ನು ನಿರಾಕರಿಸುವ ಅಥವಾ ಕೇಳುವ ನಿಯಮಗಳು',
+			'settings.mcp' => 'MCP ಸರ್ವರ್‌ಗಳು',
+			'settings.mcpSubtitle' => 'ಬಾಟ್‌ಗಳು ಬಳಸಬಹುದಾದ ಬಾಹ್ಯ ಸಾಧನಗಳು',
+			'settings.knowledge' => 'ಜ್ಞಾನ',
+			'settings.knowledgeSubtitle' => 'ಸಂಗ್ರಹಗಳು, ಟ್ಯೂನಿಂಗ್ ಮತ್ತು ಮರುಪಡೆತದ ಪೂರ್ವವೀಕ್ಷಣೆ',
+			'settings.reminders' => 'ನೆನಪುಗಳು',
+			'settings.remindersSubtitle' => 'ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಚಲಿಸುವ ನಿಗದಿತ ಕೆಲಸಗಳು',
+			'settings.connections' => 'ಸಂಪರ್ಕಗಳು',
+			'settings.connectionsSubtitle' => 'ಕ್ಯಾಲೆಂಡರ್‌ಗಳು ಮತ್ತು ಇನ್‌ಬಾಕ್ಸ್, ಸಾಧನದಲ್ಲೇ ಓದಲಾಗುತ್ತದೆ',
+			'settings.network' => 'ನೆಟ್‌ವರ್ಕ್',
+			'settings.networkSubtitle' => 'ಸ್ಪಷ್ಟ ವೆಬ್ ಬಳಕೆ, ನೀವು ಆನ್ ಮಾಡುವವರೆಗೆ ಆಫ್',
+			'settings.shareTo' => 'InstaLLM ಗೆ ಹಂಚಿಕೊಳ್ಳಿ',
+			'settings.shareToSubtitle' => 'ಇತರ ಆ್ಯಪ್‌ಗಳು InstaLLM ಗೆ ಪಠ್ಯ, ಲಿಂಕ್, ಚಿತ್ರ ಅಥವಾ PDF ನೀಡಬಹುದು, ಮತ್ತು ಪಠ್ಯ ಆಯ್ಕೆ ಮಾಡಿದಾಗ ಅದನ್ನು ನೀಡಬಹುದು. ನೀವು ಕಳುಹಿಸುವವರೆಗೆ ಇದು ಕಂಪೋಜರ್‌ನಲ್ಲಿ ಕಾಯುತ್ತದೆ: ಏನೂ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ ಮತ್ತು ತಾನಾಗಿ ಏನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.',
+			'settings.defaultAssistant' => 'ಡೀಫಾಲ್ಟ್ ಸಹಾಯಕ',
+			'settings.defaultAssistantActive' => 'ಸಹಾಯಕನನ್ನು ಕರೆದಾಗ InstaLLM ತೆರೆಯುತ್ತದೆ. ಇದು ಕಂಪೋಜರ್‌ನಲ್ಲಿ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ, ನೀವು ಕಳುಹಿಸುವವರೆಗೆ ಏನೂ ಚಲಿಸುವುದಿಲ್ಲ.',
+			'settings.defaultAssistantHint' => 'ಸಹಾಯಕ ಬಟನ್ ಅಥವಾ ಸನ್ನೆಗೆ ಖಾಲಿ ಕಂಪೋಜರ್‌ನೊಂದಿಗೆ ಉತ್ತರಿಸಲು ಸಿಸ್ಟಂ ಪ್ರಾಂಪ್ಟ್‌ನಲ್ಲಿ InstaLLM ಆಯ್ಕೆಮಾಡಿ.',
+			'settings.active' => 'ಸಕ್ರಿಯ',
+			'settings.set' => 'ಸೆಟ್ ಮಾಡಿ',
+			'settings.noAssistantRole' => 'ಈ Android ಆವೃತ್ತಿಯಲ್ಲಿ ನೀಡಲು ಸಹಾಯಕ ಪಾತ್ರವಿಲ್ಲ. InstaLLM ತನ್ನದೇ ಐಕಾನ್‌ನಿಂದ ತೆರೆಯುತ್ತದೆ.',
+			'settings.backup' => 'ಬ್ಯಾಕಪ್ ಮತ್ತು ಮರುಸ್ಥಾಪನೆ',
+			'settings.backupSubtitle' => 'ಚಾಟ್‌ಗಳು, ಪರ್ಸೋನಾಗಳು, ಪ್ರೊಫೈಲ್‌ಗಳು, ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು ಬೆಂಚ್‌ಮಾರ್ಕ್‌ಗಳನ್ನು ಒಂದು ಫೈಲ್‌ನಲ್ಲಿ ಉಳಿಸಿ',
+			'settings.optimizeImages' => 'ಕಳುಹಿಸುವ ಮೊದಲು ಚಿತ್ರಗಳನ್ನು ಆಪ್ಟಿಮೈಜ್ ಮಾಡಿ',
+			'settings.optimizeImagesSubtitle' => 'ದೊಡ್ಡ ಫೋಟೋಗಳನ್ನು ಚಿಕ್ಕದಾಗಿಸಿ, ಸ್ಥಳೀಯ ಮಾದರಿ ಭರಿಸಬಲ್ಲ ಗಾತ್ರಕ್ಕೆ ಮತ್ತೆ ಎನ್‌ಕೋಡ್ ಮಾಡುತ್ತದೆ. ಮರು ಎನ್‌ಕೋಡಿಂಗ್ ಅವುಗಳ ಮೆಟಾಡೇಟಾವನ್ನೂ ತೆಗೆದುಹಾಕುತ್ತದೆ.',
+			'settings.longestEdge' => 'ಉದ್ದವಾದ ಅಂಚು',
+			'settings.pixels' => ({required Object pixels}) => '${pixels} px',
+			'settings.removeMetadata' => 'ಚಿತ್ರ ಮೆಟಾಡೇಟಾ ತೆಗೆದುಹಾಕಿ',
+			'settings.removeMetadataOptimized' => 'ಆಪ್ಟಿಮೈಜೇಶನ್ ಈಗಾಗಲೇ EXIF/GPS ಇಲ್ಲದೆ ಚಿತ್ರಗಳನ್ನು ಸಂಗ್ರಹಿಸುತ್ತದೆ.',
+			'settings.removeMetadataHint' => 'ಸಂಗ್ರಹಿಸುವ ಮೊದಲು ಚಿತ್ರಗಳನ್ನು EXIF/GPS ಇಲ್ಲದೆ ಮತ್ತೆ ಎನ್‌ಕೋಡ್ ಮಾಡುತ್ತದೆ.',
+			'settings.manage' => 'ನಿರ್ವಹಿಸಿ',
+			'settings.hfToken' => 'Hugging Face ಟೋಕನ್',
+			'settings.hfChecking' => 'ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…',
+			'settings.hfNotSet' => 'ಸೆಟ್ ಮಾಡಿಲ್ಲ. ಡೌನ್‌ಲೋಡ್‌ಗಳು Hugging Face ನ ಅನಾಮಧೇಯ ದರ ಮಿತಿಯನ್ನು ಹಂಚಿಕೊಳ್ಳುತ್ತವೆ.',
+			'settings.hfConnected' => ({required Object account}) => '${account} ಆಗಿ ಸಂಪರ್ಕಗೊಂಡಿದೆ. ಡೌನ್‌ಲೋಡ್‌ಗಳು ಈ ಖಾತೆಯ ಮಿತಿಗಳನ್ನು ಬಳಸುತ್ತವೆ.',
+			'settings.hfSaved' => 'ಉಳಿಸಲಾಗಿದೆ. ಡೌನ್‌ಲೋಡ್‌ಗಳು ಈ ಖಾತೆಯ ಮಿತಿಗಳನ್ನು ಬಳಸುತ್ತವೆ.',
+			'settings.hfAdd' => 'ಸೇರಿಸಿ',
+			'settings.hfRemoved' => 'ಟೋಕನ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ. ಡೌನ್‌ಲೋಡ್‌ಗಳು ಮತ್ತೆ ಅನಾಮಧೇಯ.',
+			'settings.hfConnectedShort' => ({required Object account}) => '${account} ಆಗಿ ಸಂಪರ್ಕಗೊಂಡಿದೆ.',
+			'settings.hfUnverified' => 'ಟೋಕನ್ ಉಳಿಸಲಾಗಿದೆ. ಈಗ ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ.',
+			'voice.title' => 'ಧ್ವನಿ',
+			'voice.deviceRecognition' => 'ಸಾಧನ ಗುರುತಿಸುವಿಕೆ',
+			'voice.deviceFast' => 'ವೇಗವಾದುದು ಮತ್ತು ಹಗುರವಾದುದು, ಆದರೆ OS ಆಡಿಯೊವನ್ನು ಮಾರಾಟಗಾರರ ಸರ್ವರ್‌ಗಳಲ್ಲಿ ಸಂಸ್ಕರಿಸಬಹುದು.',
+			'voice.notAllowedYet' => 'ಇನ್ನೂ ಅನುಮತಿ ಇಲ್ಲ: ಕೆಳಗೆ ಅನುಮತಿಸಿ, ಅಥವಾ ಮಾತು ಗುರುತಿಸುವ ಅನುಮತಿ ಬೇಕಿಲ್ಲದ Whisper ಬಳಸಿ.',
+			'voice.unsupported' => 'ಈ ಪ್ಲಾಟ್‌ಫಾರ್ಮ್‌ನಲ್ಲಿ InstaLLM ಬಳಸಬಹುದಾದ ಮಾತು ಗುರುತಿಸುವಿಕೆ ಇಲ್ಲ. Whisper ಈ ಸಾಧನದಲ್ಲಿ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಚಲಿಸುತ್ತದೆ.',
+			'voice.notAuthorizedOtherApp' => 'macOS ಈ ಪ್ರಾಂಪ್ಟ್ ಅನ್ನು ತಾನೇ ಪ್ರಾರಂಭಿಸಿದ ಆ್ಯಪ್‌ಗೆ ಮಾತ್ರ ತೋರಿಸುತ್ತದೆ, ಈ ಆ್ಯಪ್ ಅನ್ನು ಬೇರೆ ಪ್ರೋಗ್ರಾಮ್ ಪ್ರಾರಂಭಿಸಿದೆ. ಅನುಮತಿಸಲು InstaLLM ಅನ್ನು Finder ಅಥವಾ Dock ನಿಂದ ತೆರೆಯಿರಿ; Whisper ಗೆ ಮಾತು ಗುರುತಿಸುವ ಅನುಮತಿ ಬೇಕಿಲ್ಲ.',
+			'voice.checking' => 'ಈ ಸಾಧನ ಮಾತನ್ನು ಗುರುತಿಸಬಹುದೇ ಎಂದು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...',
+			'voice.allowedNow' => 'ಸಾಧನ ಗುರುತಿಸುವಿಕೆಗೆ ಈಗ ಅನುಮತಿ ಇದೆ.',
+			'voice.noRecognizer' => 'ಈ ಸಾಧನದಲ್ಲಿ InstaLLM ಬಳಸಬಹುದಾದ ಮಾತು ಗುರುತಿಸುವಿಕೆ ಇಲ್ಲ.',
+			'voice.refused' => 'macOS ಮಾತು ಗುರುತಿಸುವಿಕೆಗೆ ಅನುಮತಿ ನೀಡಲಿಲ್ಲ. Whisper ಗೆ ಮಾತು ಗುರುತಿಸುವ ಅನುಮತಿ ಬೇಕಿಲ್ಲ.',
+			'voice.allowTooltip' => 'InstaLLM ತನ್ನ ಮಾತು ಗುರುತಿಸುವಿಕೆಯನ್ನು ಬಳಸಲು ಸಿಸ್ಟಂಗೆ ಕೇಳಿ.',
+			'voice.allow' => 'ಸಾಧನ ಗುರುತಿಸುವಿಕೆಗೆ ಅನುಮತಿ',
+			'voice.whisper' => 'Whisper',
+			'voice.whisperMissing' => 'Whisper ಮಾದರಿಯೊಂದಿಗೆ ಸಂಪೂರ್ಣ ಆಫ್‌ಲೈನ್. ಮೊದಲು ಕೆಳಗಿನ Whisper ಮಾದರಿಯಿಂದ ಒಂದನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.',
+			'voice.whisperReady' => ({required Object model, required Object size}) => 'ಸಂಪೂರ್ಣ ಆಫ್‌ಲೈನ್, ಈ ಸಾಧನದಲ್ಲಿ ${model} (${size}) ಚಲಿಸುತ್ತಿದೆ. ಆಡಿಯೊ ಇದನ್ನು ಬಿಟ್ಟು ಹೋಗುವುದಿಲ್ಲ.',
+			'voice.whisperModel' => 'Whisper ಮಾದರಿ',
+			'voice.chooseModel' => 'ಡೌನ್‌ಲೋಡ್‌ಗೆ ಮಾದರಿ ಆಯ್ಕೆಮಾಡಿ',
+			'voice.modelSummary' => ({required Object model, required Object size, required Object detail}) => '${model} · ${size} · ${detail}',
+			'voice.readAloud' => 'ಹೊಸ ಉತ್ತರಗಳನ್ನು ಓದಿ ಕೇಳಿಸಿ',
+			'voice.readAloudHint' => 'ಉತ್ತರ ಮುಗಿದ ಕೂಡಲೇ ಒಮ್ಮೆ ಓದಿ ಕೇಳಿಸುತ್ತದೆ. ಪ್ರತಿ ಉತ್ತರಕ್ಕೂ ತನ್ನದೇ ಓದಿ ಕೇಳಿಸಿ ಕ್ರಿಯೆ ಇದೆ.',
+			'voice.choose' => 'ಆಯ್ಕೆಮಾಡಿ',
+			'voice.missingVoice' => 'ಆ ಧ್ವನಿ ಇನ್ನು ಸ್ಥಾಪಿತವಾಗಿಲ್ಲ; ಬದಲಿಗೆ ಸಾಧನದ ಡೀಫಾಲ್ಟ್ ಬಳಸಲಾಗುತ್ತದೆ.',
+			'voice.speed' => 'ವೇಗ',
 			'common.cancel' => 'ರದ್ದು',
 			'common.manage' => 'ನಿರ್ವಹಿಸಿ',
 			'common.close' => 'ಮುಚ್ಚಿ',

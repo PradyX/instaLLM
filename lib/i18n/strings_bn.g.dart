@@ -41,6 +41,8 @@ class TranslationsBn extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$navigation$bn navigation = _Translations$navigation$bn._(_root);
 	@override late final _Translations$appearance$bn appearance = _Translations$appearance$bn._(_root);
+	@override late final _Translations$settings$bn settings = _Translations$settings$bn._(_root);
+	@override late final _Translations$voice$bn voice = _Translations$voice$bn._(_root);
 	@override late final _Translations$common$bn common = _Translations$common$bn._(_root);
 	@override late final _Translations$star$bn star = _Translations$star$bn._(_root);
 	@override late final _Translations$update$bn update = _Translations$update$bn._(_root);
@@ -100,6 +102,104 @@ class _Translations$appearance$bn extends Translations$appearance$en {
 	@override String get loadError => 'চেহারার পছন্দ লোড করা যায়নি। অ্যাপটি আবার চালু করুন।';
 	@override String get saveError => 'চেহারার পছন্দ সংরক্ষণ করা যায়নি। উপলব্ধ স্টোরেজ দেখে আবার চেষ্টা করুন।';
 	@override String get newerVersion => 'এই চেহারার পছন্দের জন্য অ্যাপের নতুন সংস্করণ দরকার। বদলাতে অ্যাপ আপডেট করুন।';
+}
+
+// Path: settings
+class _Translations$settings$bn extends Translations$settings$en {
+	_Translations$settings$bn._(TranslationsBn root) : this._root = root, super.internal(root);
+
+	final TranslationsBn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'সেটিংস';
+	@override String get appearance => 'চেহারা';
+	@override String get chat => 'চ্যাট';
+	@override String get models => 'মডেল';
+	@override String get sharing => 'শেয়ার করা';
+	@override String get voice => 'কণ্ঠস্বর';
+	@override String get data => 'ডেটা';
+	@override String get images => 'ছবি';
+	@override String get personas => 'পার্সোনা';
+	@override String personasSubtitle({required Object name}) => 'ডিফল্ট: ${name}';
+	@override String get inferenceProfiles => 'ইনফারেন্স প্রোফাইল';
+	@override String inferenceProfilesSubtitle({required Object name}) => 'সক্রিয়: ${name}';
+	@override String get context => 'কনটেক্সট';
+	@override String contextSubtitle({required Object budget}) => 'বাজেট: ${budget}';
+	@override String get budgetAutomatic => 'স্বয়ংক্রিয়';
+	@override String budgetLimited({required Object tokens}) => '${tokens} টোকেন পর্যন্ত সীমিত';
+	@override String get skills => 'স্কিল';
+	@override String get skillsSubtitle => 'বট যে পুনরাবৃত্তিযোগ্য পদ্ধতি অনুসরণ করতে পারে';
+	@override String get hooks => 'হুক';
+	@override String get hooksSubtitle => 'এজেন্ট কী স্পর্শ করতে পারে তা আটকানো বা প্রশ্ন করার নিয়ম';
+	@override String get mcp => 'MCP সার্ভার';
+	@override String get mcpSubtitle => 'বট যে বাহ্যিক টুল ব্যবহার করতে পারে';
+	@override String get knowledge => 'জ্ঞানভাণ্ডার';
+	@override String get knowledgeSubtitle => 'সংগ্রহ, টিউনিং এবং পুনরুদ্ধারের পূর্বরূপ';
+	@override String get reminders => 'রিমাইন্ডার';
+	@override String get remindersSubtitle => 'অফলাইনে চলা নির্ধারিত কাজ';
+	@override String get connections => 'সংযোগ';
+	@override String get connectionsSubtitle => 'ক্যালেন্ডার ও ইনবক্স, স্থানীয়ভাবে পড়া হয়';
+	@override String get network => 'নেটওয়ার্ক';
+	@override String get networkSubtitle => 'স্পষ্ট ওয়েব ব্যবহার, চালু না করা পর্যন্ত বন্ধ';
+	@override String get shareTo => 'InstaLLM-এ শেয়ার করুন';
+	@override String get shareToSubtitle => 'অন্য অ্যাপ InstaLLM-কে লেখা, লিঙ্ক, ছবি বা PDF দিতে পারে, এবং লেখা নির্বাচন করলে তা সামনে আনতে পারে। আপনি পাঠানো পর্যন্ত এটি কম্পোজারে অপেক্ষা করে: কিছু আপলোড হয় না এবং নিজে থেকে কিছু পাঠানো হয় না।';
+	@override String get defaultAssistant => 'ডিফল্ট অ্যাসিস্ট্যান্ট';
+	@override String get defaultAssistantActive => 'অ্যাসিস্ট্যান্ট ডাকলে InstaLLM খোলে। এটি কম্পোজারে শুরু হয়, এবং আপনি পাঠানোর আগে কিছু চলে না।';
+	@override String get defaultAssistantHint => 'অ্যাসিস্ট্যান্ট বোতাম বা ইশারায় খালি কম্পোজার নিয়ে উত্তর দিতে সিস্টেম প্রম্পটে InstaLLM বেছে নিন।';
+	@override String get active => 'সক্রিয়';
+	@override String get set => 'সেট করুন';
+	@override String get noAssistantRole => 'এই Android সংস্করণে দেওয়ার মতো কোনো অ্যাসিস্ট্যান্ট ভূমিকা নেই। InstaLLM তবুও নিজের আইকন থেকে খোলে।';
+	@override String get backup => 'ব্যাকআপ ও পুনরুদ্ধার';
+	@override String get backupSubtitle => 'চ্যাট, পার্সোনা, প্রোফাইল, সেটিংস ও বেঞ্চমার্ক এক ফাইলে সংরক্ষণ করুন';
+	@override String get optimizeImages => 'পাঠানোর আগে ছবি অপ্টিমাইজ করুন';
+	@override String get optimizeImagesSubtitle => 'বড় ছবি ছোট করে স্থানীয় মডেল সামলাতে পারে এমন আকারে নতুন করে এনকোড করে। পুনরায় এনকোডিং তাদের মেটাডেটাও সরিয়ে দেয়।';
+	@override String get longestEdge => 'দীর্ঘতম প্রান্ত';
+	@override String pixels({required Object pixels}) => '${pixels} px';
+	@override String get removeMetadata => 'ছবির মেটাডেটা সরান';
+	@override String get removeMetadataOptimized => 'অপ্টিমাইজ করা ইতিমধ্যে EXIF/GPS ছাড়াই ছবি সংরক্ষণ করে।';
+	@override String get removeMetadataHint => 'সংরক্ষণের আগে ছবি EXIF/GPS ছাড়া নতুন করে এনকোড করে।';
+	@override String get manage => 'পরিচালনা';
+	@override String get hfToken => 'Hugging Face টোকেন';
+	@override String get hfChecking => 'যাচাই হচ্ছে…';
+	@override String get hfNotSet => 'সেট করা নেই। ডাউনলোড Hugging Face-এর বেনামি হার সীমা ভাগ করে।';
+	@override String hfConnected({required Object account}) => '${account} হিসেবে সংযুক্ত। ডাউনলোড এই অ্যাকাউন্টের সীমা ব্যবহার করে।';
+	@override String get hfSaved => 'সংরক্ষিত। ডাউনলোড এই অ্যাকাউন্টের সীমা ব্যবহার করে।';
+	@override String get hfAdd => 'যোগ করুন';
+	@override String get hfRemoved => 'টোকেন সরানো হয়েছে। ডাউনলোড আবার বেনামি।';
+	@override String hfConnectedShort({required Object account}) => '${account} হিসেবে সংযুক্ত।';
+	@override String get hfUnverified => 'টোকেন সংরক্ষিত। এখনই যাচাই করা যায়নি।';
+}
+
+// Path: voice
+class _Translations$voice$bn extends Translations$voice$en {
+	_Translations$voice$bn._(TranslationsBn root) : this._root = root, super.internal(root);
+
+	final TranslationsBn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'কণ্ঠস্বর';
+	@override String get deviceRecognition => 'ডিভাইস শনাক্তকরণ';
+	@override String get deviceFast => 'দ্রুত ও হালকা, তবে OS অডিও বিক্রেতার সার্ভারে প্রক্রিয়া করতে পারে।';
+	@override String get notAllowedYet => 'এখনও অনুমতি নেই: নিচে অনুমতি দিন, বা Whisper ব্যবহার করুন, যার বাক্-শনাক্তকরণ অনুমতি লাগে না।';
+	@override String get unsupported => 'এই প্ল্যাটফর্মে InstaLLM ব্যবহার করতে পারে এমন বাক্ শনাক্তকারী নেই। Whisper এই ডিভাইসে অফলাইনে চলে।';
+	@override String get notAuthorizedOtherApp => 'macOS এই প্রম্পট কেবল সেই অ্যাপকে দেখায় যা সে নিজে শুরু করেছে, আর এই অ্যাপ অন্য প্রোগ্রাম শুরু করেছে। অনুমতি দিতে InstaLLM Finder বা Dock থেকে খুলুন; Whisper-এর বাক্-শনাক্তকরণ অনুমতি লাগে না।';
+	@override String get checking => 'এই ডিভাইস বাক্ শনাক্ত করতে পারে কি না দেখা হচ্ছে…';
+	@override String get allowedNow => 'ডিভাইস শনাক্তকরণের এখন অনুমতি আছে।';
+	@override String get noRecognizer => 'এই ডিভাইসে InstaLLM ব্যবহার করতে পারে এমন বাক্ শনাক্তকারী নেই।';
+	@override String get refused => 'macOS বাক্ শনাক্তকরণের অনুমতি দেয়নি। Whisper-এর বাক্-শনাক্তকরণ অনুমতি লাগে না।';
+	@override String get allowTooltip => 'সিস্টেমকে বলুন InstaLLM তার বাক্ শনাক্তকারী ব্যবহার করতে পারে।';
+	@override String get allow => 'ডিভাইস শনাক্তকরণের অনুমতি দিন';
+	@override String get whisper => 'Whisper';
+	@override String get whisperMissing => 'Whisper মডেল দিয়ে সম্পূর্ণ অফলাইন। আগে নিচের Whisper মডেল থেকে একটি ডাউনলোড করুন।';
+	@override String whisperReady({required Object model, required Object size}) => 'সম্পূর্ণ অফলাইন, এই ডিভাইসে ${model} (${size}) চলছে। অডিও এটি কখনও ছাড়ে না।';
+	@override String get whisperModel => 'Whisper মডেল';
+	@override String get chooseModel => 'ডাউনলোডের জন্য মডেল বাছুন';
+	@override String modelSummary({required Object model, required Object size, required Object detail}) => '${model} · ${size} · ${detail}';
+	@override String get readAloud => 'নতুন উত্তরে পড়ে শোনান';
+	@override String get readAloudHint => 'উত্তর শেষ হওয়ামাত্র একবার পড়ে শোনায়। প্রতিটি উত্তরের নিজস্ব পড়ে শোনান কাজও আছে।';
+	@override String get choose => 'বাছুন';
+	@override String get missingVoice => 'সেই কণ্ঠ আর ইনস্টল নেই; বদলে ডিভাইসের ডিফল্ট ব্যবহার হয়।';
+	@override String get speed => 'গতি';
 }
 
 // Path: common
@@ -221,6 +321,86 @@ extension on TranslationsBn {
 			'appearance.loadError' => 'চেহারার পছন্দ লোড করা যায়নি। অ্যাপটি আবার চালু করুন।',
 			'appearance.saveError' => 'চেহারার পছন্দ সংরক্ষণ করা যায়নি। উপলব্ধ স্টোরেজ দেখে আবার চেষ্টা করুন।',
 			'appearance.newerVersion' => 'এই চেহারার পছন্দের জন্য অ্যাপের নতুন সংস্করণ দরকার। বদলাতে অ্যাপ আপডেট করুন।',
+			'settings.title' => 'সেটিংস',
+			'settings.appearance' => 'চেহারা',
+			'settings.chat' => 'চ্যাট',
+			'settings.models' => 'মডেল',
+			'settings.sharing' => 'শেয়ার করা',
+			'settings.voice' => 'কণ্ঠস্বর',
+			'settings.data' => 'ডেটা',
+			'settings.images' => 'ছবি',
+			'settings.personas' => 'পার্সোনা',
+			'settings.personasSubtitle' => ({required Object name}) => 'ডিফল্ট: ${name}',
+			'settings.inferenceProfiles' => 'ইনফারেন্স প্রোফাইল',
+			'settings.inferenceProfilesSubtitle' => ({required Object name}) => 'সক্রিয়: ${name}',
+			'settings.context' => 'কনটেক্সট',
+			'settings.contextSubtitle' => ({required Object budget}) => 'বাজেট: ${budget}',
+			'settings.budgetAutomatic' => 'স্বয়ংক্রিয়',
+			'settings.budgetLimited' => ({required Object tokens}) => '${tokens} টোকেন পর্যন্ত সীমিত',
+			'settings.skills' => 'স্কিল',
+			'settings.skillsSubtitle' => 'বট যে পুনরাবৃত্তিযোগ্য পদ্ধতি অনুসরণ করতে পারে',
+			'settings.hooks' => 'হুক',
+			'settings.hooksSubtitle' => 'এজেন্ট কী স্পর্শ করতে পারে তা আটকানো বা প্রশ্ন করার নিয়ম',
+			'settings.mcp' => 'MCP সার্ভার',
+			'settings.mcpSubtitle' => 'বট যে বাহ্যিক টুল ব্যবহার করতে পারে',
+			'settings.knowledge' => 'জ্ঞানভাণ্ডার',
+			'settings.knowledgeSubtitle' => 'সংগ্রহ, টিউনিং এবং পুনরুদ্ধারের পূর্বরূপ',
+			'settings.reminders' => 'রিমাইন্ডার',
+			'settings.remindersSubtitle' => 'অফলাইনে চলা নির্ধারিত কাজ',
+			'settings.connections' => 'সংযোগ',
+			'settings.connectionsSubtitle' => 'ক্যালেন্ডার ও ইনবক্স, স্থানীয়ভাবে পড়া হয়',
+			'settings.network' => 'নেটওয়ার্ক',
+			'settings.networkSubtitle' => 'স্পষ্ট ওয়েব ব্যবহার, চালু না করা পর্যন্ত বন্ধ',
+			'settings.shareTo' => 'InstaLLM-এ শেয়ার করুন',
+			'settings.shareToSubtitle' => 'অন্য অ্যাপ InstaLLM-কে লেখা, লিঙ্ক, ছবি বা PDF দিতে পারে, এবং লেখা নির্বাচন করলে তা সামনে আনতে পারে। আপনি পাঠানো পর্যন্ত এটি কম্পোজারে অপেক্ষা করে: কিছু আপলোড হয় না এবং নিজে থেকে কিছু পাঠানো হয় না।',
+			'settings.defaultAssistant' => 'ডিফল্ট অ্যাসিস্ট্যান্ট',
+			'settings.defaultAssistantActive' => 'অ্যাসিস্ট্যান্ট ডাকলে InstaLLM খোলে। এটি কম্পোজারে শুরু হয়, এবং আপনি পাঠানোর আগে কিছু চলে না।',
+			'settings.defaultAssistantHint' => 'অ্যাসিস্ট্যান্ট বোতাম বা ইশারায় খালি কম্পোজার নিয়ে উত্তর দিতে সিস্টেম প্রম্পটে InstaLLM বেছে নিন।',
+			'settings.active' => 'সক্রিয়',
+			'settings.set' => 'সেট করুন',
+			'settings.noAssistantRole' => 'এই Android সংস্করণে দেওয়ার মতো কোনো অ্যাসিস্ট্যান্ট ভূমিকা নেই। InstaLLM তবুও নিজের আইকন থেকে খোলে।',
+			'settings.backup' => 'ব্যাকআপ ও পুনরুদ্ধার',
+			'settings.backupSubtitle' => 'চ্যাট, পার্সোনা, প্রোফাইল, সেটিংস ও বেঞ্চমার্ক এক ফাইলে সংরক্ষণ করুন',
+			'settings.optimizeImages' => 'পাঠানোর আগে ছবি অপ্টিমাইজ করুন',
+			'settings.optimizeImagesSubtitle' => 'বড় ছবি ছোট করে স্থানীয় মডেল সামলাতে পারে এমন আকারে নতুন করে এনকোড করে। পুনরায় এনকোডিং তাদের মেটাডেটাও সরিয়ে দেয়।',
+			'settings.longestEdge' => 'দীর্ঘতম প্রান্ত',
+			'settings.pixels' => ({required Object pixels}) => '${pixels} px',
+			'settings.removeMetadata' => 'ছবির মেটাডেটা সরান',
+			'settings.removeMetadataOptimized' => 'অপ্টিমাইজ করা ইতিমধ্যে EXIF/GPS ছাড়াই ছবি সংরক্ষণ করে।',
+			'settings.removeMetadataHint' => 'সংরক্ষণের আগে ছবি EXIF/GPS ছাড়া নতুন করে এনকোড করে।',
+			'settings.manage' => 'পরিচালনা',
+			'settings.hfToken' => 'Hugging Face টোকেন',
+			'settings.hfChecking' => 'যাচাই হচ্ছে…',
+			'settings.hfNotSet' => 'সেট করা নেই। ডাউনলোড Hugging Face-এর বেনামি হার সীমা ভাগ করে।',
+			'settings.hfConnected' => ({required Object account}) => '${account} হিসেবে সংযুক্ত। ডাউনলোড এই অ্যাকাউন্টের সীমা ব্যবহার করে।',
+			'settings.hfSaved' => 'সংরক্ষিত। ডাউনলোড এই অ্যাকাউন্টের সীমা ব্যবহার করে।',
+			'settings.hfAdd' => 'যোগ করুন',
+			'settings.hfRemoved' => 'টোকেন সরানো হয়েছে। ডাউনলোড আবার বেনামি।',
+			'settings.hfConnectedShort' => ({required Object account}) => '${account} হিসেবে সংযুক্ত।',
+			'settings.hfUnverified' => 'টোকেন সংরক্ষিত। এখনই যাচাই করা যায়নি।',
+			'voice.title' => 'কণ্ঠস্বর',
+			'voice.deviceRecognition' => 'ডিভাইস শনাক্তকরণ',
+			'voice.deviceFast' => 'দ্রুত ও হালকা, তবে OS অডিও বিক্রেতার সার্ভারে প্রক্রিয়া করতে পারে।',
+			'voice.notAllowedYet' => 'এখনও অনুমতি নেই: নিচে অনুমতি দিন, বা Whisper ব্যবহার করুন, যার বাক্-শনাক্তকরণ অনুমতি লাগে না।',
+			'voice.unsupported' => 'এই প্ল্যাটফর্মে InstaLLM ব্যবহার করতে পারে এমন বাক্ শনাক্তকারী নেই। Whisper এই ডিভাইসে অফলাইনে চলে।',
+			'voice.notAuthorizedOtherApp' => 'macOS এই প্রম্পট কেবল সেই অ্যাপকে দেখায় যা সে নিজে শুরু করেছে, আর এই অ্যাপ অন্য প্রোগ্রাম শুরু করেছে। অনুমতি দিতে InstaLLM Finder বা Dock থেকে খুলুন; Whisper-এর বাক্-শনাক্তকরণ অনুমতি লাগে না।',
+			'voice.checking' => 'এই ডিভাইস বাক্ শনাক্ত করতে পারে কি না দেখা হচ্ছে…',
+			'voice.allowedNow' => 'ডিভাইস শনাক্তকরণের এখন অনুমতি আছে।',
+			'voice.noRecognizer' => 'এই ডিভাইসে InstaLLM ব্যবহার করতে পারে এমন বাক্ শনাক্তকারী নেই।',
+			'voice.refused' => 'macOS বাক্ শনাক্তকরণের অনুমতি দেয়নি। Whisper-এর বাক্-শনাক্তকরণ অনুমতি লাগে না।',
+			'voice.allowTooltip' => 'সিস্টেমকে বলুন InstaLLM তার বাক্ শনাক্তকারী ব্যবহার করতে পারে।',
+			'voice.allow' => 'ডিভাইস শনাক্তকরণের অনুমতি দিন',
+			'voice.whisper' => 'Whisper',
+			'voice.whisperMissing' => 'Whisper মডেল দিয়ে সম্পূর্ণ অফলাইন। আগে নিচের Whisper মডেল থেকে একটি ডাউনলোড করুন।',
+			'voice.whisperReady' => ({required Object model, required Object size}) => 'সম্পূর্ণ অফলাইন, এই ডিভাইসে ${model} (${size}) চলছে। অডিও এটি কখনও ছাড়ে না।',
+			'voice.whisperModel' => 'Whisper মডেল',
+			'voice.chooseModel' => 'ডাউনলোডের জন্য মডেল বাছুন',
+			'voice.modelSummary' => ({required Object model, required Object size, required Object detail}) => '${model} · ${size} · ${detail}',
+			'voice.readAloud' => 'নতুন উত্তরে পড়ে শোনান',
+			'voice.readAloudHint' => 'উত্তর শেষ হওয়ামাত্র একবার পড়ে শোনায়। প্রতিটি উত্তরের নিজস্ব পড়ে শোনান কাজও আছে।',
+			'voice.choose' => 'বাছুন',
+			'voice.missingVoice' => 'সেই কণ্ঠ আর ইনস্টল নেই; বদলে ডিভাইসের ডিফল্ট ব্যবহার হয়।',
+			'voice.speed' => 'গতি',
 			'common.cancel' => 'বাতিল',
 			'common.manage' => 'পরিচালনা',
 			'common.close' => 'বন্ধ করুন',

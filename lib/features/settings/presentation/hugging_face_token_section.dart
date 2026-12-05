@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:installm/features/settings/presentation/hugging_face_token_dialog.dart';
 import 'package:installm/core/services/hugging_face_auth_service.dart';
+import 'package:installm/i18n/strings.g.dart';
 
 /// The optional Hugging Face access token.
 ///
@@ -55,17 +56,12 @@ class _HuggingFaceTokenSectionState extends State<HuggingFaceTokenSection> {
     }
   }
 
-  String get _subtitle {
-    if (_loading) return 'Checking\u2026';
-    if (_token == null) {
-      return 'Not set. Downloads share Hugging Face\u2019s anonymous rate '
-          'limit.';
-    }
-    if (_account != null) {
-      return 'Connected as $_account. Downloads use this account\u2019s '
-          'limits.';
-    }
-    return 'Saved. Downloads use this account\u2019s limits.';
+  String _subtitle() {
+    if (_loading) return t.settings.hfChecking;
+    if (_token == null) return t.settings.hfNotSet;
+    final account = _account;
+    if (account != null) return t.settings.hfConnected(account: account);
+    return t.settings.hfSaved;
   }
 
   Future<void> _editToken() async {
@@ -73,11 +69,12 @@ class _HuggingFaceTokenSectionState extends State<HuggingFaceTokenSection> {
     if (change == HuggingFaceTokenChange.none || !mounted) return;
     await _load();
     if (!mounted) return;
+    final account = _account;
     final message = change == HuggingFaceTokenChange.removed
-        ? 'Token removed. Downloads are anonymous again.'
-        : _account != null
-        ? 'Connected as $_account.'
-        : 'Token saved. It could not be checked right now.';
+        ? t.settings.hfRemoved
+        : account != null
+        ? t.settings.hfConnectedShort(account: account)
+        : t.settings.hfUnverified;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
     );
@@ -89,11 +86,11 @@ class _HuggingFaceTokenSectionState extends State<HuggingFaceTokenSection> {
       clipBehavior: Clip.antiAlias,
       child: ListTile(
         leading: const Icon(Icons.vpn_key_outlined),
-        title: const Text('Hugging Face token'),
-        subtitle: Text(_subtitle),
+        title: Text(t.settings.hfToken),
+        subtitle: Text(_subtitle()),
         trailing: TextButton(
           onPressed: _loading ? null : () => unawaited(_editToken()),
-          child: Text(_token == null ? 'Add' : 'Manage'),
+          child: Text(_token == null ? t.settings.hfAdd : t.settings.manage),
         ),
         onTap: _loading ? null : () => unawaited(_editToken()),
       ),

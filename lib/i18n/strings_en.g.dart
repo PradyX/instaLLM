@@ -58,6 +58,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$skills$en skills = Translations$skills$en.internal(_root);
 	late final Translations$star$en star = Translations$star$en.internal(_root);
 	late final Translations$update$en update = Translations$update$en.internal(_root);
+	late final Translations$settings$en settings = Translations$settings$en.internal(_root);
+	late final Translations$voice$en voice = Translations$voice$en.internal(_root);
 	late final Translations$language$en language = Translations$language$en.internal(_root);
 }
 
@@ -1021,6 +1023,264 @@ class Translations$update$en {
 	String get restart => 'Restart';
 }
 
+// Path: settings
+class Translations$settings$en {
+	Translations$settings$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Settings'
+	String get title => 'Settings';
+
+	/// en: 'Appearance'
+	String get appearance => 'Appearance';
+
+	/// en: 'Chat'
+	String get chat => 'Chat';
+
+	/// en: 'Models'
+	String get models => 'Models';
+
+	/// en: 'Sharing'
+	String get sharing => 'Sharing';
+
+	/// en: 'Voice'
+	String get voice => 'Voice';
+
+	/// en: 'Data'
+	String get data => 'Data';
+
+	/// en: 'Images'
+	String get images => 'Images';
+
+	/// en: 'Personas'
+	String get personas => 'Personas';
+
+	/// en: 'Default: ${name}'
+	String personasSubtitle({required Object name}) => 'Default: ${name}';
+
+	/// en: 'Inference Profiles'
+	String get inferenceProfiles => 'Inference Profiles';
+
+	/// en: 'Active: ${name}'
+	String inferenceProfilesSubtitle({required Object name}) => 'Active: ${name}';
+
+	/// en: 'Context'
+	String get context => 'Context';
+
+	/// en: 'Budget: ${budget}'
+	String contextSubtitle({required Object budget}) => 'Budget: ${budget}';
+
+	/// en: 'Automatic'
+	String get budgetAutomatic => 'Automatic';
+
+	/// en: 'Limited to ${tokens} tokens'
+	String budgetLimited({required Object tokens}) => 'Limited to ${tokens} tokens';
+
+	/// en: 'Skills'
+	String get skills => 'Skills';
+
+	/// en: 'Reusable procedures bots can follow'
+	String get skillsSubtitle => 'Reusable procedures bots can follow';
+
+	/// en: 'Hooks'
+	String get hooks => 'Hooks';
+
+	/// en: 'Rules that refuse or question what agents may touch'
+	String get hooksSubtitle => 'Rules that refuse or question what agents may touch';
+
+	/// en: 'MCP servers'
+	String get mcp => 'MCP servers';
+
+	/// en: 'External tools bots can use'
+	String get mcpSubtitle => 'External tools bots can use';
+
+	/// en: 'Knowledge'
+	String get knowledge => 'Knowledge';
+
+	/// en: 'Collections, tuning and retrieval preview'
+	String get knowledgeSubtitle => 'Collections, tuning and retrieval preview';
+
+	/// en: 'Reminders'
+	String get reminders => 'Reminders';
+
+	/// en: 'Scheduled tasks that fire offline'
+	String get remindersSubtitle => 'Scheduled tasks that fire offline';
+
+	/// en: 'Connections'
+	String get connections => 'Connections';
+
+	/// en: 'Calendars and inbox, read locally'
+	String get connectionsSubtitle => 'Calendars and inbox, read locally';
+
+	/// en: 'Network'
+	String get network => 'Network';
+
+	/// en: 'Explicit web use, off until you enable it'
+	String get networkSubtitle => 'Explicit web use, off until you enable it';
+
+	/// en: 'Share to InstaLLM'
+	String get shareTo => 'Share to InstaLLM';
+
+	/// en: 'Other apps can hand InstaLLM text, a link, an image or a PDF, and can offer it when you select text. It waits in the composer until you send it: nothing is uploaded and nothing is sent on its own.'
+	String get shareToSubtitle => 'Other apps can hand InstaLLM text, a link, an image or a PDF, and can offer it when you select text. It waits in the composer until you send it: nothing is uploaded and nothing is sent on its own.';
+
+	/// en: 'Default assistant'
+	String get defaultAssistant => 'Default assistant';
+
+	/// en: 'InstaLLM opens when you summon the assistant. It starts in the composer, and nothing runs until you send.'
+	String get defaultAssistantActive => 'InstaLLM opens when you summon the assistant. It starts in the composer, and nothing runs until you send.';
+
+	/// en: 'Choose InstaLLM in the system prompt to answer the assistant button or gesture with an empty composer.'
+	String get defaultAssistantHint => 'Choose InstaLLM in the system prompt to answer the assistant button or gesture with an empty composer.';
+
+	/// en: 'Active'
+	String get active => 'Active';
+
+	/// en: 'Set'
+	String get set => 'Set';
+
+	/// en: 'This Android version has no assistant role to grant. InstaLLM still opens from its own icon.'
+	String get noAssistantRole => 'This Android version has no assistant role to grant. InstaLLM still opens from its own icon.';
+
+	/// en: 'Backup and restore'
+	String get backup => 'Backup and restore';
+
+	/// en: 'Save chats, personas, profiles, settings and benchmarks to one file'
+	String get backupSubtitle => 'Save chats, personas, profiles, settings and benchmarks to one file';
+
+	/// en: 'Optimize Images Before Sending'
+	String get optimizeImages => 'Optimize Images Before Sending';
+
+	/// en: 'Downscales large photos and re-encodes them to a size a local model can afford. Re-encoding also removes their metadata.'
+	String get optimizeImagesSubtitle => 'Downscales large photos and re-encodes them to a size a local model can afford. Re-encoding also removes their metadata.';
+
+	/// en: 'Longest edge'
+	String get longestEdge => 'Longest edge';
+
+	/// en: '${pixels} px'
+	String pixels({required Object pixels}) => '${pixels} px';
+
+	/// en: 'Remove Image Metadata'
+	String get removeMetadata => 'Remove Image Metadata';
+
+	/// en: 'Optimizing already stores images without EXIF/GPS.'
+	String get removeMetadataOptimized => 'Optimizing already stores images without EXIF/GPS.';
+
+	/// en: 'Re-encodes images without EXIF/GPS before they are stored.'
+	String get removeMetadataHint => 'Re-encodes images without EXIF/GPS before they are stored.';
+
+	/// en: 'Manage'
+	String get manage => 'Manage';
+
+	/// en: 'Hugging Face token'
+	String get hfToken => 'Hugging Face token';
+
+	/// en: 'Checking…'
+	String get hfChecking => 'Checking…';
+
+	/// en: 'Not set. Downloads share Hugging Face's anonymous rate limit.'
+	String get hfNotSet => 'Not set. Downloads share Hugging Face\'s anonymous rate limit.';
+
+	/// en: 'Connected as ${account}. Downloads use this account's limits.'
+	String hfConnected({required Object account}) => 'Connected as ${account}. Downloads use this account\'s limits.';
+
+	/// en: 'Saved. Downloads use this account's limits.'
+	String get hfSaved => 'Saved. Downloads use this account\'s limits.';
+
+	/// en: 'Add'
+	String get hfAdd => 'Add';
+
+	/// en: 'Token removed. Downloads are anonymous again.'
+	String get hfRemoved => 'Token removed. Downloads are anonymous again.';
+
+	/// en: 'Connected as ${account}.'
+	String hfConnectedShort({required Object account}) => 'Connected as ${account}.';
+
+	/// en: 'Token saved. It could not be checked right now.'
+	String get hfUnverified => 'Token saved. It could not be checked right now.';
+}
+
+// Path: voice
+class Translations$voice$en {
+	Translations$voice$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Voice'
+	String get title => 'Voice';
+
+	/// en: 'Device recognition'
+	String get deviceRecognition => 'Device recognition';
+
+	/// en: 'Fast and lightweight, but the OS may process audio on the vendor's servers.'
+	String get deviceFast => 'Fast and lightweight, but the OS may process audio on the vendor\'s servers.';
+
+	/// en: 'Not allowed yet: allow it below, or use Whisper, which needs no speech-recognition permission.'
+	String get notAllowedYet => 'Not allowed yet: allow it below, or use Whisper, which needs no speech-recognition permission.';
+
+	/// en: 'This platform has no speech recognizer InstaLLM can use. Whisper runs offline on this device.'
+	String get unsupported => 'This platform has no speech recognizer InstaLLM can use. Whisper runs offline on this device.';
+
+	/// en: 'macOS only shows this prompt to an app it started itself, and another program started this one. Open InstaLLM from Finder or the Dock to allow it; Whisper needs no speech-recognition permission.'
+	String get notAuthorizedOtherApp => 'macOS only shows this prompt to an app it started itself, and another program started this one. Open InstaLLM from Finder or the Dock to allow it; Whisper needs no speech-recognition permission.';
+
+	/// en: 'Checking whether this device can recognize speech...'
+	String get checking => 'Checking whether this device can recognize speech...';
+
+	/// en: 'Device recognition is allowed now.'
+	String get allowedNow => 'Device recognition is allowed now.';
+
+	/// en: 'This device has no speech recognizer InstaLLM can use.'
+	String get noRecognizer => 'This device has no speech recognizer InstaLLM can use.';
+
+	/// en: 'macOS did not allow speech recognition. Whisper needs no speech-recognition permission.'
+	String get refused => 'macOS did not allow speech recognition. Whisper needs no speech-recognition permission.';
+
+	/// en: 'Ask the system to let InstaLLM use its speech recognizer.'
+	String get allowTooltip => 'Ask the system to let InstaLLM use its speech recognizer.';
+
+	/// en: 'Allow device recognition'
+	String get allow => 'Allow device recognition';
+
+	/// en: 'Whisper'
+	String get whisper => 'Whisper';
+
+	/// en: 'Fully offline with a Whisper model. Download one from Whisper model below first.'
+	String get whisperMissing => 'Fully offline with a Whisper model. Download one from Whisper model below first.';
+
+	/// en: 'Fully offline, running ${model} (${size}) on this device. Audio never leaves it.'
+	String whisperReady({required Object model, required Object size}) => 'Fully offline, running ${model} (${size}) on this device. Audio never leaves it.';
+
+	/// en: 'Whisper model'
+	String get whisperModel => 'Whisper model';
+
+	/// en: 'Choose a model to download'
+	String get chooseModel => 'Choose a model to download';
+
+	/// en: '${model} · ${size} · ${detail}'
+	String modelSummary({required Object model, required Object size, required Object detail}) => '${model} · ${size} · ${detail}';
+
+	/// en: 'Read new replies aloud'
+	String get readAloud => 'Read new replies aloud';
+
+	/// en: 'Reads a reply once, as soon as it finishes. Every reply also has its own Read aloud action.'
+	String get readAloudHint => 'Reads a reply once, as soon as it finishes. Every reply also has its own Read aloud action.';
+
+	/// en: 'Choose'
+	String get choose => 'Choose';
+
+	/// en: 'That voice is not installed any more; the device default is used instead.'
+	String get missingVoice => 'That voice is not installed any more; the device default is used instead.';
+
+	/// en: 'Speed'
+	String get speed => 'Speed';
+}
+
 // Path: language
 class Translations$language$en {
 	Translations$language$en.internal(this._root);
@@ -1349,6 +1609,86 @@ extension on Translations {
 			'update.readyBody' => 'Restart to finish installing. Your current chat is kept.',
 			'update.later' => 'Later',
 			'update.restart' => 'Restart',
+			'settings.title' => 'Settings',
+			'settings.appearance' => 'Appearance',
+			'settings.chat' => 'Chat',
+			'settings.models' => 'Models',
+			'settings.sharing' => 'Sharing',
+			'settings.voice' => 'Voice',
+			'settings.data' => 'Data',
+			'settings.images' => 'Images',
+			'settings.personas' => 'Personas',
+			'settings.personasSubtitle' => ({required Object name}) => 'Default: ${name}',
+			'settings.inferenceProfiles' => 'Inference Profiles',
+			'settings.inferenceProfilesSubtitle' => ({required Object name}) => 'Active: ${name}',
+			'settings.context' => 'Context',
+			'settings.contextSubtitle' => ({required Object budget}) => 'Budget: ${budget}',
+			'settings.budgetAutomatic' => 'Automatic',
+			'settings.budgetLimited' => ({required Object tokens}) => 'Limited to ${tokens} tokens',
+			'settings.skills' => 'Skills',
+			'settings.skillsSubtitle' => 'Reusable procedures bots can follow',
+			'settings.hooks' => 'Hooks',
+			'settings.hooksSubtitle' => 'Rules that refuse or question what agents may touch',
+			'settings.mcp' => 'MCP servers',
+			'settings.mcpSubtitle' => 'External tools bots can use',
+			'settings.knowledge' => 'Knowledge',
+			'settings.knowledgeSubtitle' => 'Collections, tuning and retrieval preview',
+			'settings.reminders' => 'Reminders',
+			'settings.remindersSubtitle' => 'Scheduled tasks that fire offline',
+			'settings.connections' => 'Connections',
+			'settings.connectionsSubtitle' => 'Calendars and inbox, read locally',
+			'settings.network' => 'Network',
+			'settings.networkSubtitle' => 'Explicit web use, off until you enable it',
+			'settings.shareTo' => 'Share to InstaLLM',
+			'settings.shareToSubtitle' => 'Other apps can hand InstaLLM text, a link, an image or a PDF, and can offer it when you select text. It waits in the composer until you send it: nothing is uploaded and nothing is sent on its own.',
+			'settings.defaultAssistant' => 'Default assistant',
+			'settings.defaultAssistantActive' => 'InstaLLM opens when you summon the assistant. It starts in the composer, and nothing runs until you send.',
+			'settings.defaultAssistantHint' => 'Choose InstaLLM in the system prompt to answer the assistant button or gesture with an empty composer.',
+			'settings.active' => 'Active',
+			'settings.set' => 'Set',
+			'settings.noAssistantRole' => 'This Android version has no assistant role to grant. InstaLLM still opens from its own icon.',
+			'settings.backup' => 'Backup and restore',
+			'settings.backupSubtitle' => 'Save chats, personas, profiles, settings and benchmarks to one file',
+			'settings.optimizeImages' => 'Optimize Images Before Sending',
+			'settings.optimizeImagesSubtitle' => 'Downscales large photos and re-encodes them to a size a local model can afford. Re-encoding also removes their metadata.',
+			'settings.longestEdge' => 'Longest edge',
+			'settings.pixels' => ({required Object pixels}) => '${pixels} px',
+			'settings.removeMetadata' => 'Remove Image Metadata',
+			'settings.removeMetadataOptimized' => 'Optimizing already stores images without EXIF/GPS.',
+			'settings.removeMetadataHint' => 'Re-encodes images without EXIF/GPS before they are stored.',
+			'settings.manage' => 'Manage',
+			'settings.hfToken' => 'Hugging Face token',
+			'settings.hfChecking' => 'Checking…',
+			'settings.hfNotSet' => 'Not set. Downloads share Hugging Face\'s anonymous rate limit.',
+			'settings.hfConnected' => ({required Object account}) => 'Connected as ${account}. Downloads use this account\'s limits.',
+			'settings.hfSaved' => 'Saved. Downloads use this account\'s limits.',
+			'settings.hfAdd' => 'Add',
+			'settings.hfRemoved' => 'Token removed. Downloads are anonymous again.',
+			'settings.hfConnectedShort' => ({required Object account}) => 'Connected as ${account}.',
+			'settings.hfUnverified' => 'Token saved. It could not be checked right now.',
+			'voice.title' => 'Voice',
+			'voice.deviceRecognition' => 'Device recognition',
+			'voice.deviceFast' => 'Fast and lightweight, but the OS may process audio on the vendor\'s servers.',
+			'voice.notAllowedYet' => 'Not allowed yet: allow it below, or use Whisper, which needs no speech-recognition permission.',
+			'voice.unsupported' => 'This platform has no speech recognizer InstaLLM can use. Whisper runs offline on this device.',
+			'voice.notAuthorizedOtherApp' => 'macOS only shows this prompt to an app it started itself, and another program started this one. Open InstaLLM from Finder or the Dock to allow it; Whisper needs no speech-recognition permission.',
+			'voice.checking' => 'Checking whether this device can recognize speech...',
+			'voice.allowedNow' => 'Device recognition is allowed now.',
+			'voice.noRecognizer' => 'This device has no speech recognizer InstaLLM can use.',
+			'voice.refused' => 'macOS did not allow speech recognition. Whisper needs no speech-recognition permission.',
+			'voice.allowTooltip' => 'Ask the system to let InstaLLM use its speech recognizer.',
+			'voice.allow' => 'Allow device recognition',
+			'voice.whisper' => 'Whisper',
+			'voice.whisperMissing' => 'Fully offline with a Whisper model. Download one from Whisper model below first.',
+			'voice.whisperReady' => ({required Object model, required Object size}) => 'Fully offline, running ${model} (${size}) on this device. Audio never leaves it.',
+			'voice.whisperModel' => 'Whisper model',
+			'voice.chooseModel' => 'Choose a model to download',
+			'voice.modelSummary' => ({required Object model, required Object size, required Object detail}) => '${model} · ${size} · ${detail}',
+			'voice.readAloud' => 'Read new replies aloud',
+			'voice.readAloudHint' => 'Reads a reply once, as soon as it finishes. Every reply also has its own Read aloud action.',
+			'voice.choose' => 'Choose',
+			'voice.missingVoice' => 'That voice is not installed any more; the device default is used instead.',
+			'voice.speed' => 'Speed',
 			'language.title' => 'Language',
 			'language.subtitle' => 'App language',
 			'language.system' => 'Device language',

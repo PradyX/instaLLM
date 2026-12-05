@@ -41,6 +41,8 @@ class TranslationsMr extends Translations with BaseTranslations<AppLocale, Trans
 	// Translations
 	@override late final _Translations$navigation$mr navigation = _Translations$navigation$mr._(_root);
 	@override late final _Translations$appearance$mr appearance = _Translations$appearance$mr._(_root);
+	@override late final _Translations$settings$mr settings = _Translations$settings$mr._(_root);
+	@override late final _Translations$voice$mr voice = _Translations$voice$mr._(_root);
 	@override late final _Translations$common$mr common = _Translations$common$mr._(_root);
 	@override late final _Translations$star$mr star = _Translations$star$mr._(_root);
 	@override late final _Translations$update$mr update = _Translations$update$mr._(_root);
@@ -100,6 +102,104 @@ class _Translations$appearance$mr extends Translations$appearance$en {
 	@override String get loadError => 'स्वरूप प्राधान्ये लोड करता आली नाहीत. अ‍ॅप पुन्हा सुरू करा.';
 	@override String get saveError => 'स्वरूप प्राधान्ये जतन करता आली नाहीत. उपलब्ध स्टोरेज तपासा आणि पुन्हा प्रयत्न करा.';
 	@override String get newerVersion => 'या स्वरूप प्राधान्यांसाठी अ‍ॅपची नवीन आवृत्ती हवी. बदलण्यासाठी अ‍ॅप अपडेट करा.';
+}
+
+// Path: settings
+class _Translations$settings$mr extends Translations$settings$en {
+	_Translations$settings$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'सेटिंग्ज';
+	@override String get appearance => 'स्वरूप';
+	@override String get chat => 'चॅट';
+	@override String get models => 'मॉडेल्स';
+	@override String get sharing => 'शेअरिंग';
+	@override String get voice => 'आवाज';
+	@override String get data => 'डेटा';
+	@override String get images => 'चित्रे';
+	@override String get personas => 'पर्सोना';
+	@override String personasSubtitle({required Object name}) => 'डीफॉल्ट: ${name}';
+	@override String get inferenceProfiles => 'इन्फरन्स प्रोफाइल्स';
+	@override String inferenceProfilesSubtitle({required Object name}) => 'सक्रिय: ${name}';
+	@override String get context => 'कॉन्टेक्स्ट';
+	@override String contextSubtitle({required Object budget}) => 'बजेट: ${budget}';
+	@override String get budgetAutomatic => 'स्वयंचलित';
+	@override String budgetLimited({required Object tokens}) => '${tokens} टोकन्सपर्यंत मर्यादित';
+	@override String get skills => 'स्किल्स';
+	@override String get skillsSubtitle => 'बॉट्स अनुसरू शकतात अशा पुन्हा वापरण्यायोग्य प्रक्रिया';
+	@override String get hooks => 'हुक्स';
+	@override String get hooksSubtitle => 'एजंट्स कशाला स्पर्श करू शकतात हे नाकारणारे किंवा विचारणारे नियम';
+	@override String get mcp => 'MCP सर्व्हर्स';
+	@override String get mcpSubtitle => 'बॉट्स वापरू शकतात अशी बाह्य साधने';
+	@override String get knowledge => 'ज्ञान';
+	@override String get knowledgeSubtitle => 'संग्रह, ट्यूनिंग आणि पुनर्प्राप्ती पूर्वावलोकन';
+	@override String get reminders => 'स्मरणपत्रे';
+	@override String get remindersSubtitle => 'ऑफलाइन चालणारी नियोजित कामे';
+	@override String get connections => 'कनेक्शन्स';
+	@override String get connectionsSubtitle => 'कॅलेंडर्स आणि इनबॉक्स, डिव्हाइसवरच वाचले जातात';
+	@override String get network => 'नेटवर्क';
+	@override String get networkSubtitle => 'स्पष्ट वेब वापर, तुम्ही सुरू करेपर्यंत बंद';
+	@override String get shareTo => 'InstaLLM मध्ये शेअर करा';
+	@override String get shareToSubtitle => 'इतर अ‍ॅप्स InstaLLM ला मजकूर, लिंक, चित्र किंवा PDF देऊ शकतात, आणि मजकूर निवडल्यावर तो सादर करू शकतात. तुम्ही पाठवेपर्यंत हे कंपोझरमध्ये थांबते: काहीही अपलोड होत नाही आणि आपोआप काहीही पाठवले जात नाही.';
+	@override String get defaultAssistant => 'डीफॉल्ट असिस्टंट';
+	@override String get defaultAssistantActive => 'असिस्टंट बोलावल्यावर InstaLLM उघडते. हे कंपोझरमध्ये सुरू होते, आणि तुम्ही पाठवेपर्यंत काहीही चालत नाही.';
+	@override String get defaultAssistantHint => 'असिस्टंट बटण किंवा जेश्चरला रिकाम्या कंपोझरसह उत्तर देण्यासाठी सिस्टम प्रॉम्प्टमध्ये InstaLLM निवडा.';
+	@override String get active => 'सक्रिय';
+	@override String get set => 'सेट करा';
+	@override String get noAssistantRole => 'या Android आवृत्तीत देण्यासाठी असिस्टंट भूमिका नाही. InstaLLM तरीही स्वतःच्या आयकॉनमधून उघडते.';
+	@override String get backup => 'बॅकअप आणि पुनर्संचय';
+	@override String get backupSubtitle => 'चॅट्स, पर्सोना, प्रोफाइल्स, सेटिंग्ज आणि बेंचमार्क एका फाइलमध्ये जतन करा';
+	@override String get optimizeImages => 'पाठवण्यापूर्वी चित्रे ऑप्टिमाइझ करा';
+	@override String get optimizeImagesSubtitle => 'मोठे फोटो लहान करून, स्थानिक मॉडेल सांभाळू शकेल अशा आकारात पुन्हा एन्कोड करते. पुन्हा एन्कोडिंग त्यांचा मेटाडेटाही काढून टाकते.';
+	@override String get longestEdge => 'सर्वात लांब किनारा';
+	@override String pixels({required Object pixels}) => '${pixels} px';
+	@override String get removeMetadata => 'चित्राचा मेटाडेटा काढा';
+	@override String get removeMetadataOptimized => 'ऑप्टिमायझेशन आधीच EXIF/GPS शिवाय चित्रे साठवते.';
+	@override String get removeMetadataHint => 'साठवण्यापूर्वी चित्रे EXIF/GPS शिवाय पुन्हा एन्कोड करते.';
+	@override String get manage => 'व्यवस्थापित करा';
+	@override String get hfToken => 'Hugging Face टोकन';
+	@override String get hfChecking => 'तपासले जात आहे…';
+	@override String get hfNotSet => 'सेट केलेले नाही. डाउनलोड्स Hugging Face ची अनामित दर मर्यादा सामायिक करतात.';
+	@override String hfConnected({required Object account}) => '${account} म्हणून जोडलेले आहे. डाउनलोड्स या खात्याच्या मर्यादा वापरतात.';
+	@override String get hfSaved => 'जतन केले. डाउनलोड्स या खात्याच्या मर्यादा वापरतात.';
+	@override String get hfAdd => 'जोडा';
+	@override String get hfRemoved => 'टोकन काढले. डाउनलोड्स पुन्हा अनामित आहेत.';
+	@override String hfConnectedShort({required Object account}) => '${account} म्हणून जोडलेले आहे.';
+	@override String get hfUnverified => 'टोकन जतन केले. आता तपासता आले नाही.';
+}
+
+// Path: voice
+class _Translations$voice$mr extends Translations$voice$en {
+	_Translations$voice$mr._(TranslationsMr root) : this._root = root, super.internal(root);
+
+	final TranslationsMr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'आवाज';
+	@override String get deviceRecognition => 'डिव्हाइस ओळख';
+	@override String get deviceFast => 'वेगवान आणि हलके, पण OS ऑडिओ विक्रेत्याच्या सर्व्हरवर प्रक्रिया करू शकते.';
+	@override String get notAllowedYet => 'अजून परवानगी नाही: खाली परवानगी द्या, किंवा बोलणी ओळख परवानगी न लागणारे Whisper वापरा.';
+	@override String get unsupported => 'या प्लॅटफॉर्मवर InstaLLM वापरू शकेल असे बोलणी ओळखणारे नाही. Whisper या डिव्हाइसवर ऑफलाइन चालते.';
+	@override String get notAuthorizedOtherApp => 'macOS हा प्रॉम्प्ट केवळ स्वतः सुरू केलेल्या अ‍ॅपला दाखवते, आणि हे अ‍ॅप दुसऱ्या प्रोग्रामने सुरू केले आहे. परवानगी देण्यासाठी InstaLLM Finder किंवा Dock मधून उघडा; Whisper ला बोलणी ओळख परवानगी लागत नाही.';
+	@override String get checking => 'हे डिव्हाइस बोलणी ओळखू शकते का ते तपासले जात आहे...';
+	@override String get allowedNow => 'डिव्हाइस ओळखीला आता परवानगी आहे.';
+	@override String get noRecognizer => 'या डिव्हाइसवर InstaLLM वापरू शकेल असे बोलणी ओळखणारे नाही.';
+	@override String get refused => 'macOS ने बोलणी ओळखीला परवानगी दिली नाही. Whisper ला बोलणी ओळख परवानगी लागत नाही.';
+	@override String get allowTooltip => 'InstaLLM त्याचे बोलणी ओळखणारे वापरू शकेल अशी सिस्टमला विनंती करा.';
+	@override String get allow => 'डिव्हाइस ओळखीला परवानगी द्या';
+	@override String get whisper => 'Whisper';
+	@override String get whisperMissing => 'Whisper मॉडेलसह पूर्ण ऑफलाइन. आधी खालील Whisper मॉडेलमधून एक डाउनलोड करा.';
+	@override String whisperReady({required Object model, required Object size}) => 'पूर्ण ऑफलाइन, या डिव्हाइसवर ${model} (${size}) चालू आहे. ऑडिओ हे कधीही सोडत नाही.';
+	@override String get whisperModel => 'Whisper मॉडेल';
+	@override String get chooseModel => 'डाउनलोडसाठी मॉडेल निवडा';
+	@override String modelSummary({required Object model, required Object size, required Object detail}) => '${model} · ${size} · ${detail}';
+	@override String get readAloud => 'नवीन उत्तरे वाचून दाखवा';
+	@override String get readAloudHint => 'उत्तर संपताच एकदा वाचून दाखवते. प्रत्येक उत्तराला स्वतःची वाचून दाखवा क्रियाही आहे.';
+	@override String get choose => 'निवडा';
+	@override String get missingVoice => 'ती आवाज आता इन्स्टॉल नाही; त्याऐवजी डिव्हाइसचा डीफॉल्ट वापरला जातो.';
+	@override String get speed => 'वेग';
 }
 
 // Path: common
@@ -221,6 +321,86 @@ extension on TranslationsMr {
 			'appearance.loadError' => 'स्वरूप प्राधान्ये लोड करता आली नाहीत. अ‍ॅप पुन्हा सुरू करा.',
 			'appearance.saveError' => 'स्वरूप प्राधान्ये जतन करता आली नाहीत. उपलब्ध स्टोरेज तपासा आणि पुन्हा प्रयत्न करा.',
 			'appearance.newerVersion' => 'या स्वरूप प्राधान्यांसाठी अ‍ॅपची नवीन आवृत्ती हवी. बदलण्यासाठी अ‍ॅप अपडेट करा.',
+			'settings.title' => 'सेटिंग्ज',
+			'settings.appearance' => 'स्वरूप',
+			'settings.chat' => 'चॅट',
+			'settings.models' => 'मॉडेल्स',
+			'settings.sharing' => 'शेअरिंग',
+			'settings.voice' => 'आवाज',
+			'settings.data' => 'डेटा',
+			'settings.images' => 'चित्रे',
+			'settings.personas' => 'पर्सोना',
+			'settings.personasSubtitle' => ({required Object name}) => 'डीफॉल्ट: ${name}',
+			'settings.inferenceProfiles' => 'इन्फरन्स प्रोफाइल्स',
+			'settings.inferenceProfilesSubtitle' => ({required Object name}) => 'सक्रिय: ${name}',
+			'settings.context' => 'कॉन्टेक्स्ट',
+			'settings.contextSubtitle' => ({required Object budget}) => 'बजेट: ${budget}',
+			'settings.budgetAutomatic' => 'स्वयंचलित',
+			'settings.budgetLimited' => ({required Object tokens}) => '${tokens} टोकन्सपर्यंत मर्यादित',
+			'settings.skills' => 'स्किल्स',
+			'settings.skillsSubtitle' => 'बॉट्स अनुसरू शकतात अशा पुन्हा वापरण्यायोग्य प्रक्रिया',
+			'settings.hooks' => 'हुक्स',
+			'settings.hooksSubtitle' => 'एजंट्स कशाला स्पर्श करू शकतात हे नाकारणारे किंवा विचारणारे नियम',
+			'settings.mcp' => 'MCP सर्व्हर्स',
+			'settings.mcpSubtitle' => 'बॉट्स वापरू शकतात अशी बाह्य साधने',
+			'settings.knowledge' => 'ज्ञान',
+			'settings.knowledgeSubtitle' => 'संग्रह, ट्यूनिंग आणि पुनर्प्राप्ती पूर्वावलोकन',
+			'settings.reminders' => 'स्मरणपत्रे',
+			'settings.remindersSubtitle' => 'ऑफलाइन चालणारी नियोजित कामे',
+			'settings.connections' => 'कनेक्शन्स',
+			'settings.connectionsSubtitle' => 'कॅलेंडर्स आणि इनबॉक्स, डिव्हाइसवरच वाचले जातात',
+			'settings.network' => 'नेटवर्क',
+			'settings.networkSubtitle' => 'स्पष्ट वेब वापर, तुम्ही सुरू करेपर्यंत बंद',
+			'settings.shareTo' => 'InstaLLM मध्ये शेअर करा',
+			'settings.shareToSubtitle' => 'इतर अ‍ॅप्स InstaLLM ला मजकूर, लिंक, चित्र किंवा PDF देऊ शकतात, आणि मजकूर निवडल्यावर तो सादर करू शकतात. तुम्ही पाठवेपर्यंत हे कंपोझरमध्ये थांबते: काहीही अपलोड होत नाही आणि आपोआप काहीही पाठवले जात नाही.',
+			'settings.defaultAssistant' => 'डीफॉल्ट असिस्टंट',
+			'settings.defaultAssistantActive' => 'असिस्टंट बोलावल्यावर InstaLLM उघडते. हे कंपोझरमध्ये सुरू होते, आणि तुम्ही पाठवेपर्यंत काहीही चालत नाही.',
+			'settings.defaultAssistantHint' => 'असिस्टंट बटण किंवा जेश्चरला रिकाम्या कंपोझरसह उत्तर देण्यासाठी सिस्टम प्रॉम्प्टमध्ये InstaLLM निवडा.',
+			'settings.active' => 'सक्रिय',
+			'settings.set' => 'सेट करा',
+			'settings.noAssistantRole' => 'या Android आवृत्तीत देण्यासाठी असिस्टंट भूमिका नाही. InstaLLM तरीही स्वतःच्या आयकॉनमधून उघडते.',
+			'settings.backup' => 'बॅकअप आणि पुनर्संचय',
+			'settings.backupSubtitle' => 'चॅट्स, पर्सोना, प्रोफाइल्स, सेटिंग्ज आणि बेंचमार्क एका फाइलमध्ये जतन करा',
+			'settings.optimizeImages' => 'पाठवण्यापूर्वी चित्रे ऑप्टिमाइझ करा',
+			'settings.optimizeImagesSubtitle' => 'मोठे फोटो लहान करून, स्थानिक मॉडेल सांभाळू शकेल अशा आकारात पुन्हा एन्कोड करते. पुन्हा एन्कोडिंग त्यांचा मेटाडेटाही काढून टाकते.',
+			'settings.longestEdge' => 'सर्वात लांब किनारा',
+			'settings.pixels' => ({required Object pixels}) => '${pixels} px',
+			'settings.removeMetadata' => 'चित्राचा मेटाडेटा काढा',
+			'settings.removeMetadataOptimized' => 'ऑप्टिमायझेशन आधीच EXIF/GPS शिवाय चित्रे साठवते.',
+			'settings.removeMetadataHint' => 'साठवण्यापूर्वी चित्रे EXIF/GPS शिवाय पुन्हा एन्कोड करते.',
+			'settings.manage' => 'व्यवस्थापित करा',
+			'settings.hfToken' => 'Hugging Face टोकन',
+			'settings.hfChecking' => 'तपासले जात आहे…',
+			'settings.hfNotSet' => 'सेट केलेले नाही. डाउनलोड्स Hugging Face ची अनामित दर मर्यादा सामायिक करतात.',
+			'settings.hfConnected' => ({required Object account}) => '${account} म्हणून जोडलेले आहे. डाउनलोड्स या खात्याच्या मर्यादा वापरतात.',
+			'settings.hfSaved' => 'जतन केले. डाउनलोड्स या खात्याच्या मर्यादा वापरतात.',
+			'settings.hfAdd' => 'जोडा',
+			'settings.hfRemoved' => 'टोकन काढले. डाउनलोड्स पुन्हा अनामित आहेत.',
+			'settings.hfConnectedShort' => ({required Object account}) => '${account} म्हणून जोडलेले आहे.',
+			'settings.hfUnverified' => 'टोकन जतन केले. आता तपासता आले नाही.',
+			'voice.title' => 'आवाज',
+			'voice.deviceRecognition' => 'डिव्हाइस ओळख',
+			'voice.deviceFast' => 'वेगवान आणि हलके, पण OS ऑडिओ विक्रेत्याच्या सर्व्हरवर प्रक्रिया करू शकते.',
+			'voice.notAllowedYet' => 'अजून परवानगी नाही: खाली परवानगी द्या, किंवा बोलणी ओळख परवानगी न लागणारे Whisper वापरा.',
+			'voice.unsupported' => 'या प्लॅटफॉर्मवर InstaLLM वापरू शकेल असे बोलणी ओळखणारे नाही. Whisper या डिव्हाइसवर ऑफलाइन चालते.',
+			'voice.notAuthorizedOtherApp' => 'macOS हा प्रॉम्प्ट केवळ स्वतः सुरू केलेल्या अ‍ॅपला दाखवते, आणि हे अ‍ॅप दुसऱ्या प्रोग्रामने सुरू केले आहे. परवानगी देण्यासाठी InstaLLM Finder किंवा Dock मधून उघडा; Whisper ला बोलणी ओळख परवानगी लागत नाही.',
+			'voice.checking' => 'हे डिव्हाइस बोलणी ओळखू शकते का ते तपासले जात आहे...',
+			'voice.allowedNow' => 'डिव्हाइस ओळखीला आता परवानगी आहे.',
+			'voice.noRecognizer' => 'या डिव्हाइसवर InstaLLM वापरू शकेल असे बोलणी ओळखणारे नाही.',
+			'voice.refused' => 'macOS ने बोलणी ओळखीला परवानगी दिली नाही. Whisper ला बोलणी ओळख परवानगी लागत नाही.',
+			'voice.allowTooltip' => 'InstaLLM त्याचे बोलणी ओळखणारे वापरू शकेल अशी सिस्टमला विनंती करा.',
+			'voice.allow' => 'डिव्हाइस ओळखीला परवानगी द्या',
+			'voice.whisper' => 'Whisper',
+			'voice.whisperMissing' => 'Whisper मॉडेलसह पूर्ण ऑफलाइन. आधी खालील Whisper मॉडेलमधून एक डाउनलोड करा.',
+			'voice.whisperReady' => ({required Object model, required Object size}) => 'पूर्ण ऑफलाइन, या डिव्हाइसवर ${model} (${size}) चालू आहे. ऑडिओ हे कधीही सोडत नाही.',
+			'voice.whisperModel' => 'Whisper मॉडेल',
+			'voice.chooseModel' => 'डाउनलोडसाठी मॉडेल निवडा',
+			'voice.modelSummary' => ({required Object model, required Object size, required Object detail}) => '${model} · ${size} · ${detail}',
+			'voice.readAloud' => 'नवीन उत्तरे वाचून दाखवा',
+			'voice.readAloudHint' => 'उत्तर संपताच एकदा वाचून दाखवते. प्रत्येक उत्तराला स्वतःची वाचून दाखवा क्रियाही आहे.',
+			'voice.choose' => 'निवडा',
+			'voice.missingVoice' => 'ती आवाज आता इन्स्टॉल नाही; त्याऐवजी डिव्हाइसचा डीफॉल्ट वापरला जातो.',
+			'voice.speed' => 'वेग',
 			'common.cancel' => 'रद्द करा',
 			'common.manage' => 'व्यवस्थापित करा',
 			'common.close' => 'बंद करा',

@@ -13,12 +13,11 @@ class LanguageSettingsTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = context.t;
     final locale = ref.watch(localePreferenceProvider).locale;
     return ListTile(
       leading: const Icon(Icons.translate_rounded),
       title: Text(t.language.title),
-      subtitle: Text(locale == null ? t.language.system : _name(t, locale)),
+      subtitle: Text(locale == null ? t.language.system : _name(locale)),
       trailing: const Icon(Icons.chevron_right_rounded),
       onTap: () => _pick(context, ref),
     );
@@ -29,7 +28,6 @@ class LanguageSettingsTile extends ConsumerWidget {
     final choice = await showDialog<Object>(
       context: context,
       builder: (context) {
-        final t = context.t;
         return SimpleDialog(
           title: Text(t.language.title),
           children: [
@@ -37,9 +35,7 @@ class LanguageSettingsTile extends ConsumerWidget {
             // fresh install does, so it stays the obvious default.
             for (final locale in <AppLocale?>[null, ...AppLocale.values])
               ListTile(
-                title: Text(
-                  locale == null ? t.language.system : _name(t, locale),
-                ),
+                title: Text(locale == null ? t.language.system : _name(locale)),
                 subtitle: locale == null ? Text(t.language.systemHint) : null,
                 trailing: current == locale
                     ? Icon(
@@ -65,7 +61,7 @@ class LanguageSettingsTile extends ConsumerWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(context.t.language.changed),
+        content: Text(t.language.changed),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -75,7 +71,7 @@ class LanguageSettingsTile extends ConsumerWidget {
   ///
   /// These names are the same in every catalog, so the choice reads the same
   /// whichever language the app is currently drawn in.
-  static String _name(Translations t, AppLocale locale) {
+  static String _name(AppLocale locale) {
     return switch (locale) {
       AppLocale.en => t.language.english,
       AppLocale.hi => t.language.hindi,

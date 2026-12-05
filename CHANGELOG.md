@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.9.0] - 2026-12-05
+
+### Added
+
+- **The app speaks eight languages, chosen in Settings** (`7d47576`, `1feabd1`): English, Hindi, Bengali, Gujarati, Kannada, Marathi, Tamil and Telugu, with the framework's own strings (menus, pickers, selection handles) following the chosen language instead of staying English.
+  - A null choice still means "Device language", and the stored value is a plain language code, so a choice written by one build resolves in the next.
+  - The audit script checks every catalog, and the generated `strings_*.g.dart` files carry the eight translations.
+- **Terminus 1 starts on its own GGUF chat template**: the app reads the template the file ships with at import and builds the prompt itself, so the model's first turn needs no setup instead of failing on a template the runtime cannot apply.
+  - The format is detected before the ChatML branch, its stop token is `<｜end▁of▁sentence｜>`, and thinking is off by default, so a reply ends at `</think>`.
+  - A model that declares no template still falls back to ChatML.
+
 ## [1.8.0] - 2026-12-01
 
 ### Added

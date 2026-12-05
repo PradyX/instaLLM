@@ -25,13 +25,14 @@ still signs every release, and a lost upload key needs a Play Console reset.
 
 ## 2. Version
 
-`pubspec.yaml` holds `version: 1.8.0+7`. Play's highest version code is `6`
-(`1.7.2`) and it rejects a repeated one, so every upload bumps the number
-after `+`; the bundles built since then carry codes `3` (`1.6.2`), `4`
-(`1.7.0`), `5` (`1.7.1`), `6` (`1.7.2`) and `7` (`1.8.0`):
+`pubspec.yaml` holds `version: 1.9.0+8`. Play's highest uploaded version
+code is `6` (`1.7.2`) and it rejects a repeated one, so every upload bumps
+the number after `+`; the bundles built since then carry codes `3`
+(`1.6.2`), `4` (`1.7.0`), `5` (`1.7.1`), `6` (`1.7.2`), `7` (`1.8.0`) and
+`8` (`1.9.0`), and neither of the last two has been uploaded:
 
 ```yaml
-version: 1.8.0+7
+version: 1.9.0+8
 ```
 
 The name before `+` is what users see; the number after `+` is `versionCode`.
@@ -40,12 +41,23 @@ release from the next, so bump both.
 
 ## 3. Verified in this repository
 
-Checked on 1 December 2026 against the working tree that carries `1.8.0+7`
-(and on 27 November 2026 against the tree that carried `1.7.2+6`, and on
+Checked on 5 December 2026 against the working tree that carries `1.9.0+8`
+(and on 1 December 2026 against the tree that carried `1.8.0+7`, on
+27 November 2026 against the tree that carried `1.7.2+6`, and on
 26 November 2026 against the tree that carried `1.7.1+5`), built with
 `scripts/build_android_bundle.sh`:
 
 - Bundles built from this repository, all signed with the same upload key:
+  - `1.9.0+8` (versionCode 8), built on 5 December 2026 from this tree,
+    158,280,730 bytes (158.3 MB as Gradle reports it), SHA-256
+    `6f5e3edd2edd3a45a2dc6e4266302710a2e0eea858e04cc10e4cb843bdd3c994`,
+    `scripts/build_android_bundle.sh` exited 0 and `jarsigner -verify` prints
+    `jar verified.`; the sideload APK of the same build reports
+    `versionCode='8' versionName='1.9.0'`, `minSdkVersion 24`,
+    `targetSdkVersion 36` through `aapt2 dump badging`, and `apksigner` names
+    the same V2 signer `CN=pocketllm`. Built for a local-only release: the
+    tag `v1.9.0` is not pushed, so no GitHub release carries it, and the
+    Linux archive stays at `1.8.0`.
   - `1.8.0+7` (versionCode 7), built on 1 December 2026 from `1e13364`,
     155,576,751 bytes (155.6 MB as Gradle reports it), SHA-256
     `1f332152409a3535aa5ea7a1df724942756fce2abce49572ee2ed2a4a07e2c89`,
@@ -291,8 +303,8 @@ Play review sheet cannot be observed until an install comes from Play.
    file is all this repository does; the console work, including enabling Play
    App Signing, happens outside these steps.
    - Release notes ("What's new in this release"): `release_notes.txt`, one
-     bullet per user-visible change for 1.8.0 — a 395/500-character block with
-     a 122-character variant below it, each heading carrying its own count.
+     bullet per user-visible change for 1.9.0: a 173/500-character block with
+     a 83/500 variant below it, each heading carrying its own count.
 5. **Promote Alpha to production** — a closed-testing release moves to
    production without rebuilding. Open **Test and release → Testing → Closed
    testing → Alpha → Releases**, open the release to publish and use **Promote
@@ -330,10 +342,12 @@ notes (`release_notes.txt`), the support email (`info@prady.website`), the
 published privacy policy URL (`https://prady.website/privacy/insta-llm/`), the
 1.6.0 bundle on closed testing (Alpha), the `1.6.1+2` bundle released on Play,
 the `1.6.2+3` bundle built from this tree, the `1.7.0+4` bundle built from it
-afterwards, the `1.7.1+5` bundle released on GitHub as `v1.7.1`, and the
-`1.7.2+6` bundle released on GitHub as `v1.7.2` with every screenshot set
+afterwards, the `1.7.1+5` bundle released on GitHub as `v1.7.1`, and the `1.7.2+6` bundle released on GitHub as `v1.7.2` with every screenshot set
 refreshed: phone, 7-inch, 10-inch and desktop, and the `1.8.0+7` bundle
 released on GitHub as `v1.8.0` with its APK, macOS DMG and Linux archive.
+The `1.9.0+8` Play bundle, sideload APK and macOS DMG were built on
+5 December 2026 for a local-only `v1.9.0`: the tag is not pushed, so no
+GitHub release carries them, and the Linux archive stays at `1.8.0`.
 
 1. Add an in-app way to report offensive AI output, or record why the
    AI-generated content policy does not apply, before the production review.

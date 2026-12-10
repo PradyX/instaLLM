@@ -1,18 +1,19 @@
 # Building InstaLLM llama.cpp libraries
 
-The app pins the `PradyX/llama_cpp_dart` fork rather than a pub.dev release,
-because no published binding carries the current llama.cpp. The fork keeps the
-`0.9.0-dev.12` package version and moves only its runtime pin:
+The app pins commit `e607e19` of `netdur/llama_cpp_dart`, the `0.9.0-dev.13`
+release plus its Apple binary-target fix. That build moves the runtime pin from
+llama.cpp b11819 to b13023:
 
 ```
-0693dbfb915f33233818373b5f6969396658d02c (b11819)
+7258196bf3df9cd7d78e8a00111f5412cf8c55da (b13023)
 ```
 
-The Apple xcframework built from that commit is published at
-https://github.com/PradyX/llama_cpp_dart/releases/tag/llama-b11819 and
-`darwin/llama_cpp_dart/Package.swift` points at it. The published
-`0.9.0-dev.12` still pins `afeebe10` (b10182); the *packaging* it introduced is
-what this app relies on:
+b13023 is past llama.cpp v1.0.0, so it carries the Liquid AI LFM3
+architectures (b11938) and newer MiniCPM releases. The Apple xcframework
+built from that commit is published at
+https://github.com/netdur/llama_cpp_dart/releases/tag/v0.9.0-dev.13 and
+`darwin/llama_cpp_dart/Package.swift` points at it. The packaging that
+`0.9.0-dev.12` introduced is what this app relies on:
 macOS and iOS resolve through Swift Package Manager and link `llama.framework`
 (llama.cpp, its ggml backends and libmtmd in one image), and Android offers a
 native-assets build hook that extracts an arm64-only AAR. InstaLLM therefore
@@ -23,8 +24,10 @@ The 0.9 API is a rewrite: InstaLLM uses `LlamaEngine` worker isolates,
 `EngineSession`, streaming token events, and `LlamaMedia` for images.
 
 The pinned native source includes `qwen35`, `qwen35moe`, and `qwen3next`
-architectures, and b11819 adds whatever landed after July. Individual GGUF files still need compatible quantization,
-adequate memory, and (for vision) a matching projector.
+architectures, and b13023 adds the LFM3 family (`llama_model_lfm3`, LFM3-VL and
+LFM3-Audio) plus whatever else landed after b11819. Individual GGUF files still
+need compatible quantization, adequate memory, and (for vision) a matching
+projector.
 
 ## Build
 
@@ -110,9 +113,9 @@ that requires a full vision model and its matching projector.
 ## Linux release artifact alternative
 
 On a non-Linux build machine, the exact upstream release also provides
-[Ubuntu x64 binaries](https://github.com/ggml-org/llama.cpp/releases/download/b11819/llama-b11819-bin-ubuntu-x64.tar.gz).
+[Ubuntu x64 binaries](https://github.com/ggml-org/llama.cpp/releases/download/b13023/llama-b13023-bin-ubuntu-x64.tar.gz).
 The archive SHA-256 is
-`98800bd7b1b7bd5f17ff32c0ee6ce2ea6dbcfe77eb58ff9fd96bdad967a4f286`.
+`f5bdd1bd1d7eec4619564063e03dbfb6ed454bc504bd6f93d1ba49d69504c648`.
 The local Linux bundle has not been refreshed from it yet: install that archive
 on a Linux host (or rebuild from source there) before packaging a Linux release.
 

@@ -188,9 +188,34 @@ resolve_llama_cpp_dart_version() {
   printf '%s\n' "${version}"
 }
 
+# Resolves the package as Flutter itself did, which covers a pub.dev release, a
+# git dependency checkout and a path dependency alike. The hosted-cache search
+# below is the fallback for a project whose `.dart_tool` is missing.
+package_dir_from_package_config() {
+  local config="${PROJECT_DIR}/.dart_tool/package_config.json"
+  local uri
+
+  [[ -f "${config}" ]] || return 1
+
+  uri="$(tr -d ' \n' < "${config}" \
+    | grep -o '"name":"llama_cpp_dart","rootUri":"[^"]*"' \
+    | sed -E 's/.*"rootUri":"([^"]*)"/\1/' \
+    | head -n 1)"
+
+  [[ "${uri}" == file://* ]] || return 1
+  [[ -d "${uri#file://}" ]] || return 1
+  printf '%s\n' "${uri#file://}"
+}
+
 find_llama_cpp_dart_package_dir() {
   local version="$1"
   local package_dir
+
+  package_dir="$(package_dir_from_package_config || true)"
+  if [[ -n "${package_dir}" ]]; then
+    printf '%s\n' "${package_dir}"
+    return
+  fi
 
   package_dir="$(
     find "${PUB_CACHE_DIR}/hosted" -maxdepth 2 -type d -name "llama_cpp_dart-${version}" 2>/dev/null \

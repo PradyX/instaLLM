@@ -44,13 +44,26 @@ class MyApp extends ConsumerWidget {
       glassOpacity: appearance.glassOpacity,
     );
 
+    // The locale sits in the key, so changing the language mounts the whole
+    // app again. Most screens read the global `t`, which slang only rebinds;
+    // it never rebuilds them. Without this a new language never shows until
+    // the app restarts. The loaded choice keeps one language per run, so the
+    // remount happens once, on the pick, not on every frame.
+    final languageKey = ValueKey<AppLocale?>(
+      appLocale ?? LocaleSettings.currentLocale,
+    );
+
     // The inbox sits above MaterialApp, not in its builder: the builder runs
     // again on every theme change, and a rebuild that swaps AppearanceBackground
     // for another surface style recreates whatever is below it. A recreated
     // bridge reads the launch payload a second time, which staged a selection
-    // in the composer twice.
+    // in the composer twice. The language key above does recreate it, on
+    // purpose: the whole app must redraw in the new language, and the staged
+    // launch payload is read once per run, not once per remount.
     return _ShareInboxBridge(
+      key: languageKey,
       child: MaterialApp.router(
+        key: languageKey,
         title: 'InstaLLM',
         debugShowCheckedModeBanner: false,
         // The language the app is drawn in. Null follows the device. The
@@ -100,7 +113,7 @@ class MyApp extends ConsumerWidget {
 /// to the draft-attachment provider, and the chat is brought to the front,
 /// where the user still has to press send.
 class _ShareInboxBridge extends ConsumerStatefulWidget {
-  const _ShareInboxBridge({required this.child});
+  const _ShareInboxBridge({super.key, required this.child});
 
   final Widget child;
 

@@ -6,16 +6,13 @@
 - Play allows 500 characters per language; each heading counts its own block.
 - One bullet per user-visible change, one line each, newest version only.
 
-## Long block — versionName 1.8.0 · versionCode 7 · 395/500 characters
+## Long block — versionName 1.9.0 · versionCode 8 · 173/500 characters
 
-What's new in 1.8.0
+What's new in 1.9.0
 
-• Ask about today and the model searches the web, reads the pages, and answers with numbered sources
-• Voice mode saves and recalls what you ask it to remember
-• Workspaces are gone: bots, chats and documents live once on the device
-• A clear command runs the device tool without asking the model
-• The model catalog streams from Hugging Face and shows each model's disk use
+• Eight languages, chosen in Settings, and the app's own menus follow them
+• Terminus 1 chats on its own GGUF template, with thinking off by default
 
-## Shorter variant — 122/500 characters
+## Shorter variant — 83/500 characters
 
-• 1.8.0: the model searches the web and cites its sources, Voice mode remembers what you tell it, and workspaces are gone.
+• 1.9.0: the app speaks eight languages and Terminus 1 chats on its own template.

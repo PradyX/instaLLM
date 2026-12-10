@@ -28,6 +28,11 @@ void main() {
   const zephyrTemplate =
       "{% for message in messages %}{{ '<|user|>\\n' + message['content'] + "
       'eos_token }}{% endfor %}';
+  // Terminus 1 (Compact Intelligence): its own markers, and a `<|User|>` that
+  // also lowers to the Phi-3/Zephyr one, so detection hangs on `<|Bot|>`.
+  const terminusTemplate =
+      "{{ '<｜start▁of▁sentence｜><|User|>' + messages[0]['content'] + "
+      "'<｜end▁of▁sentence｜>' }}{{ '<｜start▁of▁sentence｜><|Bot|>' }}";
   const llama3Template =
       "{{ '<|start_header_id|>user<|end_header_id|>\n\n' + "
       "messages[0]['content'] }}";
@@ -41,6 +46,7 @@ void main() {
       expect(promptFormatFromTemplate(phi3Template), 'phi3');
       expect(promptFormatFromTemplate(zephyrTemplate), 'zephyr');
       expect(promptFormatFromTemplate(llama3Template), 'llama3');
+      expect(promptFormatFromTemplate(terminusTemplate), 'terminus');
     });
 
     test('a missing or blank template is not a chat format', () {
@@ -119,6 +125,29 @@ void main() {
       expect(prompt, endsWith('<|assistant|>\n'));
     });
 
+    test('terminus brackets every turn and closes the thought block', () {
+      final prompt = buildModelChatPrompt(
+        messages,
+        systemPrompt: 'Be brief',
+        promptFormatId: 'terminus',
+      ).prompt;
+
+      expect(prompt, startsWith('<｜start▁of▁sentence｜><|System|>\nBe brief'));
+      expect(prompt, contains('<｜start▁of▁sentence｜><|User|>Say hello'));
+      expect(prompt, contains('<｜start▁of▁sentence｜><|Bot|>Hello!'));
+      expect(prompt, endsWith('<｜start▁of▁sentence｜><|Bot|></think>'));
+    });
+
+    test('terminus opens a thought block when thinking is on', () {
+      final prompt = buildModelChatPrompt(
+        messages,
+        promptFormatId: 'terminus',
+        assistantPrefill: '<think>',
+      ).prompt;
+
+      expect(prompt, endsWith('<｜start▁of▁sentence｜><|Bot|><think>'));
+    });
+
     test('phi3 and gemma use their own turn markers', () {
       expect(
         buildModelChatPrompt(messages, promptFormatId: 'phi3').prompt,
@@ -168,6 +197,7 @@ void main() {
     expect(modelStopToken('zephyr'), '</s>');
     expect(modelStopToken('gemma'), '<end_of_turn>');
     expect(modelStopToken('alpaca'), '</s>');
+    expect(modelStopToken('terminus'), '<｜end▁of▁sentence｜>');
   });
 
   group('ModelPromptFormatService', () {
@@ -283,6 +313,7 @@ void main() {
       'alpaca',
       'phi3',
       'zephyr',
+      'terminus',
     ]) {
       expect(isKnownPromptFormat(id), isTrue, reason: id);
     }

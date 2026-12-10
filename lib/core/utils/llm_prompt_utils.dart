@@ -83,6 +83,10 @@ String? promptFormatFromTemplate(String? template) {
   if (lower.contains('[inst]')) return 'llama2';
   if (lower.contains('### instruction')) return 'alpaca';
   if (lower.contains('<|start_header_id|>')) return 'llama3';
+  // Terminus 1 brackets every turn in its own `<|System|>`/`<|User|>`/`<|Bot|>`
+  // markers. Its `<|User|>` also lowers to the Phi-3/Zephyr marker, so
+  // `<|Bot|>` is what tells it apart, and it is read first.
+  if (lower.contains('<|bot|>')) return 'terminus';
   // `<|user|>` is shared by two families: Phi-3 closes a turn with `<|end|>`,
   // Zephyr (which TinyLlama Chat and many 2023 fine-tunes use) with `</s>`.
   if (lower.contains('<|user|>')) {
@@ -109,6 +113,7 @@ bool isKnownPromptFormat(String promptFormatId) => const {
   'alpaca',
   'phi3',
   'zephyr',
+  'terminus',
 }.contains(promptFormatId);
 
 BuiltLlmPrompt buildModelChatPrompt(
@@ -152,6 +157,12 @@ BuiltLlmPrompt buildModelChatPrompt(
         systemPrompt: systemPrompt,
         assistantPrefill: assistantPrefill,
       );
+    case 'terminus':
+      return _buildTerminusPrompt(
+        messages,
+        systemPrompt: systemPrompt,
+        assistantPrefill: assistantPrefill,
+      );
     default:
       return buildLlmChatPrompt(
         messages,
@@ -168,6 +179,7 @@ String modelStopToken(String promptFormatId) {
     'llama3' => '<|eot_id|>',
     'phi3' => '<|end|>',
     'zephyr' => '</s>',
+    'terminus' => '<｜end▁of▁sentence｜>',
     _ => '<|im_end|>',
   };
 }
@@ -311,6 +323,40 @@ BuiltLlmPrompt _buildZephyrPrompt(
     );
   }
   promptBuffer.write('<|assistant|>\n$assistantPrefill');
+
+  return BuiltLlmPrompt(prompt: promptBuffer.toString());
+}
+
+/// Terminus 1 (Compact Intelligence): every turn is its own
+/// `<|System|>`/`<|User|>`/`<|Bot|>` marker between a start-of-sentence
+/// and an end-of-sentence pair, and a reply with thinking off opens with the
+/// template's closing `</think>` instead of a `<think>` block.
+BuiltLlmPrompt _buildTerminusPrompt(
+  List<LlmPromptMessage> messages, {
+  required String systemPrompt,
+  required String assistantPrefill,
+}) {
+  final promptBuffer = StringBuffer();
+  final system = systemPrompt.trim();
+
+  if (system.isNotEmpty) {
+    promptBuffer.write(
+      '<｜start▁of▁sentence｜><|System|>\n$system<｜end▁of▁sentence｜>\n',
+    );
+  }
+  for (final message in messages) {
+    promptBuffer.write(
+      message.isUser
+          ? '<｜start▁of▁sentence｜><|User|>${message.text.trim()}'
+                '<｜end▁of▁sentence｜>\n'
+          : '<｜start▁of▁sentence｜><|Bot|>${message.text.trim()}'
+                '<｜end▁of▁sentence｜>\n',
+    );
+  }
+  promptBuffer.write('<｜start▁of▁sentence｜><|Bot|>');
+  // The template writes `<think>` when thinking is on and `</think>` when it
+  // is off, so an empty prefill is the answer-only state.
+  promptBuffer.write(assistantPrefill.isEmpty ? '</think>' : assistantPrefill);
 
   return BuiltLlmPrompt(prompt: promptBuffer.toString());
 }

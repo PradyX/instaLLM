@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:installm/features/conversations/domain/context_policy.dart';
+import 'package:installm/i18n/strings.g.dart';
 
 /// Circular token-budget meter for the chat composer.
 ///
@@ -92,7 +93,7 @@ class _ContextUsageIndicatorState extends State<ContextUsageIndicator> {
         elevation: const WidgetStatePropertyAll(4),
       ),
       child: IconButton(
-        tooltip: 'Context usage',
+        tooltip: t.contextPanel.usage,
         onPressed: _togglePanel,
         // A plain app-bar button like the ones beside it; the ring is the icon.
         // 34px like the menu and new-chat buttons so the row sits evenly.
@@ -170,6 +171,7 @@ class _ContextUsagePanel extends StatelessWidget {
     final labelStyle = textTheme.bodySmall?.copyWith(
       color: colorScheme.onSurfaceVariant,
     );
+    final tr = t.contextPanel;
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 340),
@@ -180,7 +182,7 @@ class _ContextUsagePanel extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             _MetricRow(
-              label: 'Context',
+              label: tr.title,
               value:
                   '${formatTokens(usage.usedTokens)} / '
                   '${formatTokens(usage.limitTokens)} · '
@@ -210,7 +212,7 @@ class _ContextUsagePanel extends StatelessWidget {
             const Divider(height: 1),
             const SizedBox(height: 12),
             Text(
-              'Prompt usage',
+              tr.promptUsage,
               style: textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
@@ -219,23 +221,20 @@ class _ContextUsagePanel extends StatelessWidget {
             if (fixed != null)
               _MetricRow(
                 label: toolContractIncluded
-                    ? 'System prompt and tools'
-                    : 'System prompt',
+                    ? tr.systemPromptAndTools
+                    : tr.systemPrompt,
                 value: formatTokens(fixed),
               )
             else
               _MetricRow(
-                label: 'Prompt input',
+                label: tr.promptInput,
                 value: formatTokens(usage.usedTokens),
               ),
             if (historyTokens != null)
-              _MetricRow(
-                label: 'Conversation history',
-                value: formatTokens(historyTokens),
-              ),
+              _MetricRow(label: tr.history, value: formatTokens(historyTokens)),
             if (usage.memoryCoveredMessages > 0)
               _MetricRow(
-                label: 'Earlier turns (summary)',
+                label: tr.earlierTurns,
                 value:
                     '${formatTokens(usage.memoryTokens)} · '
                     '${usage.memoryCoveredMessages} '
@@ -243,7 +242,7 @@ class _ContextUsagePanel extends StatelessWidget {
               ),
             if (usage.retrievedSources > 0)
               _MetricRow(
-                label: 'Retrieved documents',
+                label: tr.documents,
                 value:
                     '${formatTokens(usage.retrievalTokens)} · '
                     '${usage.retrievedSources} '
@@ -252,14 +251,8 @@ class _ContextUsagePanel extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               [
-                if (isGenerating)
-                  'Budget for the request now running.'
-                else
-                  'What the next message from this conversation would cost. '
-                      'Retrieval from your knowledge collection is added when '
-                      'you send it.',
-                if (fixed != null && !toolContractIncluded)
-                  'This model cannot call tools, so no tool contract is sent.',
+                if (isGenerating) tr.budgetRunning else tr.budgetNext,
+                if (fixed != null && !toolContractIncluded) tr.noTools,
               ].join(' '),
               style: labelStyle,
             ),
@@ -267,31 +260,25 @@ class _ContextUsagePanel extends StatelessWidget {
             const Divider(height: 1),
             const SizedBox(height: 12),
             Text(
-              'Messages',
+              tr.messages,
               style: textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
             ),
             const SizedBox(height: 4),
-            _MetricRow(label: 'Included', value: '${usage.includedMessages}'),
+            _MetricRow(label: tr.included, value: '${usage.includedMessages}'),
             if (usage.droppedMessages > 0)
-              _MetricRow(
-                label: 'Dropped (older)',
-                value: '${usage.droppedMessages}',
-              ),
+              _MetricRow(label: tr.dropped, value: '${usage.droppedMessages}'),
             if (usage.truncatedMessages > 0)
               _MetricRow(
-                label: 'Shortened',
+                label: tr.shortened,
                 value: '${usage.truncatedMessages}',
               ),
             const SizedBox(height: 8),
             Text(
               usage.memoryCoveredMessages > 0
-                  ? 'Turns that no longer fit are condensed locally into the '
-                        'summary above, so a long chat keeps its beginning.'
-                  : 'Older turns are dropped once the input budget runs out '
-                        'and are condensed locally into a summary as the chat '
-                        'grows. A long message keeps its start and end.',
+                  ? tr.condenseWithSummary
+                  : tr.condensePlain,
               style: labelStyle,
             ),
           ],

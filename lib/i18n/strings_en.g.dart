@@ -60,6 +60,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$update$en update = Translations$update$en.internal(_root);
 	late final Translations$settings$en settings = Translations$settings$en.internal(_root);
 	late final Translations$voice$en voice = Translations$voice$en.internal(_root);
+	late final Translations$shell$en shell = Translations$shell$en.internal(_root);
+	late final Translations$chatHome$en chatHome = Translations$chatHome$en.internal(_root);
+	late final Translations$contextPanel$en contextPanel = Translations$contextPanel$en.internal(_root);
+	late final Translations$conversations$en conversations = Translations$conversations$en.internal(_root);
+	late final Translations$composer$en composer = Translations$composer$en.internal(_root);
+	late final Translations$toolPermission$en toolPermission = Translations$toolPermission$en.internal(_root);
 	late final Translations$language$en language = Translations$language$en.internal(_root);
 }
 
@@ -1281,6 +1287,387 @@ class Translations$voice$en {
 	String get speed => 'Speed';
 }
 
+// Path: shell
+class Translations$shell$en {
+	Translations$shell$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Voice mode'
+	String get voiceMode => 'Voice mode';
+
+	/// en: 'Talk, hands free'
+	String get voiceModeSubtitle => 'Talk, hands free';
+
+	/// en: 'New chat'
+	String get newChat => 'New chat';
+
+	/// en: 'Star this project on GitHub'
+	String get star => 'Star this project on GitHub';
+
+	/// en: 'Sponsor this project'
+	String get sponsor => 'Sponsor this project';
+
+	/// en: 'No conversations yet.'
+	String get noConversations => 'No conversations yet.';
+
+	/// en: 'Room name'
+	String get roomName => 'Room name';
+}
+
+// Path: chatHome
+class Translations$chatHome$en {
+	Translations$chatHome$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Good morning'
+	String get greetingMorning => 'Good morning';
+
+	/// en: 'Good afternoon'
+	String get greetingAfternoon => 'Good afternoon';
+
+	/// en: 'Good evening'
+	String get greetingEvening => 'Good evening';
+
+	/// en: 'Running 100% on-device · private to you'
+	String get offlineLine => 'Running 100% on-device · private to you';
+
+	/// en: 'Draft an email'
+	String get suggestionEmail => 'Draft an email';
+
+	/// en: 'to my landlord…'
+	String get suggestionEmailHint => 'to my landlord…';
+
+	/// en: 'Help me draft a polite email to my landlord about '
+	String get suggestionEmailPrompt => 'Help me draft a polite email to my landlord about ';
+
+	/// en: 'Summarize docs'
+	String get suggestionDocs => 'Summarize docs';
+
+	/// en: 'from my knowledge…'
+	String get suggestionDocsHint => 'from my knowledge…';
+
+	/// en: 'Summarize the key points from my documents about '
+	String get suggestionDocsPrompt => 'Summarize the key points from my documents about ';
+
+	/// en: 'Brainstorm'
+	String get suggestionIdeas => 'Brainstorm';
+
+	/// en: 'ideas for…'
+	String get suggestionIdeasHint => 'ideas for…';
+
+	/// en: 'Brainstorm 5 creative ideas for '
+	String get suggestionIdeasPrompt => 'Brainstorm 5 creative ideas for ';
+
+	/// en: 'Ask about image'
+	String get suggestionImage => 'Ask about image';
+
+	/// en: 'attach, then ask…'
+	String get suggestionImageHint => 'attach, then ask…';
+
+	/// en: 'What do you see in this image? '
+	String get suggestionImagePrompt => 'What do you see in this image? ';
+
+	/// en: 'No models ready'
+	String get noModelsTitle => 'No models ready';
+
+	/// en: 'You need to download a model before you can start chatting.'
+	String get noModelsBody => 'You need to download a model before you can start chatting.';
+
+	/// en: 'Go to Model Selection'
+	String get goToModels => 'Go to Model Selection';
+
+	/// en: 'Replace selection'
+	String get replaceSelection => 'Replace selection';
+
+	/// en: 'Save chat as'
+	String get saveChatAs => 'Save chat as';
+
+	/// en: 'Save as ${format}'
+	String saveAs({required Object format}) => 'Save as ${format}';
+
+	/// en: 'Assistant is responding...'
+	String get assistantResponding => 'Assistant is responding...';
+
+	/// en: 'Wait for current response...'
+	String get waitForResponse => 'Wait for current response...';
+
+	/// en: 'Ask about your image or start a chat...'
+	String get askAboutImage => 'Ask about your image or start a chat...';
+
+	/// en: 'Stop'
+	String get stop => 'Stop';
+
+	/// en: 'Choose a downloaded vision-capable model before sending an image.'
+	String get visionRequired => 'Choose a downloaded vision-capable model before sending an image.';
+}
+
+// Path: contextPanel
+class Translations$contextPanel$en {
+	Translations$contextPanel$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Context usage'
+	String get usage => 'Context usage';
+
+	/// en: 'Context'
+	String get title => 'Context';
+
+	/// en: 'Prompt usage'
+	String get promptUsage => 'Prompt usage';
+
+	/// en: 'System prompt and tools'
+	String get systemPromptAndTools => 'System prompt and tools';
+
+	/// en: 'System prompt'
+	String get systemPrompt => 'System prompt';
+
+	/// en: 'Prompt input'
+	String get promptInput => 'Prompt input';
+
+	/// en: 'Conversation history'
+	String get history => 'Conversation history';
+
+	/// en: 'Earlier turns (summary)'
+	String get earlierTurns => 'Earlier turns (summary)';
+
+	/// en: 'Retrieved documents'
+	String get documents => 'Retrieved documents';
+
+	/// en: 'Messages'
+	String get messages => 'Messages';
+
+	/// en: 'Included'
+	String get included => 'Included';
+
+	/// en: 'Dropped (older)'
+	String get dropped => 'Dropped (older)';
+
+	/// en: 'Shortened'
+	String get shortened => 'Shortened';
+
+	/// en: 'Budget for the request now running.'
+	String get budgetRunning => 'Budget for the request now running.';
+
+	/// en: 'What the next message from this conversation would cost. Retrieval from your knowledge collection is added when you send it.'
+	String get budgetNext => 'What the next message from this conversation would cost. Retrieval from your knowledge collection is added when you send it.';
+
+	/// en: 'This model cannot call tools, so no tool contract is sent.'
+	String get noTools => 'This model cannot call tools, so no tool contract is sent.';
+
+	/// en: 'Turns that no longer fit are condensed locally into the summary above, so a long chat keeps its beginning.'
+	String get condenseWithSummary => 'Turns that no longer fit are condensed locally into the summary above, so a long chat keeps its beginning.';
+
+	/// en: 'Older turns are dropped once the input budget runs out and are condensed locally into a summary as the chat grows. A long message keeps its start and end.'
+	String get condensePlain => 'Older turns are dropped once the input budget runs out and are condensed locally into a summary as the chat grows. A long message keeps its start and end.';
+}
+
+// Path: conversations
+class Translations$conversations$en {
+	Translations$conversations$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Conversations'
+	String get title => 'Conversations';
+
+	/// en: 'New chat'
+	String get newChat => 'New chat';
+
+	/// en: 'Search conversations'
+	String get searchHint => 'Search conversations';
+
+	/// en: 'Import from clipboard'
+	String get importClipboard => 'Import from clipboard';
+
+	/// en: 'Export all to clipboard'
+	String get exportClipboard => 'Export all to clipboard';
+
+	/// en: 'No messages yet'
+	String get noMessages => 'No messages yet';
+
+	/// en: 'Conversation actions'
+	String get actions => 'Conversation actions';
+
+	/// en: 'Rename'
+	String get rename => 'Rename';
+
+	/// en: 'Pin'
+	String get pin => 'Pin';
+
+	/// en: 'Unpin'
+	String get unpin => 'Unpin';
+
+	/// en: 'Copy as JSON'
+	String get copyJson => 'Copy as JSON';
+
+	/// en: 'Delete'
+	String get delete => 'Delete';
+
+	/// en: 'Rename conversation'
+	String get renameTitle => 'Rename conversation';
+
+	/// en: 'Save'
+	String get save => 'Save';
+
+	/// en: 'All conversations copied as JSON.'
+	String get allCopied => 'All conversations copied as JSON.';
+
+	/// en: '"${title}" copied as JSON.'
+	String oneCopied({required Object title}) => '"${title}" copied as JSON.';
+
+	/// en: 'Export failed: ${error}'
+	String exportFailed({required Object error}) => 'Export failed: ${error}';
+
+	/// en: 'Import conversations'
+	String get importTitle => 'Import conversations';
+
+	/// en: 'Paste exported conversation JSON here'
+	String get importHint => 'Paste exported conversation JSON here';
+
+	/// en: 'Import'
+	String get import => 'Import';
+
+	/// en: 'Nothing to import.'
+	String get nothingToImport => 'Nothing to import.';
+
+	/// en: 'Imported ${count} conversation(s).'
+	String imported({required Object count}) => 'Imported ${count} conversation(s).';
+
+	/// en: 'Import failed: ${error}'
+	String importFailed({required Object error}) => 'Import failed: ${error}';
+
+	/// en: 'Just now'
+	String get justNow => 'Just now';
+
+	/// en: '${count}m ago'
+	String minutesAgo({required Object count}) => '${count}m ago';
+
+	/// en: 'No conversations match your search.'
+	String get noMatch => 'No conversations match your search.';
+
+	/// en: 'No conversations yet.'
+	String get empty => 'No conversations yet.';
+
+	/// en: 'Try a different search term.'
+	String get noMatchHint => 'Try a different search term.';
+
+	/// en: 'Start a new chat or import conversations from JSON.'
+	String get emptyHint => 'Start a new chat or import conversations from JSON.';
+}
+
+// Path: composer
+class Translations$composer$en {
+	Translations$composer$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Add a question before sending the attachments.'
+	String get addQuestionFirst => 'Add a question before sending the attachments.';
+
+	/// en: '${error} The file is still attached to this message.'
+	String fileStillAttached({required Object error}) => '${error} The file is still attached to this message.';
+
+	/// en: 'Those images are no longer on this device.'
+	String get imagesGone => 'Those images are no longer on this device.';
+
+	/// en: 'Edit & Resend'
+	String get editResend => 'Edit & Resend';
+
+	/// en: 'Edit your message...'
+	String get editHint => 'Edit your message...';
+
+	/// en: 'Resend'
+	String get resend => 'Resend';
+
+	/// en: 'Saved to ${label}'
+	String savedTo({required Object label}) => 'Saved to ${label}';
+
+	/// en: 'Open'
+	String get open => 'Open';
+
+	/// en: 'Menu'
+	String get menu => 'Menu';
+
+	/// en: 'Dismiss'
+	String get dismiss => 'Dismiss';
+
+	/// en: '1 image attached'
+	String get oneImageAttached => '1 image attached';
+
+	/// en: '${count} images attached'
+	String imagesAttached({required Object count}) => '${count} images attached';
+
+	/// en: 'Clear all'
+	String get clearAll => 'Clear all';
+
+	/// en: '1 image is a copy this chat already stores and is sent as it is.'
+	String get oneReusedImage => '1 image is a copy this chat already stores and is sent as it is.';
+
+	/// en: '${count} images are copies this chat already stores and are sent as they are.'
+	String reusedImages({required Object count}) => '${count} images are copies this chat already stores and are sent as they are.';
+
+	/// en: '1 document attached'
+	String get oneDocumentAttached => '1 document attached';
+
+	/// en: '${count} documents attached'
+	String documentsAttached({required Object count}) => '${count} documents attached';
+
+	/// en: 'The text is indexed when you send, so the reply can read it.'
+	String get indexedOnSend => 'The text is indexed when you send, so the reply can read it.';
+
+	/// en: 'Remove this document'
+	String get removeDocument => 'Remove this document';
+
+	/// en: 'Images from this chat'
+	String get imagesFromChat => 'Images from this chat';
+
+	/// en: 'A reused image is the copy stored with the original message, so it is not prepared again and stays available even when the picked file has moved.'
+	String get reusedImageNote => 'A reused image is the copy stored with the original message, so it is not prepared again and stays available even when the picked file has moved.';
+
+	/// en: 'Already attached'
+	String get alreadyAttached => 'Already attached';
+
+	/// en: 'Attach this copy'
+	String get attachCopy => 'Attach this copy';
+
+	/// en: 'Remove image'
+	String get removeImage => 'Remove image';
+}
+
+// Path: toolPermission
+class Translations$toolPermission$en {
+	Translations$toolPermission$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Ask'
+	String get ask => 'Ask';
+
+	/// en: 'Allow all'
+	String get allowAll => 'Allow all';
+
+	/// en: 'Ask before a device action runs'
+	String get askTooltip => 'Ask before a device action runs';
+
+	/// en: 'Device actions run without asking'
+	String get allowAllTooltip => 'Device actions run without asking';
+}
+
 // Path: language
 class Translations$language$en {
 	Translations$language$en.internal(this._root);
@@ -1725,6 +2112,115 @@ extension on Translations {
 			'voice.choose' => 'Choose',
 			'voice.missingVoice' => 'That voice is not installed any more; the device default is used instead.',
 			'voice.speed' => 'Speed',
+			'shell.voiceMode' => 'Voice mode',
+			'shell.voiceModeSubtitle' => 'Talk, hands free',
+			'shell.newChat' => 'New chat',
+			'shell.star' => 'Star this project on GitHub',
+			'shell.sponsor' => 'Sponsor this project',
+			'shell.noConversations' => 'No conversations yet.',
+			'shell.roomName' => 'Room name',
+			'chatHome.greetingMorning' => 'Good morning',
+			'chatHome.greetingAfternoon' => 'Good afternoon',
+			'chatHome.greetingEvening' => 'Good evening',
+			'chatHome.offlineLine' => 'Running 100% on-device · private to you',
+			'chatHome.suggestionEmail' => 'Draft an email',
+			'chatHome.suggestionEmailHint' => 'to my landlord…',
+			'chatHome.suggestionEmailPrompt' => 'Help me draft a polite email to my landlord about ',
+			'chatHome.suggestionDocs' => 'Summarize docs',
+			'chatHome.suggestionDocsHint' => 'from my knowledge…',
+			'chatHome.suggestionDocsPrompt' => 'Summarize the key points from my documents about ',
+			'chatHome.suggestionIdeas' => 'Brainstorm',
+			'chatHome.suggestionIdeasHint' => 'ideas for…',
+			'chatHome.suggestionIdeasPrompt' => 'Brainstorm 5 creative ideas for ',
+			'chatHome.suggestionImage' => 'Ask about image',
+			'chatHome.suggestionImageHint' => 'attach, then ask…',
+			'chatHome.suggestionImagePrompt' => 'What do you see in this image? ',
+			'chatHome.noModelsTitle' => 'No models ready',
+			'chatHome.noModelsBody' => 'You need to download a model before you can start chatting.',
+			'chatHome.goToModels' => 'Go to Model Selection',
+			'chatHome.replaceSelection' => 'Replace selection',
+			'chatHome.saveChatAs' => 'Save chat as',
+			'chatHome.saveAs' => ({required Object format}) => 'Save as ${format}',
+			'chatHome.assistantResponding' => 'Assistant is responding...',
+			'chatHome.waitForResponse' => 'Wait for current response...',
+			'chatHome.askAboutImage' => 'Ask about your image or start a chat...',
+			'chatHome.stop' => 'Stop',
+			'chatHome.visionRequired' => 'Choose a downloaded vision-capable model before sending an image.',
+			'contextPanel.usage' => 'Context usage',
+			'contextPanel.title' => 'Context',
+			'contextPanel.promptUsage' => 'Prompt usage',
+			'contextPanel.systemPromptAndTools' => 'System prompt and tools',
+			'contextPanel.systemPrompt' => 'System prompt',
+			'contextPanel.promptInput' => 'Prompt input',
+			'contextPanel.history' => 'Conversation history',
+			'contextPanel.earlierTurns' => 'Earlier turns (summary)',
+			'contextPanel.documents' => 'Retrieved documents',
+			'contextPanel.messages' => 'Messages',
+			'contextPanel.included' => 'Included',
+			'contextPanel.dropped' => 'Dropped (older)',
+			'contextPanel.shortened' => 'Shortened',
+			'contextPanel.budgetRunning' => 'Budget for the request now running.',
+			'contextPanel.budgetNext' => 'What the next message from this conversation would cost. Retrieval from your knowledge collection is added when you send it.',
+			'contextPanel.noTools' => 'This model cannot call tools, so no tool contract is sent.',
+			'contextPanel.condenseWithSummary' => 'Turns that no longer fit are condensed locally into the summary above, so a long chat keeps its beginning.',
+			'contextPanel.condensePlain' => 'Older turns are dropped once the input budget runs out and are condensed locally into a summary as the chat grows. A long message keeps its start and end.',
+			'conversations.title' => 'Conversations',
+			'conversations.newChat' => 'New chat',
+			'conversations.searchHint' => 'Search conversations',
+			'conversations.importClipboard' => 'Import from clipboard',
+			'conversations.exportClipboard' => 'Export all to clipboard',
+			'conversations.noMessages' => 'No messages yet',
+			'conversations.actions' => 'Conversation actions',
+			'conversations.rename' => 'Rename',
+			'conversations.pin' => 'Pin',
+			'conversations.unpin' => 'Unpin',
+			'conversations.copyJson' => 'Copy as JSON',
+			'conversations.delete' => 'Delete',
+			'conversations.renameTitle' => 'Rename conversation',
+			'conversations.save' => 'Save',
+			'conversations.allCopied' => 'All conversations copied as JSON.',
+			'conversations.oneCopied' => ({required Object title}) => '"${title}" copied as JSON.',
+			'conversations.exportFailed' => ({required Object error}) => 'Export failed: ${error}',
+			'conversations.importTitle' => 'Import conversations',
+			'conversations.importHint' => 'Paste exported conversation JSON here',
+			'conversations.import' => 'Import',
+			'conversations.nothingToImport' => 'Nothing to import.',
+			'conversations.imported' => ({required Object count}) => 'Imported ${count} conversation(s).',
+			'conversations.importFailed' => ({required Object error}) => 'Import failed: ${error}',
+			'conversations.justNow' => 'Just now',
+			'conversations.minutesAgo' => ({required Object count}) => '${count}m ago',
+			'conversations.noMatch' => 'No conversations match your search.',
+			'conversations.empty' => 'No conversations yet.',
+			'conversations.noMatchHint' => 'Try a different search term.',
+			'conversations.emptyHint' => 'Start a new chat or import conversations from JSON.',
+			'composer.addQuestionFirst' => 'Add a question before sending the attachments.',
+			'composer.fileStillAttached' => ({required Object error}) => '${error} The file is still attached to this message.',
+			'composer.imagesGone' => 'Those images are no longer on this device.',
+			'composer.editResend' => 'Edit & Resend',
+			'composer.editHint' => 'Edit your message...',
+			'composer.resend' => 'Resend',
+			'composer.savedTo' => ({required Object label}) => 'Saved to ${label}',
+			'composer.open' => 'Open',
+			'composer.menu' => 'Menu',
+			'composer.dismiss' => 'Dismiss',
+			'composer.oneImageAttached' => '1 image attached',
+			'composer.imagesAttached' => ({required Object count}) => '${count} images attached',
+			'composer.clearAll' => 'Clear all',
+			'composer.oneReusedImage' => '1 image is a copy this chat already stores and is sent as it is.',
+			'composer.reusedImages' => ({required Object count}) => '${count} images are copies this chat already stores and are sent as they are.',
+			'composer.oneDocumentAttached' => '1 document attached',
+			'composer.documentsAttached' => ({required Object count}) => '${count} documents attached',
+			'composer.indexedOnSend' => 'The text is indexed when you send, so the reply can read it.',
+			'composer.removeDocument' => 'Remove this document',
+			'composer.imagesFromChat' => 'Images from this chat',
+			'composer.reusedImageNote' => 'A reused image is the copy stored with the original message, so it is not prepared again and stays available even when the picked file has moved.',
+			'composer.alreadyAttached' => 'Already attached',
+			'composer.attachCopy' => 'Attach this copy',
+			'composer.removeImage' => 'Remove image',
+			'toolPermission.ask' => 'Ask',
+			'toolPermission.allowAll' => 'Allow all',
+			'toolPermission.askTooltip' => 'Ask before a device action runs',
+			'toolPermission.allowAllTooltip' => 'Device actions run without asking',
 			'language.title' => 'Language',
 			'language.subtitle' => 'App language',
 			'language.system' => 'Device language',

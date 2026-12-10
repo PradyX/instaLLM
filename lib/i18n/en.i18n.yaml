@@ -392,6 +392,127 @@ voice:
   missingVoice: That voice is not installed any more; the device default is used instead.
   speed: Speed
 
+shell:
+  voiceMode: Voice mode
+  voiceModeSubtitle: Talk, hands free
+  newChat: New chat
+  star: Star this project on GitHub
+  sponsor: Sponsor this project
+  noConversations: No conversations yet.
+  roomName: Room name
+
+chatHome:
+  greetingMorning: Good morning
+  greetingAfternoon: Good afternoon
+  greetingEvening: Good evening
+  offlineLine: Running 100% on-device · private to you
+  suggestionEmail: Draft an email
+  suggestionEmailHint: to my landlord…
+  suggestionEmailPrompt: "Help me draft a polite email to my landlord about "
+  suggestionDocs: Summarize docs
+  suggestionDocsHint: from my knowledge…
+  suggestionDocsPrompt: "Summarize the key points from my documents about "
+  suggestionIdeas: Brainstorm
+  suggestionIdeasHint: ideas for…
+  suggestionIdeasPrompt: "Brainstorm 5 creative ideas for "
+  suggestionImage: Ask about image
+  suggestionImageHint: attach, then ask…
+  suggestionImagePrompt: "What do you see in this image? "
+  noModelsTitle: No models ready
+  noModelsBody: You need to download a model before you can start chatting.
+  goToModels: Go to Model Selection
+  replaceSelection: Replace selection
+  saveChatAs: Save chat as
+  saveAs: Save as ${format}
+  assistantResponding: Assistant is responding...
+  waitForResponse: Wait for current response...
+  askAboutImage: Ask about your image or start a chat...
+  stop: Stop
+  visionRequired: Choose a downloaded vision-capable model before sending an image.
+
+contextPanel:
+  usage: Context usage
+  title: Context
+  promptUsage: Prompt usage
+  systemPromptAndTools: System prompt and tools
+  systemPrompt: System prompt
+  promptInput: Prompt input
+  history: Conversation history
+  earlierTurns: Earlier turns (summary)
+  documents: Retrieved documents
+  messages: Messages
+  included: Included
+  dropped: Dropped (older)
+  shortened: Shortened
+  budgetRunning: Budget for the request now running.
+  budgetNext: What the next message from this conversation would cost. Retrieval from your knowledge collection is added when you send it.
+  noTools: This model cannot call tools, so no tool contract is sent.
+  condenseWithSummary: Turns that no longer fit are condensed locally into the summary above, so a long chat keeps its beginning.
+  condensePlain: Older turns are dropped once the input budget runs out and are condensed locally into a summary as the chat grows. A long message keeps its start and end.
+
+conversations:
+  title: Conversations
+  newChat: New chat
+  searchHint: Search conversations
+  importClipboard: Import from clipboard
+  exportClipboard: Export all to clipboard
+  noMessages: No messages yet
+  actions: Conversation actions
+  rename: Rename
+  pin: Pin
+  unpin: Unpin
+  copyJson: Copy as JSON
+  delete: Delete
+  renameTitle: Rename conversation
+  save: Save
+  allCopied: All conversations copied as JSON.
+  oneCopied: "\"${title}\" copied as JSON."
+  exportFailed: "Export failed: ${error}"
+  importTitle: Import conversations
+  importHint: Paste exported conversation JSON here
+  import: Import
+  nothingToImport: Nothing to import.
+  imported: "Imported ${count} conversation(s)."
+  importFailed: "Import failed: ${error}"
+  justNow: Just now
+  minutesAgo: "${count}m ago"
+  noMatch: No conversations match your search.
+  empty: No conversations yet.
+  noMatchHint: Try a different search term.
+  emptyHint: Start a new chat or import conversations from JSON.
+
+composer:
+  addQuestionFirst: Add a question before sending the attachments.
+  fileStillAttached: "${error} The file is still attached to this message."
+  imagesGone: Those images are no longer on this device.
+  editResend: Edit & Resend
+  editHint: Edit your message...
+  resend: Resend
+  savedTo: "Saved to ${label}"
+  open: Open
+  menu: Menu
+  dismiss: Dismiss
+  oneImageAttached: 1 image attached
+  imagesAttached: "${count} images attached"
+  clearAll: Clear all
+  oneReusedImage: 1 image is a copy this chat already stores and is sent as it is.
+  reusedImages: "${count} images are copies this chat already stores and are sent as they are."
+  oneDocumentAttached: 1 document attached
+  documentsAttached: "${count} documents attached"
+  indexedOnSend: The text is indexed when you send, so the reply can read it.
+  removeDocument: Remove this document
+  imagesFromChat: Images from this chat
+  reusedImageNote: A reused image is the copy stored with the original message, so it is not prepared again and stays available even when the picked file has moved.
+  alreadyAttached: Already attached
+  attachCopy: Attach this copy
+  removeImage: Remove image
+
+toolPermission:
+  ask: Ask
+  allowAll: Allow all
+  askTooltip: Ask before a device action runs
+  allowAllTooltip: Device actions run without asking
+
 language:
   title: Language
   subtitle: App language

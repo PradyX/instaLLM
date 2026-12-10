@@ -142,7 +142,7 @@ class ShellChatLeading extends ConsumerWidget {
               Expanded(child: _ChatSearchField()),
               const SizedBox(width: 8),
               IconButton(
-                tooltip: 'New chat',
+                tooltip: t.shell.newChat,
                 onPressed: isGenerating
                     ? null
                     : () async {
@@ -568,7 +568,7 @@ class _CommunityDock extends StatelessWidget {
           children: [
             _CommunityDockAction(
               icon: Icons.star_outline_rounded,
-              label: 'Star this project on GitHub',
+              label: t.shell.star,
               onPressed: onStar,
             ),
             Divider(
@@ -578,7 +578,7 @@ class _CommunityDock extends StatelessWidget {
             ),
             _CommunityDockAction(
               icon: Icons.favorite_border_rounded,
-              label: 'Sponsor this project',
+              label: t.shell.sponsor,
               onPressed: onSponsor,
             ),
           ],
@@ -703,7 +703,7 @@ class _ChatRows extends ConsumerWidget {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'No conversations yet.',
+                t.shell.noConversations,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
@@ -721,7 +721,12 @@ class _ChatRows extends ConsumerWidget {
                     : Icons.chat_bubble_outline,
                 size: 18,
               ),
-              title: summary.conversation.title,
+              // A chat still carrying the title it was created with reads in
+              // the current language, without a migration: the stored title is
+              // untouched, only the label is translated.
+              title: summary.conversation.hasDefaultTitle
+                  ? t.shell.newChat
+                  : summary.conversation.title,
               onPressed: isGenerating
                   ? null
                   : () async {
@@ -828,7 +833,7 @@ Future<void> _createRoom(
   final name = await NamePromptDialog.show(
     context,
     title: 'New group chat',
-    hintText: 'Room name',
+    hintText: t.shell.roomName,
     confirmLabel: 'Create',
   );
   if (name == null || name.trim().isEmpty || !context.mounted) return;

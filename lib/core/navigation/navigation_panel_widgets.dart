@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:installm/core/theme/appearance_surfaces.dart';
+import 'package:installm/i18n/strings.g.dart';
 
 /// One of the three shortcuts at the top of the rail.
 ///
@@ -231,6 +232,7 @@ class NavigationVoiceEntry extends StatelessWidget {
     final colors = theme.colorScheme;
     final radius = BorderRadius.circular(12);
     final muted = colors.onSurfaceVariant;
+    final tr = t;
     // Capped so large text grows the row without the orb ballooning with it.
     final scale = (MediaQuery.textScalerOf(context).scale(12) / 12).clamp(
       1.0,
@@ -272,7 +274,7 @@ class NavigationVoiceEntry extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            'Voice mode',
+                            tr.shell.voiceMode,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.titleMedium?.copyWith(
@@ -286,7 +288,7 @@ class NavigationVoiceEntry extends StatelessWidget {
                           ),
                           const SizedBox(height: 1),
                           Text(
-                            'Talk, hands free',
+                            tr.shell.voiceModeSubtitle,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.bodySmall?.copyWith(

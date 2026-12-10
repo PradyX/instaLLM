@@ -8,6 +8,7 @@ import 'package:installm/features/conversations/presentation/delete_conversation
 import 'package:installm/features/home/presentation/home_controller.dart';
 import 'package:installm/features/model_selection/presentation/model_selection_controller.dart';
 import 'package:installm/features/personas/application/personas_controller.dart';
+import 'package:installm/i18n/strings.g.dart';
 
 /// Conversation list: search, pin, rename, delete, export/import and switching
 /// between locally stored conversations.
@@ -35,18 +36,19 @@ class _ConversationsPageState extends ConsumerState<ConversationsPage> {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
+    final tr = t;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Conversations'),
+        title: Text(tr.conversations.title),
         actions: [
           IconButton(
             icon: const Icon(Icons.move_to_inbox_outlined),
-            tooltip: 'Import from clipboard',
+            tooltip: tr.conversations.importClipboard,
             onPressed: () => _showImportDialog(context),
           ),
           IconButton(
             icon: const Icon(Icons.copy_all_outlined),
-            tooltip: 'Export all to clipboard',
+            tooltip: tr.conversations.exportClipboard,
             onPressed: () => _exportToClipboard(context),
           ),
         ],
@@ -54,7 +56,7 @@ class _ConversationsPageState extends ConsumerState<ConversationsPage> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _startNewConversation(context),
         icon: const Icon(Icons.add),
-        label: const Text('New chat'),
+        label: Text(tr.conversations.newChat),
       ),
       body: Column(
         children: [
@@ -66,7 +68,7 @@ class _ConversationsPageState extends ConsumerState<ConversationsPage> {
                   .read(conversationControllerProvider.notifier)
                   .setSearchQuery(value),
               decoration: InputDecoration(
-                hintText: 'Search conversations',
+                hintText: tr.conversations.searchHint,
                 prefixIcon: const Icon(Icons.search),
                 isDense: true,
                 filled: true,
@@ -106,8 +108,9 @@ class _ConversationsPageState extends ConsumerState<ConversationsPage> {
     required bool isActive,
   }) {
     final conversation = summary.conversation;
+    final tr = t;
     final subtitle = summary.lastMessagePreview.isEmpty
-        ? 'No messages yet'
+        ? tr.conversations.noMessages
         : summary.lastMessagePreview;
 
     return ListTile(
@@ -131,16 +134,23 @@ class _ConversationsPageState extends ConsumerState<ConversationsPage> {
           ? null
           : () => _openConversation(context, conversation),
       trailing: PopupMenuButton<String>(
-        tooltip: 'Conversation actions',
+        tooltip: tr.conversations.actions,
         onSelected: (value) => _handleMenuAction(context, conversation, value),
         itemBuilder: (context) => [
-          const PopupMenuItem(value: 'rename', child: Text('Rename')),
+          PopupMenuItem(value: 'rename', child: Text(tr.conversations.rename)),
           PopupMenuItem(
             value: 'pin',
-            child: Text(conversation.isPinned ? 'Unpin' : 'Pin'),
+            child: Text(
+              conversation.isPinned
+                  ? tr.conversations.unpin
+                  : tr.conversations.pin,
+            ),
           ),
-          const PopupMenuItem(value: 'export', child: Text('Copy as JSON')),
-          const PopupMenuItem(value: 'delete', child: Text('Delete')),
+          PopupMenuItem(
+            value: 'export',
+            child: Text(tr.conversations.copyJson),
+          ),
+          PopupMenuItem(value: 'delete', child: Text(tr.conversations.delete)),
         ],
       ),
     );
@@ -179,7 +189,7 @@ class _ConversationsPageState extends ConsumerState<ConversationsPage> {
       case 'rename':
         final title = await _promptForText(
           context,
-          title: 'Rename conversation',
+          title: t.conversations.renameTitle,
           initialValue: conversation.title,
         );
         if (title == null) return;
@@ -216,12 +226,12 @@ class _ConversationsPageState extends ConsumerState<ConversationsPage> {
       _showSnackBar(
         context,
         conversationTitle == null
-            ? 'All conversations copied as JSON.'
-            : '"$conversationTitle" copied as JSON.',
+            ? t.conversations.allCopied
+            : t.conversations.oneCopied(title: conversationTitle),
       );
     } catch (error) {
       if (!context.mounted) return;
-      _showSnackBar(context, 'Export failed: $error');
+      _showSnackBar(context, t.conversations.exportFailed(error: '$error'));
     }
   }
 
@@ -230,24 +240,24 @@ class _ConversationsPageState extends ConsumerState<ConversationsPage> {
     final rawJson = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Import conversations'),
+        title: Text(t.conversations.importTitle),
         content: TextField(
           controller: inputController,
           maxLines: 8,
-          decoration: const InputDecoration(
-            hintText: 'Paste exported conversation JSON here',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            hintText: t.conversations.importHint,
+            border: const OutlineInputBorder(),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(t.common.cancel),
           ),
           FilledButton(
             onPressed: () =>
                 Navigator.of(dialogContext).pop(inputController.text),
-            child: const Text('Import'),
+            child: Text(t.conversations.import),
           ),
         ],
       ),
@@ -264,12 +274,12 @@ class _ConversationsPageState extends ConsumerState<ConversationsPage> {
       _showSnackBar(
         context,
         imported.isEmpty
-            ? 'Nothing to import.'
-            : 'Imported ${imported.length} conversation(s).',
+            ? t.conversations.nothingToImport
+            : t.conversations.imported(count: imported.length),
       );
     } catch (error) {
       if (!context.mounted) return;
-      _showSnackBar(context, 'Import failed: $error');
+      _showSnackBar(context, t.conversations.importFailed(error: '$error'));
     }
   }
 
@@ -291,12 +301,12 @@ class _ConversationsPageState extends ConsumerState<ConversationsPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(t.common.cancel),
           ),
           FilledButton(
             onPressed: () =>
                 Navigator.of(dialogContext).pop(inputController.text),
-            child: const Text('Save'),
+            child: Text(t.conversations.save),
           ),
         ],
       ),
@@ -314,8 +324,10 @@ class _ConversationsPageState extends ConsumerState<ConversationsPage> {
   String _formatTimestamp(DateTime timestamp) {
     final now = DateTime.now();
     final difference = now.difference(timestamp);
-    if (difference.inMinutes < 1) return 'Just now';
-    if (difference.inHours < 1) return '${difference.inMinutes}m ago';
+    if (difference.inMinutes < 1) return t.conversations.justNow;
+    if (difference.inHours < 1) {
+      return t.conversations.minutesAgo(count: difference.inMinutes);
+    }
     if (difference.inHours < 24 && now.day == timestamp.day) {
       return DateFormat.Hm().format(timestamp);
     }
@@ -342,17 +354,15 @@ class _ConversationsPageState extends ConsumerState<ConversationsPage> {
             Icon(Icons.forum_outlined, size: 56, color: colorScheme.primary),
             const SizedBox(height: 16),
             Text(
-              hasQuery
-                  ? 'No conversations match your search.'
-                  : 'No conversations yet.',
+              hasQuery ? t.conversations.noMatch : t.conversations.empty,
               style: textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
               hasQuery
-                  ? 'Try a different search term.'
-                  : 'Start a new chat or import conversations from JSON.',
+                  ? t.conversations.noMatchHint
+                  : t.conversations.emptyHint,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),

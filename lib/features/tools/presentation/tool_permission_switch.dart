@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:installm/core/settings/tool_permission_settings_provider.dart';
+import 'package:installm/i18n/strings.g.dart';
 
 /// Key for the composer's permission switch, so a test can find it.
 const Key toolPermissionSwitchKey = ValueKey('tool-permission-switch');
@@ -30,11 +31,12 @@ class ToolPermissionSwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final allowAll = mode == ToolPermissionMode.allowAll;
+    final tr = t;
 
     return Tooltip(
       message: allowAll
-          ? 'Device actions run without asking'
-          : 'Ask before a device action runs',
+          ? tr.toolPermission.allowAllTooltip
+          : tr.toolPermission.askTooltip,
       child: Container(
         key: toolPermissionSwitchKey,
         // The icon is the first thing in the pill, so it carries the leading
@@ -57,13 +59,13 @@ class ToolPermissionSwitch extends StatelessWidget {
             ),
             const SizedBox(width: 4),
             _Segment(
-              label: 'Ask',
+              label: tr.toolPermission.ask,
               selected: !allowAll,
               enabled: enabled,
               onTap: () => onChanged(ToolPermissionMode.askFirst),
             ),
             _Segment(
-              label: 'Allow all',
+              label: tr.toolPermission.allowAll,
               selected: allowAll,
               enabled: enabled,
               onTap: () => onChanged(ToolPermissionMode.allowAll),

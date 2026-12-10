@@ -391,7 +391,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             content: Text(
               attachmentCount == 1
                   ? 'Add a question before sending the attachment.'
-                  : 'Add a question before sending the attachments.',
+                  : t.composer.addQuestionFirst,
             ),
             behavior: SnackBarBehavior.floating,
           ),
@@ -602,7 +602,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('$error The file is still attached to this message.'),
+          content: Text(t.composer.fileStillAttached(error: error)),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -654,8 +654,8 @@ class _HomePageState extends ConsumerState<HomePage> {
     ];
     if (available.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Those images are no longer on this device.'),
+        SnackBar(
+          content: Text(t.composer.imagesGone),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -746,26 +746,26 @@ class _HomePageState extends ConsumerState<HomePage> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Edit & Resend'),
+          title: Text(t.composer.editResend),
           content: TextFormField(
             initialValue: message.content,
             autofocus: true,
             minLines: 2,
             maxLines: 8,
             onChanged: (value) => draftText = value,
-            decoration: const InputDecoration(
-              hintText: 'Edit your message...',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              hintText: t.composer.editHint,
+              border: const OutlineInputBorder(),
             ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
+              child: Text(t.common.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, draftText.trim()),
-              child: const Text('Resend'),
+              child: Text(t.composer.resend),
             ),
           ],
         );
@@ -826,9 +826,9 @@ class _HomePageState extends ConsumerState<HomePage> {
     final messenger = ScaffoldMessenger.of(context);
     messenger.showSnackBar(
       SnackBar(
-        content: Text('Saved to ${saved.label}'),
+        content: Text(t.composer.savedTo(label: saved.label)),
         action: SnackBarAction(
-          label: 'Open',
+          label: t.composer.open,
           onPressed: () async {
             final opened = await ChatExportStore.open(
               location: saved!,
@@ -964,7 +964,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   builder: (drawerContext) => Center(
                     child: _toolbarIconButton(
                       context,
-                      tooltip: 'Menu',
+                      tooltip: t.composer.menu,
                       icon: Icons.menu_rounded,
                       onPressed: () => Scaffold.of(drawerContext).openDrawer(),
                     ),
@@ -976,13 +976,13 @@ class _HomePageState extends ConsumerState<HomePage> {
             if (room != null)
               _toolbarIconButton(
                 context,
-                tooltip: 'Settings',
+                tooltip: t.settings.title,
                 icon: Icons.settings_outlined,
                 onPressed: () => showRoomSettings(context, room.id),
               ),
             if (room == null && messages.isNotEmpty) ...[
               PopupMenuButton<ChatExportFormat>(
-                tooltip: 'Save chat as',
+                tooltip: t.chatHome.saveChatAs,
                 padding: EdgeInsets.zero,
                 iconSize: 20,
                 icon: Icon(Icons.save_alt_rounded, color: colorScheme.primary),
@@ -991,7 +991,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   for (final format in ChatExportFormat.values)
                     PopupMenuItem(
                       value: format,
-                      child: Text('Save as ${format.label}'),
+                      child: Text(t.chatHome.saveAs(format: format.label)),
                     ),
                 ],
               ),
@@ -1001,7 +1001,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             if (room?.isDirect != true)
               _toolbarIconButton(
                 context,
-                tooltip: 'New chat',
+                tooltip: t.shell.newChat,
                 icon: Icons.add,
                 onPressed: isGenerating ? null : _startNewConversation,
               ),
@@ -1071,8 +1071,11 @@ class _HomePageState extends ConsumerState<HomePage> {
                                                     .subdirectory_arrow_left_rounded,
                                                 size: 16,
                                               ),
-                                              label: const Text(
-                                                'Replace selection',
+                                              label: Text(
+                                                context
+                                                    .t
+                                                    .chatHome
+                                                    .replaceSelection,
                                               ),
                                             ),
                                           ]
@@ -1176,10 +1179,8 @@ class _HomePageState extends ConsumerState<HomePage> {
   /// Explains that the selected model cannot take an image.
   void _showVisionRequiredMessage() {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Choose a downloaded vision-capable model before sending an image.',
-        ),
+      SnackBar(
+        content: Text(t.chatHome.visionRequired),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -1202,12 +1203,13 @@ class _HomePageState extends ConsumerState<HomePage> {
     final selectionState = ref.watch(modelSelectionControllerProvider);
     final hasDownloadedModel = selectionState.models.any((m) => m.isDownloaded);
     final selectedModel = selectionState.selectedModel;
+    final tr = t.chatHome;
     final hour = DateTime.now().hour;
     final greeting = hour < 12
-        ? 'Good morning'
+        ? tr.greetingMorning
         : hour < 17
-        ? 'Good afternoon'
-        : 'Good evening';
+        ? tr.greetingAfternoon
+        : tr.greetingEvening;
 
     // Without a model there is nothing to chat with yet: keep the onboarding
     // path to model selection instead of the greeting.
@@ -1235,14 +1237,14 @@ class _HomePageState extends ConsumerState<HomePage> {
               ),
               const SizedBox(height: 24),
               Text(
-                'No models ready',
+                tr.noModelsTitle,
                 style: textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'You need to download a model before you can start chatting.',
+                tr.noModelsBody,
                 style: textTheme.bodyMedium?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -1252,7 +1254,7 @@ class _HomePageState extends ConsumerState<HomePage> {
               FilledButton.icon(
                 onPressed: () => context.push(AppRoutes.modelSelection),
                 icon: const Icon(Icons.settings_suggest_rounded),
-                label: const Text('Go to Model Selection'),
+                label: Text(tr.goToModels),
               ),
             ],
           ),
@@ -1263,33 +1265,33 @@ class _HomePageState extends ConsumerState<HomePage> {
     // Option A: a centered greeting with tappable suggestion cards, so the
     // empty chat reads like a standard chat app. A card that implies a file
     // opens that picker first and only then prepares its prompt.
-    const suggestions = [
+    final suggestions = [
       (
         icon: Icons.edit_outlined,
-        title: 'Draft an email',
-        subtitle: 'to my landlord\u2026',
-        prompt: 'Help me draft a polite email to my landlord about ',
+        title: tr.suggestionEmail,
+        subtitle: tr.suggestionEmailHint,
+        prompt: tr.suggestionEmailPrompt,
         action: _SuggestionAction.none,
       ),
       (
         icon: Icons.folder_copy_outlined,
-        title: 'Summarize docs',
-        subtitle: 'from my knowledge\u2026',
-        prompt: 'Summarize the key points from my documents about ',
+        title: tr.suggestionDocs,
+        subtitle: tr.suggestionDocsHint,
+        prompt: tr.suggestionDocsPrompt,
         action: _SuggestionAction.pickDocuments,
       ),
       (
         icon: Icons.lightbulb_outline_rounded,
-        title: 'Brainstorm',
-        subtitle: 'ideas for\u2026',
-        prompt: 'Brainstorm 5 creative ideas for ',
+        title: tr.suggestionIdeas,
+        subtitle: tr.suggestionIdeasHint,
+        prompt: tr.suggestionIdeasPrompt,
         action: _SuggestionAction.none,
       ),
       (
         icon: Icons.add_photo_alternate_outlined,
-        title: 'Ask about image',
-        subtitle: 'attach, then ask\u2026',
-        prompt: 'What do you see in this image? ',
+        title: tr.suggestionImage,
+        subtitle: tr.suggestionImageHint,
+        prompt: tr.suggestionImagePrompt,
         action: _SuggestionAction.pickImage,
       ),
     ];
@@ -1316,7 +1318,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Running 100% on-device \u00b7 private to you',
+              tr.offlineLine,
               style: textTheme.bodyMedium?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
@@ -1406,7 +1408,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     ref.watch(memoryProvider);
     final canCompose = !isGenerating;
     final progressText = generationText.isEmpty
-        ? 'Assistant is responding...'
+        ? t.chatHome.assistantResponding
         : generationText;
     final historyImages = collectImageHistory(
       ref.watch(homeControllerProvider),
@@ -1466,9 +1468,9 @@ class _HomePageState extends ConsumerState<HomePage> {
             hintText: !hasDownloadedModel
                 ? t.memory.noModelHint
                 : isGenerating
-                ? 'Wait for current response...'
+                ? t.chatHome.waitForResponse
                 : canAttachImage
-                ? 'Ask about your image or start a chat...'
+                ? t.chatHome.askAboutImage
                 : t.skills.chatHint,
             onSend: _sendMessage,
             sendsOnEnter: sendsMessageOnEnter,
@@ -1512,7 +1514,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                                   Icons.stop_circle_outlined,
                                   size: 18,
                                 ),
-                                label: const Text('Stop'),
+                                label: Text(t.chatHome.stop),
                                 style: TextButton.styleFrom(
                                   foregroundColor: colorScheme.error,
                                   visualDensity: VisualDensity.compact,
@@ -1674,7 +1676,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             ),
           ),
           IconButton(
-            tooltip: 'Dismiss',
+            tooltip: t.composer.dismiss,
             visualDensity: VisualDensity.compact,
             onPressed: () => setState(() => _attachNotice = null),
             icon: const Icon(Icons.close_rounded, size: 16),
@@ -1717,7 +1719,9 @@ class _HomePageState extends ConsumerState<HomePage> {
             children: [
               Expanded(
                 child: Text(
-                  count == 1 ? '1 image attached' : '$count images attached',
+                  count == 1
+                      ? t.composer.oneImageAttached
+                      : t.composer.imagesAttached(count: count),
                   style: textTheme.labelLarge?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -1726,7 +1730,7 @@ class _HomePageState extends ConsumerState<HomePage> {
               if (count > 1)
                 TextButton(
                   onPressed: _clearDraftImages,
-                  child: const Text('Clear all'),
+                  child: Text(t.composer.clearAll),
                 ),
             ],
           ),
@@ -1734,10 +1738,8 @@ class _HomePageState extends ConsumerState<HomePage> {
             const SizedBox(height: 2),
             Text(
               reusedCount == 1
-                  ? '1 image is a copy this chat already stores and is sent as '
-                        'it is.'
-                  : '$reusedCount images are copies this chat already stores '
-                        'and are sent as they are.',
+                  ? t.composer.oneReusedImage
+                  : t.composer.reusedImages(count: reusedCount),
               style: textTheme.labelSmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
@@ -1778,12 +1780,14 @@ class _HomePageState extends ConsumerState<HomePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            count == 1 ? '1 document attached' : '$count documents attached',
+            count == 1
+                ? t.composer.oneDocumentAttached
+                : t.composer.documentsAttached(count: count),
             style: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 2),
           Text(
-            'The text is indexed when you send, so the reply can read it.',
+            t.composer.indexedOnSend,
             style: textTheme.labelSmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
@@ -1804,7 +1808,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  tooltip: 'Remove this document',
+                  tooltip: t.composer.removeDocument,
                   onDeleted: () => _removeDraftDocument(index),
                   deleteIcon: const Icon(Icons.close_rounded, size: 16),
                   visualDensity: VisualDensity.compact,
@@ -1840,12 +1844,10 @@ class _AttachmentHistorySheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Images from this chat', style: textTheme.titleMedium),
+            Text(t.composer.imagesFromChat, style: textTheme.titleMedium),
             const SizedBox(height: 4),
             Text(
-              'A reused image is the copy stored with the original message, so '
-              'it is not prepared again and stays available even when the '
-              'picked file has moved.',
+              t.composer.reusedImageNote,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
@@ -1925,7 +1927,9 @@ class _HistoryImageTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   Text(
-                    isAttached ? 'Already attached' : 'Attach this copy',
+                    isAttached
+                        ? t.composer.alreadyAttached
+                        : t.composer.attachCopy,
                     style: textTheme.labelSmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
@@ -1992,7 +1996,7 @@ class _DraftImageThumb extends StatelessWidget {
                     customBorder: const CircleBorder(),
                     onTap: onRemove,
                     child: Tooltip(
-                      message: 'Remove image',
+                      message: t.composer.removeImage,
                       child: Padding(
                         padding: const EdgeInsets.all(4),
                         child: Icon(

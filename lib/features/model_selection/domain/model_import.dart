@@ -28,6 +28,18 @@ class PendingModelImport {
   final ImportedFile? projectorFile;
   final GgufMetadata? projectorMetadata;
 
+  /// Returns a copy with a user-chosen display name.
+  PendingModelImport copyWithName(String name) {
+    return PendingModelImport(
+      sourceFile: sourceFile,
+      sourceSizeBytes: sourceSizeBytes,
+      metadata: metadata,
+      suggestedName: name,
+      projectorFile: projectorFile,
+      projectorMetadata: projectorMetadata,
+    );
+  }
+
   /// Returns a copy with a (different) vision projector attached.
   PendingModelImport copyWithProjector(
     ImportedFile? projector, {

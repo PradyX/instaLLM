@@ -98,3 +98,6 @@ mockups/
 
 # Agent workspace state
 .freebuff/
+
+# Model evaluation runs and reports (local data, re-created by the tests)
+test_results/

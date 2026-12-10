@@ -27,11 +27,11 @@ strings (text-field menus, pickers, selection handles) follow it through
 
 ## What is translated today
 
-The shell, appearance, star, update, memory row and language picker are
-translated in all eight languages: `navigation`, `appearance`, `common`,
-`star`, `update`, `memory.title`/`subtitle`, and `language`. The other
-catalogs (`memory.*` bodies, `skills`, `botCreation`, `profileImages`, …) exist
-in English only and fall back.
+The shell, the whole Settings screen, star, update and the language picker are
+translated in all eight languages: `navigation`, `settings`, `appearance`,
+`voice`, `common`, `star`, `update`, `memory.title`/`subtitle`, and `language`.
+The other catalogs (`memory.*` bodies, `skills`, `botCreation`,
+`profileImages`, …) exist in English only and fall back.
 
 ## Stray text
 
@@ -46,14 +46,14 @@ scripts/i18n_audit.sh --fail   # for CI once the migration is done
 The audit counts every literal in `Text(...)`, `label:`, `title:`, `subtitle:`
 and `hintText:`, which is broader than the 325 `Text(...)` strings counted
 when the catalog was introduced, so run it rather than trusting a remembered
-number. Today it reports 491 literals in 77 files. Largest screen first:
+number. Today it reports 456 literals in 74 files, with the Settings screen,
+its Voice section and the Hugging Face row at zero. Largest screen first:
 
 | File | Literals |
 | --- | --- |
 | `benchmark_screen.dart` | 56 |
 | `inference_profiles_page.dart` | 39 |
 | `model_selection_page.dart` | 31 |
-| `settings_page.dart` | 26 |
 | `personas_page.dart` | 26 |
 | `home_page.dart` | 22 |
 | `collection_tuning_page.dart` | 18 |

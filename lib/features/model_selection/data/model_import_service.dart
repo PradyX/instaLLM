@@ -398,29 +398,55 @@ class ModelImportService {
 class ImportNames {
   ImportNames._();
 
+  /// Placeholder `general.name` values that say nothing about the model.
+  ///
+  /// Hugging Face conversions usually write "Hf" there, so every such import
+  /// would be labelled the same.
+  static const _placeholderNames = {
+    'hf',
+    'hugging face',
+    'huggingface',
+    'gguf',
+    'model',
+    'none',
+    'unknown',
+    'n a',
+    'na',
+  };
+
   /// Suggests a display name from the GGUF `general.name` value, falling back
-  /// to the architecture or the file name.
+  /// to the file's own name when the header carries only a placeholder.
+  ///
+  /// The import dialog lets the user edit the suggestion before importing.
   static String displayName(
     String sourcePath,
     String? metadataName,
     String? architecture,
   ) {
     final metadataTitle = metadataName?.trim() ?? '';
-    if (metadataTitle.isNotEmpty) {
+    if (isDescriptiveName(metadataTitle)) {
       return metadataTitle;
     }
+    final fileTitle = fileNameTitle(sourcePath);
+    if (fileTitle.isNotEmpty) return fileTitle;
     final arch = architecture?.trim() ?? '';
-    final fileTitle = humanizeFileName(sourcePath);
-    if (arch.isEmpty) return fileTitle;
-    return '$fileTitle ($arch)';
+    return arch.isEmpty ? metadataTitle : arch;
   }
 
-  static String humanizeFileName(String path) {
+  /// Whether a GGUF name is specific enough to label an import with.
+  static bool isDescriptiveName(String name) {
+    final trimmed = name.trim();
+    if (trimmed.length < 3) return false;
+    return !_placeholderNames.contains(trimmed.toLowerCase());
+  }
+
+  /// The file's own name without the `.gguf` extension.
+  static String fileNameTitle(String path) {
     final base = path.split(Platform.pathSeparator).last;
-    final withoutExtension = base.toLowerCase().endsWith('.gguf')
+    final title = base.toLowerCase().endsWith('.gguf')
         ? base.substring(0, base.length - 5)
         : base;
-    return withoutExtension.replaceAll(RegExp(r'[-_]+'), ' ').trim();
+    return title.trim();
   }
 
   static String sanitizeFileName(String value) {

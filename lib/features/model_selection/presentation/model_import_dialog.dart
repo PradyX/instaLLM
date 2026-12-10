@@ -21,6 +21,9 @@ Future<void> showImportLocalModelDialog(
   var copiedBytes = 0;
   var cancelRequested = false;
   String? actionError;
+  // The suggested name is editable: a GGUF header can carry only a placeholder
+  // ("Hf"), and several imports then share one name.
+  final nameController = TextEditingController(text: pending.suggestedName);
 
   await showDialog<void>(
     context: context,
@@ -29,6 +32,10 @@ Future<void> showImportLocalModelDialog(
       return StatefulBuilder(
         builder: (dialogContext, setDialogState) {
           Future<void> startImport({required bool copyToApp}) async {
+            final typedName = nameController.text.trim();
+            if (typedName.isNotEmpty && typedName != current.suggestedName) {
+              current = current.copyWithName(typedName);
+            }
             setDialogState(() {
               showProgress = true;
               copiedBytes = 0;
@@ -118,11 +125,16 @@ Future<void> showImportLocalModelDialog(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    current.suggestedName,
-                    style: Theme.of(context).textTheme.titleMedium,
+                  TextField(
+                    controller: nameController,
+                    textInputAction: TextInputAction.done,
+                    decoration: const InputDecoration(
+                      labelText: 'Name',
+                      helperText: 'Shown in the model list',
+                      isDense: true,
+                    ),
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: 8),
                   Text(
                     current.sourceFile.name,
                     style: Theme.of(context).textTheme.bodySmall,
@@ -225,6 +237,7 @@ Future<void> showImportLocalModelDialog(
       );
     },
   );
+  nameController.dispose();
 }
 
 Widget _detailRow(BuildContext context, String label, String value) {

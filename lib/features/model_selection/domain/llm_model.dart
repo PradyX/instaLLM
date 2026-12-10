@@ -97,6 +97,13 @@ class LlmModel {
   /// GGUF metadata snapshot attached by local parsing before first run.
   final GgufMetadata? ggufMetadata;
 
+  /// Downloads Hugging Face reports for the repository, or 0 when the record
+  /// did not come from discovery.
+  ///
+  /// The catalog asks Hugging Face for its most downloaded models, so this is
+  /// also the popularity order the page keeps inside a chosen sort.
+  final int downloads;
+
   /// Whether this model supports vision/image chat.
   /// Derived from [capabilities] — any model whose capabilities include
   /// [ModelCapability.vision] will automatically support image upload.
@@ -184,6 +191,7 @@ class LlmModel {
     this.externalPath,
     this.externalMmprojPath,
     this.ggufMetadata,
+    this.downloads = 0,
   });
 
   LlmModel copyWith({
@@ -202,6 +210,7 @@ class LlmModel {
     Object? externalPath = _unset,
     Object? externalMmprojPath = _unset,
     Object? ggufMetadata = _unset,
+    int? downloads,
   }) {
     return LlmModel(
       id: id,
@@ -232,6 +241,7 @@ class LlmModel {
       ggufMetadata: ggufMetadata == _unset
           ? this.ggufMetadata
           : ggufMetadata as GgufMetadata?,
+      downloads: downloads ?? this.downloads,
     );
   }
 
@@ -254,6 +264,7 @@ class LlmModel {
       'externalPath': externalPath,
       'externalMmprojPath': externalMmprojPath,
       'ggufMetadata': ggufMetadata?.toJson(),
+      'downloads': downloads,
     };
   }
 
@@ -296,6 +307,7 @@ class LlmModel {
       ggufMetadata: metadataJson is Map
           ? GgufMetadata.fromJson(Map<String, dynamic>.from(metadataJson))
           : null,
+      downloads: json['downloads'] as int? ?? 0,
     );
   }
 

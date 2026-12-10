@@ -113,6 +113,10 @@ class ModelSelectionController extends _$ModelSelectionController {
       isLoadingModels: true,
     );
     ref.onDispose(() => _searchDebounce?.cancel());
+    // The catalog is read page by page from the network, so leaving the page
+    // for a model's details and coming back must not throw away the pages the
+    // user already scrolled through and start again from the first one.
+    ref.keepAlive();
     unawaited(_init());
     return state;
   }
@@ -303,9 +307,20 @@ class ModelSelectionController extends _$ModelSelectionController {
       return;
     }
 
-    _discoveredModels = replace
-        ? page.models
-        : [..._discoveredModels, ...page.models];
+    if (!replace) {
+      _discoveredModels = [..._discoveredModels, ...page.models];
+    } else if (query == _discoveredQuery &&
+        _discoveredModels.length > page.models.length) {
+      // A refresh of the list already on screen: keep the pages the user paged
+      // to, with the fresh page in front. Replacing with the first page alone
+      // made every model past it vanish while the list was being read.
+      _discoveredModels = mergeRefreshedCatalogPage(
+        page.models,
+        _discoveredModels,
+      );
+    } else {
+      _discoveredModels = page.models;
+    }
     _nextDiscoveredCursor = page.nextCursor;
     _discoveredQuery = query;
 

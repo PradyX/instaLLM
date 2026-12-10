@@ -453,6 +453,9 @@ class HuggingFaceModelDiscoveryService {
       mmprojLocalFileName: mmprojFile?.toLowerCase(),
       promptFormatId: promptFormatId,
       modelSource: ModelSource.discovered,
+      // Kept so the page can order by popularity after it re-sorts: the API's
+      // own order is lost the moment the list sorts by fit or size.
+      downloads: raw.downloads,
     );
   }
 

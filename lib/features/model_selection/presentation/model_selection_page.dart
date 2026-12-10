@@ -405,6 +405,9 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
           b.lightest.parameterCount,
         );
         if (bySize != 0) return bySize;
+        // Same size: the model Hugging Face reports as more downloaded leads.
+        final byPopularity = b.popularity.compareTo(a.popularity);
+        if (byPopularity != 0) return byPopularity;
         return a.displayName.toLowerCase().compareTo(
           b.displayName.toLowerCase(),
         );

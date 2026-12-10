@@ -240,6 +240,8 @@ void sortFamiliesByFit(
         a.lightest.parameterCount,
       );
       if (byBigger != 0) return byBigger;
+      final byPopularity = b.popularity.compareTo(a.popularity);
+      if (byPopularity != 0) return byPopularity;
       return nameCompare(a).compareTo(nameCompare(b));
     }
     // Unranked: nobody knows the cost, so keep the parameter-size order.
@@ -286,6 +288,17 @@ class ModelFamily {
 
   /// The lightest variant: the one most likely to run on a small device.
   ModelVariant get lightest => variants.first;
+
+  /// The most downloads any variant reports, 0 when none came from discovery.
+  ///
+  /// Hugging Face answers the catalog in this order already; it is kept as the
+  /// tie-break so two models of the same size and fit still lead by popularity,
+  /// which is the one signal the page cannot derive on its own.
+  int get popularity => variants.fold(
+    0,
+    (best, variant) =>
+        variant.model.downloads > best ? variant.model.downloads : best,
+  );
 
   /// `360M – 1.7B` when the family spans sizes, `1B` when it does not.
   String get parameterRange {

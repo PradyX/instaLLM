@@ -971,10 +971,12 @@ class _Translations$models$gu extends Translations$models$en {
 	@override String get searchHint => 'મોડેલો શોધો';
 	@override String get clearSearch => 'શોધ સાફ કરો';
 	@override String get sortBestFit => 'સૉર્ટ કરો: શ્રેષ્ઠ ફિટ';
+	@override String get sortPopular => 'સૉર્ટ કરો: સૌથી લોકપ્રિય';
 	@override String get sortSmallest => 'સૉર્ટ કરો: સૌથી નાનું';
 	@override String get sortModels => 'સૉર્ટ મોડલ્સ';
 	@override String get bestFitOption => 'આ ઉપકરણ માટે શ્રેષ્ઠ ફિટ';
 	@override String get smallestFirst => 'સૌથી નાનો પ્રથમ';
+	@override String get popularFirst => 'સૌથી વધુ ડાઉનલોડ પ્રથમ';
 	@override String get bestFit => 'શ્રેષ્ઠ ફિટ';
 	@override String get onlyFits => 'જે અહીં બંધબેસે છે તે જ';
 	@override String get filters => 'ફિલ્ટર્સ';
@@ -1724,10 +1726,12 @@ extension on TranslationsGu {
 			'models.searchHint' => 'મોડેલો શોધો',
 			'models.clearSearch' => 'શોધ સાફ કરો',
 			'models.sortBestFit' => 'સૉર્ટ કરો: શ્રેષ્ઠ ફિટ',
+			'models.sortPopular' => 'સૉર્ટ કરો: સૌથી લોકપ્રિય',
 			'models.sortSmallest' => 'સૉર્ટ કરો: સૌથી નાનું',
 			'models.sortModels' => 'સૉર્ટ મોડલ્સ',
 			'models.bestFitOption' => 'આ ઉપકરણ માટે શ્રેષ્ઠ ફિટ',
 			'models.smallestFirst' => 'સૌથી નાનો પ્રથમ',
+			'models.popularFirst' => 'સૌથી વધુ ડાઉનલોડ પ્રથમ',
 			'models.bestFit' => 'શ્રેષ્ઠ ફિટ',
 			'models.onlyFits' => 'જે અહીં બંધબેસે છે તે જ',
 			'models.filters' => 'ફિલ્ટર્સ',

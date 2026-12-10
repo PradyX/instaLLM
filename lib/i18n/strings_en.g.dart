@@ -2258,6 +2258,9 @@ class Translations$models$en {
 	/// en: 'Sort: Best fit'
 	String get sortBestFit => 'Sort: Best fit';
 
+	/// en: 'Sort: Most popular'
+	String get sortPopular => 'Sort: Most popular';
+
 	/// en: 'Sort: Smallest'
 	String get sortSmallest => 'Sort: Smallest';
 
@@ -2269,6 +2272,9 @@ class Translations$models$en {
 
 	/// en: 'Smallest first'
 	String get smallestFirst => 'Smallest first';
+
+	/// en: 'Most downloaded first'
+	String get popularFirst => 'Most downloaded first';
 
 	/// en: 'Best fit'
 	String get bestFit => 'Best fit';
@@ -3208,10 +3214,12 @@ extension on Translations {
 			'models.searchHint' => 'Search models',
 			'models.clearSearch' => 'Clear search',
 			'models.sortBestFit' => 'Sort: Best fit',
+			'models.sortPopular' => 'Sort: Most popular',
 			'models.sortSmallest' => 'Sort: Smallest',
 			'models.sortModels' => 'Sort models',
 			'models.bestFitOption' => 'Best fit for this device',
 			'models.smallestFirst' => 'Smallest first',
+			'models.popularFirst' => 'Most downloaded first',
 			'models.bestFit' => 'Best fit',
 			'models.onlyFits' => 'Only what fits here',
 			'models.filters' => 'FILTERS',

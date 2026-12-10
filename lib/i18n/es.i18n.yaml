@@ -675,10 +675,12 @@ models:
   searchHint: Buscar modelos
   clearSearch: Borrar búsqueda
   sortBestFit: 'Ordenar: Mejor ajuste'
+  sortPopular: 'Ordenar: Más popular'
   sortSmallest: 'Ordenar: Más pequeño'
   sortModels: Ordenar modelos
   bestFitOption: La mejor opción para este dispositivo
   smallestFirst: Lo más pequeño primero
+  popularFirst: 'Más descargados primero'
   bestFit: Mejor ajuste
   onlyFits: Sólo lo que cabe aquí
   filters: FILTROS

@@ -704,10 +704,12 @@ models:
   searchHint: Search models
   clearSearch: Clear search
   sortBestFit: "Sort: Best fit"
+  sortPopular: 'Sort: Most popular'
   sortSmallest: "Sort: Smallest"
   sortModels: Sort models
   bestFitOption: Best fit for this device
   smallestFirst: Smallest first
+  popularFirst: 'Most downloaded first'
   bestFit: Best fit
   onlyFits: Only what fits here
   filters: FILTERS

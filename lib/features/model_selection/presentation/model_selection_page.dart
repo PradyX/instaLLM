@@ -328,9 +328,12 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
         .where((model) => !model.isEmbeddingModel)
         .toList(growable: false);
     // What is already on disk always leads the list; that is not a filter the
-    // page offers to switch off.
-    final sortedModels = [...selectableModels]
-      ..sort(_compareModelsPrioritizingInstalled);
+    // page offers to switch off. The popularity order keeps the catalog's own
+    // order instead: sorting by size here would move a newly found tiny model
+    // above rows the user is already looking at.
+    final sortedModels = state.sortOrder == ModelSortOrder.popular
+        ? selectableModels
+        : ([...selectableModels]..sort(_compareModelsPrioritizingInstalled));
     final capabilityCounts = _buildCapabilityCounts(selectableModels);
     // The three chat filters stay put even when the page in hand has no model
     // carrying them. Deriving them only from the counts made the whole filter
@@ -384,10 +387,18 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
     // best-fitting variant is expected to run here — the biggest comfortable
     // model first — using the device's memory budget; families whose weights
     // or budget cannot be estimated stay unranked and last.
-    final deviceForFit = state.sortByFit
+    final deviceForFit = state.sortOrder == ModelSortOrder.bestFit
         ? ref.watch(deviceProfileProvider).value
         : null;
-    if (state.sortByFit) {
+    if (state.sortOrder == ModelSortOrder.popular) {
+      // Hugging Face's order, which the pages continue: the head of the list
+      // does not change while the user scrolls for more models.
+      sortFamiliesByPopularity(
+        families,
+        models: filteredModels,
+        installedFirst: true,
+      );
+    } else if (state.sortOrder == ModelSortOrder.bestFit) {
       sortFamiliesByFit(
         families,
         contextTokens: ModelCompatibilityService.defaultContextTokens,
@@ -685,7 +696,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
   bool _hasActiveFilters(ModelSelectionState state) =>
       state.searchQuery.trim().isNotEmpty ||
       state.selectedCapabilityFilters.isNotEmpty ||
-      !state.sortByFit ||
+      state.sortOrder != ModelSortOrder.popular ||
       _sizeBucket != null ||
       _onlyWhatFits;
 
@@ -748,19 +759,31 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
   }) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final label = state.sortByFit
-        ? t.models.sortBestFit
-        : t.models.sortSmallest;
+    final label = switch (state.sortOrder) {
+      ModelSortOrder.popular => t.models.sortPopular,
+      ModelSortOrder.bestFit => t.models.sortBestFit,
+      ModelSortOrder.smallest => t.models.sortSmallest,
+    };
 
-    return PopupMenuButton<bool>(
+    return PopupMenuButton<ModelSortOrder>(
       tooltip: t.models.sortModels,
-      initialValue: state.sortByFit,
+      initialValue: state.sortOrder,
       onSelected: (value) => ref
           .read(modelSelectionControllerProvider.notifier)
-          .setSortByFit(value),
+          .setSortOrder(value),
       itemBuilder: (context) => [
-        PopupMenuItem(value: true, child: Text(t.models.bestFitOption)),
-        PopupMenuItem(value: false, child: Text(t.models.smallestFirst)),
+        PopupMenuItem(
+          value: ModelSortOrder.popular,
+          child: Text(t.models.popularFirst),
+        ),
+        PopupMenuItem(
+          value: ModelSortOrder.bestFit,
+          child: Text(t.models.bestFitOption),
+        ),
+        PopupMenuItem(
+          value: ModelSortOrder.smallest,
+          child: Text(t.models.smallestFirst),
+        ),
       ],
       child: Container(
         width: iconOnly ? 40 : null,
@@ -814,12 +837,14 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
         context,
         label: t.models.bestFit,
         width: 92,
-        selected: state.sortByFit && state.selectedCapabilityFilters.isEmpty,
+        selected:
+            state.sortOrder == ModelSortOrder.bestFit &&
+            state.selectedCapabilityFilters.isEmpty,
         onTap: () {
           ref.read(modelSelectionControllerProvider.notifier).clearFilters();
           ref
               .read(modelSelectionControllerProvider.notifier)
-              .setSortByFit(true);
+              .setSortOrder(ModelSortOrder.bestFit);
         },
       ),
       for (final capability in visibleCapabilities)
@@ -2739,7 +2764,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
     final hasSearch = state.searchQuery.trim().isNotEmpty;
     final hasFilters =
         state.selectedCapabilityFilters.isNotEmpty ||
-        !state.sortByFit ||
+        state.sortOrder != ModelSortOrder.popular ||
         _sizeBucket != null ||
         _onlyWhatFits;
     // Nothing searched and nothing filtered means the catalog itself is empty:

@@ -971,10 +971,12 @@ class _Translations$models$te extends Translations$models$en {
 	@override String get searchHint => 'నమూనాలను శోధించండి';
 	@override String get clearSearch => 'శోధనను క్లియర్ చేయండి';
 	@override String get sortBestFit => 'క్రమబద్ధీకరించు: ఉత్తమ సరిపోతుందని';
+	@override String get sortPopular => 'క్రమబద్ధీకరించు: అత్యంత ప్రాచుర్యం';
 	@override String get sortSmallest => 'క్రమబద్ధీకరించు: అతి చిన్నది';
 	@override String get sortModels => 'నమూనాలను క్రమబద్ధీకరించండి';
 	@override String get bestFitOption => 'ఈ పరికరానికి ఉత్తమంగా సరిపోతుంది';
 	@override String get smallestFirst => 'మొదటిది చిన్నది';
+	@override String get popularFirst => 'ఎక్కువ డౌన్‌లోడ్‌లు మొదట';
 	@override String get bestFit => 'బెస్ట్ ఫిట్';
 	@override String get onlyFits => 'ఇక్కడ సరిపోయేది మాత్రమే';
 	@override String get filters => 'ఫిల్టర్లు';
@@ -1724,10 +1726,12 @@ extension on TranslationsTe {
 			'models.searchHint' => 'నమూనాలను శోధించండి',
 			'models.clearSearch' => 'శోధనను క్లియర్ చేయండి',
 			'models.sortBestFit' => 'క్రమబద్ధీకరించు: ఉత్తమ సరిపోతుందని',
+			'models.sortPopular' => 'క్రమబద్ధీకరించు: అత్యంత ప్రాచుర్యం',
 			'models.sortSmallest' => 'క్రమబద్ధీకరించు: అతి చిన్నది',
 			'models.sortModels' => 'నమూనాలను క్రమబద్ధీకరించండి',
 			'models.bestFitOption' => 'ఈ పరికరానికి ఉత్తమంగా సరిపోతుంది',
 			'models.smallestFirst' => 'మొదటిది చిన్నది',
+			'models.popularFirst' => 'ఎక్కువ డౌన్‌లోడ్‌లు మొదట',
 			'models.bestFit' => 'బెస్ట్ ఫిట్',
 			'models.onlyFits' => 'ఇక్కడ సరిపోయేది మాత్రమే',
 			'models.filters' => 'ఫిల్టర్లు',

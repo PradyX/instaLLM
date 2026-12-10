@@ -33,6 +33,23 @@ void main() {
     ]);
   });
 
+  test('the popular order keeps the catalog order, not the size order', () {
+    // Discovery answers in download order, so the 0.5B model stands first even
+    // though the 3M one is smaller: a later page must not move it.
+    final models = [
+      _model(id: 'qwen', name: 'Qwen 0.5B', downloads: 9000, size: '0.5B'),
+      _model(id: 'tiny', name: 'Tiny 3M', downloads: 10, size: '3M'),
+    ];
+    final families = ModelFamilies.group(models);
+
+    sortFamiliesByPopularity(families, models: models, installedFirst: true);
+
+    expect(families.map((family) => family.displayName), [
+      'Qwen 0.5B',
+      'Tiny 3M',
+    ]);
+  });
+
   test('the download count survives a stored record', () {
     final model = _model(id: 'popular', name: 'Popular 0.5B', downloads: 48000);
 

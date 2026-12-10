@@ -702,10 +702,12 @@ models:
   searchHint: "Modelle suchen"
   clearSearch: "Suche löschen"
   sortBestFit: "Sortierung: Beste Passung"
+  sortPopular: 'Sortierung: Beliebteste'
   sortSmallest: "Sortierung: Kleinste"
   sortModels: "Modelle sortieren"
   bestFitOption: "Beste Passung für dieses Gerät"
   smallestFirst: "Kleinste zuerst"
+  popularFirst: 'Meistgeladen zuerst'
   bestFit: "Beste Passung"
   onlyFits: "Nur was hier passt"
   filters: "FILTER"

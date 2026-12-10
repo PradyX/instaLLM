@@ -675,10 +675,12 @@ models:
   searchHint: ماڈلز تلاش کریں۔
   clearSearch: تلاش صاف کریں۔
   sortBestFit: 'ترتیب دیں: بہترین فٹ'
+  sortPopular: 'ترتیب دیں: سب سے مقبول'
   sortSmallest: 'ترتیب دیں: سب سے چھوٹا'
   sortModels: ماڈلز کو ترتیب دیں۔
   bestFitOption: اس ڈیوائس کے لیے بہترین فٹ
   smallestFirst: سب سے چھوٹا پہلے
+  popularFirst: 'سب سے زیادہ ڈاؤن لوڈ پہلے'
   bestFit: بہترین فٹ
   onlyFits: صرف وہی جو یہاں فٹ بیٹھتا ہے۔
   filters: فلٹرز

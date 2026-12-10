@@ -675,10 +675,12 @@ models:
   searchHint: মডেল অনুসন্ধান করুন
   clearSearch: সাফ অনুসন্ধান
   sortBestFit: 'সাজান: সেরা ফিট'
+  sortPopular: 'সাজান: সবচেয়ে জনপ্রিয়'
   sortSmallest: 'সাজান: সবচেয়ে ছোট'
   sortModels: বাছাই মডেল
   bestFitOption: এই ডিভাইসের জন্য সবচেয়ে উপযুক্ত
   smallestFirst: প্রথমে সবচেয়ে ছোট
+  popularFirst: 'সর্বাধিক ডাউনলোড আগে'
   bestFit: সেরা ফিট
   onlyFits: শুধু কি এখানে ফিট
   filters: ফিল্টার

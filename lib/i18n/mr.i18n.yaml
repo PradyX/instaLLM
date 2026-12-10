@@ -675,10 +675,12 @@ models:
   searchHint: मॉडेल शोधा
   clearSearch: शोध साफ करा
   sortBestFit: 'क्रमवारी: सर्वोत्तम फिट'
+  sortPopular: 'क्रमवारी: सर्वाधिक लोकप्रिय'
   sortSmallest: 'क्रमवारी: सर्वात लहान'
   sortModels: मॉडेल क्रमवारी लावा
   bestFitOption: या डिव्हाइससाठी सर्वोत्तम फिट
   smallestFirst: सर्वात लहान प्रथम
+  popularFirst: 'सर्वाधिक डाउनलोड प्रथम'
   bestFit: सर्वोत्तम फिट
   onlyFits: फक्त जे इथे बसते
   filters: फिल्टर

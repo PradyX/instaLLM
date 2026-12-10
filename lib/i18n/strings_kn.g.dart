@@ -971,10 +971,12 @@ class _Translations$models$kn extends Translations$models$en {
 	@override String get searchHint => 'ಮಾದರಿಗಳನ್ನು ಹುಡುಕಿ';
 	@override String get clearSearch => 'ಹುಡುಕಾಟವನ್ನು ತೆರವುಗೊಳಿಸಿ';
 	@override String get sortBestFit => 'ವಿಂಗಡಿಸಿ: ಅತ್ಯುತ್ತಮ ಫಿಟ್';
+	@override String get sortPopular => 'ವಿಂಗಡಿಸಿ: ಅತ್ಯಂತ ಜನಪ್ರಿಯ';
 	@override String get sortSmallest => 'ವಿಂಗಡಣೆ: ಚಿಕ್ಕದು';
 	@override String get sortModels => 'ಮಾದರಿಗಳನ್ನು ವಿಂಗಡಿಸಿ';
 	@override String get bestFitOption => 'ಈ ಸಾಧನಕ್ಕೆ ಉತ್ತಮವಾಗಿ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ';
 	@override String get smallestFirst => 'ಮೊದಲು ಚಿಕ್ಕದು';
+	@override String get popularFirst => 'ಹೆಚ್ಚು ಡೌನ್‌ಲೋಡ್ ಮೊದಲು';
 	@override String get bestFit => 'ಅತ್ಯುತ್ತಮ ಫಿಟ್';
 	@override String get onlyFits => 'ಇಲ್ಲಿ ಸೂಕ್ತವಾದದ್ದು ಮಾತ್ರ';
 	@override String get filters => 'ಫಿಲ್ಟರ್‌ಗಳು';
@@ -1724,10 +1726,12 @@ extension on TranslationsKn {
 			'models.searchHint' => 'ಮಾದರಿಗಳನ್ನು ಹುಡುಕಿ',
 			'models.clearSearch' => 'ಹುಡುಕಾಟವನ್ನು ತೆರವುಗೊಳಿಸಿ',
 			'models.sortBestFit' => 'ವಿಂಗಡಿಸಿ: ಅತ್ಯುತ್ತಮ ಫಿಟ್',
+			'models.sortPopular' => 'ವಿಂಗಡಿಸಿ: ಅತ್ಯಂತ ಜನಪ್ರಿಯ',
 			'models.sortSmallest' => 'ವಿಂಗಡಣೆ: ಚಿಕ್ಕದು',
 			'models.sortModels' => 'ಮಾದರಿಗಳನ್ನು ವಿಂಗಡಿಸಿ',
 			'models.bestFitOption' => 'ಈ ಸಾಧನಕ್ಕೆ ಉತ್ತಮವಾಗಿ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ',
 			'models.smallestFirst' => 'ಮೊದಲು ಚಿಕ್ಕದು',
+			'models.popularFirst' => 'ಹೆಚ್ಚು ಡೌನ್‌ಲೋಡ್ ಮೊದಲು',
 			'models.bestFit' => 'ಅತ್ಯುತ್ತಮ ಫಿಟ್',
 			'models.onlyFits' => 'ಇಲ್ಲಿ ಸೂಕ್ತವಾದದ್ದು ಮಾತ್ರ',
 			'models.filters' => 'ಫಿಲ್ಟರ್‌ಗಳು',

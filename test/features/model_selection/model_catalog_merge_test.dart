@@ -303,31 +303,6 @@ void main() {
     expect(merged.single.isDownloaded, isTrue);
   });
 
-  test('a refreshed first page keeps the pages already loaded', () {
-    final first = _model(
-      id: 'one',
-      name: 'One',
-      repository: 'org/one',
-      fileName: 'one.gguf',
-    );
-    final second = _model(
-      id: 'two',
-      name: 'Two',
-      repository: 'org/two',
-      fileName: 'two.gguf',
-    );
-    final third = _model(
-      id: 'three',
-      name: 'Three',
-      repository: 'org/three',
-      fileName: 'three.gguf',
-    );
-
-    final merged = mergeRefreshedCatalogPage([first], [first, second, third]);
-
-    expect(merged.map((model) => model.id), ['one', 'two', 'three']);
-  });
-
   test('two downloaded records of one file keep the first row', () {
     final first = _model(
       id: 'first',

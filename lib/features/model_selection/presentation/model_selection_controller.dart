@@ -242,8 +242,11 @@ class ModelSelectionController extends _$ModelSelectionController {
 
   /// Refreshes the first page of the catalog when the cached one has aged out.
   Future<void> _refreshDiscoveredModels() async {
-    final isStale = await _discoveryService.isCacheStale();
-    if (_discoveredModels.isNotEmpty && !isStale) {
+    // Only a list with nothing to show is read here. A list that is already on
+    // screen keeps the pages and their order: a first page that arrives later
+    // and replaces it would move every row the user has scrolled past, which is
+    // exactly what the catalog must not do. A manual refresh still replaces it.
+    if (_discoveredModels.isNotEmpty) {
       if (state.isLoadingModels) {
         state = state.copyWith(isLoadingModels: false);
       }
@@ -307,20 +310,9 @@ class ModelSelectionController extends _$ModelSelectionController {
       return;
     }
 
-    if (!replace) {
-      _discoveredModels = [..._discoveredModels, ...page.models];
-    } else if (query == _discoveredQuery &&
-        _discoveredModels.length > page.models.length) {
-      // A refresh of the list already on screen: keep the pages the user paged
-      // to, with the fresh page in front. Replacing with the first page alone
-      // made every model past it vanish while the list was being read.
-      _discoveredModels = mergeRefreshedCatalogPage(
-        page.models,
-        _discoveredModels,
-      );
-    } else {
-      _discoveredModels = page.models;
-    }
+    _discoveredModels = replace
+        ? page.models
+        : [..._discoveredModels, ...page.models];
     _nextDiscoveredCursor = page.nextCursor;
     _discoveredQuery = query;
 
@@ -408,7 +400,7 @@ class ModelSelectionController extends _$ModelSelectionController {
     state = state.copyWith(
       searchQuery: '',
       selectedCapabilityFilters: <ModelCapability>{},
-      sortByFit: true,
+      sortOrder: ModelSortOrder.popular,
     );
     await _loadCatalogPage(query: '', cursor: null, replace: true);
   }
@@ -487,17 +479,20 @@ class ModelSelectionController extends _$ModelSelectionController {
     state = state.copyWith(selectedCapabilityFilters: <ModelCapability>{});
   }
 
-  void setSortByFit(bool enabled) {
-    if (state.sortByFit == enabled) return;
-    state = state.copyWith(sortByFit: enabled);
+  void setSortOrder(ModelSortOrder order) {
+    if (state.sortOrder == order) return;
+    state = state.copyWith(sortOrder: order);
   }
 
   void clearFilters() {
-    if (state.selectedCapabilityFilters.isEmpty && state.sortByFit) return;
+    if (state.selectedCapabilityFilters.isEmpty &&
+        state.sortOrder == ModelSortOrder.popular) {
+      return;
+    }
 
     state = state.copyWith(
       selectedCapabilityFilters: <ModelCapability>{},
-      sortByFit: true,
+      sortOrder: ModelSortOrder.popular,
     );
   }
 

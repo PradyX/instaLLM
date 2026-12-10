@@ -675,10 +675,12 @@ models:
   searchHint: সন্ধান মডেল
   clearSearch: সন্ধান পৰিষ্কাৰ কৰক
   sortBestFit: 'ছৰ্ট: বেষ্ট ফিট'
+  sortPopular: 'ছৰ্ট: আটাইতকৈ জনপ্ৰিয়'
   sortSmallest: 'ছৰ্ট: আটাইতকৈ সৰু'
   sortModels: মডেলসমূহ সজাই পৰাই লওক
   bestFitOption: এই ডিভাইচৰ বাবে সৰ্বোত্তম ফিট
   smallestFirst: আটাইতকৈ সৰু প্ৰথম
+  popularFirst: 'আটাইতকৈ বেছি ডাউনলোড প্ৰথমে'
   bestFit: বেষ্ট ফিট
   onlyFits: কেৱল ইয়াত যিটো খাপ খাই পৰে
   filters: ফিল্টাৰ

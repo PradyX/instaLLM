@@ -675,10 +675,12 @@ models:
   searchHint: मॉडल खोजें
   clearSearch: स्पष्ट खोज
   sortBestFit: 'क्रमबद्ध करें: सर्वोत्तम फिट'
+  sortPopular: 'क्रमबद्ध करें: सर्वाधिक लोकप्रिय'
   sortSmallest: 'क्रमबद्ध करें: सबसे छोटा'
   sortModels: मॉडलों को क्रमबद्ध करें
   bestFitOption: इस डिवाइस के लिए सबसे उपयुक्त
   smallestFirst: सबसे पहले सबसे छोटा
+  popularFirst: 'सबसे अधिक डाउनलोड पहले'
   bestFit: सबसे उपयुक्त
   onlyFits: केवल वही जो यहाँ फिट बैठता है
   filters: फ़िल्टर

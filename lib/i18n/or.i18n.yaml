@@ -675,10 +675,12 @@ models:
   searchHint: ମଡେଲଗୁଡିକ ସନ୍ଧାନ କରନ୍ତୁ |
   clearSearch: ସନ୍ଧାନ ସଫା କରନ୍ତୁ |
   sortBestFit: 'ସର୍ଟ: ସର୍ବୋତ୍ତମ ଫିଟ୍ |'
+  sortPopular: 'ସର୍ଟ: ସର୍ବାଧିକ ଲୋକପ୍ରିୟ'
   sortSmallest: 'ସର୍ଟ: ଛୋଟ'
   sortModels: ମଡେଲଗୁଡିକ ସର୍ଟ କରନ୍ତୁ |
   bestFitOption: ଏହି ଉପକରଣ ପାଇଁ ସର୍ବୋତ୍ତମ ଫିଟ୍ |
   smallestFirst: ପ୍ରଥମେ ଛୋଟ |
+  popularFirst: 'ସର୍ବାଧିକ ଡାଉନଲୋଡ୍ ପ୍ରଥମେ'
   bestFit: ସର୍ବୋତ୍ତମ ଫିଟ୍ |
   onlyFits: କେବଳ ଯାହା ଏଠାରେ ଫିଟ୍ ହୁଏ |
   filters: ଫିଲ୍ଟର୍ସ

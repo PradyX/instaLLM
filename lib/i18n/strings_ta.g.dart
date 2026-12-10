@@ -971,10 +971,12 @@ class _Translations$models$ta extends Translations$models$en {
 	@override String get searchHint => 'தேடல் மாதிரிகள்';
 	@override String get clearSearch => 'தெளிவான தேடல்';
 	@override String get sortBestFit => 'வரிசை: சிறந்த பொருத்தம்';
+	@override String get sortPopular => 'வரிசை: மிகப் பிரபலமானது';
 	@override String get sortSmallest => 'வரிசை: மிகச் சிறியது';
 	@override String get sortModels => 'மாதிரிகளை வரிசைப்படுத்துங்கள்';
 	@override String get bestFitOption => 'இந்த சாதனத்திற்கு மிகவும் பொருத்தமானது';
 	@override String get smallestFirst => 'முதலில் சிறியது';
+	@override String get popularFirst => 'அதிக பதிவிறக்கங்கள் முதலில்';
 	@override String get bestFit => 'சிறந்த பொருத்தம்';
 	@override String get onlyFits => 'இங்கே பொருந்துவது மட்டுமே';
 	@override String get filters => 'வடிகட்டிகள்';
@@ -1724,10 +1726,12 @@ extension on TranslationsTa {
 			'models.searchHint' => 'தேடல் மாதிரிகள்',
 			'models.clearSearch' => 'தெளிவான தேடல்',
 			'models.sortBestFit' => 'வரிசை: சிறந்த பொருத்தம்',
+			'models.sortPopular' => 'வரிசை: மிகப் பிரபலமானது',
 			'models.sortSmallest' => 'வரிசை: மிகச் சிறியது',
 			'models.sortModels' => 'மாதிரிகளை வரிசைப்படுத்துங்கள்',
 			'models.bestFitOption' => 'இந்த சாதனத்திற்கு மிகவும் பொருத்தமானது',
 			'models.smallestFirst' => 'முதலில் சிறியது',
+			'models.popularFirst' => 'அதிக பதிவிறக்கங்கள் முதலில்',
 			'models.bestFit' => 'சிறந்த பொருத்தம்',
 			'models.onlyFits' => 'இங்கே பொருந்துவது மட்டுமே',
 			'models.filters' => 'வடிகட்டிகள்',

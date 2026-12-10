@@ -187,6 +187,43 @@ int familyFitRank(
   return best;
 }
 
+/// Orders [families] by where their models stand in [models]: Hugging Face's
+/// own download order, which the pages continue, so a later page never moves an
+/// earlier row.
+///
+/// [ModelFamilies.group] sorts by size, which puts a newly found 3M model above
+/// a 0.5B one the user is already looking at. This undoes that, using the
+/// position of the family's first model in the list the page is built from.
+/// Installed families still lead, which is the page's own rule.
+void sortFamiliesByPopularity(
+  List<ModelFamily> families, {
+  required List<LlmModel> models,
+  bool installedFirst = false,
+}) {
+  final arrival = <String, int>{
+    for (var index = 0; index < models.length; index++) models[index].id: index,
+  };
+  int rankOf(ModelFamily family) {
+    var rank = models.length;
+    for (final variant in family.variants) {
+      final index = arrival[variant.model.id];
+      if (index != null && index < rank) rank = index;
+    }
+    return rank;
+  }
+
+  final ranks = {for (final family in families) family.key: rankOf(family)};
+  families.sort((a, b) {
+    if (installedFirst) {
+      final byInstalled = (b.hasInstalled ? 1 : 0).compareTo(
+        a.hasInstalled ? 1 : 0,
+      );
+      if (byInstalled != 0) return byInstalled;
+    }
+    return ranks[a.key]!.compareTo(ranks[b.key]!);
+  });
+}
+
 /// Sorts [families] so the families that are expected to run comfortably on
 /// this device come first, the biggest of those first — "the best model that
 /// still fits".

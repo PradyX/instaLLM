@@ -675,10 +675,12 @@ models:
   searchHint: ಮಾದರಿಗಳನ್ನು ಹುಡುಕಿ
   clearSearch: ಹುಡುಕಾಟವನ್ನು ತೆರವುಗೊಳಿಸಿ
   sortBestFit: 'ವಿಂಗಡಿಸಿ: ಅತ್ಯುತ್ತಮ ಫಿಟ್'
+  sortPopular: 'ವಿಂಗಡಿಸಿ: ಅತ್ಯಂತ ಜನಪ್ರಿಯ'
   sortSmallest: 'ವಿಂಗಡಣೆ: ಚಿಕ್ಕದು'
   sortModels: ಮಾದರಿಗಳನ್ನು ವಿಂಗಡಿಸಿ
   bestFitOption: ಈ ಸಾಧನಕ್ಕೆ ಉತ್ತಮವಾಗಿ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ
   smallestFirst: ಮೊದಲು ಚಿಕ್ಕದು
+  popularFirst: 'ಹೆಚ್ಚು ಡೌನ್‌ಲೋಡ್ ಮೊದಲು'
   bestFit: ಅತ್ಯುತ್ತಮ ಫಿಟ್
   onlyFits: ಇಲ್ಲಿ ಸೂಕ್ತವಾದದ್ದು ಮಾತ್ರ
   filters: ಫಿಲ್ಟರ್‌ಗಳು

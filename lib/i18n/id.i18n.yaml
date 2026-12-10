@@ -675,10 +675,12 @@ models:
   searchHint: Model pencarian
   clearSearch: Hapus pencarian
   sortBestFit: 'Sortir: Paling cocok'
+  sortPopular: 'Sortir: Paling populer'
   sortSmallest: 'Sortir: Terkecil'
   sortModels: Urutkan model
   bestFitOption: Paling cocok untuk perangkat ini
   smallestFirst: Yang terkecil terlebih dahulu
+  popularFirst: 'Paling banyak diunduh dulu'
   bestFit: Paling cocok
   onlyFits: Hanya yang cocok di sini
   filters: FILTER

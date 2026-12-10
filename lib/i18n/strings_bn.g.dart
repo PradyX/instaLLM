@@ -971,10 +971,12 @@ class _Translations$models$bn extends Translations$models$en {
 	@override String get searchHint => 'মডেল অনুসন্ধান করুন';
 	@override String get clearSearch => 'সাফ অনুসন্ধান';
 	@override String get sortBestFit => 'সাজান: সেরা ফিট';
+	@override String get sortPopular => 'সাজান: সবচেয়ে জনপ্রিয়';
 	@override String get sortSmallest => 'সাজান: সবচেয়ে ছোট';
 	@override String get sortModels => 'বাছাই মডেল';
 	@override String get bestFitOption => 'এই ডিভাইসের জন্য সবচেয়ে উপযুক্ত';
 	@override String get smallestFirst => 'প্রথমে সবচেয়ে ছোট';
+	@override String get popularFirst => 'সর্বাধিক ডাউনলোড আগে';
 	@override String get bestFit => 'সেরা ফিট';
 	@override String get onlyFits => 'শুধু কি এখানে ফিট';
 	@override String get filters => 'ফিল্টার';
@@ -1724,10 +1726,12 @@ extension on TranslationsBn {
 			'models.searchHint' => 'মডেল অনুসন্ধান করুন',
 			'models.clearSearch' => 'সাফ অনুসন্ধান',
 			'models.sortBestFit' => 'সাজান: সেরা ফিট',
+			'models.sortPopular' => 'সাজান: সবচেয়ে জনপ্রিয়',
 			'models.sortSmallest' => 'সাজান: সবচেয়ে ছোট',
 			'models.sortModels' => 'বাছাই মডেল',
 			'models.bestFitOption' => 'এই ডিভাইসের জন্য সবচেয়ে উপযুক্ত',
 			'models.smallestFirst' => 'প্রথমে সবচেয়ে ছোট',
+			'models.popularFirst' => 'সর্বাধিক ডাউনলোড আগে',
 			'models.bestFit' => 'সেরা ফিট',
 			'models.onlyFits' => 'শুধু কি এখানে ফিট',
 			'models.filters' => 'ফিল্টার',

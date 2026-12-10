@@ -971,10 +971,12 @@ class _Translations$models$hi extends Translations$models$en {
 	@override String get searchHint => 'मॉडल खोजें';
 	@override String get clearSearch => 'स्पष्ट खोज';
 	@override String get sortBestFit => 'क्रमबद्ध करें: सर्वोत्तम फिट';
+	@override String get sortPopular => 'क्रमबद्ध करें: सर्वाधिक लोकप्रिय';
 	@override String get sortSmallest => 'क्रमबद्ध करें: सबसे छोटा';
 	@override String get sortModels => 'मॉडलों को क्रमबद्ध करें';
 	@override String get bestFitOption => 'इस डिवाइस के लिए सबसे उपयुक्त';
 	@override String get smallestFirst => 'सबसे पहले सबसे छोटा';
+	@override String get popularFirst => 'सबसे अधिक डाउनलोड पहले';
 	@override String get bestFit => 'सबसे उपयुक्त';
 	@override String get onlyFits => 'केवल वही जो यहाँ फिट बैठता है';
 	@override String get filters => 'फ़िल्टर';
@@ -1724,10 +1726,12 @@ extension on TranslationsHi {
 			'models.searchHint' => 'मॉडल खोजें',
 			'models.clearSearch' => 'स्पष्ट खोज',
 			'models.sortBestFit' => 'क्रमबद्ध करें: सर्वोत्तम फिट',
+			'models.sortPopular' => 'क्रमबद्ध करें: सर्वाधिक लोकप्रिय',
 			'models.sortSmallest' => 'क्रमबद्ध करें: सबसे छोटा',
 			'models.sortModels' => 'मॉडलों को क्रमबद्ध करें',
 			'models.bestFitOption' => 'इस डिवाइस के लिए सबसे उपयुक्त',
 			'models.smallestFirst' => 'सबसे पहले सबसे छोटा',
+			'models.popularFirst' => 'सबसे अधिक डाउनलोड पहले',
 			'models.bestFit' => 'सबसे उपयुक्त',
 			'models.onlyFits' => 'केवल वही जो यहाँ फिट बैठता है',
 			'models.filters' => 'फ़िल्टर',

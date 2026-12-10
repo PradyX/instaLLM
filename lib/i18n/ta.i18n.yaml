@@ -675,10 +675,12 @@ models:
   searchHint: தேடல் மாதிரிகள்
   clearSearch: தெளிவான தேடல்
   sortBestFit: 'வரிசை: சிறந்த பொருத்தம்'
+  sortPopular: 'வரிசை: மிகப் பிரபலமானது'
   sortSmallest: 'வரிசை: மிகச் சிறியது'
   sortModels: மாதிரிகளை வரிசைப்படுத்துங்கள்
   bestFitOption: இந்த சாதனத்திற்கு மிகவும் பொருத்தமானது
   smallestFirst: முதலில் சிறியது
+  popularFirst: 'அதிக பதிவிறக்கங்கள் முதலில்'
   bestFit: சிறந்த பொருத்தம்
   onlyFits: இங்கே பொருந்துவது மட்டுமே
   filters: வடிகட்டிகள்

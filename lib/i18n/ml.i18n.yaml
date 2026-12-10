@@ -675,10 +675,12 @@ models:
   searchHint: മോഡലുകൾ തിരയുക
   clearSearch: തിരയൽ മായ്‌ക്കുക
   sortBestFit: 'അടുക്കുക: ഏറ്റവും അനുയോജ്യം'
+  sortPopular: 'അടുക്കുക: ഏറ്റവും ജനപ്രിയം'
   sortSmallest: 'അടുക്കുക: ഏറ്റവും ചെറുത്'
   sortModels: മോഡലുകൾ അടുക്കുക
   bestFitOption: ഈ ഉപകരണത്തിന് ഏറ്റവും അനുയോജ്യം
   smallestFirst: ആദ്യം ഏറ്റവും ചെറുത്
+  popularFirst: 'ഏറ്റവും കൂടുതൽ ഡൗൺലോഡ് ആദ്യം'
   bestFit: ഏറ്റവും അനുയോജ്യം
   onlyFits: ഇവിടെ യോജിക്കുന്നത് മാത്രം
   filters: ഫിൽട്ടറുകൾ

@@ -36,23 +36,6 @@ import 'package:installm/features/model_selection/domain/llm_model.dart';
 /// nothing else. A discovered record whose file the catalog already offers is
 /// dropped, because the app then points at the publisher it calls official, and
 /// the rest collapse to one record per model.
-/// A freshly read first page in front of the list [current] already holds.
-///
-/// A refresh re-reads page one, but the user may have paged past it. Replacing
-/// the list with that page alone makes every model past it vanish, so the page
-/// leads and the records it does not repeat follow in their old order.
-List<LlmModel> mergeRefreshedCatalogPage(
-  List<LlmModel> page,
-  List<LlmModel> current,
-) {
-  final fresh = {for (final model in page) model.id};
-  return [
-    ...page,
-    for (final model in current)
-      if (!fresh.contains(model.id)) model,
-  ];
-}
-
 List<LlmModel> mergeModelSources({
   required List<LlmModel> catalogModels,
   required List<LlmModel> discoveredModels,

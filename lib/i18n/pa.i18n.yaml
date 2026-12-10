@@ -675,10 +675,12 @@ models:
   searchHint: ਖੋਜ ਮਾਡਲ
   clearSearch: ਖੋਜ ਸਾਫ਼ ਕਰੋ
   sortBestFit: 'ਲੜੀਬੱਧ: ਵਧੀਆ ਫਿੱਟ'
+  sortPopular: 'ਲੜੀਬੱਧ: ਸਭ ਤੋਂ ਪ੍ਰਸਿੱਧ'
   sortSmallest: 'ਲੜੀਬੱਧ: ਸਭ ਤੋਂ ਛੋਟਾ'
   sortModels: ਕ੍ਰਮਬੱਧ ਮਾਡਲ
   bestFitOption: ਇਸ ਡਿਵਾਈਸ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ ਫਿੱਟ
   smallestFirst: ਸਭ ਤੋਂ ਛੋਟਾ ਪਹਿਲਾਂ
+  popularFirst: 'ਸਭ ਤੋਂ ਵੱਧ ਡਾਊਨਲੋਡ ਪਹਿਲਾਂ'
   bestFit: ਵਧੀਆ ਫਿੱਟ
   onlyFits: ਸਿਰਫ਼ ਉਹੀ ਹੈ ਜੋ ਇੱਥੇ ਫਿੱਟ ਬੈਠਦਾ ਹੈ
   filters: ਫਿਲਟਰ

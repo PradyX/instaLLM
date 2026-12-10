@@ -1,5 +1,14 @@
 import 'package:installm/features/model_selection/domain/llm_model.dart';
 
+/// How the catalog orders its rows.
+///
+/// [popular] follows Hugging Face's own download order, which is also the
+/// order the pages arrive in: a page that loads later continues below the rows
+/// already on screen instead of pushing a new model above them. [bestFit] and
+/// [smallest] are explicit choices, and their order can move as more models
+/// arrive, which is what those orders mean.
+enum ModelSortOrder { popular, bestFit, smallest }
+
 /// The model list, as the selection screen keeps it.
 ///
 /// Live download progress is not here on purpose: see
@@ -11,12 +20,10 @@ class ModelSelectionState {
   final String? selectedModelId;
   final Set<ModelCapability> selectedCapabilityFilters;
 
-  /// Whether families sort by how well their best-fitting variant is expected
-  /// to run on this device, the biggest comfortable model first, instead of by
-  /// parameter size. On by default, together with the installed ordering: the
-  /// list should start with what runs here. Installed families always lead
-  /// that order, which is not a setting.
-  final bool sortByFit;
+  /// How families are ordered. Popularity is the default because it is the
+  /// order Hugging Face answers in, so paging never reorders the list under the
+  /// user. Installed families always lead that order, which is not a setting.
+  final ModelSortOrder sortOrder;
   final String searchQuery;
   final String? error;
   final int? freeStorageBytes;
@@ -35,7 +42,7 @@ class ModelSelectionState {
     required this.models,
     this.selectedModelId,
     this.selectedCapabilityFilters = const {},
-    this.sortByFit = true,
+    this.sortOrder = ModelSortOrder.popular,
     this.searchQuery = '',
     this.error,
     this.freeStorageBytes,
@@ -58,7 +65,7 @@ class ModelSelectionState {
     List<LlmModel>? models,
     Object? selectedModelId = _unset,
     Set<ModelCapability>? selectedCapabilityFilters,
-    bool? sortByFit,
+    ModelSortOrder? sortOrder,
     String? searchQuery,
     Object? error = _unset,
     Object? freeStorageBytes = _unset,
@@ -74,7 +81,7 @@ class ModelSelectionState {
           : selectedModelId as String?,
       selectedCapabilityFilters:
           selectedCapabilityFilters ?? this.selectedCapabilityFilters,
-      sortByFit: sortByFit ?? this.sortByFit,
+      sortOrder: sortOrder ?? this.sortOrder,
       searchQuery: searchQuery ?? this.searchQuery,
       error: error == _unset ? this.error : error as String?,
       freeStorageBytes: freeStorageBytes == _unset

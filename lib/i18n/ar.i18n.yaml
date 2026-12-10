@@ -675,10 +675,12 @@ models:
   searchHint: نماذج البحث
   clearSearch: مسح البحث
   sortBestFit: 'الترتيب: الأفضل'
+  sortPopular: 'الترتيب: الأكثر شيوعاً'
   sortSmallest: 'الترتيب: الأصغر'
   sortModels: فرز النماذج
   bestFitOption: الأنسب لهذا الجهاز
   smallestFirst: الأصغر أولاً
+  popularFirst: 'الأكثر تنزيلاً أولاً'
   bestFit: أفضل ملاءمة
   onlyFits: فقط ما يناسب هنا
   filters: المرشحات

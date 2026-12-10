@@ -675,10 +675,12 @@ models:
   searchHint: Cerca modelli
   clearSearch: Cancella ricerca
   sortBestFit: 'Ordinamento: migliore'
+  sortPopular: 'Ordina: Più popolare'
   sortSmallest: 'Ordina: il più piccolo'
   sortModels: Ordina i modelli
   bestFitOption: La soluzione migliore per questo dispositivo
   smallestFirst: Prima il più piccolo
+  popularFirst: 'Più scaricati prima'
   bestFit: La migliore vestibilità
   onlyFits: Solo ciò che si adatta qui
   filters: FILTRI

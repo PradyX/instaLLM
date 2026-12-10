@@ -675,10 +675,12 @@ models:
   searchHint: నమూనాలను శోధించండి
   clearSearch: శోధనను క్లియర్ చేయండి
   sortBestFit: 'క్రమబద్ధీకరించు: ఉత్తమ సరిపోతుందని'
+  sortPopular: 'క్రమబద్ధీకరించు: అత్యంత ప్రాచుర్యం'
   sortSmallest: 'క్రమబద్ధీకరించు: అతి చిన్నది'
   sortModels: నమూనాలను క్రమబద్ధీకరించండి
   bestFitOption: ఈ పరికరానికి ఉత్తమంగా సరిపోతుంది
   smallestFirst: మొదటిది చిన్నది
+  popularFirst: 'ఎక్కువ డౌన్‌లోడ్‌లు మొదట'
   bestFit: బెస్ట్ ఫిట్
   onlyFits: ఇక్కడ సరిపోయేది మాత్రమే
   filters: ఫిల్టర్లు

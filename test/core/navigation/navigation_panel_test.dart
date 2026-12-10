@@ -239,8 +239,8 @@ void main() {
 
         expect(find.text('CHATS'), findsNothing);
         expect(find.text('See all'), findsOneWidget);
-        // 44 chats in the fixture, capped at 30 rows with no pinned chats.
-        expect(find.byType(NavigationChatTile), findsNWidgets(30));
+        // 44 chats in the fixture, capped at 10 rows with no pinned chats.
+        expect(find.byType(NavigationChatTile), findsNWidgets(10));
         _expectNoLayoutFailure(tester);
 
         await tester.tap(find.text('Bots'));
@@ -293,7 +293,7 @@ void main() {
     }
   }
 
-  testWidgets('pinned chats render on top of the 30-chat cap', (tester) async {
+  testWidgets('pinned chats render on top of the 10-chat cap', (tester) async {
     await _setSurface(tester, const Size(1141, 893));
     final chats = _mixedChats(pinned: 4, unpinned: 40);
     await tester.pumpWidget(
@@ -315,8 +315,8 @@ void main() {
     for (var i = 0; i < 4; i++) {
       expect(find.text('Pinned chat $i'), findsOneWidget);
     }
-    // 4 pinned rows plus exactly 30 of the 40 unpinned ones.
-    expect(find.byType(NavigationChatTile), findsNWidgets(34));
+    // 4 pinned rows plus exactly 10 of the 40 unpinned ones.
+    expect(find.byType(NavigationChatTile), findsNWidgets(14));
     expect(find.text('Pinned chat 0'), findsOneWidget);
     expect(find.text('See all'), findsOneWidget);
     _expectNoLayoutFailure(tester);
@@ -398,7 +398,7 @@ void main() {
     expect(sponsor, findsOneWidget);
 
     // Pinned at the bottom of the rail, never carried off by the list: the
-    // rows that scroll past it stop at the thirty-chat cap.
+    // rows that scroll past it stop at the ten-chat cap.
     final dockBottom = tester.getBottomLeft(sponsor).dy;
     expect(dockBottom, inInclusiveRange(840, 893));
     expect(tester.getTopLeft(star).dy, lessThan(tester.getTopLeft(sponsor).dy));

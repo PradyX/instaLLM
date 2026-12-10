@@ -643,7 +643,7 @@ class _CommunityDockAction extends StatelessWidget {
 /// pinned them, and this caps only the chats underneath. The sidebar is for the
 /// chats in play, not the whole archive — "See all" opens the Conversations
 /// page, which owns the full list and its management.
-const int sidebarRecentChatCount = 30;
+const int sidebarRecentChatCount = 10;
 
 /// The chats the sidebar lists: every pinned chat, then the most recent
 /// [sidebarRecentChatCount] of the rest, keeping the order [ordered] already
@@ -665,7 +665,7 @@ List<ConversationSummary> sidebarChatSummaries(
   return shown;
 }
 
-/// Pinned chats and the thirty most recent 1:1 chats; the rest stay behind
+/// Pinned chats and the ten most recent 1:1 chats; the rest stay behind
 /// "See all", which opens the Conversations page.
 class _ChatRows extends ConsumerWidget {
   const _ChatRows({

@@ -65,6 +65,9 @@ app.*.map.json
 # Generated code (re-created via build_runner / slang)
 *.g.dart
 *.freezed.dart
+# The slang catalogs are generated at build time, but the app cannot compile
+# without them, so they are committed like lib/i18n/strings.g.dart.
+!lib/i18n/strings_*.g.dart
 
 # Firebase (contains project-specific keys, regenerate via flutterfire configure)
 lib/firebase_options.dart

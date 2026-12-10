@@ -1,7 +1,7 @@
 name: installm
 description: "Private AI. Fully on-device."
 publish_to: 'none'
-version: 1.9.0+8
+version: 1.10.0+9
 
 environment:
   sdk: ^3.10.8

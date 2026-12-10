@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.10.0] - 2026-12-10
 
 ### Added
 
@@ -13,6 +13,13 @@ All notable changes to this project will be documented in this file.
   - `archive` is now a direct dependency for the zip a `.docx` really is.
 - **Twelve more interface languages, chosen in Settings**: Malayalam, Punjabi, Urdu, Odia and Assamese join the Indian set, and Spanish, French, German, Portuguese, Italian, Arabic and Indonesian join it from the wider world. The app now draws in twenty languages. Missing strings fall back to English, so a partial catalog never shows a blank label.
   - Arabic is a right-to-left language. Its catalog is written and generated, but its layout still needs a check on a phone with large text before it is relied on.
+
+### Changed
+
+- **The model catalog leads with the most popular models** (`460909c`, `5ca679d`): the list keeps the order Hugging Face returns, so the most downloaded models come first, and the sort menu offers **Most popular** (now the default), **Best fit** and **Smallest**.
+  - A loaded page is appended instead of re-sorted, and the background refresh no longer replaces the list on screen, so scrolling down and back up keeps every entry that was already there.
+  - Installed families still lead the list, and each family is placed by its first model in the chosen order.
+- **The home sidebar shows the ten most recent chats** (`227716d`), so a long history no longer pushes the rest of the rail off the screen.
 
 ## [1.9.0] - 2026-12-05
 

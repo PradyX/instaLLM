@@ -6,13 +6,14 @@
 - Play allows 500 characters per language; each heading counts its own block.
 - One bullet per user-visible change, one line each, newest version only.
 
-## Long block — versionName 1.9.0 · versionCode 8 · 173/500 characters
+## Long block — versionName 1.10.0 · versionCode 9 · 222/500 characters
 
-What's new in 1.9.0
+What's new in 1.10.0
 
-• Eight languages, chosen in Settings, and the app's own menus follow them
-• Terminus 1 chats on its own GGUF template, with thinking off by default
+• Share and Knowledge read Word, CSV and text files
+• Twenty interface languages, chosen in Settings
+• The model catalog leads with the most popular models and keeps every entry while you scroll
 
-## Shorter variant — 83/500 characters
+## Shorter variant — 104/500 characters
 
-• 1.9.0: the app speaks eight languages and Terminus 1 chats on its own template.
+• 1.10.0: Word, CSV and text files are readable, twenty languages, and a catalog that keeps its place.

@@ -81,6 +81,18 @@ class LanguageSettingsTile extends ConsumerWidget {
       AppLocale.kn => t.language.kannada,
       AppLocale.mr => t.language.marathi,
       AppLocale.gu => t.language.gujarati,
+      AppLocale.ml => t.language.malayalam,
+      AppLocale.pa => t.language.punjabi,
+      AppLocale.ur => t.language.urdu,
+      AppLocale.or => t.language.odia,
+      AppLocale.as => t.language.assamese,
+      AppLocale.es => t.language.spanish,
+      AppLocale.fr => t.language.french,
+      AppLocale.de => t.language.german,
+      AppLocale.pt => t.language.portuguese,
+      AppLocale.it => t.language.italian,
+      AppLocale.ar => t.language.arabic,
+      AppLocale.id => t.language.indonesian,
     };
   }
 }

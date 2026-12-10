@@ -161,5 +161,17 @@ language:
   subtitle: "ಆ್ಯಪ್‌ನ ಭಾಷೆ"
   system: "ಸಾಧನದ ಭಾಷೆ"
   systemHint: "ಸಾಧನದ ಭಾಷೆ ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಅನುಸರಿಸಿ."
+  malayalam: മലയാളം
+  punjabi: ਪੰਜਾਬੀ
+  urdu: اردو
+  odia: ଓଡ଼ିଆ
+  assamese: অসমীয়া
+  spanish: Español
+  french: Français
+  german: Deutsch
+  portuguese: Português
+  italian: Italiano
+  arabic: العربية
+  indonesian: Bahasa Indonesia
   saveError: "ಭಾಷೆ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಲಭ್ಯವಿರುವ ಸಂಗ್ರಹಣೆ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
   changed: "ಭಾಷೆ ಬದಲಾಗಿದೆ."

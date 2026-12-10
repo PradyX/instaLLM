@@ -15,6 +15,18 @@ in `pubspec.yaml` and read from `lib/i18n/`.
 | Kannada | `kn` | `lib/i18n/kn.i18n.yaml` |
 | Marathi | `mr` | `lib/i18n/mr.i18n.yaml` |
 | Gujarati | `gu` | `lib/i18n/gu.i18n.yaml` |
+| Malayalam | `ml` | `lib/i18n/ml.i18n.yaml` |
+| Punjabi | `pa` | `lib/i18n/pa.i18n.yaml` |
+| Urdu | `ur` | `lib/i18n/ur.i18n.yaml` |
+| Odia | `or` | `lib/i18n/or.i18n.yaml` |
+| Assamese | `as` | `lib/i18n/as.i18n.yaml` |
+| Spanish | `es` | `lib/i18n/es.i18n.yaml` |
+| French | `fr` | `lib/i18n/fr.i18n.yaml` |
+| German | `de` | `lib/i18n/de.i18n.yaml` |
+| Portuguese | `pt` | `lib/i18n/pt.i18n.yaml` |
+| Italian | `it` | `lib/i18n/it.i18n.yaml` |
+| Arabic | `ar` | `lib/i18n/ar.i18n.yaml` |
+| Indonesian | `id` | `lib/i18n/id.i18n.yaml` |
 
 Settings → Language switches between these and "Device language". A missing
 key falls back to `en.i18n.yaml`, so a partial catalog is valid and never
@@ -28,7 +40,7 @@ strings (text-field menus, pickers, selection handles) follow it through
 ## What is translated today
 
 The shell, the whole Settings screen, star, update and the language picker are
-translated in all eight languages: `navigation`, `settings`, `appearance`,
+translated in all twenty languages: `navigation`, `settings`, `appearance`,
 `voice`, `common`, `star`, `update`, `memory.title`/`subtitle`, and `language`.
 The other catalogs (`memory.*` bodies, `skills`, `botCreation`,
 `profileImages`, …) exist in English only and fall back.
@@ -64,7 +76,7 @@ its Voice section and the Hugging Face row at zero. Largest screen first:
 | `hooks_page.dart` | 11 |
 
 Each screen is moved as its own batch: add the keys to `en.i18n.yaml`, use
-`context.t` in the widget, then fill the seven catalogs.
+`context.t` in the widget, then fill the other catalogs.
 
 ## Adding a string
 
@@ -88,8 +100,7 @@ Voice mode runs three stages, and each has its own language:
 
 1. **Hearing** (`lib/features/voice/data/whisper_speech_service.dart`): Whisper
    decodes with `OfflineWhisperModelConfig(language:)`, which is currently empty
-   — the model detects the language itself. Passing `hi`, `bn`, `ta`, `te`,
-   `kn`, `mr` or `gu` is what makes it decode those languages well; the `base`,
+   — the model detects the language itself. Passing a catalog language code is what makes it decode those languages well; the `base`,
    `small` and `medium` models are multilingual, the `.en` variants are not
    (`WhisperModelOption.languages` already records which is which).
 2. **Thinking**: the model answers in whatever language the system prompt and

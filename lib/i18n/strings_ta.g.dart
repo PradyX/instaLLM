@@ -273,6 +273,18 @@ class _Translations$language$ta extends Translations$language$en {
 	@override String get subtitle => 'பயன்பாட்டின் மொழி';
 	@override String get system => 'சாதனத்தின் மொழி';
 	@override String get systemHint => 'சாதனத்தின் மொழி அமைப்பைப் பின்பற்றவும்.';
+	@override String get malayalam => 'മലയാളം';
+	@override String get punjabi => 'ਪੰਜਾਬੀ';
+	@override String get urdu => 'اردو';
+	@override String get odia => 'ଓଡ଼ିଆ';
+	@override String get assamese => 'অসমীয়া';
+	@override String get spanish => 'Español';
+	@override String get french => 'Français';
+	@override String get german => 'Deutsch';
+	@override String get portuguese => 'Português';
+	@override String get italian => 'Italiano';
+	@override String get arabic => 'العربية';
+	@override String get indonesian => 'Bahasa Indonesia';
 	@override String get saveError => 'மொழியைச் சேமிக்க முடியவில்லை. கிடைக்கும் சேமிப்பிடத்தைச் சரிபார்த்து மீண்டும் முயலவும்.';
 	@override String get changed => 'மொழி மாற்றப்பட்டது.';
 }
@@ -429,6 +441,18 @@ extension on TranslationsTa {
 			'language.subtitle' => 'பயன்பாட்டின் மொழி',
 			'language.system' => 'சாதனத்தின் மொழி',
 			'language.systemHint' => 'சாதனத்தின் மொழி அமைப்பைப் பின்பற்றவும்.',
+			'language.malayalam' => 'മലയാളം',
+			'language.punjabi' => 'ਪੰਜਾਬੀ',
+			'language.urdu' => 'اردو',
+			'language.odia' => 'ଓଡ଼ିଆ',
+			'language.assamese' => 'অসমীয়া',
+			'language.spanish' => 'Español',
+			'language.french' => 'Français',
+			'language.german' => 'Deutsch',
+			'language.portuguese' => 'Português',
+			'language.italian' => 'Italiano',
+			'language.arabic' => 'العربية',
+			'language.indonesian' => 'Bahasa Indonesia',
 			'language.saveError' => 'மொழியைச் சேமிக்க முடியவில்லை. கிடைக்கும் சேமிப்பிடத்தைச் சரிபார்த்து மீண்டும் முயலவும்.',
 			'language.changed' => 'மொழி மாற்றப்பட்டது.',
 			_ => null,

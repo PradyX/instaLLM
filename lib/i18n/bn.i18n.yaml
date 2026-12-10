@@ -161,5 +161,17 @@ language:
   subtitle: "অ্যাপের ভাষা"
   system: "ডিভাইসের ভাষা"
   systemHint: "ডিভাইসের ভাষা সেটিং অনুসরণ করুন।"
+  malayalam: മലയാളം
+  punjabi: ਪੰਜਾਬੀ
+  urdu: اردو
+  odia: ଓଡ଼ିଆ
+  assamese: অসমীয়া
+  spanish: Español
+  french: Français
+  german: Deutsch
+  portuguese: Português
+  italian: Italiano
+  arabic: العربية
+  indonesian: Bahasa Indonesia
   saveError: "ভাষা সংরক্ষণ করা যায়নি। উপলব্ধ স্টোরেজ দেখে আবার চেষ্টা করুন।"
   changed: "ভাষা বদলানো হয়েছে।"

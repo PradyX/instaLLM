@@ -161,5 +161,17 @@ language:
   subtitle: "ઍપની ભાષા"
   system: "ઉપકરણની ભાષા"
   systemHint: "ઉપકરણની ભાષા સેટિંગને અનુસરો."
+  malayalam: മലയാളം
+  punjabi: ਪੰਜਾਬੀ
+  urdu: اردو
+  odia: ଓଡ଼ିଆ
+  assamese: অসমীয়া
+  spanish: Español
+  french: Français
+  german: Deutsch
+  portuguese: Português
+  italian: Italiano
+  arabic: العربية
+  indonesian: Bahasa Indonesia
   saveError: "ભાષા સાચવી શકાઈ નહીં. ઉપલબ્ધ સ્ટોરેજ તપાસો અને ફરી પ્રયાસ કરો."
   changed: "ભાષા બદલાઈ."

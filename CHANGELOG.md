@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- **Twelve more interface languages, chosen in Settings**: Malayalam, Punjabi, Urdu, Odia and Assamese join the Indian set, and Spanish, French, German, Portuguese, Italian, Arabic and Indonesian join it from the wider world. The app now draws in twenty languages. Missing strings fall back to English, so a partial catalog never shows a blank label.
+  - Arabic is a right-to-left language. Its catalog is written and generated, but its layout still needs a check on a phone with large text before it is relied on.
+
 ## [1.9.0] - 2026-12-05
 
 ### Added

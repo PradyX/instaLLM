@@ -405,5 +405,17 @@ language:
   kannada: ಕನ್ನಡ
   marathi: मराठी
   gujarati: ગુજરાતી
+  malayalam: മലയാളം
+  punjabi: ਪੰਜਾਬੀ
+  urdu: اردو
+  odia: ଓଡ଼ିଆ
+  assamese: অসমীয়া
+  spanish: Español
+  french: Français
+  german: Deutsch
+  portuguese: Português
+  italian: Italiano
+  arabic: العربية
+  indonesian: Bahasa Indonesia
   saveError: Could not save the language. Check available storage and try again.
   changed: Language changed.

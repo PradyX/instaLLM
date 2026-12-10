@@ -161,5 +161,17 @@ language:
   subtitle: "యాప్ భాష"
   system: "పరికర భాష"
   systemHint: "పరికర భాష సెట్టింగ్‌ను అనుసరించండి."
+  malayalam: മലയാളം
+  punjabi: ਪੰਜਾਬੀ
+  urdu: اردو
+  odia: ଓଡ଼ିଆ
+  assamese: অসমীয়া
+  spanish: Español
+  french: Français
+  german: Deutsch
+  portuguese: Português
+  italian: Italiano
+  arabic: العربية
+  indonesian: Bahasa Indonesia
   saveError: "భాష సేవ్ కాలేదు. అందుబాటులో ఉన్న నిల్వను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి."
   changed: "భాష మార్చబడింది."

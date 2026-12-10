@@ -161,5 +161,17 @@ language:
   subtitle: "अ‍ॅपची भाषा"
   system: "डिव्हाइसची भाषा"
   systemHint: "डिव्हाइसच्या भाषा सेटिंगचे अनुसरण करा."
+  malayalam: മലയാളം
+  punjabi: ਪੰਜਾਬੀ
+  urdu: اردو
+  odia: ଓଡ଼ିଆ
+  assamese: অসমীয়া
+  spanish: Español
+  french: Français
+  german: Deutsch
+  portuguese: Português
+  italian: Italiano
+  arabic: العربية
+  indonesian: Bahasa Indonesia
   saveError: "भाषा जतन करता आली नाही. उपलब्ध स्टोरेज तपासा आणि पुन्हा प्रयत्न करा."
   changed: "भाषा बदलली."

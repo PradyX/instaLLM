@@ -273,6 +273,18 @@ class _Translations$language$bn extends Translations$language$en {
 	@override String get subtitle => 'অ্যাপের ভাষা';
 	@override String get system => 'ডিভাইসের ভাষা';
 	@override String get systemHint => 'ডিভাইসের ভাষা সেটিং অনুসরণ করুন।';
+	@override String get malayalam => 'മലയാളം';
+	@override String get punjabi => 'ਪੰਜਾਬੀ';
+	@override String get urdu => 'اردو';
+	@override String get odia => 'ଓଡ଼ିଆ';
+	@override String get assamese => 'অসমীয়া';
+	@override String get spanish => 'Español';
+	@override String get french => 'Français';
+	@override String get german => 'Deutsch';
+	@override String get portuguese => 'Português';
+	@override String get italian => 'Italiano';
+	@override String get arabic => 'العربية';
+	@override String get indonesian => 'Bahasa Indonesia';
 	@override String get saveError => 'ভাষা সংরক্ষণ করা যায়নি। উপলব্ধ স্টোরেজ দেখে আবার চেষ্টা করুন।';
 	@override String get changed => 'ভাষা বদলানো হয়েছে।';
 }
@@ -429,6 +441,18 @@ extension on TranslationsBn {
 			'language.subtitle' => 'অ্যাপের ভাষা',
 			'language.system' => 'ডিভাইসের ভাষা',
 			'language.systemHint' => 'ডিভাইসের ভাষা সেটিং অনুসরণ করুন।',
+			'language.malayalam' => 'മലയാളം',
+			'language.punjabi' => 'ਪੰਜਾਬੀ',
+			'language.urdu' => 'اردو',
+			'language.odia' => 'ଓଡ଼ିଆ',
+			'language.assamese' => 'অসমীয়া',
+			'language.spanish' => 'Español',
+			'language.french' => 'Français',
+			'language.german' => 'Deutsch',
+			'language.portuguese' => 'Português',
+			'language.italian' => 'Italiano',
+			'language.arabic' => 'العربية',
+			'language.indonesian' => 'Bahasa Indonesia',
 			'language.saveError' => 'ভাষা সংরক্ষণ করা যায়নি। উপলব্ধ স্টোরেজ দেখে আবার চেষ্টা করুন।',
 			'language.changed' => 'ভাষা বদলানো হয়েছে।',
 			_ => null,

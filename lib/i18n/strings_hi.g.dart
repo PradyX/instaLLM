@@ -273,6 +273,18 @@ class _Translations$language$hi extends Translations$language$en {
 	@override String get subtitle => 'ऐप की भाषा';
 	@override String get system => 'डिवाइस की भाषा';
 	@override String get systemHint => 'डिवाइस की भाषा सेटिंग का पालन करें।';
+	@override String get malayalam => 'മലയാളം';
+	@override String get punjabi => 'ਪੰਜਾਬੀ';
+	@override String get urdu => 'اردو';
+	@override String get odia => 'ଓଡ଼ିଆ';
+	@override String get assamese => 'অসমীয়া';
+	@override String get spanish => 'Español';
+	@override String get french => 'Français';
+	@override String get german => 'Deutsch';
+	@override String get portuguese => 'Português';
+	@override String get italian => 'Italiano';
+	@override String get arabic => 'العربية';
+	@override String get indonesian => 'Bahasa Indonesia';
 	@override String get saveError => 'भाषा सहेजी नहीं जा सकी। उपलब्ध स्टोरेज जाँचें और फिर प्रयास करें।';
 	@override String get changed => 'भाषा बदल गई।';
 }
@@ -429,6 +441,18 @@ extension on TranslationsHi {
 			'language.subtitle' => 'ऐप की भाषा',
 			'language.system' => 'डिवाइस की भाषा',
 			'language.systemHint' => 'डिवाइस की भाषा सेटिंग का पालन करें।',
+			'language.malayalam' => 'മലയാളം',
+			'language.punjabi' => 'ਪੰਜਾਬੀ',
+			'language.urdu' => 'اردو',
+			'language.odia' => 'ଓଡ଼ିଆ',
+			'language.assamese' => 'অসমীয়া',
+			'language.spanish' => 'Español',
+			'language.french' => 'Français',
+			'language.german' => 'Deutsch',
+			'language.portuguese' => 'Português',
+			'language.italian' => 'Italiano',
+			'language.arabic' => 'العربية',
+			'language.indonesian' => 'Bahasa Indonesia',
 			'language.saveError' => 'भाषा सहेजी नहीं जा सकी। उपलब्ध स्टोरेज जाँचें और फिर प्रयास करें।',
 			'language.changed' => 'भाषा बदल गई।',
 			_ => null,

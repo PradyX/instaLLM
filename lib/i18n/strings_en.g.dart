@@ -1325,6 +1325,42 @@ class Translations$language$en {
 	/// en: 'ગુજરાતી'
 	String get gujarati => 'ગુજરાતી';
 
+	/// en: 'മലയാളം'
+	String get malayalam => 'മലയാളം';
+
+	/// en: 'ਪੰਜਾਬੀ'
+	String get punjabi => 'ਪੰਜਾਬੀ';
+
+	/// en: 'اردو'
+	String get urdu => 'اردو';
+
+	/// en: 'ଓଡ଼ିଆ'
+	String get odia => 'ଓଡ଼ିଆ';
+
+	/// en: 'অসমীয়া'
+	String get assamese => 'অসমীয়া';
+
+	/// en: 'Español'
+	String get spanish => 'Español';
+
+	/// en: 'Français'
+	String get french => 'Français';
+
+	/// en: 'Deutsch'
+	String get german => 'Deutsch';
+
+	/// en: 'Português'
+	String get portuguese => 'Português';
+
+	/// en: 'Italiano'
+	String get italian => 'Italiano';
+
+	/// en: 'العربية'
+	String get arabic => 'العربية';
+
+	/// en: 'Bahasa Indonesia'
+	String get indonesian => 'Bahasa Indonesia';
+
 	/// en: 'Could not save the language. Check available storage and try again.'
 	String get saveError => 'Could not save the language. Check available storage and try again.';
 
@@ -1701,6 +1737,18 @@ extension on Translations {
 			'language.kannada' => 'ಕನ್ನಡ',
 			'language.marathi' => 'मराठी',
 			'language.gujarati' => 'ગુજરાતી',
+			'language.malayalam' => 'മലയാളം',
+			'language.punjabi' => 'ਪੰਜਾਬੀ',
+			'language.urdu' => 'اردو',
+			'language.odia' => 'ଓଡ଼ିଆ',
+			'language.assamese' => 'অসমীয়া',
+			'language.spanish' => 'Español',
+			'language.french' => 'Français',
+			'language.german' => 'Deutsch',
+			'language.portuguese' => 'Português',
+			'language.italian' => 'Italiano',
+			'language.arabic' => 'العربية',
+			'language.indonesian' => 'Bahasa Indonesia',
 			'language.saveError' => 'Could not save the language. Check available storage and try again.',
 			'language.changed' => 'Language changed.',
 			_ => null,

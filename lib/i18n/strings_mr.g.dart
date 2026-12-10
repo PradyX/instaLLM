@@ -273,6 +273,18 @@ class _Translations$language$mr extends Translations$language$en {
 	@override String get subtitle => 'अ‍ॅपची भाषा';
 	@override String get system => 'डिव्हाइसची भाषा';
 	@override String get systemHint => 'डिव्हाइसच्या भाषा सेटिंगचे अनुसरण करा.';
+	@override String get malayalam => 'മലയാളം';
+	@override String get punjabi => 'ਪੰਜਾਬੀ';
+	@override String get urdu => 'اردو';
+	@override String get odia => 'ଓଡ଼ିଆ';
+	@override String get assamese => 'অসমীয়া';
+	@override String get spanish => 'Español';
+	@override String get french => 'Français';
+	@override String get german => 'Deutsch';
+	@override String get portuguese => 'Português';
+	@override String get italian => 'Italiano';
+	@override String get arabic => 'العربية';
+	@override String get indonesian => 'Bahasa Indonesia';
 	@override String get saveError => 'भाषा जतन करता आली नाही. उपलब्ध स्टोरेज तपासा आणि पुन्हा प्रयत्न करा.';
 	@override String get changed => 'भाषा बदलली.';
 }
@@ -429,6 +441,18 @@ extension on TranslationsMr {
 			'language.subtitle' => 'अ‍ॅपची भाषा',
 			'language.system' => 'डिव्हाइसची भाषा',
 			'language.systemHint' => 'डिव्हाइसच्या भाषा सेटिंगचे अनुसरण करा.',
+			'language.malayalam' => 'മലയാളം',
+			'language.punjabi' => 'ਪੰਜਾਬੀ',
+			'language.urdu' => 'اردو',
+			'language.odia' => 'ଓଡ଼ିଆ',
+			'language.assamese' => 'অসমীয়া',
+			'language.spanish' => 'Español',
+			'language.french' => 'Français',
+			'language.german' => 'Deutsch',
+			'language.portuguese' => 'Português',
+			'language.italian' => 'Italiano',
+			'language.arabic' => 'العربية',
+			'language.indonesian' => 'Bahasa Indonesia',
 			'language.saveError' => 'भाषा जतन करता आली नाही. उपलब्ध स्टोरेज तपासा आणि पुन्हा प्रयत्न करा.',
 			'language.changed' => 'भाषा बदलली.',
 			_ => null,

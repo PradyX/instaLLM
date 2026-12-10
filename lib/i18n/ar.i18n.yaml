@@ -1,158 +1,205 @@
-# العربية (Arabic)
+# ar catalog. Machine translated from en.i18n.yaml.
 # Slang falls back to en.i18n.yaml for any key missing here.
 navigation:
-  benchmark: "معيار"
-  about: "حول"
-  models: "النماذج"
-  settings: "الإعدادات"
-  chats: "المحادثات"
-  bots: "البوتات"
-  rooms: "الغرف"
-  searchChats: "بحث في المحادثات"
-  seeAll: "عرض الكل"
+  benchmark: معيار
+  about: حول
+  models: النماذج
+  settings: الإعدادات
+  chats: المحادثات
+  bots: البوتات
+  rooms: الغرف
+  searchChats: بحث في المحادثات
+  seeAll: عرض الكل
 appearance:
-  themeMode: "وضع المظهر"
-  auto: "تلقائي"
-  light: "فاتح"
-  dark: "داكن"
-  surfaceStyle: "نمط السطح"
-  solid: "صلب"
-  translucent: "شبه شفاف"
-  accentColor: "لون التمييز"
-  interface: "الواجهة"
-  contrast: "التباين"
-  contrastHint: "زيادة تباين الألوان والنص والحدود."
-  glassOpacity: "عتامة الزجاج"
-  glassOpacityHint: "القيم الأعلى تجعل اللوحات شبه الشفافة أكثر صلابة."
-  glassOpacitySolidHint: "اختر شبه شفاف لضبط عتامة الزجاج."
-  green: "أخضر"
-  blue: "أزرق"
-  purple: "بنفسجي"
-  teal: "مزرق"
-  pink: "وردي"
-  orange: "برتقالي"
-  red: "أحمر"
-  amber: "كهرماني"
-  grey: "رمادي"
-  modeSaveError: "تعذر حفظ وضع المظهر. تحقق من التخزين المتاح وحاول مجدداً."
-  loadError: "تعذر تحميل تفضيلات المظهر. أعد تشغيل التطبيق."
-  saveError: "تعذر حفظ تفضيلات المظهر. تحقق من التخزين المتاح وحاول مجدداً."
-  newerVersion: "تحتاج تفضيلات المظهر هذه إلى إصدار أحدث من التطبيق. حدث التطبيق لتغييرها."
+  themeMode: وضع المظهر
+  auto: تلقائي
+  light: فاتح
+  dark: داكن
+  surfaceStyle: نمط السطح
+  solid: صلب
+  translucent: شبه شفاف
+  accentColor: لون التمييز
+  interface: الواجهة
+  contrast: التباين
+  contrastHint: زيادة تباين الألوان والنص والحدود.
+  glassOpacity: عتامة الزجاج
+  glassOpacityHint: القيم الأعلى تجعل اللوحات شبه الشفافة أكثر صلابة.
+  glassOpacitySolidHint: اختر شبه شفاف لضبط عتامة الزجاج.
+  green: أخضر
+  blue: أزرق
+  purple: بنفسجي
+  teal: مزرق
+  pink: وردي
+  orange: برتقالي
+  red: أحمر
+  amber: كهرماني
+  grey: رمادي
+  modeSaveError: تعذر حفظ وضع المظهر. تحقق من التخزين المتاح وحاول مجدداً.
+  loadError: تعذر تحميل تفضيلات المظهر. أعد تشغيل التطبيق.
+  saveError: تعذر حفظ تفضيلات المظهر. تحقق من التخزين المتاح وحاول مجدداً.
+  newerVersion: تحتاج تفضيلات المظهر هذه إلى إصدار أحدث من التطبيق. حدث التطبيق لتغييرها.
 settings:
-  title: "الإعدادات"
-  appearance: "المظهر"
-  chat: "المحادثة"
-  models: "النماذج"
-  sharing: "المشاركة"
-  voice: "الصوت"
-  data: "البيانات"
-  images: "الصور"
-  personas: "الشخصيات"
-  personasSubtitle: "الافتراضي: ${name}"
-  inferenceProfiles: "ملفات الاستدلال"
-  inferenceProfilesSubtitle: "نشط: ${name}"
-  context: "السياق"
-  contextSubtitle: "الميزانية: ${budget}"
-  budgetAutomatic: "تلقائي"
-  budgetLimited: "محدود بـ ${tokens} رمز"
-  skills: "المهارات"
-  skillsSubtitle: "إجراءات قابلة لإعادة الاستخدام يمكن للبوتات اتباعها"
-  hooks: "الخطافات"
-  hooksSubtitle: "قواعد ترفض أو تسأل عما يمكن للوكلاء لمسه"
-  mcp: "خوادم MCP"
-  mcpSubtitle: "أدوات خارجية يمكن للبوتات استخدامها"
-  knowledge: "المعرفة"
-  knowledgeSubtitle: "المجموعات والضبط ومعاينة الاسترجاع"
-  reminders: "التذكيرات"
-  remindersSubtitle: "مهام مجدولة تعمل دون اتصال"
-  connections: "الاتصالات"
-  connectionsSubtitle: "التقويمات والبريد الوارد، تُقرأ محلياً"
-  network: "الشبكة"
-  networkSubtitle: "استخدام ويب صريح، متوقف حتى تفعّله"
-  shareTo: "مشاركة إلى InstaLLM"
-  shareToSubtitle: "يمكن لتطبيقات أخرى إعطاء InstaLLM نصاً أو رابطاً أو صورة أو PDF، وعرضه عند تحديد نص. ينتظر في المحرر حتى ترسل: لا يُرفع شيء ولا يُرسل شيء من تلقاء نفسه."
-  defaultAssistant: "المساعد الافتراضي"
-  defaultAssistantActive: "يفتح InstaLLM عند استدعاء المساعد. يبدأ في المحرر، ولا شيء يعمل حتى ترسل."
-  defaultAssistantHint: "اختر InstaLLM في موجه النظام للرد على زر المساعد أو إيماءته بمحرر فارغ."
-  active: "نشط"
-  set: "تعيين"
-  noAssistantRole: "لا يوجد لهذا الإصدار من Android دور مساعد لمنحه. يفتح InstaLLM مع ذلك من أيقونته."
-  backup: "النسخ الاحتياطي والاستعادة"
-  backupSubtitle: "احفظ المحادثات والشخصيات والملفات والإعدادات والمعايير في ملف واحد"
-  optimizeImages: "تحسين الصور قبل الإرسال"
-  optimizeImagesSubtitle: "تصغير الصور الكبيرة وإعادة ترميزها إلى حجم يستطيع نموذج محلي تحمله. إعادة الترميز تزيل أيضاً بياناتها الوصفية."
-  longestEdge: "أطول حافة"
-  pixels: "${pixels} بكسل"
-  removeMetadata: "إزالة بيانات الصورة الوصفية"
-  removeMetadataOptimized: "يحفظ التحسين الصور أصلاً دون EXIF/GPS."
-  removeMetadataHint: "يعيد ترميز الصور دون EXIF/GPS قبل الحفظ."
-  manage: "إدارة"
-  hfToken: "رمز Hugging Face"
-  hfChecking: "يتحقق…"
-  hfNotSet: "غير معيّن. تشترك التنزيلات في حد Hugging Face المجهول."
-  hfConnected: "متصل باسم ${account}. تستخدم التنزيلات حدود هذا الحساب."
-  hfSaved: "تم الحفظ. تستخدم التنزيلات حدود هذا الحساب."
-  hfAdd: "إضافة"
-  hfRemoved: "تمت إزالة الرمز. التنزيلات مجهولة مجدداً."
-  hfConnectedShort: "متصل باسم ${account}."
-  hfUnverified: "تم حفظ الرمز. تعذر التحقق منه الآن."
+  title: الإعدادات
+  appearance: المظهر
+  chat: المحادثة
+  models: النماذج
+  sharing: المشاركة
+  voice: الصوت
+  data: البيانات
+  images: الصور
+  personas: الشخصيات
+  personasSubtitle: 'الافتراضي: ${name}'
+  inferenceProfiles: ملفات الاستدلال
+  inferenceProfilesSubtitle: 'نشط: ${name}'
+  context: السياق
+  contextSubtitle: 'الميزانية: ${budget}'
+  budgetAutomatic: تلقائي
+  budgetLimited: محدود بـ ${tokens} رمز
+  skills: المهارات
+  skillsSubtitle: إجراءات قابلة لإعادة الاستخدام يمكن للبوتات اتباعها
+  hooks: الخطافات
+  hooksSubtitle: قواعد ترفض أو تسأل عما يمكن للوكلاء لمسه
+  mcp: خوادم MCP
+  mcpSubtitle: أدوات خارجية يمكن للبوتات استخدامها
+  knowledge: المعرفة
+  knowledgeSubtitle: المجموعات والضبط ومعاينة الاسترجاع
+  reminders: التذكيرات
+  remindersSubtitle: مهام مجدولة تعمل دون اتصال
+  connections: الاتصالات
+  connectionsSubtitle: التقويمات والبريد الوارد، تُقرأ محلياً
+  network: الشبكة
+  networkSubtitle: استخدام ويب صريح، متوقف حتى تفعّله
+  shareTo: مشاركة إلى InstaLLM
+  shareToSubtitle: 'يمكن لتطبيقات أخرى إعطاء InstaLLM نصاً أو رابطاً أو صورة أو PDF، وعرضه عند تحديد نص. ينتظر في المحرر حتى ترسل: لا يُرفع شيء ولا يُرسل شيء من تلقاء نفسه.'
+  defaultAssistant: المساعد الافتراضي
+  defaultAssistantActive: يفتح InstaLLM عند استدعاء المساعد. يبدأ في المحرر، ولا شيء يعمل حتى ترسل.
+  defaultAssistantHint: اختر InstaLLM في موجه النظام للرد على زر المساعد أو إيماءته بمحرر فارغ.
+  active: نشط
+  set: تعيين
+  noAssistantRole: لا يوجد لهذا الإصدار من Android دور مساعد لمنحه. يفتح InstaLLM مع ذلك من أيقونته.
+  backup: النسخ الاحتياطي والاستعادة
+  backupSubtitle: احفظ المحادثات والشخصيات والملفات والإعدادات والمعايير في ملف واحد
+  optimizeImages: تحسين الصور قبل الإرسال
+  optimizeImagesSubtitle: تصغير الصور الكبيرة وإعادة ترميزها إلى حجم يستطيع نموذج محلي تحمله. إعادة الترميز تزيل أيضاً بياناتها الوصفية.
+  longestEdge: أطول حافة
+  pixels: ${pixels} بكسل
+  removeMetadata: إزالة بيانات الصورة الوصفية
+  removeMetadataOptimized: يحفظ التحسين الصور أصلاً دون EXIF/GPS.
+  removeMetadataHint: يعيد ترميز الصور دون EXIF/GPS قبل الحفظ.
+  manage: إدارة
+  hfToken: رمز Hugging Face
+  hfChecking: يتحقق…
+  hfNotSet: غير معيّن. تشترك التنزيلات في حد Hugging Face المجهول.
+  hfConnected: متصل باسم ${account}. تستخدم التنزيلات حدود هذا الحساب.
+  hfSaved: تم الحفظ. تستخدم التنزيلات حدود هذا الحساب.
+  hfAdd: إضافة
+  hfRemoved: تمت إزالة الرمز. التنزيلات مجهولة مجدداً.
+  hfConnectedShort: متصل باسم ${account}.
+  hfUnverified: تم حفظ الرمز. تعذر التحقق منه الآن.
 voice:
-  title: "الصوت"
-  deviceRecognition: "تعرف الجهاز"
-  deviceFast: "سريع وخفيف، لكن قد يعالج النظام الصوت على خوادم المورّد."
-  notAllowedYet: "غير مسموح بعد: اسمح بالأسفل، أو استخدم Whisper الذي لا يحتاج إذن تعرف الكلام."
-  unsupported: "لا توجد في هذه المنصة أداة تعرف كلام يمكن لـ InstaLLM استخدامها. يعمل Whisper دون اتصال على هذا الجهاز."
-  notAuthorizedOtherApp: "يعرض macOS هذا المطالبة فقط لتطبيق بدأه بنفسه، وقد بدأ هذا التطبيق برنامج آخر. افتح InstaLLM من Finder أو Dock للسماح؛ Whisper لا يحتاج إذن تعرف الكلام."
-  checking: "جار التحقق مما إذا كان هذا الجهاز يستطيع تعرف الكلام…"
-  allowedNow: "تعرف الجهاز مسموح الآن."
-  noRecognizer: "لا توجد في هذا الجهاز أداة تعرف كلام يمكن لـ InstaLLM استخدامها."
-  refused: "لم يسمح macOS بتعرف الكلام. Whisper لا يحتاج إذن تعرف الكلام."
-  allowTooltip: "اطلب من النظام السماح لـ InstaLLM باستخدام أداة تعرف الكلام الخاصة به."
-  allow: "السماح بتعرف الجهاز"
-  whisper: "Whisper"
-  whisperMissing: "دون اتصال كلياً مع نموذج Whisper. نزّل واحداً بالأسفل أولاً."
-  whisperReady: "دون اتصال كلياً، يشغّل ${model} (${size}) على هذا الجهاز. الصوت لا يغادره أبداً."
-  whisperModel: "نموذج Whisper"
-  chooseModel: "اختر نموذجاً للتنزيل"
-  modelSummary: "${model} · ${size} · ${detail}"
-  readAloud: "قراءة الردود الجديدة بصوت عالٍ"
-  readAloudHint: "يقرأ الرد مرة واحدة فور انتهائه. لكل رد أيضاً إجراء قراءة خاص به."
-  choose: "اختر"
-  missingVoice: "ذلك الصوت لم يعد مثبتاً؛ يُستخدم صوت الجهاز الافتراضي بدلاً منه."
-  speed: "السرعة"
+  title: الصوت
+  deviceRecognition: تعرف الجهاز
+  deviceFast: سريع وخفيف، لكن قد يعالج النظام الصوت على خوادم المورّد.
+  notAllowedYet: 'غير مسموح بعد: اسمح بالأسفل، أو استخدم Whisper الذي لا يحتاج إذن تعرف الكلام.'
+  unsupported: لا توجد في هذه المنصة أداة تعرف كلام يمكن لـ InstaLLM استخدامها. يعمل Whisper دون اتصال على هذا الجهاز.
+  notAuthorizedOtherApp: يعرض macOS هذا المطالبة فقط لتطبيق بدأه بنفسه، وقد بدأ هذا التطبيق برنامج آخر. افتح InstaLLM من Finder أو Dock للسماح؛ Whisper لا يحتاج إذن تعرف الكلام.
+  checking: جار التحقق مما إذا كان هذا الجهاز يستطيع تعرف الكلام…
+  allowedNow: تعرف الجهاز مسموح الآن.
+  noRecognizer: لا توجد في هذا الجهاز أداة تعرف كلام يمكن لـ InstaLLM استخدامها.
+  refused: لم يسمح macOS بتعرف الكلام. Whisper لا يحتاج إذن تعرف الكلام.
+  allowTooltip: اطلب من النظام السماح لـ InstaLLM باستخدام أداة تعرف الكلام الخاصة به.
+  allow: السماح بتعرف الجهاز
+  whisper: Whisper
+  whisperMissing: دون اتصال كلياً مع نموذج Whisper. نزّل واحداً بالأسفل أولاً.
+  whisperReady: دون اتصال كلياً، يشغّل ${model} (${size}) على هذا الجهاز. الصوت لا يغادره أبداً.
+  whisperModel: نموذج Whisper
+  chooseModel: اختر نموذجاً للتنزيل
+  modelSummary: ${model} · ${size} · ${detail}
+  readAloud: قراءة الردود الجديدة بصوت عالٍ
+  readAloudHint: يقرأ الرد مرة واحدة فور انتهائه. لكل رد أيضاً إجراء قراءة خاص به.
+  choose: اختر
+  missingVoice: ذلك الصوت لم يعد مثبتاً؛ يُستخدم صوت الجهاز الافتراضي بدلاً منه.
+  speed: السرعة
 common:
-  cancel: "إلغاء"
-  manage: "إدارة"
-  close: "إغلاق"
+  cancel: إلغاء
+  manage: إدارة
+  close: إغلاق
+  error: خطأ
+  success: النجاح
+  ok: حسنًا
+  yes: نعم
+  no: لا
 star:
-  title: "هل يعجبك InstaLLM؟"
-  body: "إعطاء نجمة على GitHub يساعد الآخرين في العثور عليه."
-  notNow: "لا شكراً"
-  action: "إعطاء نجمة على GitHub"
-  settingsTitle: "إعطاء InstaLLM نجمة على GitHub"
-  settingsSubtitle: "مجاني، مفتوح المصدر، بدون سحابة"
-  rateTitle: "قيّم InstaLLM على Google Play"
-  rateSubtitle: "يفتح صفحة Play Store"
+  title: هل يعجبك InstaLLM؟
+  body: إعطاء نجمة على GitHub يساعد الآخرين في العثور عليه.
+  notNow: لا شكراً
+  action: إعطاء نجمة على GitHub
+  settingsTitle: إعطاء InstaLLM نجمة على GitHub
+  settingsSubtitle: مجاني، مفتوح المصدر، بدون سحابة
+  rateTitle: قيّم InstaLLM على Google Play
+  rateSubtitle: يفتح صفحة Play Store
 update:
-  title: "يتوفر تحديث"
-  meta: "لديك ${version} · Google Play"
-  body: "يتوفر إصدار أحدث من InstaLLM على Google Play. محادثاتك ونماذجك تبقى كما هي تماماً."
-  notNow: "ليس الآن"
-  updateNow: "حدّث الآن"
-  downloading: "يتم التنزيل في الخلفية. يمكنك الاستمرار في استخدام InstaLLM؛ سيطلب إعادة التشغيل عند اكتمال التنزيل."
-  hide: "إخفاء"
-  readyTitle: "التحديث جاهز"
-  readyBody: "أعد التشغيل لإكمال التثبيت. محادثتك الحالية محفوظة."
-  later: "لاحقاً"
-  restart: "إعادة التشغيل"
+  title: يتوفر تحديث
+  meta: لديك ${version} · Google Play
+  body: يتوفر إصدار أحدث من InstaLLM على Google Play. محادثاتك ونماذجك تبقى كما هي تماماً.
+  notNow: ليس الآن
+  updateNow: حدّث الآن
+  downloading: يتم التنزيل في الخلفية. يمكنك الاستمرار في استخدام InstaLLM؛ سيطلب إعادة التشغيل عند اكتمال التنزيل.
+  hide: إخفاء
+  readyTitle: التحديث جاهز
+  readyBody: أعد التشغيل لإكمال التثبيت. محادثتك الحالية محفوظة.
+  later: لاحقاً
+  restart: إعادة التشغيل
 memory:
-  title: "الذاكرة"
-  subtitle: "حقائق تختار تذكّرها على هذا الجهاز"
+  title: الذاكرة
+  subtitle: حقائق تختار تذكّرها على هذا الجهاز
+  empty: لا توجد حقائق محفوظة حتى الآن.
+  help: 'في أي مكان: تذكر X أو انسى X. عند كتابتها في محادثة، تبقى الحقيقة في تلك الدردشة؛ يتم التحدث بها في الوضع الصوتي، أو كتابتها كما تذكر عالميًا: X، ويتم حفظها لكل محادثة. أو استخدم الاختيار الصريح أدناه.'
+  add: أضف حقيقة
+  edit: تحرير الحقيقة
+  save: حفظ
+  delete: حذف
+  deleteTitle: هل تريد حذف هذه الحقيقة المحفوظة؟
+  deleteHint: ستتم إزالة الحقيقة من الذاكرة المحفوظة. يتم الاحتفاظ برسائل الدردشة وملخصات المحادثات.
+  fact: حقيقة
+  scope: النطاق
+  conversation: محادثة
+  global: عالمي
+  owner: حفظ في
+  userStated: ذكر المستخدم
+  inferred: استنتج
+  botRecorded: مسجلة بوت
+  expired: انتهت صلاحيتها
+  globalDisabled: تم إيقاف الاستدعاء العالمي
+  globalConsent: استخدم هذه الحقيقة في كل محادثة
+  globalHint: ينطبق هذا الاختيار فقط على هذه الحقيقة. تحتاج الروبوتات أيضًا إلى نطاق ذاكرة عالمي لاستدعائها.
+  expires: تنتهي الصلاحية في (اختياري، YYYY-MM-DD)
+  dateError: أدخل تاريخًا صالحًا مثل YYYY-MM-DD.
+  textError: أدخل حقيقة واحدة تصل إلى 1000 حرف.
+  ownerError: اختر محادثة.
+  saveError: لا يمكن حفظ الذاكرة. تحقق من مساحة التخزين المتاحة وحاول مرة أخرى.
+  noMatch: لا توجد تطابقات دقيقة للحقائق المحفوظة في هذا النطاق. تحقق من الإعدادات → الذاكرة.
+  ambiguous: تتطابق العديد من الحقائق المحفوظة. احذف ما تقصده في الإعدادات → الذاكرة.
+  remembered: محفوظة في الذاكرة.
+  forgotten: تمت إزالتها من الذاكرة المحفوظة. يتم الاحتفاظ بسجل الدردشة وملخصاتها.
+  globalRequired: اختر الاستخدام العالمي لهذه الحقيقة قبل حفظها.
+  noModelHint: تذكر حقيقة ما، أو قم بتثبيت نموذج للدردشة...
+  unavailableOwner: النطاق المحفوظ
+  retry: حاول ثانية
+  commands: أوامر الدردشة
+  actions: أفعال الحقيقة
+  unsupported: تستخدم الذاكرة المحفوظة تنسيقًا غير مدعوم. قم بتحديث InstaLLM لتحريره؛ لقد تم ترك الملف دون تغيير.
+  unsupportedEdit: تستخدم الذاكرة المحفوظة تنسيقًا غير مدعوم. قم بتحديث InstaLLM قبل تحريره.
+  readError: لا يمكن قراءة الذاكرة المحفوظة. تحقق من الوصول إلى مجلد دعم التطبيق وحاول مرة أخرى. تظل الدردشة المحلية متاحة.
+  storageError: لا يمكن حفظ الذاكرة. تحقق من المساحة الخالية وقم بالوصول إلى مجلد دعم التطبيق، ثم حاول مرة أخرى. تم الاحتفاظ بالحقائق الموجودة.
+  consentError: تأكد من مشاركة هذه الحقيقة في كل محادثة قبل حفظها.
+  ownerTextError: أدخل حقيقة واحدة تصل إلى 1000 حرف واختر المحادثة الخاصة بها.
+  missingFact: حقيقة الذاكرة هذه لم تعد موجودة.
 language:
-  title: "اللغة"
-  subtitle: "لغة التطبيق"
-  system: "لغة الجهاز"
-  systemHint: "اتبع إعداد لغة الجهاز."
+  title: اللغة
+  subtitle: لغة التطبيق
+  system: لغة الجهاز
+  systemHint: اتبع إعداد لغة الجهاز.
   malayalam: മലയാളം
   punjabi: ਪੰਜਾਬੀ
   urdu: اردو
@@ -165,5 +212,565 @@ language:
   italian: Italiano
   arabic: العربية
   indonesian: Bahasa Indonesia
-  saveError: "تعذر حفظ اللغة. تحقق من التخزين المتاح وحاول مجدداً."
-  changed: "تم تغيير اللغة."
+  saveError: تعذر حفظ اللغة. تحقق من التخزين المتاح وحاول مجدداً.
+  changed: تم تغيير اللغة.
+  english: الإنجليزية
+  hindi: الهندية
+  bengali: شكرا
+  tamil: هام جدا
+  telugu: نعم
+  kannada: لا
+  marathi: جيد
+  gujarati: شكرا
+login:
+  welcome: مرحبا بكم مرة أخرى
+  subtitle: تسجيل الدخول للمتابعة
+  username: اسم المستخدم
+  password: كلمة المرور
+  signIn: تسجيل الدخول
+  forgotPassword: هل نسيت كلمة المرور؟
+  loginOtp: تسجيل الدخول عبر OTP
+  createAccount: إنشاء حساب
+  noAccountLabel: 'ليس لديك حساب؟ '
+  emailOrPhoneRequired: مطلوب البريد الإلكتروني أو الهاتف
+  passwordRequired: كلمة المرور مطلوبة
+home:
+  title: الصفحة الرئيسية
+  settings: الإعدادات
+  logout: تسجيل الخروج
+botCreation:
+  title: بوت جديد
+  name: اسم
+  create: يخلق
+  template: نموذج
+  noTemplate: لا أحد
+  templateHint: خياري. اختر دورًا، ثم اجعله خاصًا بك.
+  soul: روح
+  soulHint: صف كيف يجب أن يتصرف الروبوت الخاص بك ويجيب.
+  starterSoul: 'أنت مساعد مفيد.
+
+    أعط إجابات واضحة وعملية.
+
+    اطلب التوضيح عند الحاجة.'
+  defaultPortrait: احتفظ بأيقونة الروبوت أو اختر حيوانًا أليفًا.
+  searchPortraits: بحث عن الحيوانات الأليفة
+  portraitHint: يتم حفظ الصور المؤكدة فقط للاستخدام دون اتصال بالإنترنت.
+  portraitsOffline: الصور الشخصية غير متوفرة. لا يزال بإمكانك إنشاء الروبوت الخاص بك.
+  previousPortraits: الصور السابقة
+  nextPortraits: الصور التالية
+  chatError: تم حفظ البوت. اضغط عليه في الروبوتات لفتح الدردشة مرة أخرى.
+  empty: لا يوجد روبوتات حتى الآن. استخدم + لإنشاء خاصتك.
+  saveError: لا يمكن إنشاء البوت. تحقق من مساحة التخزين المتاحة وحاول مرة أخرى.
+botManagement:
+  settings: إعدادات البوت
+  edit: تحرير بوت
+  delete: حذف البوت
+  deleteTitle: هل تريد حذف هذا الروبوت؟
+  deleteHint: ستتم إزالة الروبوت من قائمتك. تظل محادثاته ورسائله قابلة للقراءة في الغرف.
+  deleteError: لا يمكن حذف البوت. تحقق من مساحة التخزين المتاحة وحاول مرة أخرى.
+  deleteSummary: يتم الاحتفاظ بسجل الدردشة الخاص بك.
+  historyOnly: تاريخ الدردشة
+  unavailable: هذا الروبوت لم يعد نشطا. يتم الاحتفاظ بسجل الدردشة الخاص به.
+  emptyHistory: لا توجد رسائل في هذه الدردشة المحفوظة.
+  unavailableAssignee: بوت غير متاح
+roomMentions:
+  title: اذكر أحد أعضاء الغرفة
+roomManagement:
+  settings: إعدادات الغرفة
+  chatSettings: إعدادات الدردشة
+  clear: مسح الدردشة
+  clearSummary: إزالة الرسائل. احتفظ بهذا البوت.
+  clearSavedSummary: إزالة الرسائل. احتفظ بهذه الدردشة.
+  clearTitle: هل تريد مسح هذه الدردشة؟
+  clearHint: يؤدي هذا إلى مسح رسائله بشكل دائم. يتم الاحتفاظ بإعدادات الروبوت والدردشة.
+  clearError: لا يمكن مسح الدردشة. قم بإنهاء أي رد قيد التشغيل، وتحقق من سعة التخزين المتاحة وحاول مرة أخرى.
+modelRepository:
+  addError: لا يمكن إضافة هذا النموذج. يرجى المحاولة مرة أخرى.
+roomBoard:
+  linkedTasks: المهام المرتبطة
+  emptyLinkedTasks: لا توجد مهام مرتبطة حتى الآن.
+  linkedRooms: غرف مترابطة
+  linkTask: مهمة الارتباط
+  openBoard: لوحة مفتوحة
+  changeStatus: تغيير حالة المهمة
+  noTasks: لا توجد مهام غير مرتبطة حتى الآن. قم بإنشاء واحدة على اللوحة أو من رسالة الغرفة.
+  loadError: تعذر تحميل المهام المرتبطة.
+  saveError: تعذر حفظ تغيير المهمة
+  openError: لا يمكن فتح غرفة للمهمة
+  discuss: ناقش في الغرفة
+  openRoom: غرفة مفتوحة
+profileImages:
+  browse: تصفح
+  saved: تم الحفظ
+  noSaved: لا توجد صور محفوظة بعد.
+  title: صورة الملف الشخصي
+  choose: اختر
+  change: تغيير الصورة
+  pickerTitle: اختر صورة ملف تعريف Petdex
+  search: بحث الحيوانات الأليفة بالاسم
+  networkHint: تصفح بيتدكس على الانترنت. يتم حفظ الصور المؤكدة للاستخدام دون اتصال بالإنترنت.
+  startSearch: ابحث عن حيوان أليف لرؤية صور الملف الشخصي.
+  noResults: لم يتم العثور على حيوانات أليفة. حاول اسم آخر.
+  catalogError: تعذر تحميل Petdex. تحقق من اتصالك وأعد المحاولة.
+  imageError: لا يمكن تحميل هذه الصورة. تحقق من اتصالك وحاول مرة أخرى.
+  saveError: لا يمكن حفظ صورة الملف الشخصي. تحقق من مساحة التخزين المتوفرة واستخدم أحدث إصدار من التطبيق.
+  retry: أعد المحاولة
+  useDefault: استخدم الرمز الافتراضي
+vault:
+  title: قبو
+  manage: إدارة الخزائن
+  description: ملاحظات Markdown المحلية ومجلات الروبوت
+  menu: القائمة
+  refresh: تحديث
+  search: ابحث عن ملاحظة بالاسم
+  selectNote: حدد ملاحظة لقراءتها.
+  emptyFolder: لا توجد ملاحظات تخفيض السعر في هذا المجلد.
+  emptyVault: اختر قبوًا لتصفح ملاحظاته.
+  noResults: لا توجد ملاحظات مطابقة.
+  limit: عرض قائمة محدودة. ابحث بشكل أكثر تحديدًا أو افتح مجلدًا أصغر.
+  edit: تحرير
+  save: حفظ
+  cancel: إلغاء
+  delete: حذف
+  deleteTitle: هل تريد حذف الملاحظة؟
+  deleteDescription: هل تريد حذف ${name} من هذا المخزن؟ يتم الاحتفاظ بالملاحظات والمحادثات والروبوتات الأخرى.
+  saved: تم حفظ الملاحظة.
+  deleted: تم حذف الملاحظة.
+  backToFiles: العودة إلى الملفات
+  discardTitle: هل تريد تجاهل التغييرات؟
+  discardDescription: سيتم تجاهل تعديلاتك غير المحفوظة. يتم الاحتفاظ بالملف الموجود على القرص.
+  discard: تجاهل
+  conflict: تغيرت هذه المذكرة على القرص. يتم الاحتفاظ بالمسودة الخاصة بك. انسخ تعديلاتك أو أعد تحميل الملاحظة قبل حفظها أو حذفها.
+  unavailable: لا يمكن قراءة هذا المجلد أو الملاحظة. تحقق من الوصول إلى المجلد وقم بتحديثه، أو اختر المجلد مرة أخرى في إدارة الخزائن.
+  missing: هذا المجلد أو الملاحظة لم يعد موجودا. قم بتحديث القبو.
+  denied: تم تغيير تسجيل المخزن أو الوصول غير متاح. اختر قبوًا مرة أخرى.
+  unsafePath: لا يمكن الوصول إلى المجلدات المرتبطة أو الخارجية هنا. اختر المجلد الأصلي بدلاً من ذلك.
+  tooLarge: تتجاوز هذه الملاحظة حد المحرر البالغ 512 كيلوبايت. تحريره خارج التطبيق. يتم الاحتفاظ بمحتوياته.
+  image: 'الصورة: ${label}'
+  registeredCount: ${count} الخزائن
+  register: تسجيل المجلد
+  prepare: إعداد المخزن المُدار
+  managed: تمكنت
+  external: المجلد الخارجي
+  rename: إعادة تسمية
+  renameTitle: إعادة تسمية المخزن
+  name: الاسم
+  remove: إزالة التسجيل
+  removeTitle: هل ترغب في إزالة تسجيل المخزن؟
+  removeDescription: هل تريد إزالة ${name} من التطبيق؟ يتم الاحتفاظ بجميع الملفات الموجودة في المجلد الخاص به.
+  link: رابط
+  unlink: إلغاء الارتباط
+  linkTitle: ربط مجلد قبو
+  folder: مجلد داخل القبو
+  notLinked: غير مرتبط
+  noVaults: لم يتم تسجيل أي خزائن حتى الآن.
+  registryError: تعذر حفظ سجل المخزن. يتم الاحتفاظ بسجلاتك السابقة.
+  linkError: لا يمكن ربط هذا المجلد. تحقق من المسار والأذونات الخاصة به.
+  linked: تم ربط المخزن.
+  registered: مسجل ${name}.
+  renamed: تمت إعادة تسمية Vault.
+  removed: تمت إزالة التسجيل. يتم الاحتفاظ بالملفات.
+  backupTitle: سجل قبو
+  backupDescription: تسجيلات المجلدات ومسارات المجلدات الخارجية ورابط المخزن؛ تظل ملفات Markdown في مجلداتها
+  restored: ${count} تمت استعادة تسجيل (تسجيلات) Vault
+skills:
+  title: المهارات
+  commands: 'أوامر المهارات المتاحة (إرسال /اسم المهارة متبوعة بمهمتك):'
+  listCommands: قائمة أوامر المهارات المتاحة
+  normalChat: دردشة عادية لم يتم تحديد مهارة الجلسة.
+  unavailable: هذه المهارة غير متوفرة هنا. أرسل / لإدراج المهارات الممكّنة لهذا الروبوت.
+  ambiguous: أكثر من مهارة مؤهلة تحمل هذا الاسم. أرسل / واستخدم الأمر الكامل.
+  selected: تم اختيار ${name} لهذه الدردشة. أضف --resource=path بعد الأمر لتضمين مرجع/قالب معلن. إرسال / الدردشة لمسح.
+  resourceUnavailable: اختر موردًا مُعلنًا من هذه المهارة (ثمانية على الأكثر). أعد استيراد الملفات المفقودة قبل استخدامها.
+  saveError: لا يمكن حفظ اختيار المهارة. يتم الاحتفاظ باختيارك السابق.
+  budgetError: لا تتناسب هذه المهارة ومواردها المطلوبة مع ميزانية المهارات الحالية. قم بزيادة ميزانية السياق أو استخدم /chat.
+  inspector: تفاصيل السياق
+  bodyTokens: تعليمات المهارة
+  resourceTokens: موارد المهارة
+  observationTokens: نتائج البرنامج النصي للمهارة
+  selectedHint: أرسل / لاختيار مهارة أو / قم بالدردشة لمسحها.
+  lastRequest: الطلب الأخير · الرموز المقدرة
+  otherInput: مدخلات أخرى (النظام، الأدوات، التاريخ، المستندات)
+  inputTotal: إجمالي المدخلات
+  outputReservation: الإخراج المحجوز
+  window: نافذة السياق
+  followUpBudget: يتم تسجيل نتيجة الأداة ولكنها لا تناسب المتابعة مع نظام المطالبة وحجز الإجابة. تقليل المهمة أو زيادة ميزانية السياق.
+  chatHint: رسالة تثبيت LLM...
+  botHint: الرسالة ${name}...
+  roomHint: قم بمراسلة الغرفة (@اسم الروبوت)...
+  scriptFiles: 'البرامج النصية: ${names}'
+shell:
+  voiceMode: وضع الصوت
+  voiceModeSubtitle: التحدث، حر اليدين
+  newChat: دردشة جديدة
+  star: قم بتمييز هذا المشروع بنجمة على GitHub
+  sponsor: رعاية هذا المشروع
+  noConversations: لا توجد محادثات حتى الآن.
+  roomName: اسم الغرفة
+chatHome:
+  greetingMorning: صباح الخير
+  greetingAfternoon: مساء الخير
+  greetingEvening: مساء الخير
+  offlineLine: التشغيل بنسبة 100% على الجهاز · خاص بك
+  suggestionEmail: قم بصياغة رسالة بريد إلكتروني
+  suggestionEmailHint: إلى صاحبي…
+  suggestionEmailPrompt: 'ساعدني في صياغة رسالة بريد إلكتروني مهذبة إلى مالك العقار '
+  suggestionDocs: تلخيص المستندات
+  suggestionDocsHint: من معرفتي…
+  suggestionDocsPrompt: 'تلخيص النقاط الرئيسية من المستندات الخاصة بي حول '
+  suggestionIdeas: العصف الذهني
+  suggestionIdeasHint: أفكار ل…
+  suggestionIdeasPrompt: 'العصف الذهني 5 أفكار إبداعية ل '
+  suggestionImage: اسأل عن الصورة
+  suggestionImageHint: ارفق ثم اسأل...
+  suggestionImagePrompt: 'ماذا ترى في هذه الصورة؟ '
+  noModelsTitle: لا يوجد نماذج جاهزة
+  noModelsBody: تحتاج إلى تنزيل نموذج قبل أن تتمكن من بدء الدردشة.
+  goToModels: انتقل إلى اختيار النموذج
+  replaceSelection: استبدال التحديد
+  saveChatAs: حفظ الدردشة باسم
+  saveAs: حفظ باسم ${format}
+  assistantResponding: المساعد يجيب...
+  waitForResponse: انتظر الرد الحالي...
+  askAboutImage: اسأل عن صورتك أو ابدأ محادثة...
+  stop: توقف
+  visionRequired: اختر نموذجًا قادرًا على الرؤية تم تنزيله قبل إرسال الصورة.
+contextPanel:
+  usage: استخدام السياق
+  title: السياق
+  promptUsage: الاستخدام الفوري
+  systemPromptAndTools: موجه النظام والأدوات
+  systemPrompt: موجه النظام
+  promptInput: الإدخال الفوري
+  history: تاريخ المحادثة
+  earlierTurns: المنعطفات السابقة (ملخص)
+  documents: الوثائق المستردة
+  messages: الرسائل
+  included: متضمنة
+  dropped: تم إسقاطه (أقدم)
+  shortened: تقصير
+  budgetRunning: ميزانية الطلب قيد التشغيل الآن.
+  budgetNext: ما هي تكلفة الرسالة التالية من هذه المحادثة؟ تتم إضافة الاسترجاع من مجموعتك المعرفية عند إرسالها.
+  noTools: لا يمكن لهذا النموذج استدعاء الأدوات، لذلك لا يتم إرسال عقد الأداة.
+  condenseWithSummary: يتم تكثيف المنعطفات التي لم تعد مناسبة محليًا في الملخص أعلاه، بحيث تستمر المحادثة الطويلة في بدايتها.
+  condensePlain: يتم إسقاط الأدوار الأقدم بمجرد نفاد ميزانية الإدخال ويتم تكثيفها محليًا في ملخص مع نمو الدردشة. الرسالة الطويلة تحافظ على بدايتها ونهايتها.
+conversations:
+  title: المحادثات
+  newChat: دردشة جديدة
+  searchHint: بحث في المحادثات
+  importClipboard: استيراد من الحافظة
+  exportClipboard: تصدير الكل إلى الحافظة
+  noMessages: لا توجد رسائل حتى الآن
+  actions: إجراءات المحادثة
+  rename: إعادة تسمية
+  pin: دبوس
+  unpin: إزالة التثبيت
+  copyJson: انسخ كـ JSON
+  delete: حذف
+  renameTitle: إعادة تسمية المحادثة
+  save: حفظ
+  allCopied: تم نسخ كافة المحادثات بتنسيق JSON.
+  oneCopied: تم نسخ "${title}" بتنسيق JSON.
+  exportFailed: 'فشل التصدير: ${error}'
+  importTitle: استيراد المحادثات
+  importHint: الصق المحادثة المصدرة بتنسيق JSON هنا
+  import: استيراد
+  nothingToImport: لا شيء للاستيراد.
+  imported: تم استيراد ${count} محادثة (محادثات).
+  importFailed: 'فشل الاستيراد: ${error}'
+  justNow: الآن فقط
+  minutesAgo: ${count}قبل دقيقة
+  noMatch: لا توجد محادثات تطابق بحثك.
+  empty: لا توجد محادثات حتى الآن.
+  noMatchHint: حاول استخدام مصطلح بحث مختلف.
+  emptyHint: ابدأ محادثة جديدة أو قم باستيراد المحادثات من JSON.
+composer:
+  addQuestionFirst: أضف سؤالاً قبل إرسال المرفقات.
+  fileStillAttached: ${error} لا يزال الملف مرفقا بهذه الرسالة.
+  imagesGone: هذه الصور لم تعد موجودة على هذا الجهاز.
+  editResend: تحرير وإعادة إرسال
+  editHint: تحرير رسالتك...
+  resend: إعادة الإرسال
+  savedTo: تم الحفظ في ${label}
+  open: مفتوح
+  menu: القائمة
+  dismiss: استبعاد
+  oneImageAttached: 1 صورة مرفقة
+  imagesAttached: ${count} الصور مرفقة
+  clearAll: مسح الكل
+  oneReusedImage: صورة واحدة هي نسخة تخزنها هذه الدردشة بالفعل ويتم إرسالها كما هي.
+  reusedImages: ${count} الصور هي نسخ تخزنها هذه الدردشة بالفعل ويتم إرسالها كما هي.
+  oneDocumentAttached: 1 وثيقة مرفقة
+  documentsAttached: ${count} المستندات المرفقة
+  indexedOnSend: تتم فهرسة النص عند الإرسال، حتى يتمكن الرد من قراءته.
+  removeDocument: قم بإزالة هذا المستند
+  imagesFromChat: صور من هذه الدردشة
+  reusedImageNote: الصورة المعاد استخدامها هي النسخة المخزنة مع الرسالة الأصلية، لذلك لا يتم إعدادها مرة أخرى وتظل متاحة حتى عند نقل الملف المختار.
+  alreadyAttached: تعلق بالفعل
+  attachCopy: إرفاق هذه النسخة
+  removeImage: إزالة الصورة
+toolPermission:
+  ask: اسأل
+  allowAll: السماح للجميع
+  askTooltip: اسأل قبل تشغيل إجراء الجهاز
+  allowAllTooltip: يتم تشغيل إجراءات الجهاز دون طلب ذلك
+profiles:
+  title: ملفات تعريف الاستدلال
+  newProfile: ملف تعريف جديد
+  bundleTitle: إعدادات وقت تشغيل حزمة الملفات الشخصية
+  bundleBody: حجم السياق، والخيوط، وتفريغ GPU وأخذ العينات. يتم استخدام ملف التعريف النشط لكل طلب، ولا يغير ملف التعريف سوى ما قمت بتعيينه فيه — وكل شيء آخر يحافظ على التطبيق الافتراضي لهذا الجهاز.
+  builtIn: مدمج
+  builtInNote: تم الشحن باستخدام InstaLLM. تكرار واحد لتغييره.
+  custom: مخصص
+  customEmpty: لا توجد ملفات تعريف مخصصة حتى الآن. قم بإنشاء واحد لجهاز أو حجم نموذج أو سير عمل تستمر في العودة إليه.
+  savedNamed: تم الحفظ "${name}".
+  activate: تفعيل
+  createdNamed: تم إنشاء "${name}".
+  deleteTitle: هل تريد حذف "${name}"؟
+  deleteBody: تتم إزالة الملف الشخصي من هذا الجهاز. المحادثات لا تتأثر
+  delete: حذف
+  deletedNamed: تم حذف "${name}".
+  failed: هذا لم ينجح.
+  activeNamed: 'نشط: ${name}'
+  actions: إجراءات الملف الشخصي
+  duplicate: مكررة
+  edit: تحرير
+  editTitle: تحرير الملف الشخصي
+  saving: جارٍ الحفظ...
+  save: حفظ
+  onThisDevice: على هذا الجهاز
+  name: الاسم
+  description: الوصف (اختياري)
+  contextSize: حجم السياق
+  contextSizeHint: مقدار المحادثة التي يمكن للنموذج رؤيتها في وقت واحد
+  contextWindow: نافذة السياق
+  promptBatch: حجم الدفعة الفوري
+  promptBatchHint: تتم معالجة الرموز المميزة لكل دفعة أثناء قراءة المطالبة
+  batchSize: حجم الدفعة
+  threads: المواضيع
+  threadsHint: حساب المواضيع للتوليد والمعالجة السريعة
+  generationThreads: خيوط الجيل
+  promptThreads: المواضيع سريعة
+  gpuOffload: تفريغ GPU
+  gpuOffloadHint: الطبقات المحفوظة على وحدة معالجة الرسومات وحيث توجد ذاكرة التخزين المؤقت KV
+  keepKv: احتفظ بذاكرة التخزين المؤقت KV على وحدة معالجة الرسومات
+  sampling: أخذ العينات
+  samplingHint: يتجاوز إعدادات أخذ العينات في الإعدادات
+  temperature: درجة الحرارة
+  topP: أعلى ص
+  topK: توب ك
+  answerLength: طول الإجابة
+  answerLengthHint: الحد الأقصى من الرموز التي تم إنشاؤها لإجابة واحدة
+  maximumOutput: الحد الأقصى للإنتاج
+  nameRequired: قم بتسمية الملف الشخصي.
+  saveFailed: لا يمكن حفظ الملف الشخصي.
+  gpuLayers: طبقات GPU
+benchmark:
+  title: المعيار
+  tabLocal: المعيار المحلي
+  tabCompare: قارن
+  tabTools: استدعاءات الأداة
+  localTitle: معيار LLM المحلي
+  localSubtitle: تشغيل نفس المطالبة القصيرة عبر كل نموذج تم تنزيله لإجراء مقارنة عادلة على الجهاز.
+  prompt: موجه
+  maxOutput: ماكس الناتج
+  run: تشغيل المعيار
+  running: تشغيل المعيار...
+  stopChat: قم بإيقاف استجابة الدردشة الحالية قبل تشغيل المعيار المحلي.
+  benchmarkingCount: قياس الأداء ${count} النموذج (النماذج) التي تم تنزيلها...
+  noModels: لا توجد نماذج محلية متاحة حتى الآن. قم بتنزيل واحد من اختيار النموذج لبدء قياس الأداء.
+  results: النتائج
+  history: التاريخ
+  clear: واضح
+  historyEmpty: لم يتم حفظ أي عمليات تشغيل حتى الآن. يتم تخزين كل معيار على هذا الجهاز حتى تتمكن من مقارنة التكوينات مع مرور الوقت.
+  historyNote: تتضمن عمليات التشغيل المحفوظة تكوين وقت التشغيل ولقطات الجهاز، بحيث تظل النتائج قابلة للمقارنة عبر الإصدارات.
+  latency: الكمون
+  tokensPerSec: الرموز / ثانية
+  output: الإخراج
+  firstToken: الرمز الأول
+  promptTokEst: توك/s موجه (تقديريًا)
+  peakMemory: ذروة الذاكرة
+  unknownError: خطأ مرجعي غير معروف.
+  responsePreview: معاينة الاستجابة
+  kvOnGpu: كيلو فولت على GPU
+  runtimeMissing: لم يتم الإبلاغ عن تكوين وقت التشغيل بواسطة هذا الإصدار.
+  error: خطأ
+  deviceSummary: 'الجهاز: ${summary}'
+  editSuitePrompt: تعديل موجه المجموعة
+  save: حفظ
+  modelComparison: مقارنة النماذج
+  compareSubtitle: أرسل مطالبة واحدة إلى النماذج المثبتة ${min} – ${max} وشاهد كل إجابة مع سرعتها ورموزها وأرقام الذاكرة الخاصة بها.
+  models: نماذج
+  ggufNeeded: اختر نموذجين من GGUF تم تنزيلهما على الأقل، أو قم بتثبيت نموذج GGUF للمقارنة بين أحدهما.
+  oneAtATime: يتم تشغيل النماذج واحدًا تلو الآخر — ولا يتم تحميل النموذج التالي إلا بعد انتهاء الإجابة السابقة — لذلك لا يتواجد نموذجان في وقت واحد أبدًا.
+  promptHint: ما الذي يجب أن يجيب عليه كل نموذج؟
+  promptNote: يتم إرساله بدون تغيير إلى كل نموذج، بنفس ميزانية إخراج الرمز المميز ${tokens} ونفس نافذة السياق.
+  promptSuite: جناح عاجل
+  promptsCount: ${count} من ${max} المطالبات
+  suiteHint: أضف مطالبات لإرسال مجموعة كاملة من الأسئلة إلى نفس النماذج في جولة واحدة. تحتفظ كل مطالبة بإجاباتها الخاصة، ويقوم "تشغيل المطالبات ${count}" بتشغيلها بالترتيب.
+  suiteEditTooltip: انقر للتحرير، ✕ للإزالة
+  suiteAddHint: موجه آخر لنفس النماذج
+  add: أضف
+  clearSuiteAnswers: إجابات جناح واضحة
+  blind: مقارنة عمياء
+  blindOn: يتم تسمية الإجابات بـ A وB وC... بدون أسماء العارضات حتى تكشف واحدة أو تختارها.
+  blindOff: تظل أسماء النماذج مرئية بجوار كل إجابة.
+  savedSets: المجموعات المحفوظة
+  saveCurrent: حفظ الحالي
+  loadingSets: جارٍ تحميل المجموعات المحفوظة…
+  newerVersion: تمت كتابة المجموعات المحفوظة بواسطة إصدار أحدث من InstaLLM ولا يمكن قراءتها هنا.
+  comparing: مقارنة...
+  compareModels: مقارنة النماذج
+  stop: توقف
+  runPrompts: قم بتشغيل المطالبات ${count}
+  clearResults: نتائج واضحة
+  suiteAnswers: إجابات جناح
+  answers: الإجابات
+  stoppedPartial: توقفت - قد تكون الإجابة الأخيرة جزئية
+  preferredLabel: 'المفضل: ${label}'
+  preferredAnswer: 'الإجابة المفضلة: '
+  export: تصدير
+  revealAll: تكشف كل شيء
+  clearPreferred: واضح المفضل
+  suitePromptPosition: موجه المجموعة ${position} من ${total}
+  finishing: الانتهاء من المقارنة...
+  runningPosition: 'تشغيل ${position} من ${total}: ${model}...'
+  promptPosition: مطالبة ${index} من ${total}
+  notRun: 'لم يتم تشغيله: تم إيقاف المجموعة قبل هذه المطالبة.'
+  deleteSetTitle: هل تريد حذف هذه المجموعة المحفوظة؟
+  saveSetTitle: حفظ مجموعة المقارنة
+  name: الاسم
+  exportStoppedSuite: تصدير جناح متوقف؟
+  exportStoppedSuiteBody: 'تم إيقاف المجموعة مبكرًا: قد تكون الإجابة الأخيرة جزئية ولم يتم تشغيل بعض المطالبات. التصدير يقول ذلك.'
+  exportAnyway: تصدير على أي حال
+  suiteCopied: تم نسخ الجناح كـ ${format}.
+  nothingToExport: لا يوجد شيء للتصدير بعد.
+  exportFailed: 'فشل التصدير: ${error}'
+  exportStoppedRun: تصدير تشغيل متوقف؟
+  exportStoppedRunBody: قد تكون الإجابة الأخيرة جزئية. يقول التصدير أن التشغيل قد توقف.
+  comparisonCopied: تم نسخ المقارنة باسم ${format}.
+  revealModel: كشف هذا النموذج
+  copyAnswer: انسخ الإجابة
+  answerCopied: تم نسخ الإجابة.
+  clearHistoryTitle: هل تريد مسح سجل الأداء؟
+  clearHistoryBody: يؤدي هذا إلى إزالة كل معيار تم حفظه من هذا الجهاز.
+  historyCleared: تم محو سجل المعيار.
+  clearFailed: 'تعذر مسح سجل الأداء: ${error}'
+  downloadFirst: قم بتنزيل نموذج محلي واحد على الأقل لتشغيل المعايير.
+  failedLocal: 'فشل تشغيل المعيار المحلي: ${error}'
+  savedSetsHint: قم بحفظ النماذج والمطالبة باستخدامها بشكل متكرر، ثم قم بتحميلها مرة أخرى بنقرة واحدة. لا شيء يترك الجهاز
+  savedSetsReadOnly: تمت كتابة المجموعات المحفوظة بواسطة إصدار أحدث من InstaLLM، لذا يمكن تحميلها ولكن لا يمكن تغييرها هنا.
+  stopChatCompare: أوقف استجابة الدردشة الحالية قبل مقارنة النماذج.
+models:
+  title: نماذج
+  back: العودة
+  estimating: تقدير...
+  couldNotEstimate: لا يمكن تقدير
+  installToEstimate: تثبيت لتقدير
+  metadataUnavailable: البيانات الوصفية غير متاحة
+  needsAbout: يحتاج حوالي ${required} · ذاكرة الجهاز غير معروفة
+  clearFilters: مسح المرشحات
+  addModel: إضافة نموذج
+  clear: واضح
+  searchHint: نماذج البحث
+  clearSearch: مسح البحث
+  sortBestFit: 'الترتيب: الأفضل'
+  sortSmallest: 'الترتيب: الأصغر'
+  sortModels: فرز النماذج
+  bestFitOption: الأنسب لهذا الجهاز
+  smallestFirst: الأصغر أولاً
+  bestFit: أفضل ملاءمة
+  onlyFits: فقط ما يناسب هنا
+  filters: المرشحات
+  task: المهمة
+  allModels: جميع الموديلات
+  parameters: المعلمات
+  thisMac: هذا ماك
+  thisDevice: هذا الجهاز
+  disk: القرص
+  storageUnknown: التخزين غير معروف
+  installed: مثبتة
+  catalog: كتالوج
+  loadMore: تحميل المزيد من النماذج
+  fileMissing: الملف مفقود — قم بالتنزيل مرة أخرى
+  hideDetails: إخفاء التفاصيل
+  showDetails: إظهار التفاصيل
+  custom: مخصص
+  onThisDevice: على هذا الجهاز
+  file: ملف
+  inUse: قيد الاستخدام
+  useThisModel: استخدم هذا النموذج
+  download: تحميل
+  quant: الكمية
+  fitOnDevice: تناسب على هذا الجهاز
+  fit: صالح
+  context: السياق
+  size: الحجم
+  action: العمل
+  contextFromGguf: تتم قراءة السياق من ملف GGUF بمجرد تثبيت النموذج.
+  modelProvides: يوفر النموذج ${context} سياقًا
+  modelProvidesAbout: يوفر النموذج سياق ${context}؛ حول ${requested} مطلوب.
+  downloadQuant: تحميل ${quant}
+  fitUnknown: الملاءمة غير معروفة لهذا الملف
+  readingMemory: قراءة ذاكرة هذا الجهاز…
+  fits: يناسب
+  slow: بطيء
+  risk: خطر
+  kind: نوع
+  builtIn: مدمج
+  source: المصدر
+  promptFormat: تنسيق سريع
+  visionProjector: جهاز عرض الرؤية
+  downloadsWith: التنزيلات مع النموذج
+  none: لا شيء
+  installedLabel: تم التثبيت
+  fileMissingShort: الملف مفقود
+  capabilities: القدرات
+  localFile: الملف المحلي
+  externalFile: ملف خارجي
+  downloadUrl: تنزيل عنوان URL
+  unknown: غير معروف
+  remove: إزالة
+  delete: حذف
+  pauseDownload: وقفة التحميل
+  noModelsYet: لا توجد نماذج حتى الآن.
+  noMatchQueryFilters: لا توجد نماذج تتطابق مع استعلام البحث والمرشحات المحددة.
+  noMatchQuery: لا توجد نماذج تطابق بحثك.
+  noMatchFilters: لا توجد نماذج تتطابق مع عوامل التصفية المحددة.
+  catalogOffline: تتم قراءة القائمة من Hugging Face، ولا يتم تجميعها في التطبيق. اتصل بالإنترنت وقم بتحميله مرة أخرى.
+  adjustSearch: حاول تعديل بحثك أو إزالة المرشحات لرؤية المزيد.
+  loadModels: تحميل النماذج
+  clearSearchTitle: مسح البحث
+  clearFiltersTitle: مسح المرشحات
+  addAModel: إضافة نموذج
+  importFromDevice: قم باستيراد GGUF من هذا الجهاز
+  importFromDeviceHint: اقرأ البيانات الوصفية، ثم انسخها أو احتفظ بها في مكانها
+  browseRepository: تصفح مستودع Hugging Face
+  addDirectLink: اضافة رابط تحميل مباشر
+  directLinkHint: أي عنوان URL مباشر بتنسيق ‎.gguf
+  addToken: أضف رمزًا يعانق الوجه
+  addTokenHint: حدود تنزيل أعلى؛ تم إرسالها فقط إلى Huggingface.co
+  tokenSaved: تم حفظ الرمز المميز. سوف يستخدمه الكتالوج والتنزيلات.
+  tokenRemoved: تمت إزالة الرمز المميز. التنزيلات مجهولة مرة أخرى.
+  addModelTitle: إضافة نموذج
+  modelLink: رابط النموذج
+  modelName: الاسم
+  parameterSize: حجم المعلمة
+  description: الوصف (اختياري)
+  capabilitiesOptional: القدرات (اختياري)
+  capabilitiesHint: اختر شريحة واحدة أو أكثر. إذا كان هذا نموذجًا لوجه معانق، فسيحاول التطبيق أيضًا استنتاج إمكانيات المطابقة تلقائيًا.
+  fileLocationUnknown: موقع ملف النموذج غير معروف.
+  ggufMetadata: البيانات التعريفية لـ GGUF
+  modelProvidesNoFit: يوفر النموذج سياق ${context}؛ لا يستطيع هذا الجهاز تقدير مقدار ما يناسبه.
+  modelProvidesFit: يوفر النموذج سياق ${context}؛ حوالي ${runnable} يناسب هذا الجهاز.
+  removeExternal: هل تريد إزالة ${name} من InstaLLM؟ يبقى الملف الأصلي الموجود في ${path} على جهازك.
+  removeImported: إزالة ${name}؟ سيتم حذف النسخة المستوردة المخزنة بواسطة InstaLLM لتحرير مساحة التخزين.
+  deleteConfirm: هل أنت متأكد أنك تريد حذف ${name}؟ سيؤدي هذا إلى تحرير مساحة التخزين.
+  removeModelTitle: هل ترغب في إزالة النموذج؟
+  deleteModelTitle: هل تريد حذف النموذج؟
+  storage: التخزين
+  deleteNamed: حذف ${name}
+  urlError: أدخل عنوان URL صالحًا لـ http/https.
+  nameError: الاسم مطلوب.
+  sizeError: استخدم التنسيق مثل 1.5B، 800M، 360M.
+  add: يضيف

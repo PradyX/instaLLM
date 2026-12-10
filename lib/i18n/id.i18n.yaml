@@ -1,158 +1,205 @@
-# Bahasa Indonesia (Indonesian)
+# id catalog. Machine translated from en.i18n.yaml.
 # Slang falls back to en.i18n.yaml for any key missing here.
 navigation:
-  benchmark: "Benchmark"
-  about: "Tentang"
-  models: "Model"
-  settings: "Pengaturan"
-  chats: "Chat"
-  bots: "Bot"
-  rooms: "Ruang"
-  searchChats: "Cari chat"
-  seeAll: "Lihat semua"
+  benchmark: Benchmark
+  about: Tentang
+  models: Model
+  settings: Pengaturan
+  chats: Chat
+  bots: Bot
+  rooms: Ruang
+  searchChats: Cari chat
+  seeAll: Lihat semua
 appearance:
-  themeMode: "Mode tema"
-  auto: "Otomatis"
-  light: "Terang"
-  dark: "Gelap"
-  surfaceStyle: "Gaya permukaan"
-  solid: "Padat"
-  translucent: "Translusen"
-  accentColor: "Warna aksen"
-  interface: "Antarmuka"
-  contrast: "Kontras"
-  contrastHint: "Tingkatkan kontras warna, teks, dan batas."
-  glassOpacity: "Opasitas kaca"
-  glassOpacityHint: "Nilai lebih tinggi membuat panel translusen lebih padat."
-  glassOpacitySolidHint: "Pilih Translusen untuk menyesuaikan opasitas kaca."
-  green: "Hijau"
-  blue: "Biru"
-  purple: "Ungu"
-  teal: "Teal"
-  pink: "Merah muda"
-  orange: "Oranye"
-  red: "Merah"
-  amber: "Kuning keemasan"
-  grey: "Abu-abu"
-  modeSaveError: "Mode tema tidak bisa disimpan. Periksa penyimpanan yang tersedia lalu coba lagi."
-  loadError: "Tidak bisa memuat preferensi tampilan. Mulai ulang aplikasi."
-  saveError: "Tidak bisa menyimpan preferensi tampilan. Periksa penyimpanan yang tersedia lalu coba lagi."
-  newerVersion: "Preferensi tampilan ini memerlukan versi aplikasi yang lebih baru. Perbarui aplikasi untuk mengubahnya."
+  themeMode: Mode tema
+  auto: Otomatis
+  light: Terang
+  dark: Gelap
+  surfaceStyle: Gaya permukaan
+  solid: Padat
+  translucent: Translusen
+  accentColor: Warna aksen
+  interface: Antarmuka
+  contrast: Kontras
+  contrastHint: Tingkatkan kontras warna, teks, dan batas.
+  glassOpacity: Opasitas kaca
+  glassOpacityHint: Nilai lebih tinggi membuat panel translusen lebih padat.
+  glassOpacitySolidHint: Pilih Translusen untuk menyesuaikan opasitas kaca.
+  green: Hijau
+  blue: Biru
+  purple: Ungu
+  teal: Teal
+  pink: Merah muda
+  orange: Oranye
+  red: Merah
+  amber: Kuning keemasan
+  grey: Abu-abu
+  modeSaveError: Mode tema tidak bisa disimpan. Periksa penyimpanan yang tersedia lalu coba lagi.
+  loadError: Tidak bisa memuat preferensi tampilan. Mulai ulang aplikasi.
+  saveError: Tidak bisa menyimpan preferensi tampilan. Periksa penyimpanan yang tersedia lalu coba lagi.
+  newerVersion: Preferensi tampilan ini memerlukan versi aplikasi yang lebih baru. Perbarui aplikasi untuk mengubahnya.
 settings:
-  title: "Pengaturan"
-  appearance: "Tampilan"
-  chat: "Chat"
-  models: "Model"
-  sharing: "Berbagi"
-  voice: "Suara"
-  data: "Data"
-  images: "Gambar"
-  personas: "Persona"
-  personasSubtitle: "Default: ${name}"
-  inferenceProfiles: "Profil inferensi"
-  inferenceProfilesSubtitle: "Aktif: ${name}"
-  context: "Konteks"
-  contextSubtitle: "Anggaran: ${budget}"
-  budgetAutomatic: "Otomatis"
-  budgetLimited: "Dibatasi ${tokens} token"
-  skills: "Keterampilan"
-  skillsSubtitle: "Prosedur yang dapat dipakai ulang yang bisa diikuti bot"
-  hooks: "Hook"
-  hooksSubtitle: "Aturan yang menolak atau menanyakan apa yang bisa disentuh agen"
-  mcp: "Server MCP"
-  mcpSubtitle: "Alat eksternal yang bisa digunakan bot"
-  knowledge: "Pengetahuan"
-  knowledgeSubtitle: "Koleksi, penyetelan, dan pratinjau pengambilan"
-  reminders: "Pengingat"
-  remindersSubtitle: "Tugas terjadwal yang berjalan offline"
-  connections: "Koneksi"
-  connectionsSubtitle: "Kalender dan kotak masuk, dibaca secara lokal"
-  network: "Jaringan"
-  networkSubtitle: "Penggunaan web eksplisit, nonaktif sampai diaktifkan"
-  shareTo: "Bagikan ke InstaLLM"
-  shareToSubtitle: "Aplikasi lain dapat memberikan teks, tautan, gambar, atau PDF kepada InstaLLM, dan menawarkannya saat Anda memilih teks. Itu menunggu di editor sampai Anda mengirim: tidak ada yang diunggah dan tidak ada yang dikirim sendiri."
-  defaultAssistant: "Asisten default"
-  defaultAssistantActive: "InstaLLM terbuka saat Anda memanggil asisten. Itu dimulai di editor, dan tidak ada yang berjalan sampai Anda mengirim."
-  defaultAssistantHint: "Pilih InstaLLM di prompt sistem untuk menjawab tombol atau gestur asisten dengan editor kosong."
-  active: "Aktif"
-  set: "Atur"
-  noAssistantRole: "Versi Android ini tidak memiliki peran asisten untuk diberikan. InstaLLM tetap terbuka dari ikonnya."
-  backup: "Cadangkan dan pulihkan"
-  backupSubtitle: "Simpan chat, persona, profil, pengaturan, dan benchmark ke satu file"
-  optimizeImages: "Optimalkan gambar sebelum mengirim"
-  optimizeImagesSubtitle: "Mengecilkan foto besar dan mengode ulangnya ke ukuran yang bisa ditangani model lokal. Pengodean ulang juga menghapus metadatanya."
-  longestEdge: "Tepi terpanjang"
-  pixels: "${pixels} px"
-  removeMetadata: "Hapus metadata gambar"
-  removeMetadataOptimized: "Optimalisasi sudah menyimpan gambar tanpa EXIF/GPS."
-  removeMetadataHint: "Mengode ulang gambar tanpa EXIF/GPS sebelum menyimpan."
-  manage: "Kelola"
-  hfToken: "Token Hugging Face"
-  hfChecking: "Memeriksa…"
-  hfNotSet: "Belum diatur. Unduhan berbagi batas anonim Hugging Face."
-  hfConnected: "Terhubung sebagai ${account}. Unduhan menggunakan batas akun ini."
-  hfSaved: "Tersimpan. Unduhan menggunakan batas akun ini."
-  hfAdd: "Tambah"
-  hfRemoved: "Token dihapus. Unduhan kembali anonim."
-  hfConnectedShort: "Terhubung sebagai ${account}."
-  hfUnverified: "Token tersimpan. Tidak bisa diperiksa saat ini."
+  title: Pengaturan
+  appearance: Tampilan
+  chat: Chat
+  models: Model
+  sharing: Berbagi
+  voice: Suara
+  data: Data
+  images: Gambar
+  personas: Persona
+  personasSubtitle: 'Default: ${name}'
+  inferenceProfiles: Profil inferensi
+  inferenceProfilesSubtitle: 'Aktif: ${name}'
+  context: Konteks
+  contextSubtitle: 'Anggaran: ${budget}'
+  budgetAutomatic: Otomatis
+  budgetLimited: Dibatasi ${tokens} token
+  skills: Keterampilan
+  skillsSubtitle: Prosedur yang dapat dipakai ulang yang bisa diikuti bot
+  hooks: Hook
+  hooksSubtitle: Aturan yang menolak atau menanyakan apa yang bisa disentuh agen
+  mcp: Server MCP
+  mcpSubtitle: Alat eksternal yang bisa digunakan bot
+  knowledge: Pengetahuan
+  knowledgeSubtitle: Koleksi, penyetelan, dan pratinjau pengambilan
+  reminders: Pengingat
+  remindersSubtitle: Tugas terjadwal yang berjalan offline
+  connections: Koneksi
+  connectionsSubtitle: Kalender dan kotak masuk, dibaca secara lokal
+  network: Jaringan
+  networkSubtitle: Penggunaan web eksplisit, nonaktif sampai diaktifkan
+  shareTo: Bagikan ke InstaLLM
+  shareToSubtitle: 'Aplikasi lain dapat memberikan teks, tautan, gambar, atau PDF kepada InstaLLM, dan menawarkannya saat Anda memilih teks. Itu menunggu di editor sampai Anda mengirim: tidak ada yang diunggah dan tidak ada yang dikirim sendiri.'
+  defaultAssistant: Asisten default
+  defaultAssistantActive: InstaLLM terbuka saat Anda memanggil asisten. Itu dimulai di editor, dan tidak ada yang berjalan sampai Anda mengirim.
+  defaultAssistantHint: Pilih InstaLLM di prompt sistem untuk menjawab tombol atau gestur asisten dengan editor kosong.
+  active: Aktif
+  set: Atur
+  noAssistantRole: Versi Android ini tidak memiliki peran asisten untuk diberikan. InstaLLM tetap terbuka dari ikonnya.
+  backup: Cadangkan dan pulihkan
+  backupSubtitle: Simpan chat, persona, profil, pengaturan, dan benchmark ke satu file
+  optimizeImages: Optimalkan gambar sebelum mengirim
+  optimizeImagesSubtitle: Mengecilkan foto besar dan mengode ulangnya ke ukuran yang bisa ditangani model lokal. Pengodean ulang juga menghapus metadatanya.
+  longestEdge: Tepi terpanjang
+  pixels: ${pixels} px
+  removeMetadata: Hapus metadata gambar
+  removeMetadataOptimized: Optimalisasi sudah menyimpan gambar tanpa EXIF/GPS.
+  removeMetadataHint: Mengode ulang gambar tanpa EXIF/GPS sebelum menyimpan.
+  manage: Kelola
+  hfToken: Token Hugging Face
+  hfChecking: Memeriksa…
+  hfNotSet: Belum diatur. Unduhan berbagi batas anonim Hugging Face.
+  hfConnected: Terhubung sebagai ${account}. Unduhan menggunakan batas akun ini.
+  hfSaved: Tersimpan. Unduhan menggunakan batas akun ini.
+  hfAdd: Tambah
+  hfRemoved: Token dihapus. Unduhan kembali anonim.
+  hfConnectedShort: Terhubung sebagai ${account}.
+  hfUnverified: Token tersimpan. Tidak bisa diperiksa saat ini.
 voice:
-  title: "Suara"
-  deviceRecognition: "Pengenalan perangkat"
-  deviceFast: "Cepat dan ringan, tetapi OS dapat memproses audio di server vendor."
-  notAllowedYet: "Belum diizinkan: izinkan di bawah, atau gunakan Whisper, yang tidak memerlukan izin pengenalan suara."
-  unsupported: "Platform ini tidak memiliki pengenal suara yang bisa dipakai InstaLLM. Whisper berjalan offline di perangkat ini."
-  notAuthorizedOtherApp: "macOS hanya menampilkan prompt ini kepada aplikasi yang ia mulai sendiri, dan program lain yang memulai aplikasi ini. Buka InstaLLM dari Finder atau Dock untuk mengizinkan; Whisper tidak memerlukan izin pengenalan suara."
-  checking: "Memeriksa apakah perangkat ini dapat mengenali suara…"
-  allowedNow: "Pengenalan perangkat sekarang diizinkan."
-  noRecognizer: "Perangkat ini tidak memiliki pengenal suara yang bisa dipakai InstaLLM."
-  refused: "macOS tidak mengizinkan pengenalan suara. Whisper tidak memerlukan izin pengenalan suara."
-  allowTooltip: "Minta sistem mengizinkan InstaLLM menggunakan pengenal suaranya."
-  allow: "Izinkan pengenalan perangkat"
-  whisper: "Whisper"
-  whisperMissing: "Sepenuhnya offline dengan model Whisper. Unduh satu dari Model Whisper di bawah dulu."
-  whisperReady: "Sepenuhnya offline, menjalankan ${model} (${size}) di perangkat ini. Audio tidak pernah meninggalkannya."
-  whisperModel: "Model Whisper"
-  chooseModel: "Pilih model untuk diunduh"
-  modelSummary: "${model} · ${size} · ${detail}"
-  readAloud: "Bacakan balasan baru dengan lantang"
-  readAloudHint: "Membacakan balasan sekali, segera setelah selesai. Setiap balasan juga memiliki tindakan bacakan sendiri."
-  choose: "Pilih"
-  missingVoice: "Suara itu tidak lagi terpasang; suara default perangkat digunakan sebagai gantinya."
-  speed: "Kecepatan"
+  title: Suara
+  deviceRecognition: Pengenalan perangkat
+  deviceFast: Cepat dan ringan, tetapi OS dapat memproses audio di server vendor.
+  notAllowedYet: 'Belum diizinkan: izinkan di bawah, atau gunakan Whisper, yang tidak memerlukan izin pengenalan suara.'
+  unsupported: Platform ini tidak memiliki pengenal suara yang bisa dipakai InstaLLM. Whisper berjalan offline di perangkat ini.
+  notAuthorizedOtherApp: macOS hanya menampilkan prompt ini kepada aplikasi yang ia mulai sendiri, dan program lain yang memulai aplikasi ini. Buka InstaLLM dari Finder atau Dock untuk mengizinkan; Whisper tidak memerlukan izin pengenalan suara.
+  checking: Memeriksa apakah perangkat ini dapat mengenali suara…
+  allowedNow: Pengenalan perangkat sekarang diizinkan.
+  noRecognizer: Perangkat ini tidak memiliki pengenal suara yang bisa dipakai InstaLLM.
+  refused: macOS tidak mengizinkan pengenalan suara. Whisper tidak memerlukan izin pengenalan suara.
+  allowTooltip: Minta sistem mengizinkan InstaLLM menggunakan pengenal suaranya.
+  allow: Izinkan pengenalan perangkat
+  whisper: Whisper
+  whisperMissing: Sepenuhnya offline dengan model Whisper. Unduh satu dari Model Whisper di bawah dulu.
+  whisperReady: Sepenuhnya offline, menjalankan ${model} (${size}) di perangkat ini. Audio tidak pernah meninggalkannya.
+  whisperModel: Model Whisper
+  chooseModel: Pilih model untuk diunduh
+  modelSummary: ${model} · ${size} · ${detail}
+  readAloud: Bacakan balasan baru dengan lantang
+  readAloudHint: Membacakan balasan sekali, segera setelah selesai. Setiap balasan juga memiliki tindakan bacakan sendiri.
+  choose: Pilih
+  missingVoice: Suara itu tidak lagi terpasang; suara default perangkat digunakan sebagai gantinya.
+  speed: Kecepatan
 common:
-  cancel: "Batal"
-  manage: "Kelola"
-  close: "Tutup"
+  cancel: Batal
+  manage: Kelola
+  close: Tutup
+  error: Kesalahan
+  success: Sukses
+  ok: Oke
+  yes: Ya
+  no: Tidak
 star:
-  title: "Suka InstaLLM?"
-  body: "Memberi bintang di GitHub membantu orang lain menemukannya."
-  notNow: "Tidak, terima kasih"
-  action: "Beri bintang di GitHub"
-  settingsTitle: "Beri InstaLLM bintang di GitHub"
-  settingsSubtitle: "Gratis, sumber terbuka, tanpa cloud"
-  rateTitle: "Beri rating InstaLLM di Google Play"
-  rateSubtitle: "Membuka halaman Play Store"
+  title: Suka InstaLLM?
+  body: Memberi bintang di GitHub membantu orang lain menemukannya.
+  notNow: Tidak, terima kasih
+  action: Beri bintang di GitHub
+  settingsTitle: Beri InstaLLM bintang di GitHub
+  settingsSubtitle: Gratis, sumber terbuka, tanpa cloud
+  rateTitle: Beri rating InstaLLM di Google Play
+  rateSubtitle: Membuka halaman Play Store
 update:
-  title: "Pembaruan tersedia"
-  meta: "Anda memiliki ${version} · Google Play"
-  body: "Versi InstaLLM yang lebih baru ada di Google Play. Chat dan model Anda tetap sama persis."
-  notNow: "Nanti saja"
-  updateNow: "Perbarui sekarang"
-  downloading: "Mengunduh di latar belakang. Anda dapat terus menggunakan InstaLLM; aplikasi akan meminta mulai ulang saat unduhan selesai."
-  hide: "Sembunyikan"
-  readyTitle: "Pembaruan siap"
-  readyBody: "Mulai ulang untuk menyelesaikan instalasi. Chat Anda saat ini tetap tersimpan."
-  later: "Nanti"
-  restart: "Mulai ulang"
+  title: Pembaruan tersedia
+  meta: Anda memiliki ${version} · Google Play
+  body: Versi InstaLLM yang lebih baru ada di Google Play. Chat dan model Anda tetap sama persis.
+  notNow: Nanti saja
+  updateNow: Perbarui sekarang
+  downloading: Mengunduh di latar belakang. Anda dapat terus menggunakan InstaLLM; aplikasi akan meminta mulai ulang saat unduhan selesai.
+  hide: Sembunyikan
+  readyTitle: Pembaruan siap
+  readyBody: Mulai ulang untuk menyelesaikan instalasi. Chat Anda saat ini tetap tersimpan.
+  later: Nanti
+  restart: Mulai ulang
 memory:
-  title: "Memori"
-  subtitle: "Fakta yang Anda pilih untuk diingat di perangkat ini"
+  title: Memori
+  subtitle: Fakta yang Anda pilih untuk diingat di perangkat ini
+  empty: Belum ada fakta yang tersimpan.
+  help: 'Dimana saja: ingat X atau lupakan X. Diketik di chat, faktanya tetap ada di chat itu; diucapkan dalam mode Suara, atau diketik sebagai ingat secara global: X, disimpan untuk setiap obrolan. Atau gunakan pilihan eksplisit di bawah ini.'
+  add: Tambahkan fakta
+  edit: Sunting fakta
+  save: Simpan
+  delete: Hapus
+  deleteTitle: Hapus fakta tersimpan ini?
+  deleteHint: Fakta tersebut akan dihapus dari memori yang disimpan. Pesan obrolan dan ringkasan percakapan disimpan.
+  fact: Fakta
+  scope: Ruang lingkup
+  conversation: Percakapan
+  global: Global
+  owner: Simpan
+  userStated: Dinyatakan oleh pengguna
+  inferred: Disimpulkan
+  botRecorded: Direkam bot
+  expired: Kedaluwarsa
+  globalDisabled: Penarikan global dihentikan
+  globalConsent: Gunakan fakta ini di setiap obrolan
+  globalHint: Pilihan ini hanya berlaku untuk fakta ini. Bot juga memerlukan cakupan memori global untuk memanggilnya kembali.
+  expires: Berakhir pada (opsional, YYYY-MM-DD)
+  dateError: Masukkan tanggal yang valid sebagai YYYY-MM-DD.
+  textError: Masukkan satu fakta hingga 1000 karakter.
+  ownerError: Pilih percakapan.
+  saveError: Tidak dapat menyimpan memori. Periksa penyimpanan yang tersedia dan coba lagi.
+  noMatch: Tidak ada fakta tersimpan yang cocok dalam cakupan ini. Periksa Pengaturan → Memori.
+  ambiguous: Beberapa fakta tersimpan cocok. Hapus yang Anda maksud di Pengaturan → Memori.
+  remembered: Tersimpan dalam memori.
+  forgotten: Dihapus dari memori yang disimpan. Riwayat dan ringkasan obrolan disimpan.
+  globalRequired: Pilih penggunaan global untuk fakta ini sebelum menyimpannya.
+  noModelHint: Ingat fakta, atau pasang model untuk mengobrol…
+  unavailableOwner: Cakupan yang disimpan
+  retry: Coba lagi
+  commands: Perintah obrolan
+  actions: Tindakan fakta
+  unsupported: Memori yang disimpan menggunakan format yang tidak didukung. Perbarui InstaLLM untuk mengeditnya; file tersebut dibiarkan tidak tersentuh.
+  unsupportedEdit: Memori yang disimpan menggunakan format yang tidak didukung. Perbarui InstaLLM sebelum mengeditnya.
+  readError: Tidak dapat membaca memori yang disimpan. Periksa akses ke folder dukungan aplikasi dan coba lagi. Obrolan lokal tetap tersedia.
+  storageError: Tidak dapat menyimpan memori. Periksa ruang kosong dan akses ke folder dukungan aplikasi, lalu coba lagi. Fakta-fakta yang ada tetap dipertahankan.
+  consentError: Konfirmasikan pembagian fakta ini di setiap obrolan sebelum menyimpannya.
+  ownerTextError: Masukkan satu fakta hingga 1000 karakter dan pilih percakapannya.
+  missingFact: Fakta ingatan ini sudah tidak ada lagi.
 language:
-  title: "Bahasa"
-  subtitle: "Bahasa aplikasi"
-  system: "Bahasa perangkat"
-  systemHint: "Ikuti pengaturan bahasa perangkat."
+  title: Bahasa
+  subtitle: Bahasa aplikasi
+  system: Bahasa perangkat
+  systemHint: Ikuti pengaturan bahasa perangkat.
   malayalam: മലയാളം
   punjabi: ਪੰਜਾਬੀ
   urdu: اردو
@@ -165,5 +212,565 @@ language:
   italian: Italiano
   arabic: العربية
   indonesian: Bahasa Indonesia
-  saveError: "Tidak bisa menyimpan bahasa. Periksa penyimpanan yang tersedia lalu coba lagi."
-  changed: "Bahasa diubah."
+  saveError: Tidak bisa menyimpan bahasa. Periksa penyimpanan yang tersedia lalu coba lagi.
+  changed: Bahasa diubah.
+  english: bahasa Inggris
+  hindi: हिन्दी
+  bengali: lagi
+  tamil: தமிழ்
+  telugu: తెలుగు
+  kannada: ya
+  marathi: ya
+  gujarati: ગુજરાતી
+login:
+  welcome: Selamat Datang Kembali
+  subtitle: Masuk untuk melanjutkan
+  username: Nama pengguna
+  password: Kata sandi
+  signIn: Masuk
+  forgotPassword: Lupa Kata Sandi?
+  loginOtp: Masuk melalui OTP
+  createAccount: Buat Akun
+  noAccountLabel: 'Belum punya akun? '
+  emailOrPhoneRequired: Email atau Telepon diperlukan
+  passwordRequired: Kata sandi diperlukan
+home:
+  title: Rumah
+  settings: Pengaturan
+  logout: Keluar
+botCreation:
+  title: Bot baru
+  name: Nama
+  create: Membuat
+  template: Templat
+  noTemplate: Tidak ada
+  templateHint: Opsional. Pilih peran, lalu jadikan peran Anda sendiri.
+  soul: Jiwa
+  soulHint: Jelaskan bagaimana bot Anda harus berperilaku dan menjawab.
+  starterSoul: 'Anda adalah asisten yang membantu.
+
+    Berikan jawaban yang jelas dan praktis.
+
+    Mintalah klarifikasi bila diperlukan.'
+  defaultPortrait: Pertahankan ikon bot atau pilih hewan peliharaan.
+  searchPortraits: Cari hewan peliharaan
+  portraitHint: Hanya potret terkonfirmasi yang disimpan untuk penggunaan offline.
+  portraitsOffline: Potret tidak tersedia. Anda masih dapat membuat bot Anda.
+  previousPortraits: Potret sebelumnya
+  nextPortraits: Potret selanjutnya
+  chatError: Bot disimpan. Ketuk di Bot untuk membuka obrolannya lagi.
+  empty: Belum ada bot. Gunakan + untuk membuatnya sendiri.
+  saveError: Tidak dapat membuat bot. Periksa penyimpanan yang tersedia dan coba lagi.
+botManagement:
+  settings: Pengaturan bot
+  edit: Sunting bot
+  delete: Hapus bot
+  deleteTitle: Hapus bot ini?
+  deleteHint: Bot akan dihapus dari daftar Anda. Obrolan dan pesannya tetap dapat dibaca di Kamar.
+  deleteError: Tidak dapat menghapus bot. Periksa penyimpanan yang tersedia dan coba lagi.
+  deleteSummary: Riwayat obrolan Anda disimpan.
+  historyOnly: Riwayat obrolan
+  unavailable: Bot ini sudah tidak aktif. Riwayat obrolannya dipertahankan.
+  emptyHistory: Tidak ada pesan dalam obrolan tersimpan ini.
+  unavailableAssignee: Bot tidak tersedia
+roomMentions:
+  title: Sebutkan anggota ruangan
+roomManagement:
+  settings: Pengaturan ruangan
+  chatSettings: Pengaturan obrolan
+  clear: Hapus obrolan
+  clearSummary: Hapus pesan. Pertahankan bot ini.
+  clearSavedSummary: Hapus pesan. Pertahankan obrolan ini.
+  clearTitle: Hapus obrolan ini?
+  clearHint: Ini secara permanen menghapus pesan-pesannya. Pengaturan bot dan obrolan disimpan.
+  clearError: Tidak dapat menghapus obrolan. Selesaikan semua balasan yang berjalan, periksa penyimpanan yang tersedia dan coba lagi.
+modelRepository:
+  addError: Tidak dapat menambahkan model ini. Silakan coba lagi.
+roomBoard:
+  linkedTasks: Tugas terkait
+  emptyLinkedTasks: Belum ada tugas yang tertaut.
+  linkedRooms: Kamar yang terhubung
+  linkTask: Tugas tautan
+  openBoard: Buka papan
+  changeStatus: Ubah status tugas
+  noTasks: Belum ada tugas yang dibatalkan tautannya. Buat satu di Papan atau dari pesan ruangan.
+  loadError: Tidak dapat memuat tugas tertaut.
+  saveError: Tidak dapat menyimpan perubahan tugas
+  openError: Tidak dapat membuka ruang untuk tugas tersebut
+  discuss: Diskusikan di kamar
+  openRoom: Ruang terbuka
+profileImages:
+  browse: Jelajahi
+  saved: Disimpan
+  noSaved: Belum ada potret yang disimpan.
+  title: Gambar profil
+  choose: Pilih
+  change: Ubah gambar
+  pickerTitle: Pilih gambar profil Petdex
+  search: Cari hewan peliharaan berdasarkan nama
+  networkHint: Telusuri Petdex daring. Potret yang dikonfirmasi disimpan untuk penggunaan offline.
+  startSearch: Cari hewan peliharaan untuk melihat gambar profil.
+  noResults: Tidak ada hewan peliharaan yang ditemukan. Coba nama lain.
+  catalogError: Tidak dapat memuat Petdex. Periksa koneksi Anda dan coba lagi.
+  imageError: Tidak dapat memuat gambar ini. Periksa koneksi Anda dan coba lagi.
+  saveError: Tidak dapat menyimpan gambar profil. Periksa penyimpanan yang tersedia dan gunakan versi aplikasi terbaru.
+  retry: Coba lagi
+  useDefault: Gunakan ikon default
+vault:
+  title: Gudang
+  manage: Kelola brankas
+  description: Catatan Penurunan Harga Lokal dan jurnal bot
+  menu: Tidak bisa
+  refresh: Segarkan
+  search: Temukan catatan berdasarkan nama
+  selectNote: Pilih catatan untuk membacanya.
+  emptyFolder: Tidak ada catatan penurunan harga di folder ini.
+  emptyVault: Pilih brankas untuk menelusuri catatannya.
+  noResults: Tidak ada catatan yang cocok.
+  limit: Menampilkan daftar terbatas. Cari lebih spesifik atau buka folder yang lebih kecil.
+  edit: Sunting
+  save: Simpan
+  cancel: Batalkan
+  delete: Hapus
+  deleteTitle: Hapus catatan?
+  deleteDescription: Hapus ${name} dari brankas ini? Catatan, obrolan, dan bot lainnya disimpan.
+  saved: Catatan disimpan.
+  deleted: Catatan dihapus.
+  backToFiles: Kembali ke file
+  discardTitle: Hapus perubahan?
+  discardDescription: Hasil edit Anda yang belum disimpan akan dibuang. File di disk disimpan.
+  discard: Buang
+  conflict: Catatan ini diubah pada disk. Draf Anda disimpan. Salin hasil edit Anda atau muat ulang catatan sebelum menyimpan atau menghapus.
+  unavailable: Tidak dapat membaca folder atau catatan ini. Periksa akses folder dan segarkan, atau pilih lagi folder di Kelola brankas.
+  missing: Folder atau catatan ini sudah tidak ada lagi. Segarkan brankas.
+  denied: Pendaftaran brankas diubah atau akses tidak tersedia. Pilih brankas lagi.
+  unsafePath: Folder tertaut atau di luar tidak dapat diakses di sini. Pilih folder aslinya.
+  tooLarge: Catatan ini melebihi batas editor 512 KB. Edit di luar aplikasi; isinya disimpan.
+  image: 'Gambar: ${label}'
+  registeredCount: ${count} brankas
+  register: Daftarkan folder
+  prepare: Siapkan brankas terkelola
+  managed: Dikelola
+  external: Folder eksternal
+  rename: Ganti nama
+  renameTitle: Ganti nama brankas
+  name: Nama
+  remove: Hapus pendaftaran
+  removeTitle: Hapus pendaftaran brankas?
+  removeDescription: Hapus ${name} dari aplikasi? Semua file dalam foldernya disimpan.
+  link: Tautan
+  unlink: Putuskan tautan
+  linkTitle: Folder brankas tautan
+  folder: Folder di dalam brankas
+  notLinked: Tidak terhubung
+  noVaults: Belum ada brankas yang terdaftar.
+  registryError: Tidak dapat menyimpan registri vault. Catatan Anda sebelumnya disimpan.
+  linkError: Tidak dapat menautkan folder ini. Periksa jalur dan izinnya.
+  linked: Vault tertaut.
+  registered: Terdaftar ${name}.
+  renamed: Gudang diganti namanya.
+  removed: Pendaftaran dihapus. File disimpan.
+  backupTitle: Registri brankas
+  backupDescription: Pendaftaran folder, jalur folder eksternal, dan tautan brankas; File penurunan harga tetap berada di foldernya
+  restored: ${count} Pendaftaran Vault dipulihkan
+skills:
+  title: Keterampilan
+  commands: 'Perintah keterampilan yang tersedia (kirim /nama keterampilan diikuti dengan tugas Anda):'
+  listCommands: Daftar perintah keterampilan yang tersedia
+  normalChat: Obrolan biasa; tidak ada keterampilan sesi yang dipilih.
+  unavailable: Keterampilan ini tidak tersedia di sini. Kirim / ke daftar keterampilan yang diaktifkan untuk bot ini.
+  ambiguous: Lebih dari satu keahlian yang memenuhi syarat memiliki nama ini. Kirim / dan gunakan perintah lengkapnya.
+  selected: Memilih ${name} untuk obrolan ini. Tambahkan --resource=path setelah perintah untuk menyertakan referensi/template yang dideklarasikan. Kirim /chat untuk jelas.
+  resourceUnavailable: Pilih sumber daya yang dinyatakan dari keterampilan ini (paling banyak delapan). Impor ulang file yang hilang sebelum menggunakannya.
+  saveError: Tidak dapat menyimpan pilihan keterampilan. Pilihan Anda sebelumnya disimpan.
+  budgetError: Keterampilan ini dan sumber daya yang diminta tidak sesuai dengan anggaran keterampilan saat ini. Tingkatkan anggaran konteks atau gunakan /obrolan.
+  inspector: Detail konteks
+  bodyTokens: Instruksi keterampilan
+  resourceTokens: Sumber daya keterampilan
+  observationTokens: Hasil skrip keterampilan
+  selectedHint: Kirim / untuk memilih skill atau /chat untuk menghapusnya.
+  lastRequest: Permintaan terakhir · perkiraan token
+  otherInput: Masukan lainnya (sistem, alat, riwayat, dokumen)
+  inputTotal: masukan total
+  outputReservation: Keluaran yang dipesan
+  window: Jendela konteks
+  followUpBudget: Hasil alat tercatat, namun tidak sesuai tindak lanjut dengan sistem prompt dan reservasi jawaban. Kurangi tugas atau tingkatkan anggaran konteks.
+  chatHint: Pesan InstalLLM...
+  botHint: Pesan ${name}...
+  roomHint: Kirim pesan ke ruangan (@nama untuk bot)...
+  scriptFiles: 'Skrip: ${names}'
+shell:
+  voiceMode: Modus suara
+  voiceModeSubtitle: Bicara, bebas genggam
+  newChat: Obrolan baru
+  star: Bintangi proyek ini di GitHub
+  sponsor: Sponsori proyek ini
+  noConversations: Belum ada percakapan.
+  roomName: Nama kamar
+chatHome:
+  greetingMorning: Selamat pagi
+  greetingAfternoon: Selamat siang
+  greetingEvening: Selamat malam
+  offlineLine: Berjalan 100% di perangkat · pribadi untuk Anda
+  suggestionEmail: Draf email
+  suggestionEmailHint: kepada tuan tanahku…
+  suggestionEmailPrompt: 'Bantu saya membuat draf email yang sopan kepada pemilik rumah saya tentang '
+  suggestionDocs: Ringkaslah dokumen
+  suggestionDocsHint: dari sepengetahuanku…
+  suggestionDocsPrompt: 'Ringkaslah poin-poin penting dari dokumen saya tentang '
+  suggestionIdeas: Bertukar pikiran
+  suggestionIdeasHint: ide untuk…
+  suggestionIdeasPrompt: 'Brainstorming 5 ide kreatif untuk '
+  suggestionImage: Tanyakan tentang gambar
+  suggestionImageHint: lampirkan, lalu tanyakan…
+  suggestionImagePrompt: 'Apa yang Anda lihat di gambar ini? '
+  noModelsTitle: Tidak ada model yang siap
+  noModelsBody: Anda perlu mengunduh model sebelum dapat mulai mengobrol.
+  goToModels: Pergi ke Pemilihan Model
+  replaceSelection: Ganti pilihan
+  saveChatAs: Simpan obrolan sebagai
+  saveAs: Simpan sebagai ${format}
+  assistantResponding: Asisten merespons...
+  waitForResponse: Tunggu tanggapan saat ini...
+  askAboutImage: Tanyakan tentang gambar Anda atau mulai obrolan...
+  stop: Berhenti
+  visionRequired: Pilih model berkemampuan penglihatan yang diunduh sebelum mengirim gambar.
+contextPanel:
+  usage: Penggunaan konteks
+  title: Konteks
+  promptUsage: Penggunaan yang cepat
+  systemPromptAndTools: Perintah dan alat sistem
+  systemPrompt: Perintah sistem
+  promptInput: Masukan yang cepat
+  history: Riwayat percakapan
+  earlierTurns: Giliran sebelumnya (ringkasan)
+  documents: Dokumen yang diambil
+  messages: Pesan
+  included: Termasuk
+  dropped: Jatuh (lebih tua)
+  shortened: Dipersingkat
+  budgetRunning: Anggaran untuk permintaan sedang berjalan.
+  budgetNext: Berapa biaya pesan selanjutnya dari percakapan ini. Pengambilan dari koleksi pengetahuan Anda ditambahkan saat Anda mengirimkannya.
+  noTools: Model ini tidak dapat memanggil alat, sehingga tidak ada kontrak alat yang dikirimkan.
+  condenseWithSummary: Ternyata yang tidak lagi sesuai diringkas secara lokal ke dalam ringkasan di atas, sehingga obrolan panjang terus dimulai.
+  condensePlain: Giliran lama dihilangkan setelah anggaran masukan habis dan diringkas secara lokal menjadi ringkasan seiring berkembangnya obrolan. Pesan yang panjang mempertahankan awal dan akhir.
+conversations:
+  title: Percakapan
+  newChat: Obrolan baru
+  searchHint: Cari percakapan
+  importClipboard: Impor dari papan klip
+  exportClipboard: Ekspor semua ke clipboard
+  noMessages: Belum ada pesan
+  actions: Tindakan percakapan
+  rename: Ganti nama
+  pin: Sematkan
+  unpin: Lepas sematan
+  copyJson: Salin sebagai JSON
+  delete: Hapus
+  renameTitle: Ganti nama percakapan
+  save: Simpan
+  allCopied: Semua percakapan disalin sebagai JSON.
+  oneCopied: '"${title}" disalin sebagai JSON.'
+  exportFailed: 'Ekspor gagal: ${error}'
+  importTitle: Impor percakapan
+  importHint: Tempelkan JSON percakapan yang diekspor di sini
+  import: Impor
+  nothingToImport: Tidak ada yang perlu diimpor.
+  imported: ${count} percakapan yang diimpor.
+  importFailed: 'Impor gagal: ${error}'
+  justNow: Baru saja
+  minutesAgo: ${count}m yang lalu
+  noMatch: Tidak ada percakapan yang cocok dengan penelusuran Anda.
+  empty: Belum ada percakapan.
+  noMatchHint: Coba istilah pencarian lain.
+  emptyHint: Mulai obrolan baru atau impor percakapan dari JSON.
+composer:
+  addQuestionFirst: Tambahkan pertanyaan sebelum mengirim lampiran.
+  fileStillAttached: ${error} File masih terlampir pada pesan ini.
+  imagesGone: Gambar tersebut tidak lagi ada di perangkat ini.
+  editResend: Edit & Kirim Ulang
+  editHint: Edit pesan Anda...
+  resend: Kirim ulang
+  savedTo: Disimpan ke ${label}
+  open: Buka
+  menu: Tidak bisa
+  dismiss: Singkirkan
+  oneImageAttached: 1 gambar terlampir
+  imagesAttached: ${count} gambar terlampir
+  clearAll: Hapus semuanya
+  oneReusedImage: 1 gambar adalah salinan yang sudah disimpan oleh obrolan ini dan dikirim apa adanya.
+  reusedImages: ${count} gambar adalah salinan yang sudah disimpan oleh obrolan ini dan dikirim apa adanya.
+  oneDocumentAttached: 1 dokumen terlampir
+  documentsAttached: ${count} dokumen terlampir
+  indexedOnSend: Teks diindeks saat Anda mengirim, sehingga balasannya dapat membacanya.
+  removeDocument: Hapus dokumen ini
+  imagesFromChat: Gambar dari obrolan ini
+  reusedImageNote: Gambar yang digunakan kembali adalah salinan yang disimpan bersama pesan asli, sehingga tidak disiapkan lagi dan tetap tersedia meskipun file yang dipilih telah dipindahkan.
+  alreadyAttached: Sudah terpasang
+  attachCopy: Lampirkan salinan ini
+  removeImage: Hapus gambar
+toolPermission:
+  ask: Tanyakan
+  allowAll: Izinkan semua
+  askTooltip: Tanyakan sebelum tindakan perangkat dijalankan
+  allowAllTooltip: Tindakan perangkat berjalan tanpa diminta
+profiles:
+  title: Profil Inferensi
+  newProfile: Profil baru
+  bundleTitle: Pengaturan runtime bundel profil
+  bundleBody: Ukuran konteks, thread, pembongkaran GPU, dan pengambilan sampel. Profil aktif digunakan untuk setiap permintaan, dan profil hanya mengubah apa yang Anda atur di dalamnya — yang lainnya menjadikan aplikasi default untuk perangkat ini.
+  builtIn: Bawaan
+  builtInNote: Dikirim dengan InstalLLM. Gandakan satu untuk mengubahnya.
+  custom: Adat
+  customEmpty: Belum ada profil khusus. Buat satu untuk perangkat, ukuran model, atau alur kerja yang selalu Anda gunakan.
+  savedNamed: Menyimpan "${name}".
+  activate: Aktifkan
+  createdNamed: Dibuat "${name}".
+  deleteTitle: Hapus "${name}"?
+  deleteBody: Profil dihapus dari perangkat ini. Percakapan tidak terpengaruh.
+  delete: Hapus
+  deletedNamed: Menghapus "${name}".
+  failed: Itu tidak berhasil.
+  activeNamed: 'Aktif: ${name}'
+  actions: Tindakan profil
+  duplicate: Duplikat
+  edit: Sunting
+  editTitle: Sunting profil
+  saving: Menyimpan...
+  save: Simpan
+  onThisDevice: Di perangkat ini
+  name: Nama
+  description: Deskripsi (opsional)
+  contextSize: Ukuran konteks
+  contextSizeHint: Berapa banyak percakapan yang dapat dilihat model sekaligus
+  contextWindow: Jendela konteks
+  promptBatch: Ukuran batch yang cepat
+  promptBatchHint: Token diproses per batch saat membaca perintah
+  batchSize: Ukuran kumpulan
+  threads: benang
+  threadsHint: Hitung thread untuk pembuatan dan pemrosesan cepat
+  generationThreads: Utas generasi
+  promptThreads: Thread yang cepat
+  gpuOffload: Pembongkaran GPU
+  gpuOffloadHint: Lapisan disimpan di GPU dan tempat cache KV berada
+  keepKv: Simpan cache KV di GPU
+  sampling: Pengambilan sampel
+  samplingHint: Mengganti pengaturan pengambilan sampel di Pengaturan
+  temperature: Suhu
+  topP: Atas-p
+  topK: Top-k
+  answerLength: Panjang jawaban
+  answerLengthHint: Token maksimum dihasilkan untuk satu jawaban
+  maximumOutput: Keluaran maksimal
+  nameRequired: Beri nama pada profil tersebut.
+  saveFailed: Tidak dapat menyimpan profil.
+  gpuLayers: Lapisan GPU
+benchmark:
+  title: Tolok ukur
+  tabLocal: Tolok Ukur Lokal
+  tabCompare: Bandingkan
+  tabTools: Panggilan Alat
+  localTitle: Tolok Ukur LLM Lokal
+  localSubtitle: Menjalankan perintah singkat yang sama di setiap model yang diunduh untuk perbandingan yang adil pada perangkat.
+  prompt: Cepat
+  maxOutput: Keluaran maksimal
+  run: Jalankan Tolok Ukur
+  running: Menjalankan Tolok Ukur...
+  stopChat: Hentikan respons obrolan saat ini sebelum menjalankan benchmark lokal.
+  benchmarkingCount: Membandingkan ${count} model yang diunduh...
+  noModels: Belum ada model lokal yang tersedia. Unduh satu dari Pemilihan Model untuk memulai pembandingan.
+  results: Hasil
+  history: Sejarah
+  clear: Jelas
+  historyEmpty: Belum ada proses yang disimpan. Setiap tolok ukur disimpan di perangkat ini sehingga Anda dapat membandingkan konfigurasi dari waktu ke waktu.
+  historyNote: Proses yang disimpan mencakup konfigurasi runtime dan snapshot perangkat, sehingga hasilnya tetap sebanding di seluruh rilis.
+  latency: Latensi
+  tokensPerSec: Token/detik
+  output: Keluaran
+  firstToken: Tanda pertama
+  promptTokEst: Tok cepat/s (perkiraan)
+  peakMemory: Memori puncak
+  unknownError: Kesalahan tolok ukur tidak diketahui.
+  responsePreview: Pratinjau Respons
+  kvOnGpu: KV pada GPU
+  runtimeMissing: Konfigurasi runtime tidak dilaporkan oleh build ini.
+  error: Kesalahan
+  deviceSummary: 'Perangkat: ${summary}'
+  editSuitePrompt: Edit perintah suite
+  save: Simpan
+  modelComparison: Perbandingan Model
+  compareSubtitle: Kirim satu perintah ke ${min}–${max} model yang terinstal dan lihat setiap jawaban dengan kecepatan, token, dan nomor memorinya sendiri.
+  models: Model
+  ggufNeeded: Pilih setidaknya dua model GGUF yang diunduh, atau instal model GGUF untuk membandingkan salah satunya.
+  oneAtATime: Model dijalankan satu per satu - model berikutnya dimuat hanya setelah jawaban sebelumnya selesai - sehingga dua model tidak pernah ada secara bersamaan.
+  promptHint: Apa yang harus dijawab oleh setiap model?
+  promptNote: Dikirim tanpa perubahan ke setiap model, dengan anggaran keluaran token ${tokens} yang sama dan jendela konteks yang sama.
+  promptSuite: Paket cepat
+  promptsCount: ${count} dari ${max} perintah
+  suiteHint: Tambahkan perintah untuk mengirimkan seluruh rangkaian pertanyaan ke model yang sama dalam sekali proses. Setiap perintah menyimpan jawabannya sendiri, dan “Jalankan ${count} perintah” menjalankannya secara berurutan.
+  suiteEditTooltip: Ketuk untuk mengedit, ✕ untuk menghapus
+  suiteAddHint: Permintaan lain untuk model yang sama
+  add: Tambahkan
+  clearSuiteAnswers: Hapus jawaban suite
+  blind: Perbandingan buta
+  blindOn: Jawaban diberi label A, B, C… tanpa nama model sampai Anda mengungkapkan atau memilih salah satu.
+  blindOff: Nama model tetap terlihat di samping setiap jawaban.
+  savedSets: Set yang disimpan
+  saveCurrent: Hemat saat ini
+  loadingSets: Memuat kumpulan yang disimpan…
+  newerVersion: Kumpulan yang disimpan ditulis oleh versi InstaLLM yang lebih baru dan tidak dapat dibaca di sini.
+  comparing: Membandingkan...
+  compareModels: Bandingkan Model
+  stop: Berhenti
+  runPrompts: Jalankan perintah ${count}
+  clearResults: Hasil yang Jelas
+  suiteAnswers: Jawaban rangkaian
+  answers: Jawaban
+  stoppedPartial: Berhenti — jawaban terakhir mungkin hanya sebagian
+  preferredLabel: 'Pilihan: ${label}'
+  preferredAnswer: 'Jawaban yang disukai: '
+  export: Ekspor
+  revealAll: Ungkapkan semuanya
+  clearPreferred: Jelas disukai
+  suitePromptPosition: Perintah rangkaian ${position} dari ${total}
+  finishing: Menyelesaikan perbandingan...
+  runningPosition: 'Menjalankan ${position} dari ${total}: ${model}...'
+  promptPosition: Perintah ${index} dari ${total}
+  notRun: 'Tidak dijalankan: suite dihentikan sebelum perintah ini.'
+  deleteSetTitle: Hapus kumpulan tersimpan ini?
+  saveSetTitle: Simpan kumpulan perbandingan
+  name: Nama
+  exportStoppedSuite: Ekspor suite yang dihentikan?
+  exportStoppedSuiteBody: 'Rangkaian ini dihentikan lebih awal: jawaban terakhir mungkin parsial dan beberapa perintah tidak dijalankan. Ekspor mengatakan demikian.'
+  exportAnyway: Tetap ekspor
+  suiteCopied: Suite disalin sebagai ${format}.
+  nothingToExport: Belum ada yang bisa diekspor.
+  exportFailed: 'Ekspor gagal: ${error}'
+  exportStoppedRun: Ekspor proses yang terhenti?
+  exportStoppedRunBody: Jawaban terakhir mungkin hanya sebagian. Ekspor mengatakan proses dihentikan.
+  comparisonCopied: Perbandingan disalin sebagai ${format}.
+  revealModel: Ungkapkan model ini
+  copyAnswer: Salin jawaban
+  answerCopied: Jawaban disalin.
+  clearHistoryTitle: Hapus riwayat tolok ukur?
+  clearHistoryBody: Tindakan ini akan menghapus setiap benchmark yang dijalankan dari perangkat ini.
+  historyCleared: Riwayat tolok ukur dihapus.
+  clearFailed: 'Tidak dapat menghapus riwayat tolok ukur: ${error}'
+  downloadFirst: Unduh setidaknya satu model lokal untuk menjalankan benchmark.
+  failedLocal: 'Gagal menjalankan tolok ukur lokal: ${error}'
+  savedSetsHint: Simpan model dan prompt yang sering Anda gunakan, lalu muat lagi dalam satu ketukan. Tidak ada yang keluar dari perangkat.
+  savedSetsReadOnly: Kumpulan yang disimpan ditulis oleh versi InstaLLM yang lebih baru, sehingga dapat dimuat tetapi tidak diubah di sini.
+  stopChatCompare: Hentikan respons obrolan saat ini sebelum membandingkan model.
+models:
+  title: Model
+  back: Kembali
+  estimating: Memperkirakan...
+  couldNotEstimate: Tidak dapat memperkirakan
+  installToEstimate: Instal untuk memperkirakan
+  metadataUnavailable: Metadata tidak tersedia
+  needsAbout: Kebutuhan sekitar ${required} · memori perangkat tidak diketahui
+  clearFilters: Hapus filter
+  addModel: Tambahkan model
+  clear: Jelas
+  searchHint: Model pencarian
+  clearSearch: Hapus pencarian
+  sortBestFit: 'Sortir: Paling cocok'
+  sortSmallest: 'Sortir: Terkecil'
+  sortModels: Urutkan model
+  bestFitOption: Paling cocok untuk perangkat ini
+  smallestFirst: Yang terkecil terlebih dahulu
+  bestFit: Paling cocok
+  onlyFits: Hanya yang cocok di sini
+  filters: FILTER
+  task: Tugas
+  allModels: Semua model
+  parameters: Parameter
+  thisMac: Mac ini
+  thisDevice: Perangkat ini
+  disk: DISK
+  storageUnknown: Penyimpanan tidak diketahui
+  installed: DIINSTAL
+  catalog: KATALOG
+  loadMore: Muat lebih banyak model
+  fileMissing: File hilang — unduh lagi
+  hideDetails: Sembunyikan detailnya
+  showDetails: Tampilkan detailnya
+  custom: Adat
+  onThisDevice: Di perangkat ini
+  file: Mengajukan
+  inUse: Sedang digunakan
+  useThisModel: Gunakan model ini
+  download: Unduh
+  quant: Kuantitas
+  fitOnDevice: Cocok di perangkat ini
+  fit: Cocok
+  context: Konteks
+  size: Ukuran
+  action: Tindakan
+  contextFromGguf: Konteks dibaca dari file GGUF setelah model diinstal.
+  modelProvides: Model ini memberikan konteks ${context}.
+  modelProvidesAbout: Model ini menyediakan konteks ${context}; tentang ${requested} diminta.
+  downloadQuant: Unduh ${quant}
+  fitUnknown: Fit tidak dikenal untuk file ini
+  readingMemory: Membaca memori perangkat ini…
+  fits: Cocok
+  slow: Lambat
+  risk: Resiko
+  kind: Baik hati
+  builtIn: Bawaan
+  source: Sumber
+  promptFormat: Format cepat
+  visionProjector: Proyektor penglihatan
+  downloadsWith: Unduhan dengan model
+  none: Tidak ada
+  installedLabel: Dipasang
+  fileMissingShort: Berkas hilang
+  capabilities: Kemampuan
+  localFile: Berkas lokal
+  externalFile: Berkas eksternal
+  downloadUrl: URL unduhan
+  unknown: Tidak diketahui
+  remove: Hapus
+  delete: Hapus
+  pauseDownload: Jeda unduhan
+  noModelsYet: Belum ada model.
+  noMatchQueryFilters: Tidak ada model yang cocok dengan kueri penelusuran dan filter yang dipilih.
+  noMatchQuery: Tidak ada model yang cocok dengan pencarian Anda.
+  noMatchFilters: Tidak ada model yang cocok dengan filter yang dipilih.
+  catalogOffline: Daftar tersebut dibaca dari Hugging Face, bukan dikompilasi ke dalam aplikasi. Hubungkan ke internet dan muat lagi.
+  adjustSearch: Coba sesuaikan penelusuran Anda atau hapus filter untuk melihat lebih banyak.
+  loadModels: Memuat model
+  clearSearchTitle: Hapus Pencarian
+  clearFiltersTitle: Hapus Filter
+  addAModel: Tambahkan model
+  importFromDevice: Impor GGUF dari perangkat ini
+  importFromDeviceHint: Baca metadata, lalu salin atau simpan di tempatnya
+  browseRepository: Jelajahi repositori Hugging Face
+  addDirectLink: Tambahkan tautan unduhan langsung
+  directLinkHint: URL .gguf langsung apa pun
+  addToken: Tambahkan token Wajah Memeluk
+  addTokenHint: Batas unduhan lebih tinggi; dikirim hanya ke huggingface.co
+  tokenSaved: Token disimpan. Katalog dan unduhan akan menggunakannya.
+  tokenRemoved: Token dihapus. Unduhan bersifat anonim lagi.
+  addModelTitle: Tambahkan Model
+  modelLink: Tautan model
+  modelName: Nama
+  parameterSize: Ukuran parameter
+  description: Deskripsi (opsional)
+  capabilitiesOptional: Kemampuan (opsional)
+  capabilitiesHint: Pilih satu atau lebih chip. Jika ini adalah model Wajah Memeluk, aplikasi juga akan mencoba menyimpulkan kemampuan pencocokan secara otomatis.
+  fileLocationUnknown: Lokasi file model tidak diketahui.
+  ggufMetadata: Metadata GGUF
+  modelProvidesNoFit: Model ini memberikan konteks ${context}; perangkat ini tidak dapat memperkirakan berapa banyak yang muat.
+  modelProvidesFit: Model ini menyediakan konteks ${context}; sekitar ${runnable} cocok dengan perangkat ini.
+  removeExternal: Hapus ${name} dari InstalLLM? File asli di ${path} tetap ada di perangkat Anda.
+  removeImported: Hapus ${name}? Salinan impor yang disimpan oleh InstaLLM akan dihapus untuk mengosongkan ruang penyimpanan.
+  deleteConfirm: Apakah Anda yakin ingin menghapus ${name}? Ini akan mengosongkan ruang penyimpanan.
+  removeModelTitle: Hapus Model?
+  deleteModelTitle: Hapus Model?
+  storage: Penyimpanan
+  deleteNamed: Hapus ${name}
+  urlError: Masukkan URL http/https yang valid.
+  nameError: Nama wajib diisi.
+  sizeError: Gunakan format seperti 1,5B, 800M, 360M.
+  add: Menambahkan

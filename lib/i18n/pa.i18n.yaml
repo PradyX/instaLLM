@@ -1,158 +1,205 @@
-# ਪੰਜਾਬੀ (Punjabi)
+# pa catalog. Machine translated from en.i18n.yaml.
 # Slang falls back to en.i18n.yaml for any key missing here.
 navigation:
-  benchmark: "ਬੈਂਚਮਾਰਕ"
-  about: "ਬਾਰੇ"
-  models: "ਮਾਡਲ"
-  settings: "ਸੈਟਿੰਗਜ਼"
-  chats: "ਚੈਟਾਂ"
-  bots: "ਬੋਟ"
-  rooms: "ਕਮਰੇ"
-  searchChats: "ਚੈਟਾਂ ਖੋਜੋ"
-  seeAll: "ਸਭ ਵੇਖੋ"
+  benchmark: ਬੈਂਚਮਾਰਕ
+  about: ਬਾਰੇ
+  models: ਮਾਡਲ
+  settings: ਸੈਟਿੰਗਜ਼
+  chats: ਚੈਟਾਂ
+  bots: ਬੋਟ
+  rooms: ਕਮਰੇ
+  searchChats: ਚੈਟਾਂ ਖੋਜੋ
+  seeAll: ਸਭ ਵੇਖੋ
 appearance:
-  themeMode: "ਥੀਮ ਮੋਡ"
-  auto: "ਆਟੋ"
-  light: "ਹਲਕਾ"
-  dark: "ਗੂੜ੍ਹਾ"
-  surfaceStyle: "ਸਤਹ ਸ਼ੈਲੀ"
-  solid: "ਠੋਸ"
-  translucent: "ਅਰਧ-ਪਾਰਦਰਸ਼ੀ"
-  accentColor: "ਉਚਾਰ ਰੰਗ"
-  interface: "ਇੰਟਰਫੇਸ"
-  contrast: "ਕੰਟ੍ਰਾਸਟ"
-  contrastHint: "ਰੰਗਾਂ, ਟੈਕਸਟ ਅਤੇ ਬਾਰਡਰਾਂ ਦਾ ਕੰਟ੍ਰਾਸਟ ਵਧਾਓ।"
-  glassOpacity: "ਕੱਚ ਅਪਾਰਦਰਸ਼ਿਅਤਾ"
-  glassOpacityHint: "ਉੱਚ ਮੁੱਲ ਅਰਧ-ਪਾਰਦਰਸ਼ੀ ਪੈਨਲਾਂ ਨੂੰ ਵਧੇਰੇ ਠੋਸ ਬਣਾਉਂਦੇ ਹਨ।"
-  glassOpacitySolidHint: "ਕੱਚ ਅਪਾਰਦਰਸ਼ਿਅਤਾ ਬਦਲਣ ਲਈ ਅਰਧ-ਪਾਰਦਰਸ਼ੀ ਚੁਣੋ।"
-  green: "ਹਰਾ"
-  blue: "ਨੀਲਾ"
-  purple: "ਜਾਮਣੀ"
-  teal: "ਟੀਲ"
-  pink: "ਗੁਲਾਬੀ"
-  orange: "ਸੰਤਰੀ"
-  red: "ਲਾਲ"
-  amber: "ਅੰਬਰ"
-  grey: "ਸਲੇਟੀ"
-  modeSaveError: "ਥੀਮ ਮੋਡ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਉਪਲਬਧ ਸਟੋਰੇਜ ਵੇਖੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
-  loadError: "ਦਿੱਖ ਤਰਜੀਹਾਂ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀਆਂ। ਐਪ ਫਿਰ ਚਲਾਓ।"
-  saveError: "ਦਿੱਖ ਤਰਜੀਹਾਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ। ਉਪਲਬਧ ਸਟੋਰੇਜ ਵੇਖੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
-  newerVersion: "ਇਨ੍ਹਾਂ ਦਿੱਖ ਤਰਜੀਹਾਂ ਲਈ ਐਪ ਦਾ ਨਵਾਂ ਸੰਸਕਰਣ ਚਾਹੀਦਾ ਹੈ। ਬਦਲਣ ਲਈ ਐਪ ਅੱਪਡੇਟ ਕਰੋ।"
+  themeMode: ਥੀਮ ਮੋਡ
+  auto: ਆਟੋ
+  light: ਹਲਕਾ
+  dark: ਗੂੜ੍ਹਾ
+  surfaceStyle: ਸਤਹ ਸ਼ੈਲੀ
+  solid: ਠੋਸ
+  translucent: ਅਰਧ-ਪਾਰਦਰਸ਼ੀ
+  accentColor: ਉਚਾਰ ਰੰਗ
+  interface: ਇੰਟਰਫੇਸ
+  contrast: ਕੰਟ੍ਰਾਸਟ
+  contrastHint: ਰੰਗਾਂ, ਟੈਕਸਟ ਅਤੇ ਬਾਰਡਰਾਂ ਦਾ ਕੰਟ੍ਰਾਸਟ ਵਧਾਓ।
+  glassOpacity: ਕੱਚ ਅਪਾਰਦਰਸ਼ਿਅਤਾ
+  glassOpacityHint: ਉੱਚ ਮੁੱਲ ਅਰਧ-ਪਾਰਦਰਸ਼ੀ ਪੈਨਲਾਂ ਨੂੰ ਵਧੇਰੇ ਠੋਸ ਬਣਾਉਂਦੇ ਹਨ।
+  glassOpacitySolidHint: ਕੱਚ ਅਪਾਰਦਰਸ਼ਿਅਤਾ ਬਦਲਣ ਲਈ ਅਰਧ-ਪਾਰਦਰਸ਼ੀ ਚੁਣੋ।
+  green: ਹਰਾ
+  blue: ਨੀਲਾ
+  purple: ਜਾਮਣੀ
+  teal: ਟੀਲ
+  pink: ਗੁਲਾਬੀ
+  orange: ਸੰਤਰੀ
+  red: ਲਾਲ
+  amber: ਅੰਬਰ
+  grey: ਸਲੇਟੀ
+  modeSaveError: ਥੀਮ ਮੋਡ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਉਪਲਬਧ ਸਟੋਰੇਜ ਵੇਖੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+  loadError: ਦਿੱਖ ਤਰਜੀਹਾਂ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀਆਂ। ਐਪ ਫਿਰ ਚਲਾਓ।
+  saveError: ਦਿੱਖ ਤਰਜੀਹਾਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ। ਉਪਲਬਧ ਸਟੋਰੇਜ ਵੇਖੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+  newerVersion: ਇਨ੍ਹਾਂ ਦਿੱਖ ਤਰਜੀਹਾਂ ਲਈ ਐਪ ਦਾ ਨਵਾਂ ਸੰਸਕਰਣ ਚਾਹੀਦਾ ਹੈ। ਬਦਲਣ ਲਈ ਐਪ ਅੱਪਡੇਟ ਕਰੋ।
 settings:
-  title: "ਸੈਟਿੰਗਜ਼"
-  appearance: "ਦਿੱਖ"
-  chat: "ਚੈਟ"
-  models: "ਮਾਡਲ"
-  sharing: "ਸਾਂਝਾ ਕਰਨਾ"
-  voice: "ਆਵਾਜ਼"
-  data: "ਡਾਟਾ"
-  images: "ਤਸਵੀਰਾਂ"
-  personas: "ਪਰਸੋਨਾ"
-  personasSubtitle: "ਮੂਲ: ${name}"
-  inferenceProfiles: "ਇਨਫਰੈਂਸ ਪ੍ਰੋਫਾਈਲ"
-  inferenceProfilesSubtitle: "ਸਰਗਰਮ: ${name}"
-  context: "ਪ੍ਰਸੰਗ"
-  contextSubtitle: "ਬਜਟ: ${budget}"
-  budgetAutomatic: "ਆਟੋਮੈਟਿਕ"
-  budgetLimited: "${tokens} ਟੋਕਨ ਤੱਕ ਸੀਮਿਤ"
-  skills: "ਹੁਨਰ"
-  skillsSubtitle: "ਬੋਟ ਜਿਨ੍ਹਾਂ ਦੀ ਪਾਲਣਾ ਕਰ ਸਕਦੇ ਹਨ, ਦੁਹਰਾਉਣਯੋਗ ਪ੍ਰਕਿਰਿਆਵਾਂ"
-  hooks: "ਹੁੱਕ"
-  hooksSubtitle: "ਨਿਯਮ ਜੋ ਏਜੰਟਾਂ ਨੂੰ ਛੂਹਣ ਤੋਂ ਰੋਕਦੇ ਜਾਂ ਪੁੱਛਦੇ ਹਨ"
-  mcp: "MCP ਸਰਵਰ"
-  mcpSubtitle: "ਬਾਹਰੀ ਟੂਲ ਜੋ ਬੋਟ ਵਰਤ ਸਕਦੇ ਹਨ"
-  knowledge: "ਗਿਆਨ"
-  knowledgeSubtitle: "ਸੰਗ੍ਰਹਿ, ਟਿਊਨਿੰਗ ਅਤੇ ਪ੍ਰਾਪਤੀ ਝਲਕ"
-  reminders: "ਯਾਦ-ਦਿਵਾਉਣ ਵਾਲੇ"
-  remindersSubtitle: "ਆਫ਼ਲਾਈਨ ਚੱਲਣ ਵਾਲੇ ਤਹਿ ਕੀਤੇ ਕੰਮ"
-  connections: "ਕੁਨੈਕਸ਼ਨ"
-  connectionsSubtitle: "ਕੈਲੰਡਰ ਅਤੇ ਇਨਬਾਕਸ, ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਪੜ੍ਹੇ ਜਾਂਦੇ ਹਨ"
-  network: "ਨੈੱਟਵਰਕ"
-  networkSubtitle: "ਸਪੱਸ਼ਟ ਵੈੱਬ ਵਰਤੋਂ, ਜਦ ਤੱਕ ਤੁਸੀਂ ਚਾਲੂ ਨਾ ਕਰੋ ਬੰਦ"
-  shareTo: "InstaLLM ਨੂੰ ਸਾਂਝਾ ਕਰੋ"
-  shareToSubtitle: "ਹੋਰ ਐਪ InstaLLM ਨੂੰ ਟੈਕਸਟ, ਲਿੰਕ, ਤਸਵੀਰ ਜਾਂ PDF ਦੇ ਸਕਦੇ ਹਨ, ਅਤੇ ਟੈਕਸਟ ਚੁਣਨ 'ਤੇ ਇਸ ਨੂੰ ਪੇਸ਼ ਕਰ ਸਕਦੇ ਹਨ। ਇਹ ਤੁਹਾਡੇ ਭੇਜਣ ਤੱਕ ਕੰਪੋਜ਼ਰ ਵਿੱਚ ਉਡੀਕਦਾ ਹੈ: ਕੁਝ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ ਅਤੇ ਕੁਝ ਆਪਣੇ ਆਪ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।"
-  defaultAssistant: "ਮੂਲ ਸਹਾਇਕ"
-  defaultAssistantActive: "ਸਹਾਇਕ ਨੂੰ ਬੁਲਾਉਣ 'ਤੇ InstaLLM ਖੁੱਲ੍ਹਦਾ ਹੈ। ਇਹ ਕੰਪੋਜ਼ਰ ਵਿੱਚ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਤੁਹਾਡੇ ਭੇਜਣ ਤੱਕ ਕੁਝ ਨਹੀਂ ਚੱਲਦਾ।"
-  defaultAssistantHint: "ਖਾਲੀ ਕੰਪੋਜ਼ਰ ਨਾਲ ਸਹਾਇਕ ਬਟਨ ਜਾਂ ਇਸ਼ਾਰੇ ਦਾ ਜਵਾਬ ਦੇਣ ਲਈ ਸਿਸਟਮ ਪ੍ਰੋਂਪਟ ਵਿੱਚ InstaLLM ਚੁਣੋ।"
-  active: "ਸਰਗਰਮ"
-  set: "ਸੈੱਟ ਕਰੋ"
-  noAssistantRole: "ਇਸ Android ਸੰਸਕਰਣ ਵਿੱਚ ਦੇਣ ਲਈ ਕੋਈ ਸਹਾਇਕ ਭੂਮਿਕਾ ਨਹੀਂ ਹੈ। InstaLLM ਫਿਰ ਵੀ ਇਸਦੇ ਆਈਕਨ ਤੋਂ ਖੁੱਲ੍ਹਦਾ ਹੈ।"
-  backup: "ਬੈਕਅੱਪ ਅਤੇ ਬਹਾਲੀ"
-  backupSubtitle: "ਚੈਟਾਂ, ਪਰਸੋਨਾ, ਪ੍ਰੋਫਾਈਲ, ਸੈਟਿੰਗਾਂ ਅਤੇ ਬੈਂਚਮਾਰਕ ਇੱਕ ਫਾਈਲ ਵਿੱਚ ਸੰਭਾਲੋ"
-  optimizeImages: "ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਤਸਵੀਰਾਂ ਅਨੁਕੂਲ ਕਰੋ"
-  optimizeImagesSubtitle: "ਵੱਡੀਆਂ ਫੋਟੋਆਂ ਘਟਾ ਕੇ ਉਸ ਆਕਾਰ ਵਿੱਚ ਮੁੜ-ਏਨਕੋਡ ਕਰਦਾ ਹੈ ਜੋ ਸਥਾਨਕ ਮਾਡਲ ਸੰਭਾਲ ਸਕੇ। ਮੁੜ-ਏਨਕੋਡਿੰਗ ਉਨ੍ਹਾਂ ਦਾ ਮੈਟਾਡਾਟਾ ਵੀ ਹਟਾਉਂਦੀ ਹੈ।"
-  longestEdge: "ਸਭ ਤੋਂ ਲੰਬਾ ਕਿਨਾਰਾ"
-  pixels: "${pixels} px"
-  removeMetadata: "ਤਸਵੀਰ ਮੈਟਾਡਾਟਾ ਹਟਾਓ"
-  removeMetadataOptimized: "ਅਨੁਕੂਲਣ ਪਹਿਲਾਂ ਹੀ ਤਸਵੀਰਾਂ ਨੂੰ EXIF/GPS ਤੋਂ ਬਿਨਾਂ ਸੰਭਾਲਦਾ ਹੈ।"
-  removeMetadataHint: "ਸੰਭਾਲਣ ਤੋਂ ਪਹਿਲਾਂ ਤਸਵੀਰਾਂ ਨੂੰ EXIF/GPS ਤੋਂ ਬਿਨਾਂ ਮੁੜ-ਏਨਕੋਡ ਕਰਦਾ ਹੈ।"
-  manage: "ਪ੍ਰਬੰਧਿਤ ਕਰੋ"
-  hfToken: "Hugging Face ਟੋਕਨ"
-  hfChecking: "ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…"
-  hfNotSet: "ਸੈੱਟ ਨਹੀਂ ਹੈ। ਡਾਊਨਲੋਡ Hugging Face ਦੀ ਗੁਮਨਾਮ ਦਰ ਸੀਮਾ ਸਾਂਝੀ ਕਰਦੇ ਹਨ।"
-  hfConnected: "${account} ਵਜੋਂ ਜੁੜਿਆ। ਡਾਊਨਲੋਡ ਇਸ ਖਾਤੇ ਦੀਆਂ ਸੀਮਾਵਾਂ ਵਰਤਦੇ ਹਨ।"
-  hfSaved: "ਸੰਭਾਲਿਆ ਗਿਆ। ਡਾਊਨਲੋਡ ਇਸ ਖਾਤੇ ਦੀਆਂ ਸੀਮਾਵਾਂ ਵਰਤਦੇ ਹਨ।"
-  hfAdd: "ਜੋੜੋ"
-  hfRemoved: "ਟੋਕਨ ਹਟਾਇਆ ਗਿਆ। ਡਾਊਨਲੋਡ ਫਿਰ ਗੁਮਨਾਮ ਹਨ।"
-  hfConnectedShort: "${account} ਵਜੋਂ ਜੁੜਿਆ।"
-  hfUnverified: "ਟੋਕਨ ਸੰਭਾਲਿਆ ਗਿਆ। ਇਸ ਨੂੰ ਹੁਣੇ ਜਾਂਚਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।"
+  title: ਸੈਟਿੰਗਜ਼
+  appearance: ਦਿੱਖ
+  chat: ਚੈਟ
+  models: ਮਾਡਲ
+  sharing: ਸਾਂਝਾ ਕਰਨਾ
+  voice: ਆਵਾਜ਼
+  data: ਡਾਟਾ
+  images: ਤਸਵੀਰਾਂ
+  personas: ਪਰਸੋਨਾ
+  personasSubtitle: 'ਮੂਲ: ${name}'
+  inferenceProfiles: ਇਨਫਰੈਂਸ ਪ੍ਰੋਫਾਈਲ
+  inferenceProfilesSubtitle: 'ਸਰਗਰਮ: ${name}'
+  context: ਪ੍ਰਸੰਗ
+  contextSubtitle: 'ਬਜਟ: ${budget}'
+  budgetAutomatic: ਆਟੋਮੈਟਿਕ
+  budgetLimited: ${tokens} ਟੋਕਨ ਤੱਕ ਸੀਮਿਤ
+  skills: ਹੁਨਰ
+  skillsSubtitle: ਬੋਟ ਜਿਨ੍ਹਾਂ ਦੀ ਪਾਲਣਾ ਕਰ ਸਕਦੇ ਹਨ, ਦੁਹਰਾਉਣਯੋਗ ਪ੍ਰਕਿਰਿਆਵਾਂ
+  hooks: ਹੁੱਕ
+  hooksSubtitle: ਨਿਯਮ ਜੋ ਏਜੰਟਾਂ ਨੂੰ ਛੂਹਣ ਤੋਂ ਰੋਕਦੇ ਜਾਂ ਪੁੱਛਦੇ ਹਨ
+  mcp: MCP ਸਰਵਰ
+  mcpSubtitle: ਬਾਹਰੀ ਟੂਲ ਜੋ ਬੋਟ ਵਰਤ ਸਕਦੇ ਹਨ
+  knowledge: ਗਿਆਨ
+  knowledgeSubtitle: ਸੰਗ੍ਰਹਿ, ਟਿਊਨਿੰਗ ਅਤੇ ਪ੍ਰਾਪਤੀ ਝਲਕ
+  reminders: ਯਾਦ-ਦਿਵਾਉਣ ਵਾਲੇ
+  remindersSubtitle: ਆਫ਼ਲਾਈਨ ਚੱਲਣ ਵਾਲੇ ਤਹਿ ਕੀਤੇ ਕੰਮ
+  connections: ਕੁਨੈਕਸ਼ਨ
+  connectionsSubtitle: ਕੈਲੰਡਰ ਅਤੇ ਇਨਬਾਕਸ, ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਪੜ੍ਹੇ ਜਾਂਦੇ ਹਨ
+  network: ਨੈੱਟਵਰਕ
+  networkSubtitle: ਸਪੱਸ਼ਟ ਵੈੱਬ ਵਰਤੋਂ, ਜਦ ਤੱਕ ਤੁਸੀਂ ਚਾਲੂ ਨਾ ਕਰੋ ਬੰਦ
+  shareTo: InstaLLM ਨੂੰ ਸਾਂਝਾ ਕਰੋ
+  shareToSubtitle: 'ਹੋਰ ਐਪ InstaLLM ਨੂੰ ਟੈਕਸਟ, ਲਿੰਕ, ਤਸਵੀਰ ਜਾਂ PDF ਦੇ ਸਕਦੇ ਹਨ, ਅਤੇ ਟੈਕਸਟ ਚੁਣਨ ''ਤੇ ਇਸ ਨੂੰ ਪੇਸ਼ ਕਰ ਸਕਦੇ ਹਨ। ਇਹ ਤੁਹਾਡੇ ਭੇਜਣ ਤੱਕ ਕੰਪੋਜ਼ਰ ਵਿੱਚ ਉਡੀਕਦਾ ਹੈ: ਕੁਝ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ ਅਤੇ ਕੁਝ ਆਪਣੇ ਆਪ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।'
+  defaultAssistant: ਮੂਲ ਸਹਾਇਕ
+  defaultAssistantActive: ਸਹਾਇਕ ਨੂੰ ਬੁਲਾਉਣ 'ਤੇ InstaLLM ਖੁੱਲ੍ਹਦਾ ਹੈ। ਇਹ ਕੰਪੋਜ਼ਰ ਵਿੱਚ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ, ਅਤੇ ਤੁਹਾਡੇ ਭੇਜਣ ਤੱਕ ਕੁਝ ਨਹੀਂ ਚੱਲਦਾ।
+  defaultAssistantHint: ਖਾਲੀ ਕੰਪੋਜ਼ਰ ਨਾਲ ਸਹਾਇਕ ਬਟਨ ਜਾਂ ਇਸ਼ਾਰੇ ਦਾ ਜਵਾਬ ਦੇਣ ਲਈ ਸਿਸਟਮ ਪ੍ਰੋਂਪਟ ਵਿੱਚ InstaLLM ਚੁਣੋ।
+  active: ਸਰਗਰਮ
+  set: ਸੈੱਟ ਕਰੋ
+  noAssistantRole: ਇਸ Android ਸੰਸਕਰਣ ਵਿੱਚ ਦੇਣ ਲਈ ਕੋਈ ਸਹਾਇਕ ਭੂਮਿਕਾ ਨਹੀਂ ਹੈ। InstaLLM ਫਿਰ ਵੀ ਇਸਦੇ ਆਈਕਨ ਤੋਂ ਖੁੱਲ੍ਹਦਾ ਹੈ।
+  backup: ਬੈਕਅੱਪ ਅਤੇ ਬਹਾਲੀ
+  backupSubtitle: ਚੈਟਾਂ, ਪਰਸੋਨਾ, ਪ੍ਰੋਫਾਈਲ, ਸੈਟਿੰਗਾਂ ਅਤੇ ਬੈਂਚਮਾਰਕ ਇੱਕ ਫਾਈਲ ਵਿੱਚ ਸੰਭਾਲੋ
+  optimizeImages: ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਤਸਵੀਰਾਂ ਅਨੁਕੂਲ ਕਰੋ
+  optimizeImagesSubtitle: ਵੱਡੀਆਂ ਫੋਟੋਆਂ ਘਟਾ ਕੇ ਉਸ ਆਕਾਰ ਵਿੱਚ ਮੁੜ-ਏਨਕੋਡ ਕਰਦਾ ਹੈ ਜੋ ਸਥਾਨਕ ਮਾਡਲ ਸੰਭਾਲ ਸਕੇ। ਮੁੜ-ਏਨਕੋਡਿੰਗ ਉਨ੍ਹਾਂ ਦਾ ਮੈਟਾਡਾਟਾ ਵੀ ਹਟਾਉਂਦੀ ਹੈ।
+  longestEdge: ਸਭ ਤੋਂ ਲੰਬਾ ਕਿਨਾਰਾ
+  pixels: ${pixels} px
+  removeMetadata: ਤਸਵੀਰ ਮੈਟਾਡਾਟਾ ਹਟਾਓ
+  removeMetadataOptimized: ਅਨੁਕੂਲਣ ਪਹਿਲਾਂ ਹੀ ਤਸਵੀਰਾਂ ਨੂੰ EXIF/GPS ਤੋਂ ਬਿਨਾਂ ਸੰਭਾਲਦਾ ਹੈ।
+  removeMetadataHint: ਸੰਭਾਲਣ ਤੋਂ ਪਹਿਲਾਂ ਤਸਵੀਰਾਂ ਨੂੰ EXIF/GPS ਤੋਂ ਬਿਨਾਂ ਮੁੜ-ਏਨਕੋਡ ਕਰਦਾ ਹੈ।
+  manage: ਪ੍ਰਬੰਧਿਤ ਕਰੋ
+  hfToken: Hugging Face ਟੋਕਨ
+  hfChecking: ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…
+  hfNotSet: ਸੈੱਟ ਨਹੀਂ ਹੈ। ਡਾਊਨਲੋਡ Hugging Face ਦੀ ਗੁਮਨਾਮ ਦਰ ਸੀਮਾ ਸਾਂਝੀ ਕਰਦੇ ਹਨ।
+  hfConnected: ${account} ਵਜੋਂ ਜੁੜਿਆ। ਡਾਊਨਲੋਡ ਇਸ ਖਾਤੇ ਦੀਆਂ ਸੀਮਾਵਾਂ ਵਰਤਦੇ ਹਨ।
+  hfSaved: ਸੰਭਾਲਿਆ ਗਿਆ। ਡਾਊਨਲੋਡ ਇਸ ਖਾਤੇ ਦੀਆਂ ਸੀਮਾਵਾਂ ਵਰਤਦੇ ਹਨ।
+  hfAdd: ਜੋੜੋ
+  hfRemoved: ਟੋਕਨ ਹਟਾਇਆ ਗਿਆ। ਡਾਊਨਲੋਡ ਫਿਰ ਗੁਮਨਾਮ ਹਨ।
+  hfConnectedShort: ${account} ਵਜੋਂ ਜੁੜਿਆ।
+  hfUnverified: ਟੋਕਨ ਸੰਭਾਲਿਆ ਗਿਆ। ਇਸ ਨੂੰ ਹੁਣੇ ਜਾਂਚਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।
 voice:
-  title: "ਆਵਾਜ਼"
-  deviceRecognition: "ਡਿਵਾਈਸ ਪਛਾਣ"
-  deviceFast: "ਤੇਜ਼ ਅਤੇ ਹਲਕਾ, ਪਰ OS ਆਡੀਓ ਨੂੰ ਵਿਕਰੇਤਾ ਦੇ ਸਰਵਰਾਂ 'ਤੇ ਪ੍ਰੋਸੈਸ ਕਰ ਸਕਦਾ ਹੈ।"
-  notAllowedYet: "ਹਾਲੇ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ: ਹੇਠਾਂ ਇਜਾਜ਼ਤ ਦਿਓ, ਜਾਂ Whisper ਵਰਤੋ, ਜਿਸ ਨੂੰ ਬੋਲ-ਪਛਾਣ ਇਜਾਜ਼ਤ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।"
-  unsupported: "ਇਸ ਪਲੇਟਫਾਰਮ 'ਤੇ ਅਜਿਹਾ ਬੋਲ ਪਛਾਣਨ ਵਾਲਾ ਨਹੀਂ ਹੈ ਜੋ InstaLLM ਵਰਤ ਸਕੇ। Whisper ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਆਫ਼ਲਾਈਨ ਚੱਲਦਾ ਹੈ।"
-  notAuthorizedOtherApp: "macOS ਇਹ ਪ੍ਰੋਂਪਟ ਸਿਰਫ਼ ਉਸ ਐਪ ਨੂੰ ਦਿਖਾਉਂਦਾ ਹੈ ਜਿਸ ਨੂੰ ਇਸ ਨੇ ਖੁਦ ਸ਼ੁਰੂ ਕੀਤਾ ਹੋਵੇ, ਅਤੇ ਇਸ ਨੂੰ ਕਿਸੇ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਨੇ ਸ਼ੁਰੂ ਕੀਤਾ ਸੀ। ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ InstaLLM ਨੂੰ Finder ਜਾਂ Dock ਤੋਂ ਖੋਲ੍ਹੋ; Whisper ਨੂੰ ਬੋਲ-ਪਛਾਣ ਇਜਾਜ਼ਤ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।"
-  checking: "ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ ਕਿ ਇਹ ਡਿਵਾਈਸ ਬੋਲ ਪਛਾਣ ਸਕਦਾ ਹੈ ਜਾਂ ਨਹੀਂ…"
-  allowedNow: "ਡਿਵਾਈਸ ਪਛਾਣ ਨੂੰ ਹੁਣ ਇਜਾਜ਼ਤ ਹੈ।"
-  noRecognizer: "ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਅਜਿਹਾ ਬੋਲ ਪਛਾਣਨ ਵਾਲਾ ਨਹੀਂ ਹੈ ਜੋ InstaLLM ਵਰਤ ਸਕੇ।"
-  refused: "macOS ਨੇ ਬੋਲ ਪਛਾਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੱਤੀ। Whisper ਨੂੰ ਬੋਲ-ਪਛਾਣ ਇਜਾਜ਼ਤ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।"
-  allowTooltip: "ਸਿਸਟਮ ਨੂੰ ਕਹੋ ਕਿ InstaLLM ਇਸਦੇ ਬੋਲ ਪਛਾਣਨ ਵਾਲੇ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕੇ।"
-  allow: "ਡਿਵਾਈਸ ਪਛਾਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ"
-  whisper: "Whisper"
-  whisperMissing: "Whisper ਮਾਡਲ ਨਾਲ ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਫ਼ਲਾਈਨ। ਪਹਿਲਾਂ ਹੇਠਾਂ Whisper ਮਾਡਲ ਤੋਂ ਇੱਕ ਡਾਊਨਲੋਡ ਕਰੋ।"
-  whisperReady: "ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਫ਼ਲਾਈਨ, ਇਸ ਡਿਵਾਈਸ 'ਤੇ ${model} (${size}) ਚੱਲ ਰਿਹਾ ਹੈ। ਆਡੀਓ ਇਸ ਨੂੰ ਕਦੇ ਨਹੀਂ ਛੱਡਦਾ।"
-  whisperModel: "Whisper ਮਾਡਲ"
-  chooseModel: "ਡਾਊਨਲੋਡ ਲਈ ਮਾਡਲ ਚੁਣੋ"
-  modelSummary: "${model} · ${size} · ${detail}"
-  readAloud: "ਨਵੇਂ ਜਵਾਬ ਉੱਚੀ ਪੜ੍ਹੋ"
-  readAloudHint: "ਜਵਾਬ ਪੂਰਾ ਹੁੰਦੇ ਹੀ ਇੱਕ ਵਾਰ ਪੜ੍ਹਦਾ ਹੈ। ਹਰ ਜਵਾਬ ਦਾ ਆਪਣਾ ਉੱਚੀ ਪੜ੍ਹੋ ਵਿਕਲਪ ਵੀ ਹੈ।"
-  choose: "ਚੁਣੋ"
-  missingVoice: "ਉਹ ਆਵਾਜ਼ ਹੁਣ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ; ਇਸ ਦੀ ਬਜਾਏ ਡਿਵਾਈਸ ਮੂਲ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।"
-  speed: "ਰਫ਼ਤਾਰ"
+  title: ਆਵਾਜ਼
+  deviceRecognition: ਡਿਵਾਈਸ ਪਛਾਣ
+  deviceFast: ਤੇਜ਼ ਅਤੇ ਹਲਕਾ, ਪਰ OS ਆਡੀਓ ਨੂੰ ਵਿਕਰੇਤਾ ਦੇ ਸਰਵਰਾਂ 'ਤੇ ਪ੍ਰੋਸੈਸ ਕਰ ਸਕਦਾ ਹੈ।
+  notAllowedYet: 'ਹਾਲੇ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ: ਹੇਠਾਂ ਇਜਾਜ਼ਤ ਦਿਓ, ਜਾਂ Whisper ਵਰਤੋ, ਜਿਸ ਨੂੰ ਬੋਲ-ਪਛਾਣ ਇਜਾਜ਼ਤ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।'
+  unsupported: ਇਸ ਪਲੇਟਫਾਰਮ 'ਤੇ ਅਜਿਹਾ ਬੋਲ ਪਛਾਣਨ ਵਾਲਾ ਨਹੀਂ ਹੈ ਜੋ InstaLLM ਵਰਤ ਸਕੇ। Whisper ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਆਫ਼ਲਾਈਨ ਚੱਲਦਾ ਹੈ।
+  notAuthorizedOtherApp: macOS ਇਹ ਪ੍ਰੋਂਪਟ ਸਿਰਫ਼ ਉਸ ਐਪ ਨੂੰ ਦਿਖਾਉਂਦਾ ਹੈ ਜਿਸ ਨੂੰ ਇਸ ਨੇ ਖੁਦ ਸ਼ੁਰੂ ਕੀਤਾ ਹੋਵੇ, ਅਤੇ ਇਸ ਨੂੰ ਕਿਸੇ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਨੇ ਸ਼ੁਰੂ ਕੀਤਾ ਸੀ। ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ InstaLLM ਨੂੰ Finder ਜਾਂ Dock ਤੋਂ ਖੋਲ੍ਹੋ; Whisper ਨੂੰ ਬੋਲ-ਪਛਾਣ ਇਜਾਜ਼ਤ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।
+  checking: ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ ਕਿ ਇਹ ਡਿਵਾਈਸ ਬੋਲ ਪਛਾਣ ਸਕਦਾ ਹੈ ਜਾਂ ਨਹੀਂ…
+  allowedNow: ਡਿਵਾਈਸ ਪਛਾਣ ਨੂੰ ਹੁਣ ਇਜਾਜ਼ਤ ਹੈ।
+  noRecognizer: ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਅਜਿਹਾ ਬੋਲ ਪਛਾਣਨ ਵਾਲਾ ਨਹੀਂ ਹੈ ਜੋ InstaLLM ਵਰਤ ਸਕੇ।
+  refused: macOS ਨੇ ਬੋਲ ਪਛਾਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੱਤੀ। Whisper ਨੂੰ ਬੋਲ-ਪਛਾਣ ਇਜਾਜ਼ਤ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।
+  allowTooltip: ਸਿਸਟਮ ਨੂੰ ਕਹੋ ਕਿ InstaLLM ਇਸਦੇ ਬੋਲ ਪਛਾਣਨ ਵਾਲੇ ਦੀ ਵਰਤੋਂ ਕਰ ਸਕੇ।
+  allow: ਡਿਵਾਈਸ ਪਛਾਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ
+  whisper: Whisper
+  whisperMissing: Whisper ਮਾਡਲ ਨਾਲ ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਫ਼ਲਾਈਨ। ਪਹਿਲਾਂ ਹੇਠਾਂ Whisper ਮਾਡਲ ਤੋਂ ਇੱਕ ਡਾਊਨਲੋਡ ਕਰੋ।
+  whisperReady: ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਫ਼ਲਾਈਨ, ਇਸ ਡਿਵਾਈਸ 'ਤੇ ${model} (${size}) ਚੱਲ ਰਿਹਾ ਹੈ। ਆਡੀਓ ਇਸ ਨੂੰ ਕਦੇ ਨਹੀਂ ਛੱਡਦਾ।
+  whisperModel: Whisper ਮਾਡਲ
+  chooseModel: ਡਾਊਨਲੋਡ ਲਈ ਮਾਡਲ ਚੁਣੋ
+  modelSummary: ${model} · ${size} · ${detail}
+  readAloud: ਨਵੇਂ ਜਵਾਬ ਉੱਚੀ ਪੜ੍ਹੋ
+  readAloudHint: ਜਵਾਬ ਪੂਰਾ ਹੁੰਦੇ ਹੀ ਇੱਕ ਵਾਰ ਪੜ੍ਹਦਾ ਹੈ। ਹਰ ਜਵਾਬ ਦਾ ਆਪਣਾ ਉੱਚੀ ਪੜ੍ਹੋ ਵਿਕਲਪ ਵੀ ਹੈ।
+  choose: ਚੁਣੋ
+  missingVoice: ਉਹ ਆਵਾਜ਼ ਹੁਣ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ; ਇਸ ਦੀ ਬਜਾਏ ਡਿਵਾਈਸ ਮੂਲ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।
+  speed: ਰਫ਼ਤਾਰ
 common:
-  cancel: "ਰੱਦ ਕਰੋ"
-  manage: "ਪ੍ਰਬੰਧਿਤ ਕਰੋ"
-  close: "ਬੰਦ ਕਰੋ"
+  cancel: ਰੱਦ ਕਰੋ
+  manage: ਪ੍ਰਬੰਧਿਤ ਕਰੋ
+  close: ਬੰਦ ਕਰੋ
+  error: ਗਲਤੀ
+  success: ਸਫਲਤਾ
+  ok: ਠੀਕ ਹੈ
+  yes: ਹਾਂ
+  no: ਨੰ
 star:
-  title: "InstaLLM ਪਸੰਦ ਆ ਰਿਹਾ ਹੈ?"
-  body: "GitHub 'ਤੇ ਸਟਾਰ ਦੇਣ ਨਾਲ ਹੋਰ ਲੋਕਾਂ ਨੂੰ ਇਹ ਲੱਭਣ ਵਿੱਚ ਮਦਦ ਮਿਲਦੀ ਹੈ।"
-  notNow: "ਧੰਨਵਾਦ, ਨਹੀਂ"
-  action: "GitHub 'ਤੇ ਸਟਾਰ ਦਿਓ"
-  settingsTitle: "GitHub 'ਤੇ InstaLLM ਨੂੰ ਸਟਾਰ ਦਿਓ"
-  settingsSubtitle: "ਮੁਫ਼ਤ, ਓਪਨ ਸੋਰਸ, ਕੋਈ ਕਲਾਊਡ ਨਹੀਂ"
-  rateTitle: "Google Play 'ਤੇ InstaLLM ਨੂੰ ਰੇਟ ਕਰੋ"
-  rateSubtitle: "Play Store ਸੂਚੀ ਖੁੱਲ੍ਹਦੀ ਹੈ"
+  title: InstaLLM ਪਸੰਦ ਆ ਰਿਹਾ ਹੈ?
+  body: GitHub 'ਤੇ ਸਟਾਰ ਦੇਣ ਨਾਲ ਹੋਰ ਲੋਕਾਂ ਨੂੰ ਇਹ ਲੱਭਣ ਵਿੱਚ ਮਦਦ ਮਿਲਦੀ ਹੈ।
+  notNow: ਧੰਨਵਾਦ, ਨਹੀਂ
+  action: GitHub 'ਤੇ ਸਟਾਰ ਦਿਓ
+  settingsTitle: GitHub 'ਤੇ InstaLLM ਨੂੰ ਸਟਾਰ ਦਿਓ
+  settingsSubtitle: ਮੁਫ਼ਤ, ਓਪਨ ਸੋਰਸ, ਕੋਈ ਕਲਾਊਡ ਨਹੀਂ
+  rateTitle: Google Play 'ਤੇ InstaLLM ਨੂੰ ਰੇਟ ਕਰੋ
+  rateSubtitle: Play Store ਸੂਚੀ ਖੁੱਲ੍ਹਦੀ ਹੈ
 update:
-  title: "ਅੱਪਡੇਟ ਉਪਲਬਧ ਹੈ"
-  meta: "ਤੁਹਾਡੇ ਕੋਲ ${version} ਹੈ · Google Play"
-  body: "Google Play 'ਤੇ InstaLLM ਦਾ ਨਵਾਂ ਸੰਸਕਰਣ ਹੈ। ਤੁਹਾਡੀਆਂ ਚੈਟਾਂ ਅਤੇ ਮਾਡਲ ਜਿਉਂ ਦੇ ਤਿਉਂ ਰਹਿਣਗੇ।"
-  notNow: "ਹੁਣੇ ਨਹੀਂ"
-  updateNow: "ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ"
-  downloading: "ਪਿਛੋਕੜ ਵਿੱਚ ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ। ਤੁਸੀਂ InstaLLM ਵਰਤਦੇ ਰਹਿ ਸਕਦੇ ਹੋ; ਡਾਊਨਲੋਡ ਪੂਰਾ ਹੋਣ 'ਤੇ ਇਹ ਮੁੜ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕਹੇਗਾ।"
-  hide: "ਛੁਪਾਓ"
-  readyTitle: "ਅੱਪਡੇਟ ਤਿਆਰ ਹੈ"
-  readyBody: "ਸਥਾਪਨਾ ਪੂਰੀ ਕਰਨ ਲਈ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ। ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਚੈਟ ਸੁਰੱਖਿਅਤ ਰਹੇਗੀ।"
-  later: "ਬਾਅਦ ਵਿੱਚ"
-  restart: "ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ"
+  title: ਅੱਪਡੇਟ ਉਪਲਬਧ ਹੈ
+  meta: ਤੁਹਾਡੇ ਕੋਲ ${version} ਹੈ · Google Play
+  body: Google Play 'ਤੇ InstaLLM ਦਾ ਨਵਾਂ ਸੰਸਕਰਣ ਹੈ। ਤੁਹਾਡੀਆਂ ਚੈਟਾਂ ਅਤੇ ਮਾਡਲ ਜਿਉਂ ਦੇ ਤਿਉਂ ਰਹਿਣਗੇ।
+  notNow: ਹੁਣੇ ਨਹੀਂ
+  updateNow: ਹੁਣੇ ਅੱਪਡੇਟ ਕਰੋ
+  downloading: ਪਿਛੋਕੜ ਵਿੱਚ ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ। ਤੁਸੀਂ InstaLLM ਵਰਤਦੇ ਰਹਿ ਸਕਦੇ ਹੋ; ਡਾਊਨਲੋਡ ਪੂਰਾ ਹੋਣ 'ਤੇ ਇਹ ਮੁੜ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕਹੇਗਾ।
+  hide: ਛੁਪਾਓ
+  readyTitle: ਅੱਪਡੇਟ ਤਿਆਰ ਹੈ
+  readyBody: ਸਥਾਪਨਾ ਪੂਰੀ ਕਰਨ ਲਈ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ। ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਚੈਟ ਸੁਰੱਖਿਅਤ ਰਹੇਗੀ।
+  later: ਬਾਅਦ ਵਿੱਚ
+  restart: ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ
 memory:
-  title: "ਯਾਦ"
-  subtitle: "ਉਹ ਤੱਥ ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਸੀਂ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਯਾਦ ਰੱਖਣਾ ਚੁਣਦੇ ਹੋ"
+  title: ਯਾਦ
+  subtitle: ਉਹ ਤੱਥ ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਸੀਂ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਯਾਦ ਰੱਖਣਾ ਚੁਣਦੇ ਹੋ
+  empty: ਅਜੇ ਤੱਕ ਕੋਈ ਸੁਰੱਖਿਅਤ ਤੱਥ ਨਹੀਂ ਹਨ।
+  help: 'ਕਿਤੇ ਵੀ: X ਨੂੰ ਯਾਦ ਰੱਖੋ ਜਾਂ X ਨੂੰ ਭੁੱਲ ਜਾਓ। ਇੱਕ ਚੈਟ ਵਿੱਚ ਟਾਈਪ ਕੀਤਾ ਗਿਆ, ਤੱਥ ਉਸ ਚੈਟ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ; ਵੌਇਸ ਮੋਡ ਵਿੱਚ ਬੋਲਿਆ ਜਾਂਦਾ ਹੈ, ਜਾਂ ਵਿਸ਼ਵ ਪੱਧਰ ''ਤੇ ਯਾਦ ਰੱਖਣ ਦੇ ਰੂਪ ਵਿੱਚ ਟਾਈਪ ਕੀਤਾ ਜਾਂਦਾ ਹੈ: X, ਇਹ ਹਰ ਚੈਟ ਲਈ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਜਾਂ ਹੇਠਾਂ ਦਿੱਤੀ ਸਪਸ਼ਟ ਚੋਣ ਦੀ ਵਰਤੋਂ ਕਰੋ।'
+  add: ਤੱਥ ਸ਼ਾਮਲ ਕਰੋ
+  edit: ਤੱਥ ਦਾ ਸੰਪਾਦਨ ਕਰੋ
+  save: ਸੇਵ ਕਰੋ
+  delete: ਮਿਟਾਓ
+  deleteTitle: ਕੀ ਇਸ ਸੁਰੱਖਿਅਤ ਤੱਥ ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ?
+  deleteHint: ਤੱਥ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਮੈਮੋਰੀ ਤੋਂ ਹਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਚੈਟ ਸੁਨੇਹੇ ਅਤੇ ਗੱਲਬਾਤ ਦੇ ਸਾਰ ਰੱਖੇ ਜਾਂਦੇ ਹਨ।
+  fact: ਤੱਥ
+  scope: ਸਕੋਪ
+  conversation: ਗੱਲਬਾਤ
+  global: ਗਲੋਬਲ
+  owner: ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕਰੋ
+  userStated: ਉਪਭੋਗਤਾ-ਦੱਸਿਆ ਗਿਆ
+  inferred: ਅਨੁਮਾਨ ਲਗਾਇਆ ਗਿਆ
+  botRecorded: ਬੋਟ-ਰਿਕਾਰਡ ਕੀਤਾ
+  expired: ਮਿਆਦ ਪੁੱਗ ਗਈ
+  globalDisabled: ਗਲੋਬਲ ਰੀਕਾਲ ਬੰਦ
+  globalConsent: ਹਰ ਗੱਲਬਾਤ ਵਿੱਚ ਇਸ ਤੱਥ ਦੀ ਵਰਤੋਂ ਕਰੋ
+  globalHint: ਇਹ ਚੋਣ ਸਿਰਫ ਇਸ ਤੱਥ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ. ਬੋਟਾਂ ਨੂੰ ਇਸਨੂੰ ਯਾਦ ਕਰਨ ਲਈ ਗਲੋਬਲ ਮੈਮੋਰੀ ਸਕੋਪ ਦੀ ਵੀ ਲੋੜ ਹੁੰਦੀ ਹੈ।
+  expires: ਮਿਆਦ ਪੁੱਗਦੀ ਹੈ (ਵਿਕਲਪਿਕ, YYYY-MM-DD)
+  dateError: YYYY-MM-DD ਵਜੋਂ ਇੱਕ ਵੈਧ ਮਿਤੀ ਦਾਖਲ ਕਰੋ।
+  textError: 1000 ਅੱਖਰਾਂ ਤੱਕ ਦਾ ਇੱਕ ਤੱਥ ਦਾਖਲ ਕਰੋ।
+  ownerError: ਇੱਕ ਗੱਲਬਾਤ ਚੁਣੋ।
+  saveError: ਮੈਮੋਰੀ ਨੂੰ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਉਪਲਬਧ ਸਟੋਰੇਜ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+  noMatch: ਇਸ ਦਾਇਰੇ ਵਿੱਚ ਕੋਈ ਸਹੀ ਸੁਰੱਖਿਅਤ ਕੀਤੇ ਤੱਥਾਂ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ। ਸੈਟਿੰਗਾਂ → ਮੈਮੋਰੀ ਦੀ ਜਾਂਚ ਕਰੋ।
+  ambiguous: ਕਈ ਸੁਰੱਖਿਅਤ ਕੀਤੇ ਤੱਥ ਮੇਲ ਖਾਂਦੇ ਹਨ। ਸੈਟਿੰਗਾਂ → ਮੈਮੋਰੀ ਵਿੱਚ ਤੁਹਾਡਾ ਮਤਲਬ ਮਿਟਾਓ।
+  remembered: ਮੈਮੋਰੀ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੈ।
+  forgotten: ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਮੈਮੋਰੀ ਵਿੱਚੋਂ ਹਟਾਇਆ ਗਿਆ। ਚੈਟ ਇਤਿਹਾਸ ਅਤੇ ਸੰਖੇਪ ਰੱਖੇ ਜਾਂਦੇ ਹਨ।
+  globalRequired: ਇਸ ਤੱਥ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਇਸ ਲਈ ਗਲੋਬਲ ਵਰਤੋਂ ਦੀ ਚੋਣ ਕਰੋ।
+  noModelHint: ਇੱਕ ਤੱਥ ਯਾਦ ਰੱਖੋ, ਜਾਂ ਚੈਟ ਕਰਨ ਲਈ ਇੱਕ ਮਾਡਲ ਸਥਾਪਿਤ ਕਰੋ...
+  unavailableOwner: ਸੰਭਾਲਿਆ ਸਕੋਪ
+  retry: ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ
+  commands: ਚੈਟ ਕਮਾਂਡਾਂ
+  actions: ਤੱਥ ਕਾਰਵਾਈਆਂ
+  unsupported: ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਮੈਮੋਰੀ ਇੱਕ ਅਸਮਰਥਿਤ ਫਾਰਮੈਟ ਦੀ ਵਰਤੋਂ ਕਰਦੀ ਹੈ। ਇਸਨੂੰ ਸੰਪਾਦਿਤ ਕਰਨ ਲਈ InstaLLM ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ; ਫਾਈਲ ਨੂੰ ਅਣਛੂਹਿਆ ਛੱਡ ਦਿੱਤਾ ਗਿਆ ਹੈ।
+  unsupportedEdit: ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਮੈਮੋਰੀ ਇੱਕ ਅਸਮਰਥਿਤ ਫਾਰਮੈਟ ਦੀ ਵਰਤੋਂ ਕਰਦੀ ਹੈ। ਇਸਨੂੰ ਸੰਪਾਦਿਤ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ InstaLLM ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ।
+  readError: ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਮੈਮੋਰੀ ਨੂੰ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਐਪ ਸਹਾਇਤਾ ਫੋਲਡਰ ਤੱਕ ਪਹੁੰਚ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ। ਸਥਾਨਕ ਚੈਟ ਉਪਲਬਧ ਰਹਿੰਦੀ ਹੈ।
+  storageError: ਮੈਮੋਰੀ ਨੂੰ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਖਾਲੀ ਥਾਂ ਅਤੇ ਐਪ ਸਹਾਇਤਾ ਫੋਲਡਰ ਤੱਕ ਪਹੁੰਚ ਦੀ ਜਾਂਚ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ। ਮੌਜੂਦਾ ਤੱਥ ਰੱਖੇ ਗਏ ਸਨ।
+  consentError: ਇਸਨੂੰ ਸੇਵ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਚੈਟ ਵਿੱਚ ਇਸ ਤੱਥ ਨੂੰ ਸਾਂਝਾ ਕਰਨ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।
+  ownerTextError: 1000 ਅੱਖਰਾਂ ਤੱਕ ਦਾ ਇੱਕ ਤੱਥ ਦਰਜ ਕਰੋ ਅਤੇ ਇਸਦੀ ਗੱਲਬਾਤ ਚੁਣੋ।
+  missingFact: ਇਹ ਮੈਮੋਰੀ ਤੱਥ ਹੁਣ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।
 language:
-  title: "ਭਾਸ਼ਾ"
-  subtitle: "ਐਪ ਭਾਸ਼ਾ"
-  system: "ਡਿਵਾਈਸ ਭਾਸ਼ਾ"
-  systemHint: "ਡਿਵਾਈਸ ਦੀ ਭਾਸ਼ਾ ਸੈਟਿੰਗ ਦੀ ਪਾਲਣਾ ਕਰੋ।"
+  title: ਭਾਸ਼ਾ
+  subtitle: ਐਪ ਭਾਸ਼ਾ
+  system: ਡਿਵਾਈਸ ਭਾਸ਼ਾ
+  systemHint: ਡਿਵਾਈਸ ਦੀ ਭਾਸ਼ਾ ਸੈਟਿੰਗ ਦੀ ਪਾਲਣਾ ਕਰੋ।
   malayalam: മലയാളം
   punjabi: ਪੰਜਾਬੀ
   urdu: اردو
@@ -165,5 +212,565 @@ language:
   italian: Italiano
   arabic: العربية
   indonesian: Bahasa Indonesia
-  saveError: "ਭਾਸ਼ਾ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਉਪਲਬਧ ਸਟੋਰੇਜ ਵੇਖੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
-  changed: "ਭਾਸ਼ਾ ਬਦਲੀ ਗਈ।"
+  saveError: ਭਾਸ਼ਾ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਉਪਲਬਧ ਸਟੋਰੇਜ ਵੇਖੋ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+  changed: ਭਾਸ਼ਾ ਬਦਲੀ ਗਈ।
+  english: ਅੰਗਰੇਜ਼ੀ
+  hindi: ਹਿੰਦੀ
+  bengali: ਬੰਗਾਲੀ
+  tamil: தமிழ்
+  telugu: తెలుగు
+  kannada: ಕನ್ನಡ
+  marathi: ਪੰਜਾਬੀ
+  gujarati: ਪੰਜਾਬੀ
+login:
+  welcome: ਵਾਪਸ ਸੁਆਗਤ ਹੈ
+  subtitle: ਜਾਰੀ ਰੱਖਣ ਲਈ ਸਾਈਨ ਇਨ ਕਰੋ
+  username: ਯੂਜ਼ਰਨੇਮ
+  password: ਪਾਸਵਰਡ
+  signIn: ਸਾਈਨ ਇਨ ਕਰੋ
+  forgotPassword: ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ ਹੋ?
+  loginOtp: OTP ਰਾਹੀਂ ਲੌਗਇਨ ਕਰੋ
+  createAccount: ਖਾਤਾ ਬਣਾਓ
+  noAccountLabel: 'ਕੀ ਤੁਹਾਡੇ ਕੋਲ ਖਾਤਾ ਨਹੀਂ ਹੈ? '
+  emailOrPhoneRequired: ਈਮੇਲ ਜਾਂ ਫ਼ੋਨ ਲੋੜੀਂਦਾ ਹੈ
+  passwordRequired: ਪਾਸਵਰਡ ਲੋੜੀਂਦਾ ਹੈ
+home:
+  title: ਘਰ
+  settings: ਸੈਟਿੰਗਾਂ
+  logout: ਲਾਗਆਉਟ
+botCreation:
+  title: ਨਵਾਂ ਬੋਟ
+  name: ਨਾਮ
+  create: ਬਣਾਓ
+  template: ਟੈਂਪਲੇਟ
+  noTemplate: ਕੋਈ ਨਹੀਂ
+  templateHint: ਵਿਕਲਪਿਕ। ਕੋਈ ਭੂਮਿਕਾ ਚੁਣੋ, ਫਿਰ ਇਸਨੂੰ ਆਪਣਾ ਬਣਾਓ।
+  soul: ਰੂਹ
+  soulHint: ਵਰਣਨ ਕਰੋ ਕਿ ਤੁਹਾਡੇ ਬੋਟ ਨੂੰ ਕਿਵੇਂ ਵਿਵਹਾਰ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ ਜਵਾਬ ਦੇਣਾ ਚਾਹੀਦਾ ਹੈ।
+  starterSoul: 'ਤੁਸੀਂ ਇੱਕ ਸਹਾਇਕ ਸਹਾਇਕ ਹੋ।
+
+    ਸਪਸ਼ਟ, ਵਿਹਾਰਕ ਜਵਾਬ ਦਿਓ।
+
+    ਲੋੜ ਪੈਣ ''ਤੇ ਸਪਸ਼ਟੀਕਰਨ ਮੰਗੋ।'
+  defaultPortrait: ਬੋਟ ਪ੍ਰਤੀਕ ਰੱਖੋ ਜਾਂ ਪਾਲਤੂ ਜਾਨਵਰ ਚੁਣੋ।
+  searchPortraits: ਪਾਲਤੂ ਜਾਨਵਰਾਂ ਦੀ ਖੋਜ ਕਰੋ
+  portraitHint: ਸਿਰਫ਼ ਪੁਸ਼ਟੀ ਕੀਤੇ ਪੋਰਟਰੇਟ ਆਫ਼ਲਾਈਨ ਵਰਤੋਂ ਲਈ ਸੁਰੱਖਿਅਤ ਕੀਤੇ ਗਏ ਹਨ।
+  portraitsOffline: ਪੋਰਟਰੇਟ ਉਪਲਬਧ ਨਹੀਂ ਹਨ। ਤੁਸੀਂ ਅਜੇ ਵੀ ਆਪਣਾ ਬੋਟ ਬਣਾ ਸਕਦੇ ਹੋ।
+  previousPortraits: ਪਿਛਲੇ ਪੋਰਟਰੇਟ
+  nextPortraits: ਅਗਲੇ ਪੋਰਟਰੇਟ
+  chatError: ਬੋਟ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ। ਇਸਨੂੰ ਦੁਬਾਰਾ ਚੈਟ ਖੋਲ੍ਹਣ ਲਈ ਬੋਟਸ ਵਿੱਚ ਟੈਪ ਕਰੋ।
+  empty: ਅਜੇ ਤੱਕ ਕੋਈ ਬੋਟ ਨਹੀਂ ਹਨ। ਆਪਣਾ ਬਣਾਉਣ ਲਈ + ਦੀ ਵਰਤੋਂ ਕਰੋ।
+  saveError: ਬੋਟ ਨਹੀਂ ਬਣਾਇਆ ਜਾ ਸਕਿਆ। ਉਪਲਬਧ ਸਟੋਰੇਜ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+botManagement:
+  settings: ਬੋਟ ਸੈਟਿੰਗਾਂ
+  edit: ਬੋਟ ਦਾ ਸੰਪਾਦਨ ਕਰੋ
+  delete: ਬੋਟ ਮਿਟਾਓ
+  deleteTitle: ਕੀ ਇਸ ਬੋਟ ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ?
+  deleteHint: ਬੋਟ ਨੂੰ ਤੁਹਾਡੀ ਸੂਚੀ ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਇਸ ਦੀਆਂ ਚੈਟਾਂ ਅਤੇ ਸੁਨੇਹੇ ਰੂਮ ਵਿੱਚ ਪੜ੍ਹਨਯੋਗ ਰਹਿੰਦੇ ਹਨ।
+  deleteError: ਬੋਟ ਨੂੰ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਉਪਲਬਧ ਸਟੋਰੇਜ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+  deleteSummary: ਤੁਹਾਡਾ ਚੈਟ ਇਤਿਹਾਸ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ।
+  historyOnly: ਚੈਟ ਇਤਿਹਾਸ
+  unavailable: ਇਹ ਬੋਟ ਹੁਣ ਕਿਰਿਆਸ਼ੀਲ ਨਹੀਂ ਹੈ। ਇਸਦੀ ਚੈਟ ਹਿਸਟਰੀ ਸੁਰੱਖਿਅਤ ਹੈ।
+  emptyHistory: ਇਸ ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਚੈਟ ਵਿੱਚ ਕੋਈ ਸੰਦੇਸ਼ ਨਹੀਂ ਹੈ।
+  unavailableAssignee: ਅਣਉਪਲਬਧ ਬੋਟ
+roomMentions:
+  title: ਕਮਰੇ ਦੇ ਕਿਸੇ ਮੈਂਬਰ ਦਾ ਜ਼ਿਕਰ ਕਰੋ
+roomManagement:
+  settings: ਕਮਰੇ ਦੀਆਂ ਸੈਟਿੰਗਾਂ
+  chatSettings: ਚੈਟ ਸੈਟਿੰਗਾਂ
+  clear: ਚੈਟ ਸਾਫ਼ ਕਰੋ
+  clearSummary: ਸੁਨੇਹੇ ਹਟਾਓ. ਇਸ ਬੋਟ ਨੂੰ ਰੱਖੋ.
+  clearSavedSummary: ਸੁਨੇਹੇ ਹਟਾਓ. ਇਸ ਗੱਲਬਾਤ ਨੂੰ ਰੱਖੋ.
+  clearTitle: ਕੀ ਇਸ ਚੈਟ ਨੂੰ ਕਲੀਅਰ ਕਰਨਾ ਹੈ?
+  clearHint: ਇਹ ਇਸਦੇ ਸੁਨੇਹਿਆਂ ਨੂੰ ਸਥਾਈ ਤੌਰ 'ਤੇ ਸਾਫ਼ ਕਰਦਾ ਹੈ। ਬੋਟ ਅਤੇ ਚੈਟ ਸੈਟਿੰਗਾਂ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।
+  clearError: ਚੈਟ ਨੂੰ ਕਲੀਅਰ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਕੋਈ ਵੀ ਚੱਲ ਰਿਹਾ ਜਵਾਬ ਪੂਰਾ ਕਰੋ, ਉਪਲਬਧ ਸਟੋਰੇਜ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+modelRepository:
+  addError: ਇਸ ਮਾਡਲ ਨੂੰ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+roomBoard:
+  linkedTasks: ਲਿੰਕ ਕੀਤੇ ਕਾਰਜ
+  emptyLinkedTasks: ਹਾਲੇ ਤੱਕ ਕੋਈ ਲਿੰਕ ਕੀਤੇ ਕਾਰਜ ਨਹੀਂ ਹਨ।
+  linkedRooms: ਲਿੰਕ ਕੀਤੇ ਕਮਰੇ
+  linkTask: ਲਿੰਕ ਟਾਸਕ
+  openBoard: ਓਪਨ ਬੋਰਡ
+  changeStatus: ਕਾਰਜ ਸਥਿਤੀ ਬਦਲੋ
+  noTasks: ਅਜੇ ਤੱਕ ਕੋਈ ਅਣਲਿੰਕ ਕੀਤੇ ਕਾਰਜ ਨਹੀਂ ਹਨ। ਬੋਰਡ 'ਤੇ ਜਾਂ ਕਮਰੇ ਦੇ ਸੁਨੇਹੇ ਤੋਂ ਇੱਕ ਬਣਾਓ।
+  loadError: ਲਿੰਕ ਕੀਤੇ ਕੰਮਾਂ ਨੂੰ ਲੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।
+  saveError: ਕਾਰਜ ਤਬਦੀਲੀ ਨੂੰ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ
+  openError: ਕਾਰਜ ਲਈ ਕਮਰਾ ਨਹੀਂ ਖੋਲ੍ਹਿਆ ਜਾ ਸਕਿਆ
+  discuss: ਕਮਰੇ ਵਿੱਚ ਚਰਚਾ ਕਰੋ
+  openRoom: ਖੁੱਲਾ ਕਮਰਾ
+profileImages:
+  browse: ਬ੍ਰਾਊਜ਼ ਕਰੋ
+  saved: ਸੰਭਾਲਿਆ
+  noSaved: ਅਜੇ ਤੱਕ ਕੋਈ ਸੁਰੱਖਿਅਤ ਪੋਰਟਰੇਟ ਨਹੀਂ ਹਨ।
+  title: ਪ੍ਰੋਫਾਈਲ ਚਿੱਤਰ
+  choose: ਚੁਣੋ
+  change: ਚਿੱਤਰ ਬਦਲੋ
+  pickerTitle: ਇੱਕ Petdex ਪ੍ਰੋਫਾਈਲ ਚਿੱਤਰ ਚੁਣੋ
+  search: ਨਾਮ ਦੁਆਰਾ ਪਾਲਤੂ ਜਾਨਵਰਾਂ ਦੀ ਖੋਜ ਕਰੋ
+  networkHint: Petdex ਨੂੰ ਔਨਲਾਈਨ ਬ੍ਰਾਊਜ਼ ਕਰੋ। ਪੁਸ਼ਟੀ ਕੀਤੇ ਪੋਰਟਰੇਟ ਆਫ਼ਲਾਈਨ ਵਰਤੋਂ ਲਈ ਸੁਰੱਖਿਅਤ ਕੀਤੇ ਗਏ ਹਨ।
+  startSearch: ਪ੍ਰੋਫਾਈਲ ਚਿੱਤਰ ਦੇਖਣ ਲਈ ਪਾਲਤੂ ਜਾਨਵਰ ਦੀ ਖੋਜ ਕਰੋ।
+  noResults: ਕੋਈ ਪਾਲਤੂ ਜਾਨਵਰ ਨਹੀਂ ਮਿਲੇ। ਕੋਈ ਹੋਰ ਨਾਮ ਅਜ਼ਮਾਓ।
+  catalogError: Petdex ਲੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਆਪਣੇ ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+  imageError: ਇਸ ਚਿੱਤਰ ਨੂੰ ਲੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਆਪਣੇ ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+  saveError: ਪ੍ਰੋਫਾਈਲ ਚਿੱਤਰ ਨੂੰ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਉਪਲਬਧ ਸਟੋਰੇਜ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਐਪ ਦਾ ਨਵੀਨਤਮ ਸੰਸਕਰਣ ਵਰਤੋ।
+  retry: ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ
+  useDefault: ਡਿਫੌਲਟ ਆਈਕਨ ਦੀ ਵਰਤੋਂ ਕਰੋ
+vault:
+  title: ਵਾਲਟ
+  manage: ਵਾਲਟਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ
+  description: ਸਥਾਨਕ ਮਾਰਕਡਾਉਨ ਨੋਟਸ ਅਤੇ ਬੋਟ ਜਰਨਲ
+  menu: ਮੀਨੂ
+  refresh: ਤਾਜ਼ਾ ਕਰੋ
+  search: ਨਾਮ ਦੁਆਰਾ ਇੱਕ ਨੋਟ ਲੱਭੋ
+  selectNote: ਇਸਨੂੰ ਪੜ੍ਹਨ ਲਈ ਇੱਕ ਨੋਟ ਚੁਣੋ।
+  emptyFolder: ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਕੋਈ ਮਾਰਕਡਾਊਨ ਨੋਟ ਨਹੀਂ ਹਨ।
+  emptyVault: ਇਸਦੇ ਨੋਟਸ ਨੂੰ ਬ੍ਰਾਊਜ਼ ਕਰਨ ਲਈ ਇੱਕ ਵਾਲਟ ਚੁਣੋ।
+  noResults: ਕੋਈ ਮੇਲ ਖਾਂਦੇ ਨੋਟ ਨਹੀਂ ਹਨ।
+  limit: ਇੱਕ ਸੀਮਤ ਸੂਚੀ ਦਿਖਾਈ ਜਾ ਰਹੀ ਹੈ। ਵਧੇਰੇ ਖਾਸ ਤੌਰ 'ਤੇ ਖੋਜੋ ਜਾਂ ਇੱਕ ਛੋਟਾ ਫੋਲਡਰ ਖੋਲ੍ਹੋ।
+  edit: ਸੰਪਾਦਿਤ ਕਰੋ
+  save: ਸੇਵ ਕਰੋ
+  cancel: ਰੱਦ ਕਰੋ
+  delete: ਮਿਟਾਓ
+  deleteTitle: ਕੀ ਨੋਟ ਮਿਟਾਉਣਾ ਹੈ?
+  deleteDescription: ਇਸ ਵਾਲਟ ਤੋਂ ${name} ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ? ਹੋਰ ਨੋਟਸ, ਚੈਟ ਅਤੇ ਬੋਟ ਰੱਖੇ ਗਏ ਹਨ।
+  saved: ਨੋਟ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ।
+  deleted: ਨੋਟ ਮਿਟਾਇਆ ਗਿਆ।
+  backToFiles: ਫਾਈਲਾਂ 'ਤੇ ਵਾਪਸ ਜਾਓ
+  discardTitle: ਕੀ ਤਬਦੀਲੀਆਂ ਨੂੰ ਰੱਦ ਕਰਨਾ ਹੈ?
+  discardDescription: ਤੁਹਾਡੇ ਅਣਰੱਖਿਅਤ ਸੰਪਾਦਨਾਂ ਨੂੰ ਰੱਦ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਡਿਸਕ ਉੱਤੇ ਫਾਈਲ ਰੱਖੀ ਜਾਂਦੀ ਹੈ।
+  discard: ਰੱਦ ਕਰੋ
+  conflict: ਇਹ ਨੋਟ ਡਿਸਕ 'ਤੇ ਬਦਲਿਆ ਗਿਆ ਹੈ। ਤੁਹਾਡਾ ਡਰਾਫਟ ਰੱਖਿਆ ਗਿਆ ਹੈ। ਆਪਣੇ ਸੰਪਾਦਨਾਂ ਨੂੰ ਕਾਪੀ ਕਰੋ ਜਾਂ ਨੋਟ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰਨ ਜਾਂ ਮਿਟਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਰੀਲੋਡ ਕਰੋ।
+  unavailable: ਇਸ ਫੋਲਡਰ ਜਾਂ ਨੋਟ ਨੂੰ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਫੋਲਡਰ ਪਹੁੰਚ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਰਿਫ੍ਰੈਸ਼ ਕਰੋ, ਜਾਂ ਵੈਲਟਸ ਪ੍ਰਬੰਧਿਤ ਕਰੋ ਵਿੱਚ ਫੋਲਡਰ ਨੂੰ ਦੁਬਾਰਾ ਚੁਣੋ।
+  missing: ਇਹ ਫੋਲਡਰ ਜਾਂ ਨੋਟ ਹੁਣ ਮੌਜੂਦ ਨਹੀਂ ਹੈ। ਵਾਲਟ ਨੂੰ ਤਾਜ਼ਾ ਕਰੋ।
+  denied: ਵਾਲਟ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਬਦਲ ਗਈ ਹੈ ਜਾਂ ਪਹੁੰਚ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਦੁਬਾਰਾ ਇੱਕ ਵਾਲਟ ਚੁਣੋ।
+  unsafePath: ਲਿੰਕ ਕੀਤੇ ਜਾਂ ਬਾਹਰਲੇ ਫੋਲਡਰਾਂ ਤੱਕ ਇੱਥੇ ਪਹੁੰਚ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ। ਇਸਦੀ ਬਜਾਏ ਅਸਲੀ ਫੋਲਡਰ ਚੁਣੋ।
+  tooLarge: ਇਹ ਨੋਟ 512 KB ਸੰਪਾਦਕ ਸੀਮਾ ਤੋਂ ਵੱਧ ਹੈ। ਐਪ ਦੇ ਬਾਹਰ ਇਸਨੂੰ ਸੰਪਾਦਿਤ ਕਰੋ; ਇਸਦੀ ਸਮੱਗਰੀ ਰੱਖੀ ਜਾਂਦੀ ਹੈ।
+  image: 'ਚਿੱਤਰ: ${label}'
+  registeredCount: ${count} ਵਾਲਟ
+  register: ਰਜਿਸਟਰ ਫੋਲਡਰ
+  prepare: ਪ੍ਰਬੰਧਿਤ ਵਾਲਟ ਤਿਆਰ ਕਰੋ
+  managed: ਪ੍ਰਬੰਧਿਤ
+  external: ਬਾਹਰੀ ਫੋਲਡਰ
+  rename: ਨਾਮ ਬਦਲੋ
+  renameTitle: ਵਾਲਟ ਦਾ ਨਾਮ ਬਦਲੋ
+  name: ਨਾਮ
+  remove: ਰਜਿਸਟਰੇਸ਼ਨ ਹਟਾਓ
+  removeTitle: ਕੀ ਵਾਲਟ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਨੂੰ ਹਟਾਉਣਾ ਹੈ?
+  removeDescription: ਐਪ ਤੋਂ ${name} ਨੂੰ ਹਟਾਉਣਾ ਹੈ? ਇਸ ਦੇ ਫੋਲਡਰ ਵਿੱਚ ਸਾਰੀਆਂ ਫਾਈਲਾਂ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।
+  link: ਲਿੰਕ
+  unlink: ਅਣਲਿੰਕ ਕਰੋ
+  linkTitle: ਵਾਲਟ ਫੋਲਡਰ ਨੂੰ ਲਿੰਕ ਕਰੋ
+  folder: ਵਾਲਟ ਦੇ ਅੰਦਰ ਫੋਲਡਰ
+  notLinked: ਲਿੰਕ ਨਹੀਂ ਹੈ
+  noVaults: ਅਜੇ ਤੱਕ ਕੋਈ ਵਾਲਟ ਰਜਿਸਟਰਡ ਨਹੀਂ ਹਨ।
+  registryError: ਵਾਲਟ ਰਜਿਸਟਰੀ ਨੂੰ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਤੁਹਾਡੇ ਪਿਛਲੇ ਰਿਕਾਰਡ ਰੱਖੇ ਜਾਂਦੇ ਹਨ।
+  linkError: ਇਸ ਫੋਲਡਰ ਨੂੰ ਲਿੰਕ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਇਸਦੇ ਮਾਰਗ ਅਤੇ ਅਨੁਮਤੀਆਂ ਦੀ ਜਾਂਚ ਕਰੋ।
+  linked: ਵਾਲਟ ਲਿੰਕ ਕੀਤਾ ਗਿਆ।
+  registered: ਰਜਿਸਟਰਡ ${name}।
+  renamed: ਵਾਲਟ ਦਾ ਨਾਮ ਬਦਲਿਆ ਗਿਆ।
+  removed: ਰਜਿਸਟਰੇਸ਼ਨ ਹਟਾਈ ਗਈ। ਫਾਈਲਾਂ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।
+  backupTitle: ਵਾਲਟ ਰਜਿਸਟਰੀ
+  backupDescription: ਫੋਲਡਰ ਰਜਿਸਟ੍ਰੇਸ਼ਨਾਂ, ਬਾਹਰੀ ਫੋਲਡਰ ਮਾਰਗ ਅਤੇ ਵਾਲਟ ਲਿੰਕ; ਮਾਰਕਡਾਊਨ ਫਾਈਲਾਂ ਉਹਨਾਂ ਦੇ ਫੋਲਡਰਾਂ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ
+  restored: ${count} ਵਾਲਟ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਬਹਾਲ ਕੀਤੀ ਗਈ
+skills:
+  title: ਹੁਨਰ
+  commands: 'ਉਪਲਬਧ ਹੁਨਰ ਕਮਾਂਡਾਂ (ਤੁਹਾਡੇ ਕੰਮ ਦੇ ਬਾਅਦ / ਹੁਨਰ-ਨਾਮ ਭੇਜੋ):'
+  listCommands: ਉਪਲਬਧ ਹੁਨਰ ਕਮਾਂਡਾਂ ਦੀ ਸੂਚੀ ਬਣਾਓ
+  normalChat: ਆਮ ਗੱਲਬਾਤ; ਕੋਈ ਸੈਸ਼ਨ ਹੁਨਰ ਨਹੀਂ ਚੁਣਿਆ ਗਿਆ।
+  unavailable: ਇਹ ਹੁਨਰ ਇੱਥੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਇਸ ਬੋਟ ਲਈ ਸਮਰਥਿਤ ਹੁਨਰਾਂ ਦੀ ਸੂਚੀ ਭੇਜੋ / ਭੇਜੋ।
+  ambiguous: ਇੱਕ ਤੋਂ ਵੱਧ ਯੋਗ ਹੁਨਰ ਦਾ ਇਹ ਨਾਮ ਹੈ। ਭੇਜੋ/ਅਤੇ ਇਸਦੀ ਪੂਰੀ ਕਮਾਂਡ ਵਰਤੋ।
+  selected: ਇਸ ਚੈਟ ਲਈ ${name} ਚੁਣਿਆ ਗਿਆ। ਇੱਕ ਘੋਸ਼ਿਤ ਹਵਾਲਾ/ਟੈਂਪਲੇਟ ਸ਼ਾਮਲ ਕਰਨ ਲਈ ਕਮਾਂਡ ਤੋਂ ਬਾਅਦ --resource=path ਸ਼ਾਮਲ ਕਰੋ। ਕਲੀਅਰ ਕਰਨ ਲਈ /ਚੈਟ ਭੇਜੋ।
+  resourceUnavailable: ਇਸ ਹੁਨਰ ਵਿੱਚੋਂ ਇੱਕ ਘੋਸ਼ਿਤ ਸਰੋਤ ਚੁਣੋ (ਵੱਧ ਤੋਂ ਵੱਧ ਅੱਠ)। ਇਸ ਦੀ ਵਰਤੋਂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਗੁੰਮ ਹੋਈਆਂ ਫਾਈਲਾਂ ਨੂੰ ਮੁੜ-ਆਯਾਤ ਕਰੋ।
+  saveError: ਹੁਨਰ ਦੀ ਚੋਣ ਨੂੰ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਤੁਹਾਡੀ ਪਿਛਲੀ ਚੋਣ ਰੱਖੀ ਗਈ ਹੈ।
+  budgetError: ਇਹ ਹੁਨਰ ਅਤੇ ਇਸਦੇ ਬੇਨਤੀ ਕੀਤੇ ਸਰੋਤ ਮੌਜੂਦਾ ਹੁਨਰ ਬਜਟ ਵਿੱਚ ਫਿੱਟ ਨਹੀਂ ਹੁੰਦੇ ਹਨ। ਸੰਦਰਭ ਬਜਟ ਵਧਾਓ ਜਾਂ /ਚੈਟ ਦੀ ਵਰਤੋਂ ਕਰੋ।
+  inspector: ਸੰਦਰਭ ਵੇਰਵੇ
+  bodyTokens: ਹੁਨਰ ਨਿਰਦੇਸ਼
+  resourceTokens: ਹੁਨਰ ਸਰੋਤ
+  observationTokens: ਹੁਨਰ ਸਕ੍ਰਿਪਟ ਨਤੀਜੇ
+  selectedHint: ਕੋਈ ਹੁਨਰ ਚੁਣਨ ਲਈ ਭੇਜੋ ਜਾਂ ਇਸਨੂੰ ਸਾਫ਼ ਕਰਨ ਲਈ /ਚੈਟ ਕਰੋ।
+  lastRequest: ਆਖਰੀ ਬੇਨਤੀ · ਅਨੁਮਾਨਿਤ ਟੋਕਨ
+  otherInput: ਹੋਰ ਇਨਪੁਟ (ਸਿਸਟਮ, ਟੂਲ, ਇਤਿਹਾਸ, ਦਸਤਾਵੇਜ਼)
+  inputTotal: ਕੁੱਲ ਇਨਪੁੱਟ
+  outputReservation: ਰਾਖਵੀਂ ਆਉਟਪੁੱਟ
+  window: ਸੰਦਰਭ ਵਿੰਡੋ
+  followUpBudget: ਟੂਲ ਨਤੀਜਾ ਰਿਕਾਰਡ ਕੀਤਾ ਗਿਆ ਹੈ, ਪਰ ਇਹ ਸਿਸਟਮ ਪ੍ਰੋਂਪਟ ਅਤੇ ਜਵਾਬ ਰਿਜ਼ਰਵੇਸ਼ਨ ਦੇ ਨਾਲ ਫਾਲੋ-ਅੱਪ ਲਈ ਫਿੱਟ ਨਹੀਂ ਬੈਠਦਾ ਹੈ। ਕੰਮ ਨੂੰ ਘਟਾਓ ਜਾਂ ਸੰਦਰਭ ਬਜਟ ਵਧਾਓ।
+  chatHint: ਸੁਨੇਹਾ InstaLLM...
+  botHint: ਸੁਨੇਹਾ ${name}...
+  roomHint: ਕਮਰੇ ਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ (ਬੋਟ ਲਈ @ਨਾਮ)...
+  scriptFiles: 'ਲਿਪੀਆਂ: ${names}'
+shell:
+  voiceMode: ਵੌਇਸ ਮੋਡ
+  voiceModeSubtitle: ਗੱਲ ਕਰੋ, ਹੱਥ ਮੁਕਤ
+  newChat: ਨਵੀਂ ਗੱਲਬਾਤ
+  star: ਇਸ ਪ੍ਰੋਜੈਕਟ ਨੂੰ GitHub 'ਤੇ ਸਟਾਰ ਕਰੋ
+  sponsor: ਇਸ ਪ੍ਰੋਜੈਕਟ ਨੂੰ ਸਪਾਂਸਰ ਕਰੋ
+  noConversations: ਅਜੇ ਤੱਕ ਕੋਈ ਗੱਲਬਾਤ ਨਹੀਂ ਹੈ।
+  roomName: ਕਮਰੇ ਦਾ ਨਾਮ
+chatHome:
+  greetingMorning: ਸ਼ੁਭ ਸਵੇਰ
+  greetingAfternoon: ਸ਼ੁਭ ਦੁਪਹਿਰ
+  greetingEvening: ਚੰਗੀ ਸ਼ਾਮ
+  offlineLine: 100% ਆਨ-ਡਿਵਾਈਸ ਚੱਲ ਰਿਹਾ ਹੈ · ਤੁਹਾਡੇ ਲਈ ਨਿੱਜੀ
+  suggestionEmail: ਇੱਕ ਈਮੇਲ ਡਰਾਫਟ ਕਰੋ
+  suggestionEmailHint: ਮੇਰੇ ਮਕਾਨ ਮਾਲਕ ਨੂੰ…
+  suggestionEmailPrompt: 'ਇਸ ਬਾਰੇ ਮੇਰੇ ਮਕਾਨ-ਮਾਲਕ ਨੂੰ ਇੱਕ ਨਿਮਰ ਈਮੇਲ ਦਾ ਖਰੜਾ ਤਿਆਰ ਕਰਨ ਵਿੱਚ ਮੇਰੀ ਮਦਦ ਕਰੋ '
+  suggestionDocs: ਦਸਤਾਵੇਜ਼ਾਂ ਨੂੰ ਸੰਖੇਪ ਕਰੋ
+  suggestionDocsHint: ਮੇਰੀ ਜਾਣਕਾਰੀ ਤੋਂ…
+  suggestionDocsPrompt: 'ਬਾਰੇ ਮੇਰੇ ਦਸਤਾਵੇਜ਼ਾਂ ਦੇ ਮੁੱਖ ਨੁਕਤਿਆਂ ਦਾ ਸਾਰ ਦਿਓ '
+  suggestionIdeas: ਬ੍ਰੇਨਸਟਾਰਮ
+  suggestionIdeasHint: ਲਈ ਵਿਚਾਰ…
+  suggestionIdeasPrompt: 'ਲਈ 5 ਰਚਨਾਤਮਕ ਵਿਚਾਰਾਂ ਨੂੰ ਬ੍ਰੇਨਸਟਰਮ ਕਰੋ '
+  suggestionImage: ਚਿੱਤਰ ਬਾਰੇ ਪੁੱਛੋ
+  suggestionImageHint: ਨੱਥੀ ਕਰੋ, ਫਿਰ ਪੁੱਛੋ...
+  suggestionImagePrompt: 'ਤੁਸੀਂ ਇਸ ਚਿੱਤਰ ਵਿੱਚ ਕੀ ਦੇਖਦੇ ਹੋ? '
+  noModelsTitle: ਕੋਈ ਮਾਡਲ ਤਿਆਰ ਨਹੀਂ ਹੈ
+  noModelsBody: ਚੈਟਿੰਗ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਨੂੰ ਇੱਕ ਮਾਡਲ ਡਾਊਨਲੋਡ ਕਰਨ ਦੀ ਲੋੜ ਹੈ।
+  goToModels: ਮਾਡਲ ਚੋਣ 'ਤੇ ਜਾਓ
+  replaceSelection: ਚੋਣ ਨੂੰ ਬਦਲੋ
+  saveChatAs: ਚੈਟ ਨੂੰ ਇਸ ਤਰ੍ਹਾਂ ਸੁਰੱਖਿਅਤ ਕਰੋ
+  saveAs: ${format} ਵਜੋਂ ਸੁਰੱਖਿਅਤ ਕਰੋ
+  assistantResponding: ਸਹਾਇਕ ਜਵਾਬ ਦੇ ਰਿਹਾ ਹੈ...
+  waitForResponse: ਮੌਜੂਦਾ ਜਵਾਬ ਦੀ ਉਡੀਕ ਕਰੋ...
+  askAboutImage: ਆਪਣੇ ਚਿੱਤਰ ਬਾਰੇ ਪੁੱਛੋ ਜਾਂ ਇੱਕ ਚੈਟ ਸ਼ੁਰੂ ਕਰੋ...
+  stop: ਰੁਕੋ
+  visionRequired: ਇੱਕ ਚਿੱਤਰ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਡਾਊਨਲੋਡ ਕੀਤਾ ਦ੍ਰਿਸ਼-ਸਮਰੱਥ ਮਾਡਲ ਚੁਣੋ।
+contextPanel:
+  usage: ਸੰਦਰਭ ਵਰਤੋਂ
+  title: ਸੰਦਰਭ
+  promptUsage: ਤੁਰੰਤ ਵਰਤੋਂ
+  systemPromptAndTools: ਸਿਸਟਮ ਪ੍ਰੋਂਪਟ ਅਤੇ ਟੂਲ
+  systemPrompt: ਸਿਸਟਮ ਪ੍ਰੋਂਪਟ
+  promptInput: ਪ੍ਰੋਂਪਟ ਇੰਪੁੱਟ
+  history: ਗੱਲਬਾਤ ਦਾ ਇਤਿਹਾਸ
+  earlierTurns: ਪਹਿਲੇ ਮੋੜ (ਸਾਰਾਂਸ਼)
+  documents: ਦਸਤਾਵੇਜ਼ ਮੁੜ ਪ੍ਰਾਪਤ ਕੀਤੇ
+  messages: ਸੁਨੇਹੇ
+  included: ਸ਼ਾਮਲ ਹਨ
+  dropped: ਛੱਡਿਆ (ਵੱਡਾ)
+  shortened: ਛੋਟਾ ਕੀਤਾ
+  budgetRunning: ਬੇਨਤੀ ਲਈ ਬਜਟ ਹੁਣ ਚੱਲ ਰਿਹਾ ਹੈ।
+  budgetNext: ਇਸ ਵਾਰਤਾਲਾਪ ਤੋਂ ਅਗਲੇ ਸੰਦੇਸ਼ ਦੀ ਕੀਮਤ ਕੀ ਹੋਵੇਗੀ। ਜਦੋਂ ਤੁਸੀਂ ਇਸਨੂੰ ਭੇਜਦੇ ਹੋ ਤਾਂ ਤੁਹਾਡੇ ਗਿਆਨ ਸੰਗ੍ਰਹਿ ਤੋਂ ਪ੍ਰਾਪਤੀ ਨੂੰ ਜੋੜਿਆ ਜਾਂਦਾ ਹੈ।
+  noTools: ਇਹ ਮਾਡਲ ਟੂਲਸ ਨੂੰ ਕਾਲ ਨਹੀਂ ਕਰ ਸਕਦਾ ਹੈ, ਇਸਲਈ ਕੋਈ ਟੂਲ ਕੰਟਰੈਕਟ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ ਹੈ।
+  condenseWithSummary: ਉਹ ਮੋੜ ਜੋ ਹੁਣ ਫਿੱਟ ਨਹੀਂ ਹਨ, ਉਪਰੋਕਤ ਸੰਖੇਪ ਵਿੱਚ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਸੰਘਣੇ ਹੁੰਦੇ ਹਨ, ਇਸਲਈ ਇੱਕ ਲੰਬੀ ਗੱਲਬਾਤ ਆਪਣੀ ਸ਼ੁਰੂਆਤ ਨੂੰ ਬਰਕਰਾਰ ਰੱਖਦੀ ਹੈ।
+  condensePlain: ਜਦੋਂ ਇਨਪੁਟ ਬਜਟ ਖਤਮ ਹੋ ਜਾਂਦਾ ਹੈ ਤਾਂ ਪੁਰਾਣੇ ਮੋੜਾਂ ਨੂੰ ਛੱਡ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਚੈਟ ਦੇ ਵਧਣ ਦੇ ਨਾਲ ਹੀ ਇੱਕ ਸੰਖੇਪ ਵਿੱਚ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਸੰਘਣਾ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਇੱਕ ਲੰਮਾ ਸੰਦੇਸ਼ ਇਸਦੀ ਸ਼ੁਰੂਆਤ ਅਤੇ ਅੰਤ ਰੱਖਦਾ ਹੈ।
+conversations:
+  title: ਗੱਲਬਾਤ
+  newChat: ਨਵੀਂ ਗੱਲਬਾਤ
+  searchHint: ਗੱਲਬਾਤ ਖੋਜੋ
+  importClipboard: ਕਲਿੱਪਬੋਰਡ ਤੋਂ ਆਯਾਤ ਕਰੋ
+  exportClipboard: ਸਭ ਨੂੰ ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਨਿਰਯਾਤ ਕਰੋ
+  noMessages: ਹਾਲੇ ਕੋਈ ਸੁਨੇਹਾ ਨਹੀਂ
+  actions: ਗੱਲਬਾਤ ਦੀਆਂ ਕਾਰਵਾਈਆਂ
+  rename: ਨਾਮ ਬਦਲੋ
+  pin: ਪਿੰਨ
+  unpin: ਅਨਪਿੰਨ ਕਰੋ
+  copyJson: JSON ਵਜੋਂ ਕਾਪੀ ਕਰੋ
+  delete: ਮਿਟਾਓ
+  renameTitle: ਗੱਲਬਾਤ ਦਾ ਨਾਮ ਬਦਲੋ
+  save: ਸੇਵ ਕਰੋ
+  allCopied: ਸਾਰੀਆਂ ਗੱਲਾਂਬਾਤਾਂ JSON ਵਜੋਂ ਕਾਪੀ ਕੀਤੀਆਂ ਗਈਆਂ।
+  oneCopied: '"${title}" ਨੂੰ JSON ਵਜੋਂ ਕਾਪੀ ਕੀਤਾ ਗਿਆ।'
+  exportFailed: 'ਨਿਰਯਾਤ ਅਸਫਲ: ${error}'
+  importTitle: ਗੱਲਬਾਤ ਆਯਾਤ ਕਰੋ
+  importHint: ਨਿਰਯਾਤ ਕੀਤੀ ਗੱਲਬਾਤ JSON ਨੂੰ ਇੱਥੇ ਪੇਸਟ ਕਰੋ
+  import: ਆਯਾਤ ਕਰੋ
+  nothingToImport: ਆਯਾਤ ਕਰਨ ਲਈ ਕੁਝ ਨਹੀਂ।
+  imported: ਆਯਾਤ ਕੀਤੀ ${count} ਗੱਲਬਾਤ(ਵਾਂ)।
+  importFailed: 'ਆਯਾਤ ਅਸਫਲ: ${error}'
+  justNow: ਹੁਣੇ ਹੀ
+  minutesAgo: ${count}ਮਿੰਟ ਪਹਿਲਾਂ
+  noMatch: ਕੋਈ ਵੀ ਗੱਲਬਾਤ ਤੁਹਾਡੀ ਖੋਜ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ।
+  empty: ਅਜੇ ਤੱਕ ਕੋਈ ਗੱਲਬਾਤ ਨਹੀਂ ਹੈ।
+  noMatchHint: ਇੱਕ ਵੱਖਰਾ ਖੋਜ ਸ਼ਬਦ ਅਜ਼ਮਾਓ।
+  emptyHint: ਇੱਕ ਨਵੀਂ ਚੈਟ ਸ਼ੁਰੂ ਕਰੋ ਜਾਂ JSON ਤੋਂ ਗੱਲਬਾਤ ਆਯਾਤ ਕਰੋ।
+composer:
+  addQuestionFirst: ਅਟੈਚਮੈਂਟ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਸਵਾਲ ਸ਼ਾਮਲ ਕਰੋ।
+  fileStillAttached: ${error} ਫਾਈਲ ਅਜੇ ਵੀ ਇਸ ਸੁਨੇਹੇ ਨਾਲ ਜੁੜੀ ਹੋਈ ਹੈ।
+  imagesGone: ਉਹ ਚਿੱਤਰ ਹੁਣ ਇਸ ਡੀਵਾਈਸ 'ਤੇ ਨਹੀਂ ਹਨ।
+  editResend: ਸੰਪਾਦਿਤ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਭੇਜੋ
+  editHint: ਆਪਣਾ ਸੁਨੇਹਾ ਸੰਪਾਦਿਤ ਕਰੋ...
+  resend: ਦੁਬਾਰਾ ਭੇਜੋ
+  savedTo: ${label} ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ
+  open: ਖੋਲ੍ਹੋ
+  menu: ਮੀਨੂ
+  dismiss: ਖਾਰਜ ਕਰੋ
+  oneImageAttached: 1 ਚਿੱਤਰ ਨੱਥੀ ਕੀਤਾ ਗਿਆ
+  imagesAttached: ${count} ਚਿੱਤਰ ਨੱਥੀ ਕੀਤੇ ਗਏ
+  clearAll: ਸਭ ਸਾਫ਼ ਕਰੋ
+  oneReusedImage: 1 ਚਿੱਤਰ ਇੱਕ ਕਾਪੀ ਹੈ ਜੋ ਇਹ ਚੈਟ ਪਹਿਲਾਂ ਹੀ ਸਟੋਰ ਕਰਦੀ ਹੈ ਅਤੇ ਉਸੇ ਤਰ੍ਹਾਂ ਭੇਜੀ ਜਾਂਦੀ ਹੈ ਜਿਵੇਂ ਇਹ ਹੈ।
+  reusedImages: ${count} ਚਿੱਤਰ ਉਹ ਕਾਪੀਆਂ ਹਨ ਜੋ ਇਹ ਚੈਟ ਪਹਿਲਾਂ ਹੀ ਸਟੋਰ ਕਰਦੀ ਹੈ ਅਤੇ ਉਸੇ ਤਰ੍ਹਾਂ ਭੇਜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਜਿਵੇਂ ਉਹ ਹਨ।
+  oneDocumentAttached: 1 ਦਸਤਾਵੇਜ਼ ਨੱਥੀ ਕੀਤਾ ਗਿਆ
+  documentsAttached: ${count} ਦਸਤਾਵੇਜ਼ ਨੱਥੀ ਕੀਤੇ ਗਏ
+  indexedOnSend: ਜਦੋਂ ਤੁਸੀਂ ਭੇਜਦੇ ਹੋ ਤਾਂ ਟੈਕਸਟ ਨੂੰ ਇੰਡੈਕਸ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਇਸ ਲਈ ਜਵਾਬ ਇਸਨੂੰ ਪੜ੍ਹ ਸਕਦਾ ਹੈ।
+  removeDocument: ਇਸ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਹਟਾਓ
+  imagesFromChat: ਇਸ ਚੈਟ ਦੀਆਂ ਤਸਵੀਰਾਂ
+  reusedImageNote: ਇੱਕ ਮੁੜ-ਵਰਤਿਆ ਚਿੱਤਰ ਅਸਲੀ ਸੁਨੇਹੇ ਦੇ ਨਾਲ ਸਟੋਰ ਕੀਤੀ ਕਾਪੀ ਹੈ, ਇਸਲਈ ਇਹ ਦੁਬਾਰਾ ਤਿਆਰ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ ਅਤੇ ਚੁਣੀ ਗਈ ਫਾਈਲ ਦੇ ਮੂਵ ਹੋਣ 'ਤੇ ਵੀ ਉਪਲਬਧ ਰਹਿੰਦੀ ਹੈ।
+  alreadyAttached: ਪਹਿਲਾਂ ਹੀ ਨੱਥੀ ਹੈ
+  attachCopy: ਇਸ ਕਾਪੀ ਨੂੰ ਨੱਥੀ ਕਰੋ
+  removeImage: ਚਿੱਤਰ ਨੂੰ ਹਟਾਓ
+toolPermission:
+  ask: ਪੁੱਛੋ
+  allowAll: ਸਭ ਨੂੰ ਇਜਾਜ਼ਤ ਦਿਓ
+  askTooltip: ਡਿਵਾਈਸ ਐਕਸ਼ਨ ਚੱਲਣ ਤੋਂ ਪਹਿਲਾਂ ਪੁੱਛੋ
+  allowAllTooltip: ਡਿਵਾਈਸ ਕਿਰਿਆਵਾਂ ਬਿਨਾਂ ਪੁੱਛੇ ਚੱਲਦੀਆਂ ਹਨ
+profiles:
+  title: ਅਨੁਮਾਨ ਪ੍ਰੋਫਾਈਲ
+  newProfile: ਨਵਾਂ ਪ੍ਰੋਫਾਈਲ
+  bundleTitle: ਪ੍ਰੋਫਾਈਲ ਬੰਡਲ ਰਨਟਾਈਮ ਸੈਟਿੰਗਾਂ
+  bundleBody: ਸੰਦਰਭ ਆਕਾਰ, ਥ੍ਰੈੱਡਸ, GPU ਆਫਲੋਡ ਅਤੇ ਨਮੂਨਾ। ਕਿਰਿਆਸ਼ੀਲ ਪ੍ਰੋਫਾਈਲ ਦੀ ਵਰਤੋਂ ਹਰ ਬੇਨਤੀ ਲਈ ਕੀਤੀ ਜਾਂਦੀ ਹੈ, ਅਤੇ ਇੱਕ ਪ੍ਰੋਫਾਈਲ ਸਿਰਫ਼ ਉਹੀ ਬਦਲਦਾ ਹੈ ਜੋ ਤੁਸੀਂ ਇਸ ਵਿੱਚ ਸੈੱਟ ਕਰਦੇ ਹੋ — ਬਾਕੀ ਸਭ ਕੁਝ ਇਸ ਡਿਵਾਈਸ ਲਈ ਐਪ ਨੂੰ ਡਿਫੌਲਟ ਰੱਖਦਾ ਹੈ।
+  builtIn: ਬਿਲਟ-ਇਨ
+  builtInNote: InstaLLM ਨਾਲ ਭੇਜਿਆ ਗਿਆ। ਇਸਨੂੰ ਬਦਲਣ ਲਈ ਇੱਕ ਡੁਪਲੀਕੇਟ ਕਰੋ।
+  custom: ਕਸਟਮ
+  customEmpty: ਅਜੇ ਤੱਕ ਕੋਈ ਕਸਟਮ ਪ੍ਰੋਫਾਈਲ ਨਹੀਂ ਹਨ। ਇੱਕ ਡਿਵਾਈਸ, ਇੱਕ ਮਾਡਲ ਆਕਾਰ ਜਾਂ ਇੱਕ ਵਰਕਫਲੋ ਲਈ ਇੱਕ ਬਣਾਓ ਜਿਸ 'ਤੇ ਤੁਸੀਂ ਵਾਪਸ ਆਉਂਦੇ ਰਹਿੰਦੇ ਹੋ।
+  savedNamed: '"${name}" ਨੂੰ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ।'
+  activate: ਸਰਗਰਮ ਕਰੋ
+  createdNamed: '"${name}" ਬਣਾਇਆ ਗਿਆ।'
+  deleteTitle: '"${name}" ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ?'
+  deleteBody: ਪ੍ਰੋਫਾਈਲ ਨੂੰ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਗੱਲਬਾਤ ਪ੍ਰਭਾਵਿਤ ਨਹੀਂ ਹੁੰਦੀ।
+  delete: ਮਿਟਾਓ
+  deletedNamed: ਮਿਟਾਇਆ ਗਿਆ "${name}"।
+  failed: ਜੋ ਕਿ ਕੰਮ ਨਾ ਕੀਤਾ.
+  activeNamed: 'ਕਿਰਿਆਸ਼ੀਲ: ${name}'
+  actions: ਪ੍ਰੋਫਾਈਲ ਕਾਰਵਾਈਆਂ
+  duplicate: ਡੁਪਲੀਕੇਟ
+  edit: ਸੰਪਾਦਿਤ ਕਰੋ
+  editTitle: ਪ੍ਰੋਫਾਈਲ ਦਾ ਸੰਪਾਦਨ ਕਰੋ
+  saving: ਰੱਖਿਅਤ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...
+  save: ਸੇਵ ਕਰੋ
+  onThisDevice: ਇਸ ਡਿਵਾਈਸ 'ਤੇ
+  name: ਨਾਮ
+  description: ਵਰਣਨ (ਵਿਕਲਪਿਕ)
+  contextSize: ਸੰਦਰਭ ਆਕਾਰ
+  contextSizeHint: ਮਾਡਲ ਇੱਕ ਵਾਰ ਵਿੱਚ ਕਿੰਨੀ ਗੱਲਬਾਤ ਦੇਖ ਸਕਦਾ ਹੈ
+  contextWindow: ਸੰਦਰਭ ਵਿੰਡੋ
+  promptBatch: ਪ੍ਰੋਂਪਟ ਬੈਚ ਦਾ ਆਕਾਰ
+  promptBatchHint: ਪ੍ਰੋਂਪਟ ਨੂੰ ਪੜ੍ਹਦੇ ਸਮੇਂ ਪ੍ਰਤੀ ਬੈਚ 'ਤੇ ਪ੍ਰਕਿਰਿਆ ਕੀਤੇ ਟੋਕਨ
+  batchSize: ਬੈਚ ਦਾ ਆਕਾਰ
+  threads: ਥਰਿੱਡ
+  threadsHint: ਉਤਪਾਦਨ ਅਤੇ ਤੁਰੰਤ ਪ੍ਰਕਿਰਿਆ ਲਈ ਥਰਿੱਡਾਂ ਦੀ ਗਣਨਾ ਕਰੋ
+  generationThreads: ਜਨਰੇਸ਼ਨ ਥ੍ਰੈਡਸ
+  promptThreads: ਪ੍ਰੋਂਪਟ ਥ੍ਰੈੱਡਸ
+  gpuOffload: GPU ਆਫਲੋਡ
+  gpuOffloadHint: GPU 'ਤੇ ਰੱਖੀਆਂ ਪਰਤਾਂ ਅਤੇ KV ਕੈਸ਼ ਕਿੱਥੇ ਰਹਿੰਦਾ ਹੈ
+  keepKv: GPU 'ਤੇ KV ਕੈਸ਼ ਰੱਖੋ
+  sampling: ਨਮੂਨਾ
+  samplingHint: ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਸੈਂਪਲਿੰਗ ਸੈਟਿੰਗਾਂ ਨੂੰ ਓਵਰਰਾਈਡ ਕਰਦਾ ਹੈ
+  temperature: ਤਾਪਮਾਨ
+  topP: ਸਿਖਰ-ਪੀ
+  topK: ਸਿਖਰ-ਕੇ
+  answerLength: ਜਵਾਬ ਦੀ ਲੰਬਾਈ
+  answerLengthHint: ਇੱਕ ਜਵਾਬ ਲਈ ਵੱਧ ਤੋਂ ਵੱਧ ਟੋਕਨ ਬਣਾਏ ਗਏ
+  maximumOutput: ਵੱਧ ਤੋਂ ਵੱਧ ਆਉਟਪੁੱਟ
+  nameRequired: ਪ੍ਰੋਫਾਈਲ ਨੂੰ ਇੱਕ ਨਾਮ ਦਿਓ.
+  saveFailed: ਪ੍ਰੋਫਾਈਲ ਨੂੰ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।
+  gpuLayers: GPU ਲੇਅਰਾਂ
+benchmark:
+  title: ਬੈਂਚਮਾਰਕ
+  tabLocal: ਸਥਾਨਕ ਬੈਂਚਮਾਰਕ
+  tabCompare: ਤੁਲਨਾ ਕਰੋ
+  tabTools: ਟੂਲ ਕਾਲਾਂ
+  localTitle: ਸਥਾਨਕ LLM ਬੈਂਚਮਾਰਕ
+  localSubtitle: ਇੱਕ ਨਿਰਪੱਖ ਔਨ-ਡਿਵਾਈਸ ਤੁਲਨਾ ਲਈ ਹਰੇਕ ਡਾਊਨਲੋਡ ਕੀਤੇ ਮਾਡਲ ਵਿੱਚ ਇੱਕੋ ਛੋਟਾ ਪ੍ਰੋਂਪਟ ਚਲਾਉਂਦਾ ਹੈ।
+  prompt: ਪ੍ਰੋਂਪਟ
+  maxOutput: ਅਧਿਕਤਮ ਆਉਟਪੁੱਟ
+  run: ਬੈਂਚਮਾਰਕ ਚਲਾਓ
+  running: ਬੈਂਚਮਾਰਕ ਚੱਲ ਰਿਹਾ ਹੈ...
+  stopChat: ਸਥਾਨਕ ਬੈਂਚਮਾਰਕ ਨੂੰ ਚਲਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਮੌਜੂਦਾ ਚੈਟ ਜਵਾਬ ਨੂੰ ਰੋਕੋ।
+  benchmarkingCount: ਬੈਂਚਮਾਰਕਿੰਗ ${count} ਡਾਊਨਲੋਡ ਕੀਤੇ ਮਾਡਲ...
+  noModels: ਅਜੇ ਤੱਕ ਕੋਈ ਸਥਾਨਕ ਮਾਡਲ ਉਪਲਬਧ ਨਹੀਂ ਹਨ। ਬੈਂਚਮਾਰਕਿੰਗ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਮਾਡਲ ਚੋਣ ਤੋਂ ਇੱਕ ਡਾਊਨਲੋਡ ਕਰੋ।
+  results: ਨਤੀਜੇ
+  history: ਇਤਿਹਾਸ
+  clear: ਸਾਫ਼
+  historyEmpty: ਅਜੇ ਤੱਕ ਕੋਈ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਕੀਤੀ ਗਈ। ਹਰ ਬੈਂਚਮਾਰਕ ਨੂੰ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸਟੋਰ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਤਾਂ ਜੋ ਤੁਸੀਂ ਸਮੇਂ ਦੇ ਨਾਲ ਸੰਰਚਨਾਵਾਂ ਦੀ ਤੁਲਨਾ ਕਰ ਸਕੋ।
+  historyNote: ਸੁਰੱਖਿਅਤ ਕੀਤੀਆਂ ਦੌੜਾਂ ਵਿੱਚ ਰਨਟਾਈਮ ਕੌਂਫਿਗਰੇਸ਼ਨ ਅਤੇ ਡਿਵਾਈਸ ਸਨੈਪਸ਼ਾਟ ਸ਼ਾਮਲ ਹੁੰਦੇ ਹਨ, ਇਸਲਈ ਨਤੀਜੇ ਸਾਰੇ ਰੀਲੀਜ਼ਾਂ ਵਿੱਚ ਤੁਲਨਾਤਮਕ ਰਹਿੰਦੇ ਹਨ।
+  latency: ਲੇਟੈਂਸੀ
+  tokensPerSec: ਟੋਕਨ/ਸੈਕਿੰਡ
+  output: ਆਉਟਪੁੱਟ
+  firstToken: ਪਹਿਲਾ ਟੋਕਨ
+  promptTokEst: ਪ੍ਰੋਂਪਟ ਟੋਕ/s (ਲਗਭਗ)
+  peakMemory: ਪੀਕ ਮੈਮੋਰੀ
+  unknownError: ਅਗਿਆਤ ਬੈਂਚਮਾਰਕ ਗੜਬੜ।
+  responsePreview: ਜਵਾਬ ਝਲਕ
+  kvOnGpu: GPU 'ਤੇ ਕੇ.ਵੀ
+  runtimeMissing: ਇਸ ਬਿਲਡ ਦੁਆਰਾ ਰਨਟਾਈਮ ਸੰਰਚਨਾ ਦੀ ਰਿਪੋਰਟ ਨਹੀਂ ਕੀਤੀ ਗਈ ਸੀ।
+  error: ਗਲਤੀ
+  deviceSummary: 'ਡਿਵਾਈਸ: ${summary}'
+  editSuitePrompt: ਸੂਟ ਪ੍ਰੋਂਪਟ ਦਾ ਸੰਪਾਦਨ ਕਰੋ
+  save: ਸੇਵ ਕਰੋ
+  modelComparison: ਮਾਡਲ ਦੀ ਤੁਲਨਾ
+  compareSubtitle: ${min}–${max} ਸਥਾਪਿਤ ਮਾਡਲਾਂ ਨੂੰ ਇੱਕ ਪ੍ਰੋਂਪਟ ਭੇਜੋ ਅਤੇ ਹਰੇਕ ਜਵਾਬ ਨੂੰ ਆਪਣੀ ਗਤੀ, ਟੋਕਨਾਂ ਅਤੇ ਮੈਮੋਰੀ ਨੰਬਰਾਂ ਨਾਲ ਦੇਖੋ।
+  models: ਮਾਡਲ
+  ggufNeeded: ਘੱਟੋ-ਘੱਟ ਦੋ ਡਾਊਨਲੋਡ ਕੀਤੇ GGUF ਮਾਡਲ ਚੁਣੋ, ਜਾਂ ਇੱਕ ਦੀ ਤੁਲਨਾ ਕਰਨ ਲਈ ਇੱਕ GGUF ਮਾਡਲ ਸਥਾਪਤ ਕਰੋ।
+  oneAtATime: ਮਾਡਲ ਇੱਕ ਵਾਰ ਵਿੱਚ ਇੱਕ ਚੱਲਦੇ ਹਨ - ਅਗਲਾ ਸਿਰਫ ਪਿਛਲੇ ਜਵਾਬ ਦੇ ਖਤਮ ਹੋਣ ਤੋਂ ਬਾਅਦ ਹੀ ਲੋਡ ਕੀਤਾ ਜਾਂਦਾ ਹੈ - ਇਸਲਈ ਦੋ ਮਾਡਲ ਕਦੇ ਵੀ ਇੱਕ ਵਾਰ ਵਿੱਚ ਨਹੀਂ ਰਹਿੰਦੇ ਹਨ।
+  promptHint: ਹਰ ਮਾਡਲ ਨੂੰ ਕੀ ਜਵਾਬ ਦੇਣਾ ਚਾਹੀਦਾ ਹੈ?
+  promptNote: ਉਸੇ ${tokens}-ਟੋਕਨ ਆਉਟਪੁੱਟ ਬਜਟ ਅਤੇ ਉਹੀ ਸੰਦਰਭ ਵਿੰਡੋ ਦੇ ਨਾਲ, ਹਰੇਕ ਮਾਡਲ ਨੂੰ ਬਦਲਿਆ ਨਹੀਂ ਭੇਜਿਆ ਗਿਆ।
+  promptSuite: ਪ੍ਰੋਂਪਟ ਸੂਟ
+  promptsCount: ${count} ਦੇ ${max} ਪ੍ਰੋਂਪਟ
+  suiteHint: ਇੱਕੋ ਮਾਡਲ ਨੂੰ ਇੱਕ ਦੌੜ ਵਿੱਚ ਸਵਾਲਾਂ ਦਾ ਪੂਰਾ ਸੈੱਟ ਭੇਜਣ ਲਈ ਪ੍ਰੋਂਪਟ ਸ਼ਾਮਲ ਕਰੋ। ਹਰੇਕ ਪ੍ਰੋਂਪਟ ਆਪਣੇ ਜਵਾਬ ਰੱਖਦਾ ਹੈ, ਅਤੇ " ${count} ਪ੍ਰੋਂਪਟ ਚਲਾਓ" ਉਹਨਾਂ ਨੂੰ ਕ੍ਰਮ ਵਿੱਚ ਚਲਾਉਂਦਾ ਹੈ।
+  suiteEditTooltip: ਸੰਪਾਦਨ ਕਰਨ ਲਈ, ✕ ਹਟਾਉਣ ਲਈ ਟੈਪ ਕਰੋ
+  suiteAddHint: ਸਮਾਨ ਮਾਡਲਾਂ ਲਈ ਇੱਕ ਹੋਰ ਪ੍ਰੋਂਪਟ
+  add: ਸ਼ਾਮਲ ਕਰੋ
+  clearSuiteAnswers: ਸੂਟ ਜਵਾਬਾਂ ਨੂੰ ਸਾਫ਼ ਕਰੋ
+  blind: ਅੰਨ੍ਹੀ ਤੁਲਨਾ
+  blindOn: ਜਵਾਬਾਂ ਨੂੰ ਮਾਡਲ ਨਾਮਾਂ ਤੋਂ ਬਿਨਾਂ A, B, C… ਲੇਬਲ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਇੱਕ ਨੂੰ ਪ੍ਰਗਟ ਨਹੀਂ ਕਰਦੇ ਜਾਂ ਚੁਣਦੇ ਹੋ।
+  blindOff: ਮਾਡਲ ਦੇ ਨਾਮ ਹਰੇਕ ਜਵਾਬ ਦੇ ਅੱਗੇ ਦਿਖਾਈ ਦਿੰਦੇ ਹਨ।
+  savedSets: ਸੇਵ ਕੀਤੇ ਸੈੱਟ
+  saveCurrent: ਮੌਜੂਦਾ ਸੰਭਾਲੋ
+  loadingSets: ਸੁਰੱਖਿਅਤ ਕੀਤੇ ਸੈੱਟ ਲੋਡ ਕੀਤੇ ਜਾ ਰਹੇ ਹਨ...
+  newerVersion: ਸੁਰੱਖਿਅਤ ਕੀਤੇ ਸੈੱਟ InstaLLM ਦੇ ਨਵੇਂ ਸੰਸਕਰਣ ਦੁਆਰਾ ਲਿਖੇ ਗਏ ਸਨ ਅਤੇ ਇੱਥੇ ਪੜ੍ਹੇ ਨਹੀਂ ਜਾ ਸਕਦੇ ਹਨ।
+  comparing: ਤੁਲਨਾ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...
+  compareModels: ਮਾਡਲਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ
+  stop: ਰੁਕੋ
+  runPrompts: ${count} ਪ੍ਰੋਂਪਟ ਚਲਾਓ
+  clearResults: ਨਤੀਜੇ ਸਾਫ਼ ਕਰੋ
+  suiteAnswers: ਸੂਟ ਜਵਾਬ
+  answers: ਜਵਾਬ
+  stoppedPartial: ਰੁਕਿਆ — ਆਖਰੀ ਜਵਾਬ ਅੰਸ਼ਕ ਹੋ ਸਕਦਾ ਹੈ
+  preferredLabel: 'ਤਰਜੀਹੀ: ${label}'
+  preferredAnswer: 'ਤਰਜੀਹੀ ਜਵਾਬ: '
+  export: ਨਿਰਯਾਤ
+  revealAll: ਸਭ ਨੂੰ ਪ੍ਰਗਟ ਕਰੋ
+  clearPreferred: ਸਾਫ਼ ਤਰਜੀਹ
+  suitePromptPosition: ਸੂਟ ਪ੍ਰੋਂਪਟ ${total} ਵਿੱਚੋਂ ${position}
+  finishing: ਤੁਲਨਾ ਨੂੰ ਪੂਰਾ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...
+  runningPosition: '${total} ਦਾ ${position} ਚੱਲ ਰਿਹਾ ਹੈ: ${model}...'
+  promptPosition: ${total} ਦਾ ਪ੍ਰੋਂਪਟ ${index}
+  notRun: 'ਨਹੀਂ ਚਲਾਇਆ ਗਿਆ: ਸੂਟ ਨੂੰ ਇਸ ਪ੍ਰੋਂਪਟ ਤੋਂ ਪਹਿਲਾਂ ਰੋਕਿਆ ਗਿਆ ਸੀ।'
+  deleteSetTitle: ਕੀ ਇਸ ਸੁਰੱਖਿਅਤ ਕੀਤੇ ਸੈੱਟ ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ?
+  saveSetTitle: ਤੁਲਨਾ ਸੈੱਟ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰੋ
+  name: ਨਾਮ
+  exportStoppedSuite: ਕੀ ਇੱਕ ਰੁਕਿਆ ਹੋਇਆ ਸੂਟ ਨਿਰਯਾਤ ਕਰਨਾ ਹੈ?
+  exportStoppedSuiteBody: 'ਸੂਟ ਨੂੰ ਜਲਦੀ ਰੋਕ ਦਿੱਤਾ ਗਿਆ ਸੀ: ਆਖਰੀ ਜਵਾਬ ਅੰਸ਼ਕ ਹੋ ਸਕਦਾ ਹੈ ਅਤੇ ਕੁਝ ਪ੍ਰੋਂਪਟ ਨਹੀਂ ਚਲਾਏ ਗਏ ਸਨ। ਨਿਰਯਾਤ ਅਜਿਹਾ ਕਹਿੰਦਾ ਹੈ।'
+  exportAnyway: ਕਿਸੇ ਵੀ ਤਰ੍ਹਾਂ ਨਿਰਯਾਤ ਕਰੋ
+  suiteCopied: ਸੂਟ ${format} ਵਜੋਂ ਕਾਪੀ ਕੀਤਾ ਗਿਆ।
+  nothingToExport: ਅਜੇ ਬਰਾਮਦ ਕਰਨ ਲਈ ਕੁਝ ਨਹੀਂ ਹੈ।
+  exportFailed: 'ਨਿਰਯਾਤ ਅਸਫਲ: ${error}'
+  exportStoppedRun: ਇੱਕ ਰੁਕੀ ਹੋਈ ਦੌੜ ਨੂੰ ਨਿਰਯਾਤ ਕਰਨਾ ਹੈ?
+  exportStoppedRunBody: ਆਖਰੀ ਜਵਾਬ ਅੰਸ਼ਕ ਹੋ ਸਕਦਾ ਹੈ। ਨਿਰਯਾਤ ਦਾ ਕਹਿਣਾ ਹੈ ਕਿ ਦੌੜ ਰੋਕ ਦਿੱਤੀ ਗਈ ਸੀ।
+  comparisonCopied: ਤੁਲਨਾ ${format} ਵਜੋਂ ਕਾਪੀ ਕੀਤੀ ਗਈ।
+  revealModel: ਇਸ ਮਾਡਲ ਨੂੰ ਪ੍ਰਗਟ ਕਰੋ
+  copyAnswer: ਜਵਾਬ ਕਾਪੀ ਕਰੋ
+  answerCopied: ਜਵਾਬ ਕਾਪੀ ਕੀਤਾ ਗਿਆ।
+  clearHistoryTitle: ਕੀ ਬੈਂਚਮਾਰਕ ਇਤਿਹਾਸ ਸਾਫ਼ ਕਰਨਾ ਹੈ?
+  clearHistoryBody: ਇਹ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਹਰ ਸੁਰੱਖਿਅਤ ਕੀਤੇ ਬੈਂਚਮਾਰਕ ਨੂੰ ਹਟਾਉਂਦਾ ਹੈ।
+  historyCleared: ਬੈਂਚਮਾਰਕ ਇਤਿਹਾਸ ਸਾਫ਼ ਕੀਤਾ ਗਿਆ।
+  clearFailed: 'ਬੈਂਚਮਾਰਕ ਇਤਿਹਾਸ ਨੂੰ ਸਾਫ਼ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ: ${error}'
+  downloadFirst: ਬੈਂਚਮਾਰਕ ਚਲਾਉਣ ਲਈ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸਥਾਨਕ ਮਾਡਲ ਡਾਊਨਲੋਡ ਕਰੋ।
+  failedLocal: 'ਸਥਾਨਕ ਬੈਂਚਮਾਰਕ ਚਲਾਉਣ ਵਿੱਚ ਅਸਫਲ: ${error}'
+  savedSetsHint: ਤੁਹਾਡੇ ਦੁਆਰਾ ਅਕਸਰ ਵਰਤੇ ਜਾਣ ਵਾਲੇ ਮਾਡਲ ਅਤੇ ਪ੍ਰੋਂਪਟ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕਰੋ, ਫਿਰ ਉਹਨਾਂ ਨੂੰ ਇੱਕ ਟੈਪ ਵਿੱਚ ਦੁਬਾਰਾ ਲੋਡ ਕਰੋ। ਡਿਵਾਈਸ ਨੂੰ ਕੁਝ ਵੀ ਨਹੀਂ ਛੱਡਦਾ.
+  savedSetsReadOnly: ਸੁਰੱਖਿਅਤ ਕੀਤੇ ਸੈੱਟ InstaLLM ਦੇ ਇੱਕ ਨਵੇਂ ਸੰਸਕਰਣ ਦੁਆਰਾ ਲਿਖੇ ਗਏ ਸਨ, ਇਸਲਈ ਉਹਨਾਂ ਨੂੰ ਲੋਡ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ ਪਰ ਇੱਥੇ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ।
+  stopChatCompare: ਮਾਡਲਾਂ ਦੀ ਤੁਲਨਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਮੌਜੂਦਾ ਚੈਟ ਜਵਾਬ ਨੂੰ ਰੋਕੋ।
+models:
+  title: ਮਾਡਲ
+  back: ਵਾਪਸ
+  estimating: ਅੰਦਾਜ਼ਾ ਲਗਾਇਆ ਜਾ ਰਿਹਾ ਹੈ...
+  couldNotEstimate: ਅੰਦਾਜ਼ਾ ਨਹੀਂ ਲਗਾਇਆ ਜਾ ਸਕਿਆ
+  installToEstimate: ਅੰਦਾਜ਼ਾ ਲਗਾਉਣ ਲਈ ਸਥਾਪਿਤ ਕਰੋ
+  metadataUnavailable: ਮੈਟਾਡੇਟਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ
+  needsAbout: ਲਗਭਗ ${required} ਦੀ ਲੋੜ ਹੈ · ਡਿਵਾਈਸ ਮੈਮੋਰੀ ਅਣਜਾਣ
+  clearFilters: ਫਿਲਟਰ ਸਾਫ਼ ਕਰੋ
+  addModel: ਮਾਡਲ ਸ਼ਾਮਲ ਕਰੋ
+  clear: ਸਾਫ਼
+  searchHint: ਖੋਜ ਮਾਡਲ
+  clearSearch: ਖੋਜ ਸਾਫ਼ ਕਰੋ
+  sortBestFit: 'ਲੜੀਬੱਧ: ਵਧੀਆ ਫਿੱਟ'
+  sortSmallest: 'ਲੜੀਬੱਧ: ਸਭ ਤੋਂ ਛੋਟਾ'
+  sortModels: ਕ੍ਰਮਬੱਧ ਮਾਡਲ
+  bestFitOption: ਇਸ ਡਿਵਾਈਸ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ ਫਿੱਟ
+  smallestFirst: ਸਭ ਤੋਂ ਛੋਟਾ ਪਹਿਲਾਂ
+  bestFit: ਵਧੀਆ ਫਿੱਟ
+  onlyFits: ਸਿਰਫ਼ ਉਹੀ ਹੈ ਜੋ ਇੱਥੇ ਫਿੱਟ ਬੈਠਦਾ ਹੈ
+  filters: ਫਿਲਟਰ
+  task: ਟਾਸਕ
+  allModels: ਸਾਰੇ ਮਾਡਲ
+  parameters: ਪੈਰਾਮੀਟਰ
+  thisMac: ਇਹ ਮੈਕ
+  thisDevice: ਇਹ ਯੰਤਰ
+  disk: ਡਿਸਕ
+  storageUnknown: ਸਟੋਰੇਜ ਅਗਿਆਤ
+  installed: ਸਥਾਪਤ ਕੀਤਾ
+  catalog: ਕੈਟਾਲਾਗ
+  loadMore: ਹੋਰ ਮਾਡਲ ਲੋਡ ਕਰੋ
+  fileMissing: ਫਾਈਲ ਗੁੰਮ ਹੈ — ਦੁਬਾਰਾ ਡਾਊਨਲੋਡ ਕਰੋ
+  hideDetails: ਵੇਰਵੇ ਲੁਕਾਓ
+  showDetails: ਵੇਰਵੇ ਦਿਖਾਓ
+  custom: ਕਸਟਮ
+  onThisDevice: ਇਸ ਡਿਵਾਈਸ 'ਤੇ
+  file: ਫਾਈਲ
+  inUse: ਵਰਤੋਂ ਵਿੱਚ ਹੈ
+  useThisModel: ਇਸ ਮਾਡਲ ਦੀ ਵਰਤੋਂ ਕਰੋ
+  download: ਡਾਊਨਲੋਡ ਕਰੋ
+  quant: ਕੁਆਂਟ
+  fitOnDevice: ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਫਿੱਟ ਕਰੋ
+  fit: ਫਿੱਟ
+  context: ਸੰਦਰਭ
+  size: ਆਕਾਰ
+  action: ਕਾਰਵਾਈ
+  contextFromGguf: ਮਾਡਲ ਦੇ ਸਥਾਪਿਤ ਹੋਣ ਤੋਂ ਬਾਅਦ ਸੰਦਰਭ ਨੂੰ GGUF ਫਾਈਲ ਤੋਂ ਪੜ੍ਹਿਆ ਜਾਂਦਾ ਹੈ।
+  modelProvides: ਮਾਡਲ ${context} ਸੰਦਰਭ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ
+  modelProvidesAbout: ਮਾਡਲ ${context} ਸੰਦਰਭ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ; ਬਾਰੇ ${requested} ਬੇਨਤੀ ਕੀਤੀ ਗਈ ਹੈ।
+  downloadQuant: ਡਾਊਨਲੋਡ ਕਰੋ ${quant}
+  fitUnknown: Fit ਇਸ ਫ਼ਾਈਲ ਲਈ ਜਾਣਿਆ ਨਹੀਂ ਗਿਆ ਹੈ
+  readingMemory: ਇਸ ਡਿਵਾਈਸ ਦੀ ਮੈਮੋਰੀ ਪੜ੍ਹੀ ਜਾ ਰਹੀ ਹੈ...
+  fits: ਫਿੱਟ ਹੈ
+  slow: ਹੌਲੀ
+  risk: ਜੋਖਮ
+  kind: ਕਿਸਮ
+  builtIn: ਬਿਲਟ-ਇਨ
+  source: ਸਰੋਤ
+  promptFormat: ਪ੍ਰੋਂਪਟ ਫਾਰਮੈਟ
+  visionProjector: ਵਿਜ਼ਨ ਪ੍ਰੋਜੈਕਟਰ
+  downloadsWith: ਮਾਡਲ ਦੇ ਨਾਲ ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ
+  none: ਕੋਈ ਨਹੀਂ
+  installedLabel: ਸਥਾਪਿਤ ਕੀਤਾ
+  fileMissingShort: ਫਾਈਲ ਗੁੰਮ ਹੈ
+  capabilities: ਸਮਰੱਥਾਵਾਂ
+  localFile: ਸਥਾਨਕ ਫਾਈਲ
+  externalFile: ਬਾਹਰੀ ਫ਼ਾਈਲ
+  downloadUrl: URL ਡਾਊਨਲੋਡ ਕਰੋ
+  unknown: ਅਗਿਆਤ
+  remove: ਹਟਾਓ
+  delete: ਮਿਟਾਓ
+  pauseDownload: ਡਾਊਨਲੋਡ ਰੋਕੋ
+  noModelsYet: ਅਜੇ ਤੱਕ ਕੋਈ ਮਾਡਲ ਨਹੀਂ ਹਨ।
+  noMatchQueryFilters: ਕੋਈ ਵੀ ਮਾਡਲ ਖੋਜ ਪੁੱਛਗਿੱਛ ਅਤੇ ਚੁਣੇ ਗਏ ਫਿਲਟਰਾਂ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।
+  noMatchQuery: ਕੋਈ ਮਾਡਲ ਤੁਹਾਡੀ ਖੋਜ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।
+  noMatchFilters: ਕੋਈ ਵੀ ਮਾਡਲ ਚੁਣੇ ਗਏ ਫਿਲਟਰਾਂ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।
+  catalogOffline: ਸੂਚੀ ਹੱਗਿੰਗ ਫੇਸ ਤੋਂ ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ, ਐਪ ਵਿੱਚ ਕੰਪਾਇਲ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ। ਇੰਟਰਨੈੱਟ ਨਾਲ ਕਨੈਕਟ ਕਰੋ ਅਤੇ ਇਸਨੂੰ ਦੁਬਾਰਾ ਲੋਡ ਕਰੋ।
+  adjustSearch: ਹੋਰ ਦੇਖਣ ਲਈ ਆਪਣੀ ਖੋਜ ਨੂੰ ਵਿਵਸਥਿਤ ਕਰਨ ਜਾਂ ਫਿਲਟਰਾਂ ਨੂੰ ਹਟਾਉਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।
+  loadModels: ਮਾਡਲ ਲੋਡ ਕਰੋ
+  clearSearchTitle: ਖੋਜ ਸਾਫ਼ ਕਰੋ
+  clearFiltersTitle: ਫਿਲਟਰ ਸਾਫ਼ ਕਰੋ
+  addAModel: ਇੱਕ ਮਾਡਲ ਸ਼ਾਮਲ ਕਰੋ
+  importFromDevice: ਇਸ ਡਿਵਾਈਸ ਤੋਂ GGUF ਆਯਾਤ ਕਰੋ
+  importFromDeviceHint: ਮੈਟਾਡੇਟਾ ਪੜ੍ਹੋ, ਫਿਰ ਇਸਨੂੰ ਕਾਪੀ ਕਰੋ ਜਾਂ ਜਿੱਥੇ ਇਹ ਹੈ ਉੱਥੇ ਰੱਖੋ
+  browseRepository: ਹੱਗਿੰਗ ਫੇਸ ਰਿਪੋਜ਼ਟਰੀ ਬ੍ਰਾਊਜ਼ ਕਰੋ
+  addDirectLink: ਇੱਕ ਸਿੱਧਾ ਡਾਊਨਲੋਡ ਲਿੰਕ ਸ਼ਾਮਲ ਕਰੋ
+  directLinkHint: ਕੋਈ ਵੀ ਸਿੱਧਾ .gguf URL
+  addToken: ਹੱਗਿੰਗ ਫੇਸ ਟੋਕਨ ਸ਼ਾਮਲ ਕਰੋ
+  addTokenHint: ਉੱਚ ਡਾਊਨਲੋਡ ਸੀਮਾਵਾਂ; ਸਿਰਫ਼ huggingface.co 'ਤੇ ਭੇਜਿਆ ਗਿਆ
+  tokenSaved: ਟੋਕਨ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ। ਕੈਟਾਲਾਗ ਅਤੇ ਡਾਊਨਲੋਡ ਇਸ ਦੀ ਵਰਤੋਂ ਕਰਨਗੇ।
+  tokenRemoved: ਟੋਕਨ ਹਟਾਇਆ ਗਿਆ। ਡਾਊਨਲੋਡ ਦੁਬਾਰਾ ਅਗਿਆਤ ਹਨ।
+  addModelTitle: ਮਾਡਲ ਸ਼ਾਮਲ ਕਰੋ
+  modelLink: ਮਾਡਲ ਲਿੰਕ
+  modelName: ਨਾਮ
+  parameterSize: ਪੈਰਾਮੀਟਰ ਦਾ ਆਕਾਰ
+  description: ਵਰਣਨ (ਵਿਕਲਪਿਕ)
+  capabilitiesOptional: ਸਮਰੱਥਾਵਾਂ (ਵਿਕਲਪਿਕ)
+  capabilitiesHint: ਇੱਕ ਜਾਂ ਵਧੇਰੇ ਚਿਪਸ ਚੁਣੋ। ਜੇਕਰ ਇਹ ਹੱਗਿੰਗ ਫੇਸ ਮਾਡਲ ਹੈ, ਤਾਂ ਐਪ ਆਪਣੇ ਆਪ ਮੇਲ ਖਾਂਦੀਆਂ ਸਮਰੱਥਾਵਾਂ ਦਾ ਅੰਦਾਜ਼ਾ ਲਗਾਉਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਵੀ ਕਰੇਗੀ।
+  fileLocationUnknown: ਮਾਡਲ ਫਾਈਲ ਟਿਕਾਣਾ ਅਗਿਆਤ ਹੈ।
+  ggufMetadata: GGUF ਮੈਟਾਡੇਟਾ
+  modelProvidesNoFit: ਮਾਡਲ ${context} ਸੰਦਰਭ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ; ਇਹ ਯੰਤਰ ਅੰਦਾਜ਼ਾ ਨਹੀਂ ਲਗਾ ਸਕਦਾ ਹੈ ਕਿ ਇਹ ਕਿੰਨਾ ਫਿੱਟ ਹੈ।
+  modelProvidesFit: ਮਾਡਲ ${context} ਸੰਦਰਭ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ; ਲਗਭਗ ${runnable} ਇਸ ਡਿਵਾਈਸ ਨੂੰ ਫਿੱਟ ਕਰਦਾ ਹੈ।
+  removeExternal: InstaLLM ਤੋਂ ${name} ਨੂੰ ਹਟਾਉਣਾ ਹੈ? ${path} 'ਤੇ ਅਸਲ ਫ਼ਾਈਲ ਤੁਹਾਡੀ ਡਿਵਾਈਸ 'ਤੇ ਰਹਿੰਦੀ ਹੈ।
+  removeImported: ${name} ਨੂੰ ਹਟਾਉਣਾ ਹੈ? InstaLLM ਦੁਆਰਾ ਸਟੋਰ ਕੀਤੀ ਆਯਾਤ ਕਾਪੀ ਸਟੋਰੇਜ ਸਪੇਸ ਖਾਲੀ ਕਰਨ ਲਈ ਮਿਟਾ ਦਿੱਤੀ ਜਾਵੇਗੀ।
+  deleteConfirm: ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ 'ਤੇ ${name} ਨੂੰ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਇਹ ਸਟੋਰੇਜ ਸਪੇਸ ਖਾਲੀ ਕਰ ਦੇਵੇਗਾ।
+  removeModelTitle: ਕੀ ਮਾਡਲ ਨੂੰ ਹਟਾਉਣਾ ਹੈ?
+  deleteModelTitle: ਕੀ ਮਾਡਲ ਮਿਟਾਉਣਾ ਹੈ?
+  storage: ਸਟੋਰੇਜ
+  deleteNamed: ਮਿਟਾਓ ${name}
+  urlError: ਇੱਕ ਵੈਧ http/https URL ਦਾਖਲ ਕਰੋ।
+  nameError: ਨਾਮ ਦੀ ਲੋੜ ਹੈ।
+  sizeError: 1.5B, 800M, 360M ਵਰਗੇ ਫਾਰਮੈਟ ਦੀ ਵਰਤੋਂ ਕਰੋ।
+  add: ਸ਼ਾਮਲ ਕਰੋ

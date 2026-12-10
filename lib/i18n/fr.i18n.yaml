@@ -1,158 +1,205 @@
-# Français (French)
+# fr catalog. Machine translated from en.i18n.yaml.
 # Slang falls back to en.i18n.yaml for any key missing here.
 navigation:
-  benchmark: "Benchmark"
-  about: "À propos"
-  models: "Modèles"
-  settings: "Réglages"
-  chats: "Discussions"
-  bots: "Bots"
-  rooms: "Salons"
-  searchChats: "Rechercher des discussions"
-  seeAll: "Tout voir"
+  benchmark: Benchmark
+  about: À propos
+  models: Modèles
+  settings: Réglages
+  chats: Discussions
+  bots: Bots
+  rooms: Salons
+  searchChats: Rechercher des discussions
+  seeAll: Tout voir
 appearance:
-  themeMode: "Mode de thème"
-  auto: "Auto"
-  light: "Clair"
-  dark: "Sombre"
-  surfaceStyle: "Style de surface"
-  solid: "Solide"
-  translucent: "Translucide"
-  accentColor: "Couleur d’accent"
-  interface: "Interface"
-  contrast: "Contraste"
-  contrastHint: "Augmente le contraste des couleurs, du texte et des bordures."
-  glassOpacity: "Opacité du verre"
-  glassOpacityHint: "Des valeurs plus élevées rendent les panneaux translucides plus solides."
-  glassOpacitySolidHint: "Choisis Translucide pour régler l’opacité du verre."
-  green: "Vert"
-  blue: "Bleu"
-  purple: "Violet"
-  teal: "Bleu-vert"
-  pink: "Rose"
-  orange: "Orange"
-  red: "Rouge"
-  amber: "Ambre"
-  grey: "Gris"
-  modeSaveError: "Impossible d’enregistrer le mode de thème. Vérifie l’espace disponible puis réessaie."
-  loadError: "Impossible de charger les préférences d’apparence. Redémarre l’app."
-  saveError: "Impossible d’enregistrer les préférences d’apparence. Vérifie l’espace disponible puis réessaie."
-  newerVersion: "Ces préférences d’apparence demandent une version plus récente de l’app. Mets l’app à jour pour les modifier."
+  themeMode: Mode de thème
+  auto: Auto
+  light: Clair
+  dark: Sombre
+  surfaceStyle: Style de surface
+  solid: Solide
+  translucent: Translucide
+  accentColor: Couleur d’accent
+  interface: Interface
+  contrast: Contraste
+  contrastHint: Augmente le contraste des couleurs, du texte et des bordures.
+  glassOpacity: Opacité du verre
+  glassOpacityHint: Des valeurs plus élevées rendent les panneaux translucides plus solides.
+  glassOpacitySolidHint: Choisis Translucide pour régler l’opacité du verre.
+  green: Vert
+  blue: Bleu
+  purple: Violet
+  teal: Bleu-vert
+  pink: Rose
+  orange: Orange
+  red: Rouge
+  amber: Ambre
+  grey: Gris
+  modeSaveError: Impossible d’enregistrer le mode de thème. Vérifie l’espace disponible puis réessaie.
+  loadError: Impossible de charger les préférences d’apparence. Redémarre l’app.
+  saveError: Impossible d’enregistrer les préférences d’apparence. Vérifie l’espace disponible puis réessaie.
+  newerVersion: Ces préférences d’apparence demandent une version plus récente de l’app. Mets l’app à jour pour les modifier.
 settings:
-  title: "Réglages"
-  appearance: "Apparence"
-  chat: "Discussion"
-  models: "Modèles"
-  sharing: "Partage"
-  voice: "Voix"
-  data: "Données"
-  images: "Images"
-  personas: "Personas"
-  personasSubtitle: "Par défaut : ${name}"
-  inferenceProfiles: "Profils d’inférence"
-  inferenceProfilesSubtitle: "Actif : ${name}"
-  context: "Contexte"
-  contextSubtitle: "Budget : ${budget}"
-  budgetAutomatic: "Automatique"
-  budgetLimited: "Limité à ${tokens} tokens"
-  skills: "Compétences"
-  skillsSubtitle: "Procédures réutilisables que les bots peuvent suivre"
-  hooks: "Hooks"
-  hooksSubtitle: "Règles qui refusent ou questionnent ce que les agents peuvent toucher"
-  mcp: "Serveurs MCP"
-  mcpSubtitle: "Outils externes que les bots peuvent utiliser"
-  knowledge: "Connaissances"
-  knowledgeSubtitle: "Collections, réglage et aperçu de récupération"
-  reminders: "Rappels"
-  remindersSubtitle: "Tâches planifiées qui s’exécutent hors ligne"
-  connections: "Connexions"
-  connectionsSubtitle: "Calendriers et boîte de réception, lus localement"
-  network: "Réseau"
-  networkSubtitle: "Usage web explicite, désactivé jusqu’à activation"
-  shareTo: "Partager vers InstaLLM"
-  shareToSubtitle: "D’autres apps peuvent donner à InstaLLM du texte, un lien, une image ou un PDF, et le proposer quand tu sélectionnes du texte. Il attend dans le compositeur jusqu’à l’envoi : rien n’est téléversé et rien n’est envoyé tout seul."
-  defaultAssistant: "Assistant par défaut"
-  defaultAssistantActive: "InstaLLM s’ouvre quand tu appelles l’assistant. Il démarre dans le compositeur, et rien ne tourne avant l’envoi."
-  defaultAssistantHint: "Choisis InstaLLM dans le prompt système pour répondre au bouton ou au geste d’assistant avec un compositeur vide."
-  active: "Actif"
-  set: "Définir"
-  noAssistantRole: "Cette version d’Android n’a pas de rôle d’assistant à accorder. InstaLLM s’ouvre toujours depuis son icône."
-  backup: "Sauvegarde et restauration"
-  backupSubtitle: "Enregistre discussions, personas, profils, réglages et benchmarks dans un seul fichier"
-  optimizeImages: "Optimiser les images avant l’envoi"
-  optimizeImagesSubtitle: "Réduit les grandes photos et les ré-encode à une taille qu’un modèle local peut supporter. Le ré-encodage supprime aussi leurs métadonnées."
-  longestEdge: "Côté le plus long"
-  pixels: "${pixels} px"
-  removeMetadata: "Supprimer les métadonnées d’image"
-  removeMetadataOptimized: "L’optimisation enregistre déjà les images sans EXIF/GPS."
-  removeMetadataHint: "Ré-encode les images sans EXIF/GPS avant de les enregistrer."
-  manage: "Gérer"
-  hfToken: "Token Hugging Face"
-  hfChecking: "Vérification…"
-  hfNotSet: "Non défini. Les téléchargements partagent la limite anonyme de Hugging Face."
-  hfConnected: "Connecté en tant que ${account}. Les téléchargements utilisent les limites de ce compte."
-  hfSaved: "Enregistré. Les téléchargements utilisent les limites de ce compte."
-  hfAdd: "Ajouter"
-  hfRemoved: "Token supprimé. Les téléchargements sont à nouveau anonymes."
-  hfConnectedShort: "Connecté en tant que ${account}."
-  hfUnverified: "Token enregistré. Il n’a pas pu être vérifié pour le moment."
+  title: Réglages
+  appearance: Apparence
+  chat: Discussion
+  models: Modèles
+  sharing: Partage
+  voice: Voix
+  data: Données
+  images: Images
+  personas: Personas
+  personasSubtitle: 'Par défaut : ${name}'
+  inferenceProfiles: Profils d’inférence
+  inferenceProfilesSubtitle: 'Actif : ${name}'
+  context: Contexte
+  contextSubtitle: 'Budget : ${budget}'
+  budgetAutomatic: Automatique
+  budgetLimited: Limité à ${tokens} tokens
+  skills: Compétences
+  skillsSubtitle: Procédures réutilisables que les bots peuvent suivre
+  hooks: Hooks
+  hooksSubtitle: Règles qui refusent ou questionnent ce que les agents peuvent toucher
+  mcp: Serveurs MCP
+  mcpSubtitle: Outils externes que les bots peuvent utiliser
+  knowledge: Connaissances
+  knowledgeSubtitle: Collections, réglage et aperçu de récupération
+  reminders: Rappels
+  remindersSubtitle: Tâches planifiées qui s’exécutent hors ligne
+  connections: Connexions
+  connectionsSubtitle: Calendriers et boîte de réception, lus localement
+  network: Réseau
+  networkSubtitle: Usage web explicite, désactivé jusqu’à activation
+  shareTo: Partager vers InstaLLM
+  shareToSubtitle: 'D’autres apps peuvent donner à InstaLLM du texte, un lien, une image ou un PDF, et le proposer quand tu sélectionnes du texte. Il attend dans le compositeur jusqu’à l’envoi : rien n’est téléversé et rien n’est envoyé tout seul.'
+  defaultAssistant: Assistant par défaut
+  defaultAssistantActive: InstaLLM s’ouvre quand tu appelles l’assistant. Il démarre dans le compositeur, et rien ne tourne avant l’envoi.
+  defaultAssistantHint: Choisis InstaLLM dans le prompt système pour répondre au bouton ou au geste d’assistant avec un compositeur vide.
+  active: Actif
+  set: Définir
+  noAssistantRole: Cette version d’Android n’a pas de rôle d’assistant à accorder. InstaLLM s’ouvre toujours depuis son icône.
+  backup: Sauvegarde et restauration
+  backupSubtitle: Enregistre discussions, personas, profils, réglages et benchmarks dans un seul fichier
+  optimizeImages: Optimiser les images avant l’envoi
+  optimizeImagesSubtitle: Réduit les grandes photos et les ré-encode à une taille qu’un modèle local peut supporter. Le ré-encodage supprime aussi leurs métadonnées.
+  longestEdge: Côté le plus long
+  pixels: ${pixels} px
+  removeMetadata: Supprimer les métadonnées d’image
+  removeMetadataOptimized: L’optimisation enregistre déjà les images sans EXIF/GPS.
+  removeMetadataHint: Ré-encode les images sans EXIF/GPS avant de les enregistrer.
+  manage: Gérer
+  hfToken: Token Hugging Face
+  hfChecking: Vérification…
+  hfNotSet: Non défini. Les téléchargements partagent la limite anonyme de Hugging Face.
+  hfConnected: Connecté en tant que ${account}. Les téléchargements utilisent les limites de ce compte.
+  hfSaved: Enregistré. Les téléchargements utilisent les limites de ce compte.
+  hfAdd: Ajouter
+  hfRemoved: Token supprimé. Les téléchargements sont à nouveau anonymes.
+  hfConnectedShort: Connecté en tant que ${account}.
+  hfUnverified: Token enregistré. Il n’a pas pu être vérifié pour le moment.
 voice:
-  title: "Voix"
-  deviceRecognition: "Reconnaissance de l’appareil"
-  deviceFast: "Rapide et léger, mais l’OS peut traiter l’audio sur les serveurs du fabricant."
-  notAllowedYet: "Pas encore autorisé : autorise-le ci-dessous, ou utilise Whisper, qui n’a pas besoin d’autorisation de reconnaissance vocale."
-  unsupported: "Cette plateforme n’a pas de reconnaisseur vocal utilisable par InstaLLM. Whisper tourne hors ligne sur cet appareil."
-  notAuthorizedOtherApp: "macOS ne montre cet avertissement qu’à une app qu’il a lancée lui-même, et un autre programme a lancé celle-ci. Ouvre InstaLLM depuis Finder ou le Dock pour autoriser ; Whisper n’a pas besoin d’autorisation de reconnaissance vocale."
-  checking: "Vérification si cet appareil peut reconnaître la parole…"
-  allowedNow: "La reconnaissance de l’appareil est autorisée maintenant."
-  noRecognizer: "Cet appareil n’a pas de reconnaisseur vocal utilisable par InstaLLM."
-  refused: "macOS n’a pas autorisé la reconnaissance vocale. Whisper n’a pas besoin d’autorisation de reconnaissance vocale."
-  allowTooltip: "Demande au système de laisser InstaLLM utiliser son reconnaisseur vocal."
-  allow: "Autoriser la reconnaissance de l’appareil"
-  whisper: "Whisper"
-  whisperMissing: "Entièrement hors ligne avec un modèle Whisper. Télécharge-en un ci-dessous d’abord."
-  whisperReady: "Entièrement hors ligne, exécutant ${model} (${size}) sur cet appareil. L’audio ne le quitte jamais."
-  whisperModel: "Modèle Whisper"
-  chooseModel: "Choisir un modèle à télécharger"
-  modelSummary: "${model} · ${size} · ${detail}"
-  readAloud: "Lire les nouvelles réponses à voix haute"
-  readAloudHint: "Lit une réponse une fois, dès qu’elle se termine. Chaque réponse a aussi sa propre action de lecture à voix haute."
-  choose: "Choisir"
-  missingVoice: "Cette voix n’est plus installée ; la voix par défaut de l’appareil est utilisée à la place."
-  speed: "Vitesse"
+  title: Voix
+  deviceRecognition: Reconnaissance de l’appareil
+  deviceFast: Rapide et léger, mais l’OS peut traiter l’audio sur les serveurs du fabricant.
+  notAllowedYet: 'Pas encore autorisé : autorise-le ci-dessous, ou utilise Whisper, qui n’a pas besoin d’autorisation de reconnaissance vocale.'
+  unsupported: Cette plateforme n’a pas de reconnaisseur vocal utilisable par InstaLLM. Whisper tourne hors ligne sur cet appareil.
+  notAuthorizedOtherApp: macOS ne montre cet avertissement qu’à une app qu’il a lancée lui-même, et un autre programme a lancé celle-ci. Ouvre InstaLLM depuis Finder ou le Dock pour autoriser ; Whisper n’a pas besoin d’autorisation de reconnaissance vocale.
+  checking: Vérification si cet appareil peut reconnaître la parole…
+  allowedNow: La reconnaissance de l’appareil est autorisée maintenant.
+  noRecognizer: Cet appareil n’a pas de reconnaisseur vocal utilisable par InstaLLM.
+  refused: macOS n’a pas autorisé la reconnaissance vocale. Whisper n’a pas besoin d’autorisation de reconnaissance vocale.
+  allowTooltip: Demande au système de laisser InstaLLM utiliser son reconnaisseur vocal.
+  allow: Autoriser la reconnaissance de l’appareil
+  whisper: Whisper
+  whisperMissing: Entièrement hors ligne avec un modèle Whisper. Télécharge-en un ci-dessous d’abord.
+  whisperReady: Entièrement hors ligne, exécutant ${model} (${size}) sur cet appareil. L’audio ne le quitte jamais.
+  whisperModel: Modèle Whisper
+  chooseModel: Choisir un modèle à télécharger
+  modelSummary: ${model} · ${size} · ${detail}
+  readAloud: Lire les nouvelles réponses à voix haute
+  readAloudHint: Lit une réponse une fois, dès qu’elle se termine. Chaque réponse a aussi sa propre action de lecture à voix haute.
+  choose: Choisir
+  missingVoice: Cette voix n’est plus installée ; la voix par défaut de l’appareil est utilisée à la place.
+  speed: Vitesse
 common:
-  cancel: "Annuler"
-  manage: "Gérer"
-  close: "Fermer"
+  cancel: Annuler
+  manage: Gérer
+  close: Fermer
+  error: Erreur
+  success: Succès
+  ok: D'accord
+  yes: Oui
+  no: Non
 star:
-  title: "Tu aimes InstaLLM ?"
-  body: "Donner une étoile sur GitHub aide d’autres personnes à le trouver."
-  notNow: "Non merci"
-  action: "Donner une étoile sur GitHub"
-  settingsTitle: "Donner une étoile à InstaLLM sur GitHub"
-  settingsSubtitle: "Gratuit, open source, sans cloud"
-  rateTitle: "Noter InstaLLM sur Google Play"
-  rateSubtitle: "Ouvre la fiche Play Store"
+  title: Tu aimes InstaLLM ?
+  body: Donner une étoile sur GitHub aide d’autres personnes à le trouver.
+  notNow: Non merci
+  action: Donner une étoile sur GitHub
+  settingsTitle: Donner une étoile à InstaLLM sur GitHub
+  settingsSubtitle: Gratuit, open source, sans cloud
+  rateTitle: Noter InstaLLM sur Google Play
+  rateSubtitle: Ouvre la fiche Play Store
 update:
-  title: "Mise à jour disponible"
-  meta: "Tu as ${version} · Google Play"
-  body: "Une version plus récente d’InstaLLM est sur Google Play. Tes discussions et modèles restent tels quels."
-  notNow: "Pas maintenant"
-  updateNow: "Mettre à jour maintenant"
-  downloading: "Téléchargement en arrière-plan. Tu peux continuer à utiliser InstaLLM ; il demandera un redémarrage quand le téléchargement sera terminé."
-  hide: "Masquer"
-  readyTitle: "Mise à jour prête"
-  readyBody: "Redémarre pour terminer l’installation. Ta discussion actuelle est conservée."
-  later: "Plus tard"
-  restart: "Redémarrer"
+  title: Mise à jour disponible
+  meta: Tu as ${version} · Google Play
+  body: Une version plus récente d’InstaLLM est sur Google Play. Tes discussions et modèles restent tels quels.
+  notNow: Pas maintenant
+  updateNow: Mettre à jour maintenant
+  downloading: Téléchargement en arrière-plan. Tu peux continuer à utiliser InstaLLM ; il demandera un redémarrage quand le téléchargement sera terminé.
+  hide: Masquer
+  readyTitle: Mise à jour prête
+  readyBody: Redémarre pour terminer l’installation. Ta discussion actuelle est conservée.
+  later: Plus tard
+  restart: Redémarrer
 memory:
-  title: "Mémoire"
-  subtitle: "Faits que tu choisis de retenir sur cet appareil"
+  title: Mémoire
+  subtitle: Faits que tu choisis de retenir sur cet appareil
+  empty: Aucun fait enregistré pour l'instant.
+  help: 'N''importe où : souvenez-vous de X ou oubliez X. Tapé dans une discussion, le fait reste dans cette discussion ; prononcé en mode Voix, ou saisi comme rappelez-vous globalement : X, il est enregistré pour chaque conversation. Ou utilisez le choix explicite ci-dessous.'
+  add: Ajouter un fait
+  edit: Modifier le fait
+  save: Enregistrer
+  delete: Supprimer
+  deleteTitle: Supprimer ce fait enregistré ?
+  deleteHint: Le fait sera supprimé de la mémoire enregistrée. Les messages de chat et les résumés de conversations sont conservés.
+  fact: Fait
+  scope: Portée
+  conversation: Conversation
+  global: Mondial
+  owner: Enregistrer dans
+  userStated: Déclaré par l'utilisateur
+  inferred: Inféré
+  botRecorded: Enregistré par un robot
+  expired: Expiré
+  globalDisabled: Rappel global désactivé
+  globalConsent: Utilisez ce fait dans chaque discussion
+  globalHint: Ce choix s'applique uniquement à ce fait. Les robots ont également besoin d’une portée de mémoire globale pour la rappeler.
+  expires: Expire le (facultatif, AAAA-MM-JJ)
+  dateError: Entrez une date valide comme AAAA-MM-JJ.
+  textError: Saisissez un fait de 1 000 caractères maximum.
+  ownerError: Choisissez une conversation.
+  saveError: Impossible de sauvegarder la mémoire. Vérifiez l'espace de stockage disponible et réessayez.
+  noMatch: Aucun fait exact enregistré ne correspond dans cette étendue. Vérifiez Paramètres → Mémoire.
+  ambiguous: Plusieurs faits enregistrés correspondent. Supprimez celui que vous voulez dire dans Paramètres → Mémoire.
+  remembered: Enregistré en mémoire.
+  forgotten: Supprimé de la mémoire enregistrée. L'historique des discussions et les résumés sont conservés.
+  globalRequired: Choisissez une utilisation globale pour ce fait avant de l'enregistrer.
+  noModelHint: Retenir un fait, ou installer un modèle pour discuter…
+  unavailableOwner: Portée enregistrée
+  retry: Essayer à nouveau
+  commands: Commandes de discussion
+  actions: Actions factuelles
+  unsupported: La mémoire enregistrée utilise un format non pris en charge. Mettez à jour InstaLLM pour le modifier ; le fichier n'a pas été modifié.
+  unsupportedEdit: La mémoire enregistrée utilise un format non pris en charge. Mettez à jour InstaLLM avant de le modifier.
+  readError: Impossible de lire la mémoire enregistrée. Vérifiez l'accès au dossier de support de l'application et réessayez. Le chat local reste disponible.
+  storageError: Impossible de sauvegarder la mémoire. Vérifiez l'espace libre et l'accès au dossier de support de l'application, puis réessayez. Les faits existants ont été conservés.
+  consentError: Confirmez le partage de ce fait dans chaque discussion avant de l'enregistrer.
+  ownerTextError: Entrez un fait de 1 000 caractères maximum et choisissez sa conversation.
+  missingFact: Ce fait mémoriel n’existe plus.
 language:
-  title: "Langue"
-  subtitle: "Langue de l’app"
-  system: "Langue de l’appareil"
-  systemHint: "Suivre la langue de l’appareil."
+  title: Langue
+  subtitle: Langue de l’app
+  system: Langue de l’appareil
+  systemHint: Suivre la langue de l’appareil.
   malayalam: മലയാളം
   punjabi: ਪੰਜਾਬੀ
   urdu: اردو
@@ -165,5 +212,565 @@ language:
   italian: Italiano
   arabic: العربية
   indonesian: Bahasa Indonesia
-  saveError: "Impossible d’enregistrer la langue. Vérifie l’espace disponible puis réessaie."
-  changed: "Langue modifiée."
+  saveError: Impossible d’enregistrer la langue. Vérifie l’espace disponible puis réessaie.
+  changed: Langue modifiée.
+  english: Anglais
+  hindi: हिन्दी
+  bengali: বাংলা
+  tamil: தமிழ்
+  telugu: తెలుగు
+  kannada: ಕನ್ನಡ
+  marathi: मराठी
+  gujarati: ગુજરાતી
+login:
+  welcome: Bienvenue à nouveau
+  subtitle: Connectez-vous pour continuer
+  username: Nom d'utilisateur
+  password: Mot de passe
+  signIn: Connectez-vous
+  forgotPassword: Mot de passe oublié ?
+  loginOtp: Connectez-vous via OTP
+  createAccount: Créer un compte
+  noAccountLabel: 'Vous n''avez pas de compte ? '
+  emailOrPhoneRequired: Un e-mail ou un téléphone est requis
+  passwordRequired: Le mot de passe est requis
+home:
+  title: Accueil
+  settings: Paramètres
+  logout: Déconnexion
+botCreation:
+  title: Nouveau robot
+  name: Nom
+  create: Créer
+  template: Modèle
+  noTemplate: Aucun
+  templateHint: Facultatif. Choisissez un rôle, puis personnalisez-le.
+  soul: Âme
+  soulHint: Décrivez comment votre bot doit se comporter et répondre.
+  starterSoul: 'Vous êtes un assistant utile.
+
+    Donnez des réponses claires et pratiques.
+
+    Demandez des éclaircissements si nécessaire.'
+  defaultPortrait: Gardez l'icône du bot ou choisissez un animal de compagnie.
+  searchPortraits: Rechercher des animaux
+  portraitHint: Seuls les portraits confirmés sont enregistrés pour une utilisation hors ligne.
+  portraitsOffline: Les portraits ne sont pas disponibles. Vous pouvez toujours créer votre bot.
+  previousPortraits: Portraits précédents
+  nextPortraits: Portraits suivants
+  chatError: Bot enregistré. Appuyez dessus dans Bots pour ouvrir à nouveau sa discussion.
+  empty: Pas encore de robots. Utilisez + pour créer le vôtre.
+  saveError: Impossible de créer le bot. Vérifiez l'espace de stockage disponible et réessayez.
+botManagement:
+  settings: Paramètres du robot
+  edit: Modifier le robot
+  delete: Supprimer le robot
+  deleteTitle: Supprimer ce bot ?
+  deleteHint: Le bot sera supprimé de votre liste. Ses discussions et messages restent lisibles dans les salles.
+  deleteError: Impossible de supprimer le bot. Vérifiez l'espace de stockage disponible et réessayez.
+  deleteSummary: Votre historique de discussion est conservé.
+  historyOnly: Historique des discussions
+  unavailable: Ce bot n'est plus actif. Son historique de discussion est conservé.
+  emptyHistory: Aucun message dans cette discussion enregistrée.
+  unavailableAssignee: Bot indisponible
+roomMentions:
+  title: Mentionner un membre du salon
+roomManagement:
+  settings: Paramètres de la pièce
+  chatSettings: Paramètres de discussion
+  clear: Effacer le chat
+  clearSummary: Supprimer les messages. Gardez ce robot.
+  clearSavedSummary: Supprimer les messages. Gardez cette discussion.
+  clearTitle: Effacer cette discussion ?
+  clearHint: Cela efface définitivement ses messages. Les paramètres du bot et du chat sont conservés.
+  clearError: Impossible d'effacer le chat. Terminez toute réponse en cours, vérifiez le stockage disponible et réessayez.
+modelRepository:
+  addError: Impossible d'ajouter ce modèle. Veuillez réessayer.
+roomBoard:
+  linkedTasks: Tâches liées
+  emptyLinkedTasks: Aucune tâche liée pour l'instant.
+  linkedRooms: Chambres liées
+  linkTask: Tâche de liaison
+  openBoard: Tableau ouvert
+  changeStatus: Changer le statut de la tâche
+  noTasks: Aucune tâche non liée pour l'instant. Créez-en un sur le tableau ou à partir d'un message de salle.
+  loadError: Impossible de charger les tâches liées.
+  saveError: Impossible d'enregistrer la modification de la tâche
+  openError: Impossible d'ouvrir une salle pour la tâche
+  discuss: Discutez en salle
+  openRoom: Salle ouverte
+profileImages:
+  browse: Parcourir
+  saved: Enregistré
+  noSaved: Aucun portrait enregistré pour l'instant.
+  title: Image de profil
+  choose: Choisissez
+  change: Changer l'image
+  pickerTitle: Choisissez une image de profil Petdex
+  search: Rechercher des animaux par nom
+  networkHint: Parcourez Petdex en ligne. Les portraits confirmés sont enregistrés pour une utilisation hors ligne.
+  startSearch: Recherchez un animal de compagnie pour voir les images de profil.
+  noResults: Aucun animal trouvé. Essayez un autre nom.
+  catalogError: Impossible de charger Petdex. Vérifiez votre connexion et réessayez.
+  imageError: Impossible de charger cette image. Vérifiez votre connexion et réessayez.
+  saveError: Impossible d'enregistrer l'image de profil. Vérifiez le stockage disponible et utilisez la dernière version de l'application.
+  retry: Réessayer
+  useDefault: Utiliser l'icône par défaut
+vault:
+  title: Coffre-fort
+  manage: Gérer les coffres
+  description: Notes de démarques locales et journaux de robots
+  menu: Menus
+  refresh: Actualiser
+  search: Rechercher une note par son nom
+  selectNote: Sélectionnez une note pour la lire.
+  emptyFolder: Aucune note Markdown dans ce dossier.
+  emptyVault: Choisissez un coffre-fort pour parcourir ses notes.
+  noResults: Aucune note correspondante.
+  limit: Affichage d'une liste limitée. Recherchez plus précisément ou ouvrez un dossier plus petit.
+  edit: Modifier
+  save: Enregistrer
+  cancel: Annuler
+  delete: Supprimer
+  deleteTitle: Supprimer la note ?
+  deleteDescription: Supprimer ${name} de ce coffre-fort ? Les autres notes, chats et robots sont conservés.
+  saved: Remarque enregistrée.
+  deleted: Remarque supprimée.
+  backToFiles: Retour aux fichiers
+  discardTitle: Supprimer les modifications ?
+  discardDescription: Vos modifications non enregistrées seront supprimées. Le fichier sur disque est conservé.
+  discard: Jeter
+  conflict: Cette note a changé sur le disque. Votre brouillon est conservé. Copiez vos modifications ou rechargez la note avant de l'enregistrer ou de la supprimer.
+  unavailable: Impossible de lire ce dossier ou cette note. Vérifiez l'accès au dossier et actualisez-le, ou choisissez à nouveau le dossier dans Gérer les coffres-forts.
+  missing: Ce dossier ou cette note n'existe plus. Actualisez le coffre-fort.
+  denied: L'enregistrement du coffre-fort a été modifié ou l'accès n'est pas disponible. Choisissez à nouveau un coffre-fort.
+  unsafePath: Les dossiers liés ou externes ne sont pas accessibles ici. Choisissez plutôt le dossier d'origine.
+  tooLarge: Cette note dépasse la limite de 512 Ko de l'éditeur. Modifiez-le en dehors de l'application ; son contenu est conservé.
+  image: 'Image : ${label}'
+  registeredCount: ${count} coffres-forts
+  register: Dossier d'enregistrement
+  prepare: Préparer le coffre-fort géré
+  managed: Géré
+  external: Dossier externe
+  rename: Renommer
+  renameTitle: Renommer le coffre-fort
+  name: Nom
+  remove: Supprimer l'inscription
+  removeTitle: Supprimer l'enregistrement du coffre-fort ?
+  removeDescription: Supprimer ${name} de l'application ? Tous les fichiers de son dossier sont conservés.
+  link: Lien
+  unlink: Dissocier
+  linkTitle: Lier le dossier du coffre-fort
+  folder: Dossier à l'intérieur du coffre-fort
+  notLinked: Non lié
+  noVaults: Aucun coffre-fort enregistré pour l'instant.
+  registryError: Impossible d'enregistrer le registre du coffre-fort. Vos dossiers antérieurs sont conservés.
+  linkError: Impossible de lier ce dossier. Vérifiez son chemin et ses autorisations.
+  linked: Coffre-fort lié.
+  registered: Inscrit ${name}.
+  renamed: Coffre-fort renommé.
+  removed: Inscription supprimée. Les fichiers sont conservés.
+  backupTitle: Registre du coffre-fort
+  backupDescription: Enregistrements de dossiers, chemins de dossiers externes et lien vers le coffre-fort ; Les fichiers Markdown restent dans leurs dossiers
+  restored: ${count} Enregistrement(s) du coffre-fort restauré(s)
+skills:
+  title: Compétences
+  commands: 'Commandes de compétences disponibles (envoyer /skill-name suivi de votre tâche) :'
+  listCommands: Répertorier les commandes de compétences disponibles
+  normalChat: Chat ordinaire ; aucune compétence de session sélectionnée.
+  unavailable: Cette compétence n'est pas disponible ici. Envoyer / pour lister les compétences activées pour ce bot.
+  ambiguous: Plusieurs compétences éligibles portent ce nom. Envoyez / et utilisez sa commande complète.
+  selected: Sélectionné ${name} pour cette discussion. Ajoutez --resource=path après la commande pour inclure une référence/un modèle déclaré. Envoyez /chat pour effacer.
+  resourceUnavailable: Choisissez une ressource déclarée parmi cette compétence (au maximum huit). Réimportez les fichiers manquants avant de les utiliser.
+  saveError: Impossible d'enregistrer le choix de compétence. Votre choix précédent est conservé.
+  budgetError: Cette compétence et les ressources demandées ne correspondent pas au budget de compétences actuel. Augmentez le budget du contexte ou utilisez /chat.
+  inspector: Détails du contexte
+  bodyTokens: Instructions de compétence
+  resourceTokens: Ressources de compétences
+  observationTokens: Résultats du script de compétence
+  selectedHint: Envoyez / pour choisir une compétence ou /chat pour l'effacer.
+  lastRequest: Dernière demande · jetons estimés
+  otherInput: Autres entrées (système, outils, historique, documents)
+  inputTotal: Entrée totale
+  outputReservation: Sortie réservée
+  window: Fenêtre contextuelle
+  followUpBudget: Le résultat de l'outil est enregistré, mais il ne correspond pas à un suivi avec l'invite du système et à la réservation de réponse. Réduisez la tâche ou augmentez le budget du contexte.
+  chatHint: Message d'installation...
+  botHint: Message ${name}...
+  roomHint: Envoyez un message à la salle (@nom pour un bot)...
+  scriptFiles: 'Script : ${names}'
+shell:
+  voiceMode: Mode vocal
+  voiceModeSubtitle: Parlez, les mains libres
+  newChat: Nouvelle discussion
+  star: Star ce projet sur GitHub
+  sponsor: Parrainez ce projet
+  noConversations: Aucune conversation pour l'instant.
+  roomName: Nom de la pièce
+chatHome:
+  greetingMorning: Bonjour
+  greetingAfternoon: Bonjour
+  greetingEvening: Bonsoir
+  offlineLine: Fonctionnement 100 % sur l'appareil · privé pour vous
+  suggestionEmail: Rédiger un e-mail
+  suggestionEmailHint: à mon propriétaire…
+  suggestionEmailPrompt: 'Aidez-moi à rédiger un e-mail poli à l''intention de mon propriétaire concernant '
+  suggestionDocs: Résumer des documents
+  suggestionDocsHint: d'après mes connaissances…
+  suggestionDocsPrompt: 'Résumer les points clés de mes documents sur '
+  suggestionIdeas: Remue-méninges
+  suggestionIdeasHint: des idées pour…
+  suggestionIdeasPrompt: 'Réfléchissez à 5 idées créatives pour '
+  suggestionImage: Renseignez-vous sur l'image
+  suggestionImageHint: joignez, puis demandez…
+  suggestionImagePrompt: 'Que voyez-vous sur cette image ? '
+  noModelsTitle: Aucun modèle prêt
+  noModelsBody: Vous devez télécharger un modèle avant de pouvoir commencer à discuter.
+  goToModels: Aller à la sélection du modèle
+  replaceSelection: Remplacer la sélection
+  saveChatAs: Enregistrer le chat sous
+  saveAs: Enregistrer sous ${format}
+  assistantResponding: L'assistant répond...
+  waitForResponse: Attendez la réponse actuelle...
+  askAboutImage: Renseignez-vous sur votre image ou démarrez une discussion...
+  stop: Arrêter
+  visionRequired: Choisissez un modèle téléchargé compatible avec la vision avant d'envoyer une image.
+contextPanel:
+  usage: Utilisation du contexte
+  title: Contexte
+  promptUsage: Utilisation rapide
+  systemPromptAndTools: Invite système et outils
+  systemPrompt: Invite système
+  promptInput: Saisie rapide
+  history: Historique des conversations
+  earlierTurns: Tours antérieurs (résumé)
+  documents: Documents récupérés
+  messages: Messages
+  included: Inclus
+  dropped: Abandonné (plus ancien)
+  shortened: Raccourci
+  budgetRunning: Budget pour la demande en cours d'exécution.
+  budgetNext: Combien coûterait le prochain message de cette conversation. La récupération de votre collection de connaissances est ajoutée lorsque vous l'envoyez.
+  noTools: Ce modèle ne peut pas appeler d'outils, donc aucun contrat d'outil n'est envoyé.
+  condenseWithSummary: Les tours qui ne conviennent plus sont condensés localement dans le résumé ci-dessus, ainsi une longue discussion continue de commencer.
+  condensePlain: Les tours plus anciens sont supprimés une fois le budget d'entrée épuisé et sont condensés localement dans un résumé à mesure que le chat se développe. Un long message garde son début et sa fin.
+conversations:
+  title: Conversations
+  newChat: Nouvelle discussion
+  searchHint: Rechercher des conversations
+  importClipboard: Importer depuis le presse-papiers
+  exportClipboard: Exporter tout vers le presse-papier
+  noMessages: Pas encore de messages
+  actions: Actions de conversation
+  rename: Renommer
+  pin: Épingle
+  unpin: Désépingler
+  copyJson: Copier en JSON
+  delete: Supprimer
+  renameTitle: Renommer la conversation
+  save: Enregistrer
+  allCopied: Toutes les conversations copiées au format JSON.
+  oneCopied: '"${title}" copié au format JSON.'
+  exportFailed: 'Échec de l''exportation : ${error}'
+  importTitle: Importer des conversations
+  importHint: Collez ici la conversation JSON exportée
+  import: Importer
+  nothingToImport: Rien à importer.
+  imported: ${count} conversation(s) importée(s).
+  importFailed: 'Échec de l''importation : ${error}'
+  justNow: Juste maintenant
+  minutesAgo: il y a ${count}m
+  noMatch: Aucune conversation ne correspond à votre recherche.
+  empty: Aucune conversation pour l'instant.
+  noMatchHint: Essayez un autre terme de recherche.
+  emptyHint: Démarrez une nouvelle discussion ou importez des conversations depuis JSON.
+composer:
+  addQuestionFirst: Ajoutez une question avant d'envoyer les pièces jointes.
+  fileStillAttached: ${error} Le fichier est toujours joint à ce message.
+  imagesGone: Ces images ne sont plus sur cet appareil.
+  editResend: Modifier et renvoyer
+  editHint: Modifiez votre message...
+  resend: Renvoyer
+  savedTo: Enregistré dans ${label}
+  open: Ouvert
+  menu: Menus
+  dismiss: Rejeter
+  oneImageAttached: 1 image jointe
+  imagesAttached: ${count} images jointes
+  clearAll: Tout effacer
+  oneReusedImage: 1 image est une copie déjà stockée par ce chat et est envoyée telle quelle.
+  reusedImages: Les images ${count} sont des copies déjà stockées dans ce chat et sont envoyées telles quelles.
+  oneDocumentAttached: 1 document joint
+  documentsAttached: ${count} documents joints
+  indexedOnSend: Le texte est indexé lors de l'envoi, afin que la réponse puisse le lire.
+  removeDocument: Supprimer ce document
+  imagesFromChat: Images de cette discussion
+  reusedImageNote: Une image réutilisée est la copie stockée avec le message d'origine, elle n'est donc pas préparée à nouveau et reste disponible même lorsque le fichier sélectionné a été déplacé.
+  alreadyAttached: Déjà attaché
+  attachCopy: Joindre cette copie
+  removeImage: Supprimer l'image
+toolPermission:
+  ask: Demander
+  allowAll: Autoriser tout
+  askTooltip: Demander avant l'exécution d'une action sur l'appareil
+  allowAllTooltip: Les actions de l'appareil s'exécutent sans demander
+profiles:
+  title: Profils d'inférence
+  newProfile: Nouveau profil
+  bundleTitle: Paramètres d'exécution du regroupement de profils
+  bundleBody: Taille du contexte, threads, déchargement GPU et échantillonnage. Le profil actif est utilisé pour chaque demande, et un profil ne modifie que ce que vous y avez défini - tout le reste conserve la valeur par défaut de l'application pour cet appareil.
+  builtIn: Intégré
+  builtInNote: Livré avec InstaLLM. Dupliquez-en un pour le changer.
+  custom: Personnalisé
+  customEmpty: Aucun profil personnalisé pour l'instant. Créez-en un pour un appareil, une taille de modèle ou un flux de travail auquel vous revenez sans cesse.
+  savedNamed: '"${name} enregistré".'
+  activate: Activer
+  createdNamed: Créé "${name}".
+  deleteTitle: Supprimer "${name}" ?
+  deleteBody: Le profil est supprimé de cet appareil. Les conversations ne sont pas affectées.
+  delete: Supprimer
+  deletedNamed: '"${name}" supprimé.'
+  failed: Cela n'a pas fonctionné.
+  activeNamed: 'Actif : ${name}'
+  actions: Actions de profil
+  duplicate: Dupliquer
+  edit: Modifier
+  editTitle: Modifier le profil
+  saving: Sauvegarde...
+  save: Enregistrer
+  onThisDevice: Sur cet appareil
+  name: Nom
+  description: Description (facultatif)
+  contextSize: Taille du contexte
+  contextSizeHint: Combien de conversations le modèle peut voir en même temps
+  contextWindow: Fenêtre contextuelle
+  promptBatch: Taille du lot d'invite
+  promptBatchHint: Jetons traités par lot lors de la lecture de l'invite
+  batchSize: Taille du lot
+  threads: Sujets
+  threadsHint: Threads de calcul pour la génération et le traitement rapide
+  generationThreads: Fils de génération
+  promptThreads: Discussions d'invite
+  gpuOffload: Déchargement GPU
+  gpuOffloadHint: Couches conservées sur le GPU et emplacement du cache KV
+  keepKv: Conserver le cache KV sur le GPU
+  sampling: Échantillonnage
+  samplingHint: Remplace les paramètres d'échantillonnage dans Paramètres
+  temperature: Température
+  topP: Haut-p
+  topK: Top-k
+  answerLength: Longueur de réponse
+  answerLengthHint: Nombre maximum de jetons générés pour une réponse
+  maximumOutput: Sortie maximale
+  nameRequired: Donnez un nom au profil.
+  saveFailed: Impossible d'enregistrer le profil.
+  gpuLayers: Couches GPU
+benchmark:
+  title: Référence
+  tabLocal: Référence locale
+  tabCompare: Comparez
+  tabTools: Appels d'outils
+  localTitle: Référence LLM locale
+  localSubtitle: Exécute la même courte invite sur chaque modèle téléchargé pour une comparaison équitable sur l'appareil.
+  prompt: Invite
+  maxOutput: Sortie maximale
+  run: Exécuter une analyse comparative
+  running: Exécution d'un test de référence...
+  stopChat: Arrêtez la réponse de chat en cours avant d'exécuter le benchmark local.
+  benchmarkingCount: Analyse comparative de ${count} modèle(s) téléchargé(s)...
+  noModels: Aucun modèle local n'est encore disponible. Téléchargez-en un depuis Model Selection pour commencer l’analyse comparative.
+  results: Résultats
+  history: Histoire
+  clear: Effacer
+  historyEmpty: Aucune exécution enregistrée pour l'instant. Chaque benchmark est stocké sur cet appareil afin que vous puissiez comparer les configurations au fil du temps.
+  historyNote: Les exécutions enregistrées incluent la configuration d'exécution et l'instantané de l'appareil, de sorte que les résultats restent comparables d'une version à l'autre.
+  latency: Latence
+  tokensPerSec: Jetons/s
+  output: Sortie
+  firstToken: Premier jeton
+  promptTokEst: Tok/s rapides (est.)
+  peakMemory: Mémoire maximale
+  unknownError: Erreur de référence inconnue.
+  responsePreview: Aperçu de la réponse
+  kvOnGpu: KV sur GPU
+  runtimeMissing: La configuration du runtime n'a pas été signalée par cette version.
+  error: Erreur
+  deviceSummary: 'Appareil : ${summary}'
+  editSuitePrompt: Modifier l'invite de la suite
+  save: Enregistrer
+  modelComparison: Comparaison des modèles
+  compareSubtitle: Envoyez une invite aux modèles installés ${min}–${max} et voyez chaque réponse avec sa propre vitesse, ses jetons et ses numéros de mémoire.
+  models: Modèles
+  ggufNeeded: Choisissez au moins deux modèles GGUF téléchargés ou installez un modèle GGUF pour en comparer un.
+  oneAtATime: Les modèles s'exécutent un par un - le suivant n'est chargé qu'une fois la réponse précédente terminée - de sorte que deux modèles ne résident jamais en même temps.
+  promptHint: À quoi devrait répondre chaque modèle ?
+  promptNote: Envoyé inchangé à chaque modèle, avec le même budget de sortie de jeton ${tokens} et la même fenêtre contextuelle.
+  promptSuite: Suite d'invites
+  promptsCount: ${count} invites sur ${max}
+  suiteHint: Ajoutez des invites pour envoyer aux mêmes modèles toute une série de questions en une seule fois. Chaque invite conserve ses propres réponses et « Exécuter les invites ${count} » les exécute dans l'ordre.
+  suiteEditTooltip: Appuyez pour modifier, ✕ pour supprimer
+  suiteAddHint: Une autre invite pour les mêmes modèles
+  add: Ajouter
+  clearSuiteAnswers: Réponses claires de la suite
+  blind: Comparaison aveugle
+  blindOn: Les réponses sont étiquetées A, B, C… sans noms de modèles jusqu'à ce que vous en révéliez ou en choisissiez un.
+  blindOff: Les noms des modèles restent visibles à côté de chaque réponse.
+  savedSets: Ensembles enregistrés
+  saveCurrent: Enregistrer le courant
+  loadingSets: Chargement des ensembles enregistrés…
+  newerVersion: Les ensembles sauvegardés ont été écrits par une version plus récente d'InstaLLM et ne peuvent pas être lus ici.
+  comparing: En comparant...
+  compareModels: Comparer les modèles
+  stop: Arrêter
+  runPrompts: Exécuter les invites ${count}
+  clearResults: Des résultats clairs
+  suiteAnswers: Réponses suite
+  answers: Réponses
+  stoppedPartial: Arrêté – la dernière réponse peut être partielle
+  preferredLabel: 'Préféré : ${label}'
+  preferredAnswer: 'Réponse préférée : '
+  export: Exporter
+  revealAll: Tout révéler
+  clearPreferred: Effacer préféré
+  suitePromptPosition: Invite de suite ${position} sur ${total}
+  finishing: Fin de la comparaison...
+  runningPosition: 'Exécution de ${position} sur ${total} : ${model}...'
+  promptPosition: Invite ${index} sur ${total}
+  notRun: 'Non exécuté : la suite a été arrêtée avant cette invite.'
+  deleteSetTitle: Supprimer cet ensemble enregistré ?
+  saveSetTitle: Enregistrer l'ensemble de comparaison
+  name: Nom
+  exportStoppedSuite: Exporter une suite arrêtée ?
+  exportStoppedSuiteBody: 'La suite a été arrêtée prématurément : la dernière réponse peut être partielle et certaines invites n''ont pas été exécutées. L''exportation le dit.'
+  exportAnyway: Exporter quand même
+  suiteCopied: Suite copiée sous ${format}.
+  nothingToExport: Il n’y a encore rien à exporter.
+  exportFailed: 'Échec de l''exportation : ${error}'
+  exportStoppedRun: Exporter une exécution arrêtée ?
+  exportStoppedRunBody: La dernière réponse est peut-être partielle. L'exportation indique que l'exécution a été arrêtée.
+  comparisonCopied: Comparaison copiée sous ${format}.
+  revealModel: Révéler ce modèle
+  copyAnswer: Copier la réponse
+  answerCopied: Réponse copiée.
+  clearHistoryTitle: Effacer l'historique de référence ?
+  clearHistoryBody: Cela supprime toutes les analyses de référence enregistrées sur cet appareil.
+  historyCleared: Historique de référence effacé.
+  clearFailed: 'Impossible d''effacer l''historique de référence : ${error}'
+  downloadFirst: Téléchargez au moins un modèle local pour exécuter des tests de performance.
+  failedLocal: 'Échec de l''exécution du benchmark local : ${error}'
+  savedSetsHint: Enregistrez les modèles et les invites que vous utilisez souvent, puis chargez-les à nouveau en un seul clic. Rien ne sort de l'appareil.
+  savedSetsReadOnly: Les ensembles sauvegardés ont été écrits par une version plus récente d'InstaLLM, ils peuvent donc être chargés mais pas modifiés ici.
+  stopChatCompare: Arrêtez la réponse de chat en cours avant de comparer les modèles.
+models:
+  title: Modèles
+  back: Retour
+  estimating: Estimation...
+  couldNotEstimate: Impossible d'estimer
+  installToEstimate: Installer pour estimer
+  metadataUnavailable: Métadonnées indisponibles
+  needsAbout: Besoins d'environ ${required} · mémoire de l'appareil inconnue
+  clearFilters: Effacer les filtres
+  addModel: Ajouter un modèle
+  clear: Effacer
+  searchHint: Rechercher des modèles
+  clearSearch: Effacer la recherche
+  sortBestFit: Trier : Meilleur ajustement
+  sortSmallest: 'Trier : Le plus petit'
+  sortModels: Trier les modèles
+  bestFitOption: Meilleur ajustement pour cet appareil
+  smallestFirst: Le plus petit en premier
+  bestFit: Meilleur ajustement
+  onlyFits: Seulement ce qui rentre ici
+  filters: FILTRES
+  task: Tâche
+  allModels: Tous les modèles
+  parameters: Paramètres
+  thisMac: Ce Mac
+  thisDevice: Cet appareil
+  disk: DISQUE
+  storageUnknown: Stockage inconnu
+  installed: INSTALLÉ
+  catalog: CATALOGUE
+  loadMore: Charger plus de modèles
+  fileMissing: Fichier manquant – télécharger à nouveau
+  hideDetails: Masquer les détails
+  showDetails: Afficher les détails
+  custom: Personnalisé
+  onThisDevice: Sur cet appareil
+  file: Fichier
+  inUse: En cours d'utilisation
+  useThisModel: Utilisez ce modèle
+  download: Télécharger
+  quant: Quant
+  fitOnDevice: S'adapte sur cet appareil
+  fit: Ajustement
+  context: Contexte
+  size: Taille
+  action: Action
+  contextFromGguf: Le contexte est lu à partir du fichier GGUF une fois le modèle installé.
+  modelProvides: Le modèle fournit un contexte ${context}
+  modelProvidesAbout: Le modèle fournit un contexte ${context} ; environ ${requested} est demandé.
+  downloadQuant: Télécharger ${quant}
+  fitUnknown: Fit n'est pas connu pour ce fichier
+  readingMemory: Lecture de la mémoire de cet appareil…
+  fits: Convient
+  slow: Lent
+  risk: Risque
+  kind: Genre
+  builtIn: Intégré
+  source: Source
+  promptFormat: Format d'invite
+  visionProjector: Projecteur de vision
+  downloadsWith: Téléchargements avec le modèle
+  none: Aucun
+  installedLabel: Installé
+  fileMissingShort: Fichier manquant
+  capabilities: Capacités
+  localFile: Fichier local
+  externalFile: Fichier externe
+  downloadUrl: URL de téléchargement
+  unknown: Inconnu
+  remove: Supprimer
+  delete: Supprimer
+  pauseDownload: Suspendre le téléchargement
+  noModelsYet: Aucun modèle pour l'instant.
+  noMatchQueryFilters: Aucun modèle ne correspond à la requête de recherche et aux filtres sélectionnés.
+  noMatchQuery: Aucun modèle ne correspond à votre recherche.
+  noMatchFilters: Aucun modèle ne correspond aux filtres sélectionnés.
+  catalogOffline: La liste est lue à partir de Hugging Face, et non compilée dans l'application. Connectez-vous à Internet et chargez-le à nouveau.
+  adjustSearch: Essayez d'ajuster votre recherche ou de supprimer des filtres pour en voir plus.
+  loadModels: Charger des modèles
+  clearSearchTitle: Effacer la recherche
+  clearFiltersTitle: Effacer les filtres
+  addAModel: Ajouter un modèle
+  importFromDevice: Importer GGUF depuis cet appareil
+  importFromDeviceHint: Lisez les métadonnées, puis copiez-les ou conservez-les là où elles se trouvent
+  browseRepository: Parcourez un référentiel Hugging Face
+  addDirectLink: Ajouter un lien de téléchargement direct
+  directLinkHint: Toute URL .gguf directe
+  addToken: Ajouter un jeton Visage câlin
+  addTokenHint: Limites de téléchargement plus élevées ; envoyé uniquement à huggingface.co
+  tokenSaved: Jeton enregistré. Le catalogue et les téléchargements l'utiliseront.
+  tokenRemoved: Jeton supprimé. Les téléchargements sont à nouveau anonymes.
+  addModelTitle: Ajouter un modèle
+  modelLink: Lien modèle
+  modelName: Nom
+  parameterSize: Taille du paramètre
+  description: Description (facultatif)
+  capabilitiesOptional: Capacités (facultatif)
+  capabilitiesHint: Choisissez un ou plusieurs jetons. S'il s'agit d'un modèle Hugging Face, l'application tentera également de déduire automatiquement les capacités correspondantes.
+  fileLocationUnknown: L'emplacement du fichier modèle est inconnu.
+  ggufMetadata: Métadonnées GGUF
+  modelProvidesNoFit: Le modèle fournit un contexte ${context} ; cet appareil ne peut pas estimer la quantité qui convient.
+  modelProvidesFit: Le modèle fournit un contexte ${context} ; environ ${runnable} conviennent à cet appareil.
+  removeExternal: Supprimer ${name} d'InstaLLM ? Le fichier original à l'adresse ${path} reste sur votre appareil.
+  removeImported: Supprimer ${name} ? La copie importée stockée par InstaLLM sera supprimée pour libérer de l'espace de stockage.
+  deleteConfirm: Êtes-vous sûr de vouloir supprimer ${name} ? Cela libérera de l'espace de stockage.
+  removeModelTitle: Supprimer le modèle ?
+  deleteModelTitle: Supprimer le modèle ?
+  storage: Stockage
+  deleteNamed: Supprimer ${name}
+  urlError: Saisissez une URL http/https valide.
+  nameError: Le nom est requis.
+  sizeError: Utilisez un format tel que 1,5B, 800M, 360M.
+  add: Ajouter

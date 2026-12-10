@@ -338,7 +338,7 @@ settings:
   network: "Netzwerk"
   networkSubtitle: "Explizite Webnutzung, aus bis aktiviert"
   shareTo: "An InstaLLM teilen"
-  shareToSubtitle: "Andere Apps können InstaLLM Text, einen Link, ein Bild oder ein PDF geben und es beim Auswählen von Text anbieten. Es wartet im Editor, bis du sendest: nichts wird hochgeladen und nichts wird von selbst gesendet."
+  shareToSubtitle: "Andere Apps können InstaLLM-Text, einen Link, ein Bild oder ein Dokument übergeben und ihn anbieten, wenn Sie Text auswählen. Es wartet im Composer, bis Sie es senden: Es wird nichts hochgeladen und nichts wird von selbst gesendet."
   defaultAssistant: "Standard-Assistent"
   defaultAssistantActive: "InstaLLM öffnet sich, wenn du den Assistenten aufrufst. Es startet im Editor, und nichts läuft, bis du sendest."
   defaultAssistantHint: "Wähle InstaLLM im System-Prompt, damit der Assistent-Button oder die Geste mit leerem Editor antwortet."

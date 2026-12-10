@@ -50,7 +50,7 @@ BOTS AND ROOMS
 • Skills: reusable procedures a bot loads when it needs them
 • MCP servers, so a bot can call external tools under per-tool permissions
 • Hooks: rules that refuse a tool call or ask you first
-• Hand text, a link, an image or a PDF in from another app; it waits in the composer until you press send
+• Hand text, a link, an image or a document (PDF, Word, text, Markdown or CSV) in from another app; it waits in the composer until you press send
 • Set InstaLLM as the default assistant, or ask about what is on screen from the assistant gesture
 
 CONTROL

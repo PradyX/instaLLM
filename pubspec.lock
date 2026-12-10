@@ -34,7 +34,7 @@ packages:
     source: hosted
     version: "2.0.3"
   archive:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: archive
       sha256: "0d58d1fa1fddf6588251ccf2819f3fb3b6d0452c1b2813ac7413a05592bfbefe"
@@ -848,11 +848,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "0573bae438fbec2806f9d61c1174a5e2c7fff19c"
-      resolved-ref: "0573bae438fbec2806f9d61c1174a5e2c7fff19c"
-      url: "https://github.com/PradyX/llama_cpp_dart.git"
+      ref: e607e19f1caa924b67fe1996717de45591546f25
+      resolved-ref: e607e19f1caa924b67fe1996717de45591546f25
+      url: "https://github.com/netdur/llama_cpp_dart.git"
     source: git
-    version: "0.9.0-dev.12"
+    version: "0.9.0-dev.13"
   logging:
     dependency: transitive
     description:

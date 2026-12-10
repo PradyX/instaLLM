@@ -70,7 +70,7 @@ settings:
   network: Rede
   networkSubtitle: Uso web explícito, desligado até você ativar
   shareTo: Compartilhar para o InstaLLM
-  shareToSubtitle: 'Outros apps podem dar ao InstaLLM texto, um link, uma imagem ou um PDF, e oferecê-lo ao selecionar texto. Ele espera no editor até você enviar: nada é enviado e nada sai sozinho.'
+  shareToSubtitle: "Outros aplicativos podem entregar texto, um link, uma imagem ou um documento ao InstaLLM e podem oferecê-lo quando você seleciona o texto. Ele espera no compositor até você enviá-lo: nada é carregado e nada é enviado sozinho."
   defaultAssistant: Assistente padrão
   defaultAssistantActive: O InstaLLM abre quando você chama o assistente. Ele começa no editor, e nada roda até você enviar.
   defaultAssistantHint: Escolha o InstaLLM no prompt do sistema para responder ao botão ou gesto do assistente com o editor vazio.

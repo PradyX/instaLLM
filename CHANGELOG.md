@@ -6,6 +6,11 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
+- **Share and Knowledge read more file kinds**: a shared or picked `.txt`, `.md`, `.csv`, `.tsv` or `.docx` file now becomes readable text.
+  - `CsvDocumentExtractor` keeps every value next to its column name, so a table question still has the header row; commas, semicolons, tabs, quoted fields and embedded line breaks are handled.
+  - `DocxDocumentExtractor` unzips the file in memory and turns `word/document.xml` into plain text with paragraph breaks kept, so Word text needs no native plugin.
+  - The Android share target offers these kinds too, and a file a sharing app marks `application/octet-stream` is judged by its name instead of being dropped.
+  - `archive` is now a direct dependency for the zip a `.docx` really is.
 - **Twelve more interface languages, chosen in Settings**: Malayalam, Punjabi, Urdu, Odia and Assamese join the Indian set, and Spanish, French, German, Portuguese, Italian, Arabic and Indonesian join it from the wider world. The app now draws in twenty languages. Missing strings fall back to English, so a partial catalog never shows a blank label.
   - Arabic is a right-to-left language. Its catalog is written and generated, but its layout still needs a check on a phone with large text before it is relied on.
 

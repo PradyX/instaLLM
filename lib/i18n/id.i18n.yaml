@@ -70,7 +70,7 @@ settings:
   network: Jaringan
   networkSubtitle: Penggunaan web eksplisit, nonaktif sampai diaktifkan
   shareTo: Bagikan ke InstaLLM
-  shareToSubtitle: 'Aplikasi lain dapat memberikan teks, tautan, gambar, atau PDF kepada InstaLLM, dan menawarkannya saat Anda memilih teks. Itu menunggu di editor sampai Anda mengirim: tidak ada yang diunggah dan tidak ada yang dikirim sendiri.'
+  shareToSubtitle: "Aplikasi lain dapat memberikan teks, tautan, gambar, atau dokumen kepada InstaLLM, dan dapat menawarkannya saat Anda memilih teks. Ia menunggu di komposer sampai Anda mengirimkannya: tidak ada yang diunggah dan tidak ada yang dikirim sendiri."
   defaultAssistant: Asisten default
   defaultAssistantActive: InstaLLM terbuka saat Anda memanggil asisten. Itu dimulai di editor, dan tidak ada yang berjalan sampai Anda mengirim.
   defaultAssistantHint: Pilih InstaLLM di prompt sistem untuk menjawab tombol atau gestur asisten dengan editor kosong.

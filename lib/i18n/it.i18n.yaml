@@ -70,7 +70,7 @@ settings:
   network: Rete
   networkSubtitle: Uso web esplicito, disattivo finché non lo attivi
   shareTo: Condividi a InstaLLM
-  shareToSubtitle: 'Altre app possono dare a InstaLLM testo, un collegamento, un’immagine o un PDF, e offrirlo quando selezioni testo. Aspetta nel compositore finché non invii: niente viene caricato e niente viene inviato da solo.'
+  shareToSubtitle: "Altre app possono fornire testo InstaLLM, un collegamento, un'immagine o un documento e possono offrirlo quando selezioni il testo. Attende nel compositore finché non lo invii: nulla viene caricato e nulla viene inviato da solo."
   defaultAssistant: Assistente predefinito
   defaultAssistantActive: InstaLLM si apre quando chiami l’assistente. Inizia nel compositore e nulla gira finché non invii.
   defaultAssistantHint: Scegli InstaLLM nel prompt di sistema per rispondere al pulsante o gesto assistente con un compositore vuoto.

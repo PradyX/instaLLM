@@ -162,7 +162,7 @@ class _Translations$settings$mr extends Translations$settings$en {
 	@override String get network => 'नेटवर्क';
 	@override String get networkSubtitle => 'स्पष्ट वेब वापर, तुम्ही सुरू करेपर्यंत बंद';
 	@override String get shareTo => 'InstaLLM मध्ये शेअर करा';
-	@override String get shareToSubtitle => 'इतर अ‍ॅप्स InstaLLM ला मजकूर, लिंक, चित्र किंवा PDF देऊ शकतात, आणि मजकूर निवडल्यावर तो सादर करू शकतात. तुम्ही पाठवेपर्यंत हे कंपोझरमध्ये थांबते: काहीही अपलोड होत नाही आणि आपोआप काहीही पाठवले जात नाही.';
+	@override String get shareToSubtitle => 'इतर ॲप्स InstaLLM मजकूर, लिंक, प्रतिमा किंवा दस्तऐवज देऊ शकतात आणि तुम्ही मजकूर निवडता तेव्हा ते देऊ शकतात. जोपर्यंत तुम्ही ते पाठवत नाही तोपर्यंत ते संगीतकारामध्ये प्रतीक्षा करते: काहीही अपलोड केले जात नाही आणि काहीही स्वतःहून पाठवले जात नाही.';
 	@override String get defaultAssistant => 'डीफॉल्ट असिस्टंट';
 	@override String get defaultAssistantActive => 'असिस्टंट बोलावल्यावर InstaLLM उघडते. हे कंपोझरमध्ये सुरू होते, आणि तुम्ही पाठवेपर्यंत काहीही चालत नाही.';
 	@override String get defaultAssistantHint => 'असिस्टंट बटण किंवा जेश्चरला रिकाम्या कंपोझरसह उत्तर देण्यासाठी सिस्टम प्रॉम्प्टमध्ये InstaLLM निवडा.';
@@ -1147,7 +1147,7 @@ extension on TranslationsMr {
 			'settings.network' => 'नेटवर्क',
 			'settings.networkSubtitle' => 'स्पष्ट वेब वापर, तुम्ही सुरू करेपर्यंत बंद',
 			'settings.shareTo' => 'InstaLLM मध्ये शेअर करा',
-			'settings.shareToSubtitle' => 'इतर अ‍ॅप्स InstaLLM ला मजकूर, लिंक, चित्र किंवा PDF देऊ शकतात, आणि मजकूर निवडल्यावर तो सादर करू शकतात. तुम्ही पाठवेपर्यंत हे कंपोझरमध्ये थांबते: काहीही अपलोड होत नाही आणि आपोआप काहीही पाठवले जात नाही.',
+			'settings.shareToSubtitle' => 'इतर ॲप्स InstaLLM मजकूर, लिंक, प्रतिमा किंवा दस्तऐवज देऊ शकतात आणि तुम्ही मजकूर निवडता तेव्हा ते देऊ शकतात. जोपर्यंत तुम्ही ते पाठवत नाही तोपर्यंत ते संगीतकारामध्ये प्रतीक्षा करते: काहीही अपलोड केले जात नाही आणि काहीही स्वतःहून पाठवले जात नाही.',
 			'settings.defaultAssistant' => 'डीफॉल्ट असिस्टंट',
 			'settings.defaultAssistantActive' => 'असिस्टंट बोलावल्यावर InstaLLM उघडते. हे कंपोझरमध्ये सुरू होते, आणि तुम्ही पाठवेपर्यंत काहीही चालत नाही.',
 			'settings.defaultAssistantHint' => 'असिस्टंट बटण किंवा जेश्चरला रिकाम्या कंपोझरसह उत्तर देण्यासाठी सिस्टम प्रॉम्प्टमध्ये InstaLLM निवडा.',

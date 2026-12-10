@@ -70,7 +70,7 @@ settings:
   network: Réseau
   networkSubtitle: Usage web explicite, désactivé jusqu’à activation
   shareTo: Partager vers InstaLLM
-  shareToSubtitle: 'D’autres apps peuvent donner à InstaLLM du texte, un lien, une image ou un PDF, et le proposer quand tu sélectionnes du texte. Il attend dans le compositeur jusqu’à l’envoi : rien n’est téléversé et rien n’est envoyé tout seul.'
+  shareToSubtitle: "D'autres applications peuvent transmettre du texte InstaLLM, un lien, une image ou un document, et peuvent le proposer lorsque vous sélectionnez du texte. Il attend dans le composer jusqu'à ce que vous l'envoyiez : rien n'est téléchargé et rien n'est envoyé tout seul."
   defaultAssistant: Assistant par défaut
   defaultAssistantActive: InstaLLM s’ouvre quand tu appelles l’assistant. Il démarre dans le compositeur, et rien ne tourne avant l’envoi.
   defaultAssistantHint: Choisis InstaLLM dans le prompt système pour répondre au bouton ou au geste d’assistant avec un compositeur vide.

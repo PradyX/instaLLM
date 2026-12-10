@@ -6,6 +6,8 @@
 /// user to press send.
 library;
 
+import 'package:installm/features/documents/domain/document.dart';
+
 /// A file another app shared, already copied into InstaLLM's own storage.
 ///
 /// The copy matters: the content URI an Android app hands over can be revoked
@@ -28,11 +30,43 @@ class SharedAttachment {
 
   bool get isImage => normalizedMimeType.startsWith('image/');
 
-  /// The only document kind the share target accepts.
+  /// A PDF, exactly as the sharing app declared it.
   bool get isPdf => normalizedMimeType == 'application/pdf';
+
+  /// A file the knowledge collection can read: a PDF, a Word document, or a
+  /// plain text, Markdown or CSV file.
+  ///
+  /// A sharing app that declares nothing useful (`application/octet-stream`,
+  /// or no type at all) is judged by the file name instead, so a `.docx` sent
+  /// that way is still accepted and a binary of the same kind is still not.
+  bool get isDocument {
+    if (isImage) return false;
+    final type = normalizedMimeType;
+    if (_documentMimeTypes.contains(type)) return true;
+    if (type.isEmpty || type == 'application/octet-stream') {
+      return documentFormatForPath(name) != DocumentFormat.other;
+    }
+    return false;
+  }
 
   String get normalizedMimeType => mimeType.trim().toLowerCase();
 }
+
+/// Types the share target reads as a document.
+///
+/// `text/plain` is here for a shared `.txt` or `.log` file; a share that
+/// carries only text is handled as a draft before any attachment is looked at.
+const Set<String> _documentMimeTypes = {
+  'application/pdf',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'text/plain',
+  'text/markdown',
+  'text/x-markdown',
+  'text/csv',
+  'text/comma-separated-values',
+  'text/tab-separated-values',
+  'application/csv',
+};
 
 /// One share: some text or a link, some files, or both.
 ///
@@ -137,4 +171,4 @@ SharedPayload? sharedPayloadFromMap(Object? raw) {
 }
 
 bool _isAccepted(SharedAttachment attachment) =>
-    attachment.isImage || attachment.isPdf;
+    attachment.isImage || attachment.isDocument;

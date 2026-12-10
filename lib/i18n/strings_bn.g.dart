@@ -162,7 +162,7 @@ class _Translations$settings$bn extends Translations$settings$en {
 	@override String get network => 'নেটওয়ার্ক';
 	@override String get networkSubtitle => 'স্পষ্ট ওয়েব ব্যবহার, চালু না করা পর্যন্ত বন্ধ';
 	@override String get shareTo => 'InstaLLM-এ শেয়ার করুন';
-	@override String get shareToSubtitle => 'অন্য অ্যাপ InstaLLM-কে লেখা, লিঙ্ক, ছবি বা PDF দিতে পারে, এবং লেখা নির্বাচন করলে তা সামনে আনতে পারে। আপনি পাঠানো পর্যন্ত এটি কম্পোজারে অপেক্ষা করে: কিছু আপলোড হয় না এবং নিজে থেকে কিছু পাঠানো হয় না।';
+	@override String get shareToSubtitle => 'অন্যান্য অ্যাপগুলি InstaLLM পাঠ্য, একটি লিঙ্ক, একটি চিত্র বা একটি নথি হস্তান্তর করতে পারে এবং আপনি যখন পাঠ্য নির্বাচন করেন তখন এটি অফার করতে পারে। আপনি এটি না পাঠানো পর্যন্ত এটি কম্পোজারে অপেক্ষা করে: কিছুই আপলোড করা হয় না এবং কিছুই নিজে থেকে পাঠানো হয় না।';
 	@override String get defaultAssistant => 'ডিফল্ট অ্যাসিস্ট্যান্ট';
 	@override String get defaultAssistantActive => 'অ্যাসিস্ট্যান্ট ডাকলে InstaLLM খোলে। এটি কম্পোজারে শুরু হয়, এবং আপনি পাঠানোর আগে কিছু চলে না।';
 	@override String get defaultAssistantHint => 'অ্যাসিস্ট্যান্ট বোতাম বা ইশারায় খালি কম্পোজার নিয়ে উত্তর দিতে সিস্টেম প্রম্পটে InstaLLM বেছে নিন।';
@@ -1147,7 +1147,7 @@ extension on TranslationsBn {
 			'settings.network' => 'নেটওয়ার্ক',
 			'settings.networkSubtitle' => 'স্পষ্ট ওয়েব ব্যবহার, চালু না করা পর্যন্ত বন্ধ',
 			'settings.shareTo' => 'InstaLLM-এ শেয়ার করুন',
-			'settings.shareToSubtitle' => 'অন্য অ্যাপ InstaLLM-কে লেখা, লিঙ্ক, ছবি বা PDF দিতে পারে, এবং লেখা নির্বাচন করলে তা সামনে আনতে পারে। আপনি পাঠানো পর্যন্ত এটি কম্পোজারে অপেক্ষা করে: কিছু আপলোড হয় না এবং নিজে থেকে কিছু পাঠানো হয় না।',
+			'settings.shareToSubtitle' => 'অন্যান্য অ্যাপগুলি InstaLLM পাঠ্য, একটি লিঙ্ক, একটি চিত্র বা একটি নথি হস্তান্তর করতে পারে এবং আপনি যখন পাঠ্য নির্বাচন করেন তখন এটি অফার করতে পারে। আপনি এটি না পাঠানো পর্যন্ত এটি কম্পোজারে অপেক্ষা করে: কিছুই আপলোড করা হয় না এবং কিছুই নিজে থেকে পাঠানো হয় না।',
 			'settings.defaultAssistant' => 'ডিফল্ট অ্যাসিস্ট্যান্ট',
 			'settings.defaultAssistantActive' => 'অ্যাসিস্ট্যান্ট ডাকলে InstaLLM খোলে। এটি কম্পোজারে শুরু হয়, এবং আপনি পাঠানোর আগে কিছু চলে না।',
 			'settings.defaultAssistantHint' => 'অ্যাসিস্ট্যান্ট বোতাম বা ইশারায় খালি কম্পোজার নিয়ে উত্তর দিতে সিস্টেম প্রম্পটে InstaLLM বেছে নিন।',

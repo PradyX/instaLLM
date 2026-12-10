@@ -7,6 +7,12 @@ enum DocumentFormat {
   pdf,
   code,
 
+  /// A comma, semicolon or tab separated table, read as text.
+  csv,
+
+  /// A Word document, read from its text part.
+  docx,
+
   /// A file whose extension is unknown; accepted only when its bytes look like
   /// text, so binaries are never ingested by accident.
   other;
@@ -82,6 +88,8 @@ DocumentFormat documentFormatForPath(String path) {
     return DocumentFormat.markdown;
   }
   if (extension == '.pdf') return DocumentFormat.pdf;
+  if (extension == '.csv' || extension == '.tsv') return DocumentFormat.csv;
+  if (extension == '.docx') return DocumentFormat.docx;
   if (_codeExtensions.contains(extension)) return DocumentFormat.code;
   if (fileName == 'dockerfile' || fileName == 'makefile') {
     return DocumentFormat.code;
@@ -95,13 +103,15 @@ String documentFormatLabel(DocumentFormat format) => switch (format) {
   DocumentFormat.markdown => 'markdown',
   DocumentFormat.pdf => 'PDF',
   DocumentFormat.code => 'source code',
+  DocumentFormat.csv => 'CSV',
+  DocumentFormat.docx => 'Word document',
   DocumentFormat.other => 'file',
 };
 
 /// Extensions the picker offers.
 ///
-/// PDFs are listed so the attach flow can recognize them and explain the
-/// limitation, but no extractor reads them yet.
+/// Every extension here has an extractor: plain text, Markdown, source code,
+/// PDF, CSV and Word documents.
 const Set<String> supportedDocumentExtensions = {
   '.txt',
   '.text',
@@ -110,6 +120,9 @@ const Set<String> supportedDocumentExtensions = {
   '.markdown',
   '.mdx',
   '.pdf',
+  '.csv',
+  '.tsv',
+  '.docx',
   ..._codeExtensions,
 };
 

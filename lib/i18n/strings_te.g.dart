@@ -162,7 +162,7 @@ class _Translations$settings$te extends Translations$settings$en {
 	@override String get network => 'నెట్‌వర్క్';
 	@override String get networkSubtitle => 'స్పష్టమైన వెబ్ వినియోగం, మీరు ఆన్ చేసే వరకు ఆఫ్';
 	@override String get shareTo => 'InstaLLM కు షేర్ చేయండి';
-	@override String get shareToSubtitle => 'ఇతర యాప్‌లు InstaLLM కు టెక్స్ట్, లింక్, చిత్రం లేదా PDF ఇవ్వగలవు, మరియు టెక్స్ట్ ఎంచుకున్నప్పుడు దాన్ని అందించగలవు. మీరు పంపే వరకు ఇది కంపోజర్‌లో వేచి ఉంటుంది: ఏదీ అప్‌లోడ్ కాదు, తనంతట తానే ఏదీ పంపబడదు.';
+	@override String get shareToSubtitle => 'ఇతర యాప్‌లు InstaLLM టెక్స్ట్, లింక్, ఇమేజ్ లేదా డాక్యుమెంట్‌ని అందజేయగలవు మరియు మీరు టెక్స్ట్‌ని ఎంచుకున్నప్పుడు అందించగలవు. మీరు పంపే వరకు ఇది కంపోజర్‌లో వేచి ఉంటుంది: ఏదీ అప్‌లోడ్ చేయబడదు మరియు దాని స్వంతంగా ఏమీ పంపబడదు.';
 	@override String get defaultAssistant => 'డిఫాల్ట్ అసిస్టెంట్';
 	@override String get defaultAssistantActive => 'అసిస్టెంట్‌ను పిలిచినప్పుడు InstaLLM తెరుచుకుంటుంది. ఇది కంపోజర్‌లో ప్రారంభమవుతుంది, మీరు పంపే వరకు ఏదీ నడవదు.';
 	@override String get defaultAssistantHint => 'అసిస్టెంట్ బటన్ లేదా సంజ్ఞకు ఖాళీ కంపోజర్‌తో సమాధానం ఇవ్వడానికి సిస్టమ్ ప్రాంప్ట్‌లో InstaLLM ఎంచుకోండి.';
@@ -1147,7 +1147,7 @@ extension on TranslationsTe {
 			'settings.network' => 'నెట్‌వర్క్',
 			'settings.networkSubtitle' => 'స్పష్టమైన వెబ్ వినియోగం, మీరు ఆన్ చేసే వరకు ఆఫ్',
 			'settings.shareTo' => 'InstaLLM కు షేర్ చేయండి',
-			'settings.shareToSubtitle' => 'ఇతర యాప్‌లు InstaLLM కు టెక్స్ట్, లింక్, చిత్రం లేదా PDF ఇవ్వగలవు, మరియు టెక్స్ట్ ఎంచుకున్నప్పుడు దాన్ని అందించగలవు. మీరు పంపే వరకు ఇది కంపోజర్‌లో వేచి ఉంటుంది: ఏదీ అప్‌లోడ్ కాదు, తనంతట తానే ఏదీ పంపబడదు.',
+			'settings.shareToSubtitle' => 'ఇతర యాప్‌లు InstaLLM టెక్స్ట్, లింక్, ఇమేజ్ లేదా డాక్యుమెంట్‌ని అందజేయగలవు మరియు మీరు టెక్స్ట్‌ని ఎంచుకున్నప్పుడు అందించగలవు. మీరు పంపే వరకు ఇది కంపోజర్‌లో వేచి ఉంటుంది: ఏదీ అప్‌లోడ్ చేయబడదు మరియు దాని స్వంతంగా ఏమీ పంపబడదు.',
 			'settings.defaultAssistant' => 'డిఫాల్ట్ అసిస్టెంట్',
 			'settings.defaultAssistantActive' => 'అసిస్టెంట్‌ను పిలిచినప్పుడు InstaLLM తెరుచుకుంటుంది. ఇది కంపోజర్‌లో ప్రారంభమవుతుంది, మీరు పంపే వరకు ఏదీ నడవదు.',
 			'settings.defaultAssistantHint' => 'అసిస్టెంట్ బటన్ లేదా సంజ్ఞకు ఖాళీ కంపోజర్‌తో సమాధానం ఇవ్వడానికి సిస్టమ్ ప్రాంప్ట్‌లో InstaLLM ఎంచుకోండి.',

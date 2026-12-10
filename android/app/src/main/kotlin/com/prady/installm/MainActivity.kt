@@ -39,10 +39,22 @@ class MainActivity : FlutterActivity() {
 
     // A shared file arrives as a content:// URI that another app may revoke at
     // any moment, so it is copied into the app's own storage before it is
-    // handed to Dart. Only the kinds the composer can show and send are taken:
-    // images and PDFs, at most a handful, each bounded in size.
+    // handed to Dart. Only the kinds the knowledge collection can read are
+    // taken: images, PDFs, Word documents, and plain text, Markdown or CSV
+    // files, at most a handful, each bounded in size.
     private val stagedShareDirectoryName = "shared"
-    private val acceptedShareTypes = listOf("image/", "application/pdf")
+    private val acceptedShareTypes = listOf(
+        "image/",
+        "application/pdf",
+        "text/plain",
+        "text/markdown",
+        "text/x-markdown",
+        "text/csv",
+        "text/comma-separated-values",
+        "text/tab-separated-values",
+        "application/csv",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    )
     private val maxSharedAttachments = 4
     private val maxSharedAttachmentBytes = 32L * 1024 * 1024
     private val stagedShareLifetimeMillis = 24L * 60 * 60 * 1000
@@ -661,10 +673,23 @@ class MainActivity : FlutterActivity() {
 
     /** A readable name when the sharing app offers none, extension included. */
     private fun defaultSharedFileName(mimeType: String): String {
-        if (!mimeType.startsWith("image/")) return "shared-document.pdf"
-        val subtype = mimeType.substringAfter('/', "").trim()
-        val simple = subtype.isNotEmpty() && subtype.all { it.isLetterOrDigit() }
-        return if (simple) "shared-image.$subtype" else "shared-image.png"
+        if (mimeType.startsWith("image/")) {
+            val subtype = mimeType.substringAfter('/', "").trim()
+            val simple = subtype.isNotEmpty() && subtype.all { it.isLetterOrDigit() }
+            return if (simple) "shared-image.$subtype" else "shared-image.png"
+        }
+        // The extension is what Dart reads the format from, so it has to match
+        // the type the sharing app declared.
+        val extension = when (mimeType) {
+            "application/pdf" -> "pdf"
+            "text/plain" -> "txt"
+            "text/markdown", "text/x-markdown" -> "md"
+            "text/csv", "text/comma-separated-values", "application/csv" -> "csv"
+            "text/tab-separated-values" -> "tsv"
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document" -> "docx"
+            else -> "txt"
+        }
+        return "shared-document.$extension"
     }
 
     /**

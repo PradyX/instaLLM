@@ -1133,8 +1133,8 @@ class Translations$settings$en {
 	/// en: 'Share to InstaLLM'
 	String get shareTo => 'Share to InstaLLM';
 
-	/// en: 'Other apps can hand InstaLLM text, a link, an image or a PDF, and can offer it when you select text. It waits in the composer until you send it: nothing is uploaded and nothing is sent on its own.'
-	String get shareToSubtitle => 'Other apps can hand InstaLLM text, a link, an image or a PDF, and can offer it when you select text. It waits in the composer until you send it: nothing is uploaded and nothing is sent on its own.';
+	/// en: 'Other apps can hand InstaLLM text, a link, an image or a document, and can offer it when you select text. It waits in the composer until you send it: nothing is uploaded and nothing is sent on its own.'
+	String get shareToSubtitle => 'Other apps can hand InstaLLM text, a link, an image or a document, and can offer it when you select text. It waits in the composer until you send it: nothing is uploaded and nothing is sent on its own.';
 
 	/// en: 'Default assistant'
 	String get defaultAssistant => 'Default assistant';
@@ -2864,7 +2864,7 @@ extension on Translations {
 			'settings.network' => 'Network',
 			'settings.networkSubtitle' => 'Explicit web use, off until you enable it',
 			'settings.shareTo' => 'Share to InstaLLM',
-			'settings.shareToSubtitle' => 'Other apps can hand InstaLLM text, a link, an image or a PDF, and can offer it when you select text. It waits in the composer until you send it: nothing is uploaded and nothing is sent on its own.',
+			'settings.shareToSubtitle' => 'Other apps can hand InstaLLM text, a link, an image or a document, and can offer it when you select text. It waits in the composer until you send it: nothing is uploaded and nothing is sent on its own.',
 			'settings.defaultAssistant' => 'Default assistant',
 			'settings.defaultAssistantActive' => 'InstaLLM opens when you summon the assistant. It starts in the composer, and nothing runs until you send.',
 			'settings.defaultAssistantHint' => 'Choose InstaLLM in the system prompt to answer the assistant button or gesture with an empty composer.',

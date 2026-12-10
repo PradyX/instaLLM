@@ -162,7 +162,7 @@ class _Translations$settings$hi extends Translations$settings$en {
 	@override String get network => 'नेटवर्क';
 	@override String get networkSubtitle => 'स्पष्ट वेब उपयोग, जब तक आप इसे चालू न करें बंद';
 	@override String get shareTo => 'InstaLLM में साझा करें';
-	@override String get shareToSubtitle => 'अन्य ऐप InstaLLM को टेक्स्ट, लिंक, चित्र या PDF दे सकते हैं, और टेक्स्ट चुनने पर इसे पेश कर सकते हैं। यह कंपोज़र में आपके भेजने तक रुका रहता है: कुछ अपलोड नहीं होता और कुछ अपने आप नहीं भेजा जाता।';
+	@override String get shareToSubtitle => 'अन्य ऐप्स InstaLLM टेक्स्ट, एक लिंक, एक छवि या एक दस्तावेज़ सौंप सकते हैं, और जब आप टेक्स्ट का चयन करते हैं तो इसे पेश कर सकते हैं। जब तक आप इसे नहीं भेजते तब तक यह कंपोज़र में प्रतीक्षा करता है: कुछ भी अपलोड नहीं किया जाता है और कुछ भी अपने आप नहीं भेजा जाता है।';
 	@override String get defaultAssistant => 'डिफ़ॉल्ट असिस्टेंट';
 	@override String get defaultAssistantActive => 'असिस्टेंट बुलाने पर InstaLLM खुलता है। यह कंपोज़र में शुरू होता है, और आपके भेजने तक कुछ नहीं चलता।';
 	@override String get defaultAssistantHint => 'असिस्टेंट बटन या जेस्चर को खाली कंपोज़र के साथ जवाब देने के लिए सिस्टम प्रॉम्प्ट में InstaLLM चुनें।';
@@ -1147,7 +1147,7 @@ extension on TranslationsHi {
 			'settings.network' => 'नेटवर्क',
 			'settings.networkSubtitle' => 'स्पष्ट वेब उपयोग, जब तक आप इसे चालू न करें बंद',
 			'settings.shareTo' => 'InstaLLM में साझा करें',
-			'settings.shareToSubtitle' => 'अन्य ऐप InstaLLM को टेक्स्ट, लिंक, चित्र या PDF दे सकते हैं, और टेक्स्ट चुनने पर इसे पेश कर सकते हैं। यह कंपोज़र में आपके भेजने तक रुका रहता है: कुछ अपलोड नहीं होता और कुछ अपने आप नहीं भेजा जाता।',
+			'settings.shareToSubtitle' => 'अन्य ऐप्स InstaLLM टेक्स्ट, एक लिंक, एक छवि या एक दस्तावेज़ सौंप सकते हैं, और जब आप टेक्स्ट का चयन करते हैं तो इसे पेश कर सकते हैं। जब तक आप इसे नहीं भेजते तब तक यह कंपोज़र में प्रतीक्षा करता है: कुछ भी अपलोड नहीं किया जाता है और कुछ भी अपने आप नहीं भेजा जाता है।',
 			'settings.defaultAssistant' => 'डिफ़ॉल्ट असिस्टेंट',
 			'settings.defaultAssistantActive' => 'असिस्टेंट बुलाने पर InstaLLM खुलता है। यह कंपोज़र में शुरू होता है, और आपके भेजने तक कुछ नहीं चलता।',
 			'settings.defaultAssistantHint' => 'असिस्टेंट बटन या जेस्चर को खाली कंपोज़र के साथ जवाब देने के लिए सिस्टम प्रॉम्प्ट में InstaLLM चुनें।',

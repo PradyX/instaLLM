@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 import 'package:installm/core/utils/cancel_token.dart';
+import 'package:installm/features/documents/data/csv_document_extractor.dart';
+import 'package:installm/features/documents/data/docx_document_extractor.dart';
 import 'package:installm/features/documents/data/pdf_document_extractor.dart';
 import 'package:installm/features/documents/domain/document.dart';
 import 'package:installm/features/documents/domain/document_extraction.dart';
@@ -80,14 +82,17 @@ class TextDocumentExtractor implements DocumentExtractor {
 
 /// Dispatches extraction to the first extractor that supports the format.
 ///
-/// The default list reads plain text and PDF; a format no extractor supports
-/// fails with an actionable message rather than an empty document, so the UI can
-/// explain the limitation instead of indexing nothing.
+/// The default list reads plain text and source code, PDF, Word documents and
+/// CSV tables; a format no extractor supports fails with an actionable message
+/// rather than an empty document, so the UI can explain the limitation instead
+/// of indexing nothing.
 class DocumentExtractionService implements DocumentExtractor {
   DocumentExtractionService({
     List<DocumentExtractor> extractors = const [
       TextDocumentExtractor(),
       PdfDocumentExtractor(),
+      DocxDocumentExtractor(),
+      CsvDocumentExtractor(),
     ],
   }) : _extractors = extractors;
 

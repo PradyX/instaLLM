@@ -340,7 +340,7 @@ settings:
   network: Network
   networkSubtitle: Explicit web use, off until you enable it
   shareTo: Share to InstaLLM
-  shareToSubtitle: "Other apps can hand InstaLLM text, a link, an image or a PDF, and can offer it when you select text. It waits in the composer until you send it: nothing is uploaded and nothing is sent on its own."
+  shareToSubtitle: "Other apps can hand InstaLLM text, a link, an image or a document, and can offer it when you select text. It waits in the composer until you send it: nothing is uploaded and nothing is sent on its own."
   defaultAssistant: Default assistant
   defaultAssistantActive: InstaLLM opens when you summon the assistant. It starts in the composer, and nothing runs until you send.
   defaultAssistantHint: Choose InstaLLM in the system prompt to answer the assistant button or gesture with an empty composer.

@@ -162,7 +162,7 @@ class _Translations$settings$gu extends Translations$settings$en {
 	@override String get network => 'નેટવર્ક';
 	@override String get networkSubtitle => 'સ્પષ્ટ વેબ વપરાશ, તમે ચાલુ કરો ત્યાં સુધી બંધ';
 	@override String get shareTo => 'InstaLLM માં શેર કરો';
-	@override String get shareToSubtitle => 'બીજી ઍપ્સ InstaLLM ને લખાણ, લિંક, ચિત્ર કે PDF આપી શકે છે, અને લખાણ પસંદ કરો ત્યારે તે રજૂ કરી શકે છે. તમે મોકલો ત્યાં સુધી આ કંપોઝરમાં રાહ જુએ છે: કંઈ અપલોડ થતું નથી અને જાતે કંઈ મોકલાતું નથી.';
+	@override String get shareToSubtitle => 'અન્ય એપ્લિકેશનો InstaLLM ટેક્સ્ટ, લિંક, છબી અથવા દસ્તાવેજ આપી શકે છે અને જ્યારે તમે ટેક્સ્ટ પસંદ કરો છો ત્યારે તેને ઑફર કરી શકે છે. જ્યાં સુધી તમે તેને મોકલો નહીં ત્યાં સુધી તે સંગીતકારમાં રાહ જુએ છે: કંઈપણ અપલોડ થતું નથી અને કંઈપણ તેના પોતાના પર મોકલવામાં આવતું નથી.';
 	@override String get defaultAssistant => 'ડિફોલ્ટ આસિસ્ટન્ટ';
 	@override String get defaultAssistantActive => 'આસિસ્ટન્ટ બોલાવો ત્યારે InstaLLM ખૂલે છે. આ કંપોઝરમાં શરૂ થાય છે, અને તમે મોકલો ત્યાં સુધી કંઈ ચાલતું નથી.';
 	@override String get defaultAssistantHint => 'આસિસ્ટન્ટ બટન કે જેસ્ચરને ખાલી કંપોઝર સાથે જવાબ આપવા સિસ્ટમ પ્રોમ્પ્ટમાં InstaLLM પસંદ કરો.';
@@ -1147,7 +1147,7 @@ extension on TranslationsGu {
 			'settings.network' => 'નેટવર્ક',
 			'settings.networkSubtitle' => 'સ્પષ્ટ વેબ વપરાશ, તમે ચાલુ કરો ત્યાં સુધી બંધ',
 			'settings.shareTo' => 'InstaLLM માં શેર કરો',
-			'settings.shareToSubtitle' => 'બીજી ઍપ્સ InstaLLM ને લખાણ, લિંક, ચિત્ર કે PDF આપી શકે છે, અને લખાણ પસંદ કરો ત્યારે તે રજૂ કરી શકે છે. તમે મોકલો ત્યાં સુધી આ કંપોઝરમાં રાહ જુએ છે: કંઈ અપલોડ થતું નથી અને જાતે કંઈ મોકલાતું નથી.',
+			'settings.shareToSubtitle' => 'અન્ય એપ્લિકેશનો InstaLLM ટેક્સ્ટ, લિંક, છબી અથવા દસ્તાવેજ આપી શકે છે અને જ્યારે તમે ટેક્સ્ટ પસંદ કરો છો ત્યારે તેને ઑફર કરી શકે છે. જ્યાં સુધી તમે તેને મોકલો નહીં ત્યાં સુધી તે સંગીતકારમાં રાહ જુએ છે: કંઈપણ અપલોડ થતું નથી અને કંઈપણ તેના પોતાના પર મોકલવામાં આવતું નથી.',
 			'settings.defaultAssistant' => 'ડિફોલ્ટ આસિસ્ટન્ટ',
 			'settings.defaultAssistantActive' => 'આસિસ્ટન્ટ બોલાવો ત્યારે InstaLLM ખૂલે છે. આ કંપોઝરમાં શરૂ થાય છે, અને તમે મોકલો ત્યાં સુધી કંઈ ચાલતું નથી.',
 			'settings.defaultAssistantHint' => 'આસિસ્ટન્ટ બટન કે જેસ્ચરને ખાલી કંપોઝર સાથે જવાબ આપવા સિસ્ટમ પ્રોમ્પ્ટમાં InstaLLM પસંદ કરો.',

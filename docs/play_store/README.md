@@ -61,13 +61,17 @@ Checked on 10 December 2026 against the working tree that carries `1.10.0+9`
     bundle, the sideload APK (84,893,800 bytes, SHA-256
     `b38568575c036559eab15a00affc59ec528872af79d43fd4a67de7375421851d`) and
     the macOS DMG (63,749,041 bytes, SHA-256
-    `27fc7bafcfd56278e1e47017a39e95e378b6fdaf5a0c5b223139cc16d6fb4373`). It
-    has no Linux archive: the build host runs macOS, and
-    `scripts/build_linux_archive.sh` refuses a non-Linux host, so the newest
-    Linux archive stays at `1.8.0`. The bundle adds Word, CSV and text
+    `27fc7bafcfd56278e1e47017a39e95e378b6fdaf5a0c5b223139cc16d6fb4373`) and
+    the Linux archive (36,799,364 bytes, SHA-256
+    `985358eb373f0b11b5644be10cd7d382a67db262d6214d45d2c83383c6ddbb44`,
+    built on Ubuntu 24.04.5 LTS x86_64 from `54938bc` and not launched,
+    because that host is headless). The bundle adds Word, CSV and text
     reading, twelve more interface languages and a model catalog that leads
     with the most popular models and keeps every loaded entry while you
-    scroll.
+    scroll. The first Linux build failed on `Method not found: TranslationsEs`,
+    because the twelve new `lib/i18n/strings_*.g.dart` files were caught by the
+    `*.g.dart` ignore rule; `54938bc` commits them, so a clean checkout
+    compiles.
   - `1.9.0+8` (versionCode 8), built on 5 December 2026 from this tree,
     158,280,730 bytes (158.3 MB as Gradle reports it), SHA-256
     `6f5e3edd2edd3a45a2dc6e4266302710a2e0eea858e04cc10e4cb843bdd3c994`,
@@ -368,8 +372,9 @@ released on GitHub as `v1.8.0` with its APK, macOS DMG and Linux archive.
 The `1.9.0+8` Play bundle, sideload APK and macOS DMG were built on
 5 December 2026 for a local-only `v1.9.0`: the tag is not pushed, so no
 GitHub release carries them, and the Linux archive stays at `1.8.0`. The
-`1.10.0+9` bundle, sideload APK and macOS DMG were built on 10 December 2026
-and published as GitHub release `v1.10.0`, which carries the `.aab` too.
+`1.10.0+9` bundle, sideload APK, macOS DMG and Linux archive were built on
+10 December 2026 and published as GitHub release `v1.10.0`, which carries the
+`.aab` too.
 
 1. Add an in-app way to report offensive AI output, or record why the
    AI-generated content policy does not apply, before the production review.

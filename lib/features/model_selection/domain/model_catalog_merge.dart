@@ -26,6 +26,9 @@ import 'package:installm/features/model_selection/domain/llm_model.dart';
 /// An installed record wins over an uninstalled one for the same file, for the
 /// same reason [ModelFamilies] keeps the installed variant: dropping the record
 /// of a file that is already on disk would present that file as not installed.
+/// An installed file has one row even when several repositories name it: the
+/// stored record of a download keeps its own repository while the catalog keeps
+/// the publisher it calls official, and the two would otherwise be listed twice.
 ///
 /// Discovery is different from an addition the user made, so it is collapsed
 /// first: several publishers ship a model under their own repository, which
@@ -64,7 +67,50 @@ List<LlmModel> mergeModelSources({
     add(model);
   }
 
-  return [for (final key in order) kept[key]!];
+  return _oneRecordPerInstalledFile([for (final key in order) kept[key]!]);
+}
+
+/// One row per installed file, whatever the number of repositories that name it.
+///
+/// Two publishers can name the same managed file, and while both are on offer
+/// that difference is a real choice. Once the file is on disk it is one install:
+/// the list would otherwise show the same model twice, and picking the second
+/// row would run the file the first row already describes. The first record
+/// keeps its identity, so the row does not jump and a selected model keeps its
+/// id, and it is marked installed because the file is there.
+List<LlmModel> _oneRecordPerInstalledFile(List<LlmModel> models) {
+  // Every managed row keeps its position under the file it names; a later
+  // installed record of that file folds into the row already there.
+  final rows = <String, int>{};
+  final shown = <LlmModel>[];
+  for (final model in models) {
+    final file = model.isExternal
+        ? null
+        : model.localFileName?.trim().toLowerCase();
+    final managed = file != null && file.isNotEmpty;
+    if (!managed) {
+      shown.add(model);
+      continue;
+    }
+    final existing = rows[file];
+    if (existing == null) {
+      rows[file] = shown.length;
+      shown.add(model);
+      continue;
+    }
+    if (!model.isDownloaded) {
+      shown.add(model);
+      continue;
+    }
+    final row = shown[existing];
+    if (!row.isDownloaded || row.ggufMetadata == null) {
+      shown[existing] = row.copyWith(
+        isDownloaded: true,
+        ggufMetadata: row.ggufMetadata ?? model.ggufMetadata,
+      );
+    }
+  }
+  return shown;
 }
 
 /// One record per discovered model, whatever the number of publishers.

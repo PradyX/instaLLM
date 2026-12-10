@@ -271,4 +271,62 @@ void main() {
 
     expect(merged.map((model) => model.id), ['catalog', 'found', 'mine']);
   });
+
+  test('an installed file is one row however many repositories name it', () {
+    // The catalog keeps the publisher it calls official while the stored record
+    // of the download keeps its own repository. Once the file is on disk both
+    // point at one install, so the list must show it once.
+    final catalog = _model(
+      id: 'qwen-2.5-0.5b',
+      name: 'Qwen2.5 0.5B Instruct',
+      repository: 'Qwen/Qwen2.5-0.5B-Instruct-GGUF',
+      fileName: 'qwen2.5-0.5b-instruct-q4_k_m.gguf',
+      size: '0.5B',
+    );
+    final downloaded = _model(
+      id: 'hfrepo-qwen',
+      name: 'Qwen2.5 0.5B Instruct',
+      repository: 'bartowski/Qwen2.5-0.5B-Instruct-GGUF',
+      fileName: 'qwen2.5-0.5b-instruct-q4_k_m.gguf',
+      downloaded: true,
+      size: '0.5B',
+    );
+
+    final merged = mergeModelSources(
+      catalogModels: [catalog],
+      discoveredModels: const [],
+      customModels: [downloaded],
+    );
+
+    expect(merged, hasLength(1));
+    expect(merged.single.id, 'qwen-2.5-0.5b');
+    expect(merged.single.isDownloaded, isTrue);
+  });
+
+  test('two downloaded records of one file keep the first row', () {
+    final first = _model(
+      id: 'first',
+      name: 'Qwen2.5 0.5B Instruct',
+      repository: 'Qwen/Qwen2.5-0.5B-Instruct-GGUF',
+      fileName: 'qwen2.5-0.5b-instruct-q4_k_m.gguf',
+      downloaded: true,
+      size: '0.5B',
+    );
+    final second = _model(
+      id: 'second',
+      name: 'Qwen2.5 0.5B Instruct',
+      repository: 'bartowski/Qwen2.5-0.5B-Instruct-GGUF',
+      fileName: 'qwen2.5-0.5b-instruct-q4_k_m.gguf',
+      downloaded: true,
+      size: '0.5B',
+    );
+
+    final merged = mergeModelSources(
+      catalogModels: [first],
+      discoveredModels: const [],
+      customModels: [second],
+    );
+
+    expect(merged.map((model) => model.id), ['first']);
+  });
 }

@@ -67,6 +67,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$composer$en composer = Translations$composer$en.internal(_root);
 	late final Translations$toolPermission$en toolPermission = Translations$toolPermission$en.internal(_root);
 	late final Translations$language$en language = Translations$language$en.internal(_root);
+	late final Translations$profiles$en profiles = Translations$profiles$en.internal(_root);
+	late final Translations$benchmark$en benchmark = Translations$benchmark$en.internal(_root);
+	late final Translations$models$en models = Translations$models$en.internal(_root);
 }
 
 // Path: login
@@ -1755,6 +1758,804 @@ class Translations$language$en {
 	String get changed => 'Language changed.';
 }
 
+// Path: profiles
+class Translations$profiles$en {
+	Translations$profiles$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Inference Profiles'
+	String get title => 'Inference Profiles';
+
+	/// en: 'New profile'
+	String get newProfile => 'New profile';
+
+	/// en: 'Profiles bundle runtime settings'
+	String get bundleTitle => 'Profiles bundle runtime settings';
+
+	/// en: 'Context size, threads, GPU offload and sampling. The active profile is used for every request, and a profile only changes what you set in it — everything else keeps the app default for this device.'
+	String get bundleBody => 'Context size, threads, GPU offload and sampling. The active profile is used for every request, and a profile only changes what you set in it — everything else keeps the app default for this device.';
+
+	/// en: 'Built-in'
+	String get builtIn => 'Built-in';
+
+	/// en: 'Shipped with InstaLLM. Duplicate one to change it.'
+	String get builtInNote => 'Shipped with InstaLLM. Duplicate one to change it.';
+
+	/// en: 'Custom'
+	String get custom => 'Custom';
+
+	/// en: 'No custom profiles yet. Create one for a device, a model size or a workflow you keep coming back to.'
+	String get customEmpty => 'No custom profiles yet. Create one for a device, a model size or a workflow you keep coming back to.';
+
+	/// en: 'Saved "${name}".'
+	String savedNamed({required Object name}) => 'Saved "${name}".';
+
+	/// en: 'Activate'
+	String get activate => 'Activate';
+
+	/// en: 'Created "${name}".'
+	String createdNamed({required Object name}) => 'Created "${name}".';
+
+	/// en: 'Delete "${name}"?'
+	String deleteTitle({required Object name}) => 'Delete "${name}"?';
+
+	/// en: 'The profile is removed from this device. Conversations are not affected.'
+	String get deleteBody => 'The profile is removed from this device. Conversations are not affected.';
+
+	/// en: 'Delete'
+	String get delete => 'Delete';
+
+	/// en: 'Deleted "${name}".'
+	String deletedNamed({required Object name}) => 'Deleted "${name}".';
+
+	/// en: 'That did not work.'
+	String get failed => 'That did not work.';
+
+	/// en: 'Active: ${name}'
+	String activeNamed({required Object name}) => 'Active: ${name}';
+
+	/// en: 'Profile actions'
+	String get actions => 'Profile actions';
+
+	/// en: 'Duplicate'
+	String get duplicate => 'Duplicate';
+
+	/// en: 'Edit'
+	String get edit => 'Edit';
+
+	/// en: 'Edit profile'
+	String get editTitle => 'Edit profile';
+
+	/// en: 'Saving...'
+	String get saving => 'Saving...';
+
+	/// en: 'Save'
+	String get save => 'Save';
+
+	/// en: 'On this device'
+	String get onThisDevice => 'On this device';
+
+	/// en: 'Name'
+	String get name => 'Name';
+
+	/// en: 'Description (optional)'
+	String get description => 'Description (optional)';
+
+	/// en: 'Context size'
+	String get contextSize => 'Context size';
+
+	/// en: 'How much conversation the model can see at once'
+	String get contextSizeHint => 'How much conversation the model can see at once';
+
+	/// en: 'Context window'
+	String get contextWindow => 'Context window';
+
+	/// en: 'Prompt batch size'
+	String get promptBatch => 'Prompt batch size';
+
+	/// en: 'Tokens processed per batch while reading the prompt'
+	String get promptBatchHint => 'Tokens processed per batch while reading the prompt';
+
+	/// en: 'Batch size'
+	String get batchSize => 'Batch size';
+
+	/// en: 'Threads'
+	String get threads => 'Threads';
+
+	/// en: 'Compute threads for generation and prompt processing'
+	String get threadsHint => 'Compute threads for generation and prompt processing';
+
+	/// en: 'Generation threads'
+	String get generationThreads => 'Generation threads';
+
+	/// en: 'Prompt threads'
+	String get promptThreads => 'Prompt threads';
+
+	/// en: 'GPU offload'
+	String get gpuOffload => 'GPU offload';
+
+	/// en: 'Layers kept on the GPU and where the KV cache lives'
+	String get gpuOffloadHint => 'Layers kept on the GPU and where the KV cache lives';
+
+	/// en: 'Keep KV cache on GPU'
+	String get keepKv => 'Keep KV cache on GPU';
+
+	/// en: 'Sampling'
+	String get sampling => 'Sampling';
+
+	/// en: 'Overrides the sampling settings in Settings'
+	String get samplingHint => 'Overrides the sampling settings in Settings';
+
+	/// en: 'Temperature'
+	String get temperature => 'Temperature';
+
+	/// en: 'Top-p'
+	String get topP => 'Top-p';
+
+	/// en: 'Top-k'
+	String get topK => 'Top-k';
+
+	/// en: 'Answer length'
+	String get answerLength => 'Answer length';
+
+	/// en: 'Maximum tokens generated for one answer'
+	String get answerLengthHint => 'Maximum tokens generated for one answer';
+
+	/// en: 'Maximum output'
+	String get maximumOutput => 'Maximum output';
+
+	/// en: 'Give the profile a name.'
+	String get nameRequired => 'Give the profile a name.';
+
+	/// en: 'Could not save the profile.'
+	String get saveFailed => 'Could not save the profile.';
+
+	/// en: 'GPU layers'
+	String get gpuLayers => 'GPU layers';
+}
+
+// Path: benchmark
+class Translations$benchmark$en {
+	Translations$benchmark$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Benchmark'
+	String get title => 'Benchmark';
+
+	/// en: 'Local Benchmark'
+	String get tabLocal => 'Local Benchmark';
+
+	/// en: 'Compare'
+	String get tabCompare => 'Compare';
+
+	/// en: 'Tool Calls'
+	String get tabTools => 'Tool Calls';
+
+	/// en: 'Local LLM Benchmark'
+	String get localTitle => 'Local LLM Benchmark';
+
+	/// en: 'Runs the same short prompt across every downloaded model for a fair on-device comparison.'
+	String get localSubtitle => 'Runs the same short prompt across every downloaded model for a fair on-device comparison.';
+
+	/// en: 'Prompt'
+	String get prompt => 'Prompt';
+
+	/// en: 'Max output'
+	String get maxOutput => 'Max output';
+
+	/// en: 'Run Benchmark'
+	String get run => 'Run Benchmark';
+
+	/// en: 'Running Benchmark...'
+	String get running => 'Running Benchmark...';
+
+	/// en: 'Stop the current chat response before running the local benchmark.'
+	String get stopChat => 'Stop the current chat response before running the local benchmark.';
+
+	/// en: 'Benchmarking ${count} downloaded model(s)...'
+	String benchmarkingCount({required Object count}) => 'Benchmarking ${count} downloaded model(s)...';
+
+	/// en: 'No local models are available yet. Download one from Model Selection to start benchmarking.'
+	String get noModels => 'No local models are available yet. Download one from Model Selection to start benchmarking.';
+
+	/// en: 'Results'
+	String get results => 'Results';
+
+	/// en: 'History'
+	String get history => 'History';
+
+	/// en: 'Clear'
+	String get clear => 'Clear';
+
+	/// en: 'No saved runs yet. Every benchmark is stored on this device so you can compare configurations over time.'
+	String get historyEmpty => 'No saved runs yet. Every benchmark is stored on this device so you can compare configurations over time.';
+
+	/// en: 'Saved runs include the runtime configuration and device snapshot, so results stay comparable across releases.'
+	String get historyNote => 'Saved runs include the runtime configuration and device snapshot, so results stay comparable across releases.';
+
+	/// en: 'Latency'
+	String get latency => 'Latency';
+
+	/// en: 'Tokens/sec'
+	String get tokensPerSec => 'Tokens/sec';
+
+	/// en: 'Output'
+	String get output => 'Output';
+
+	/// en: 'First token'
+	String get firstToken => 'First token';
+
+	/// en: 'Prompt tok/s (est.)'
+	String get promptTokEst => 'Prompt tok/s (est.)';
+
+	/// en: 'Peak memory'
+	String get peakMemory => 'Peak memory';
+
+	/// en: 'Unknown benchmark error.'
+	String get unknownError => 'Unknown benchmark error.';
+
+	/// en: 'Response Preview'
+	String get responsePreview => 'Response Preview';
+
+	/// en: 'KV on GPU'
+	String get kvOnGpu => 'KV on GPU';
+
+	/// en: 'Runtime configuration was not reported by this build.'
+	String get runtimeMissing => 'Runtime configuration was not reported by this build.';
+
+	/// en: 'Error'
+	String get error => 'Error';
+
+	/// en: 'Device: ${summary}'
+	String deviceSummary({required Object summary}) => 'Device: ${summary}';
+
+	/// en: 'Edit suite prompt'
+	String get editSuitePrompt => 'Edit suite prompt';
+
+	/// en: 'Save'
+	String get save => 'Save';
+
+	/// en: 'Model Comparison'
+	String get modelComparison => 'Model Comparison';
+
+	/// en: 'Send one prompt to ${min}–${max} installed models and see each answer with its own speed, tokens and memory numbers.'
+	String compareSubtitle({required Object min, required Object max}) => 'Send one prompt to ${min}–${max} installed models and see each answer with its own speed, tokens and memory numbers.';
+
+	/// en: 'Models'
+	String get models => 'Models';
+
+	/// en: 'Choose at least two downloaded GGUF models, or install a GGUF model to compare one.'
+	String get ggufNeeded => 'Choose at least two downloaded GGUF models, or install a GGUF model to compare one.';
+
+	/// en: 'Models run one at a time — the next is loaded only after the previous answer finishes — so two models are never resident at once.'
+	String get oneAtATime => 'Models run one at a time — the next is loaded only after the previous answer finishes — so two models are never resident at once.';
+
+	/// en: 'What should every model answer?'
+	String get promptHint => 'What should every model answer?';
+
+	/// en: 'Sent unchanged to every model, with the same ${tokens}-token output budget and the same context window.'
+	String promptNote({required Object tokens}) => 'Sent unchanged to every model, with the same ${tokens}-token output budget and the same context window.';
+
+	/// en: 'Prompt suite'
+	String get promptSuite => 'Prompt suite';
+
+	/// en: '${count} of ${max} prompts'
+	String promptsCount({required Object count, required Object max}) => '${count} of ${max} prompts';
+
+	/// en: 'Add prompts to send the same models a whole set of questions in one run. Each prompt keeps its own answers, and “Run ${count} prompts” runs them in order.'
+	String suiteHint({required Object count}) => 'Add prompts to send the same models a whole set of questions in one run. Each prompt keeps its own answers, and “Run ${count} prompts” runs them in order.';
+
+	/// en: 'Tap to edit, ✕ to remove'
+	String get suiteEditTooltip => 'Tap to edit, ✕ to remove';
+
+	/// en: 'Another prompt for the same models'
+	String get suiteAddHint => 'Another prompt for the same models';
+
+	/// en: 'Add'
+	String get add => 'Add';
+
+	/// en: 'Clear suite answers'
+	String get clearSuiteAnswers => 'Clear suite answers';
+
+	/// en: 'Blind comparison'
+	String get blind => 'Blind comparison';
+
+	/// en: 'Answers are labelled A, B, C… without model names until you reveal or pick one.'
+	String get blindOn => 'Answers are labelled A, B, C… without model names until you reveal or pick one.';
+
+	/// en: 'Model names stay visible next to each answer.'
+	String get blindOff => 'Model names stay visible next to each answer.';
+
+	/// en: 'Saved sets'
+	String get savedSets => 'Saved sets';
+
+	/// en: 'Save current'
+	String get saveCurrent => 'Save current';
+
+	/// en: 'Loading saved sets…'
+	String get loadingSets => 'Loading saved sets…';
+
+	/// en: 'Saved sets were written by a newer version of InstaLLM and cannot be read here.'
+	String get newerVersion => 'Saved sets were written by a newer version of InstaLLM and cannot be read here.';
+
+	/// en: 'Comparing...'
+	String get comparing => 'Comparing...';
+
+	/// en: 'Compare Models'
+	String get compareModels => 'Compare Models';
+
+	/// en: 'Stop'
+	String get stop => 'Stop';
+
+	/// en: 'Run ${count} prompts'
+	String runPrompts({required Object count}) => 'Run ${count} prompts';
+
+	/// en: 'Clear Results'
+	String get clearResults => 'Clear Results';
+
+	/// en: 'Suite answers'
+	String get suiteAnswers => 'Suite answers';
+
+	/// en: 'Answers'
+	String get answers => 'Answers';
+
+	/// en: 'Stopped — the last answer may be partial'
+	String get stoppedPartial => 'Stopped — the last answer may be partial';
+
+	/// en: 'Preferred: ${label}'
+	String preferredLabel({required Object label}) => 'Preferred: ${label}';
+
+	/// en: 'Preferred answer: '
+	String get preferredAnswer => 'Preferred answer: ';
+
+	/// en: 'Export'
+	String get export => 'Export';
+
+	/// en: 'Reveal all'
+	String get revealAll => 'Reveal all';
+
+	/// en: 'Clear preferred'
+	String get clearPreferred => 'Clear preferred';
+
+	/// en: 'Suite prompt ${position} of ${total}'
+	String suitePromptPosition({required Object position, required Object total}) => 'Suite prompt ${position} of ${total}';
+
+	/// en: 'Finishing comparison...'
+	String get finishing => 'Finishing comparison...';
+
+	/// en: 'Running ${position} of ${total}: ${model}...'
+	String runningPosition({required Object position, required Object total, required Object model}) => 'Running ${position} of ${total}: ${model}...';
+
+	/// en: 'Prompt ${index} of ${total}'
+	String promptPosition({required Object index, required Object total}) => 'Prompt ${index} of ${total}';
+
+	/// en: 'Not run: the suite was stopped before this prompt.'
+	String get notRun => 'Not run: the suite was stopped before this prompt.';
+
+	/// en: 'Delete this saved set?'
+	String get deleteSetTitle => 'Delete this saved set?';
+
+	/// en: 'Save comparison set'
+	String get saveSetTitle => 'Save comparison set';
+
+	/// en: 'Name'
+	String get name => 'Name';
+
+	/// en: 'Export a stopped suite?'
+	String get exportStoppedSuite => 'Export a stopped suite?';
+
+	/// en: 'The suite was stopped early: the last answer may be partial and some prompts were not run. The export says so.'
+	String get exportStoppedSuiteBody => 'The suite was stopped early: the last answer may be partial and some prompts were not run. The export says so.';
+
+	/// en: 'Export anyway'
+	String get exportAnyway => 'Export anyway';
+
+	/// en: 'Suite copied as ${format}.'
+	String suiteCopied({required Object format}) => 'Suite copied as ${format}.';
+
+	/// en: 'There is nothing to export yet.'
+	String get nothingToExport => 'There is nothing to export yet.';
+
+	/// en: 'Export failed: ${error}'
+	String exportFailed({required Object error}) => 'Export failed: ${error}';
+
+	/// en: 'Export a stopped run?'
+	String get exportStoppedRun => 'Export a stopped run?';
+
+	/// en: 'The last answer may be partial. The export says the run was stopped.'
+	String get exportStoppedRunBody => 'The last answer may be partial. The export says the run was stopped.';
+
+	/// en: 'Comparison copied as ${format}.'
+	String comparisonCopied({required Object format}) => 'Comparison copied as ${format}.';
+
+	/// en: 'Reveal this model'
+	String get revealModel => 'Reveal this model';
+
+	/// en: 'Copy answer'
+	String get copyAnswer => 'Copy answer';
+
+	/// en: 'Answer copied.'
+	String get answerCopied => 'Answer copied.';
+
+	/// en: 'Clear benchmark history?'
+	String get clearHistoryTitle => 'Clear benchmark history?';
+
+	/// en: 'This removes every saved benchmark run from this device.'
+	String get clearHistoryBody => 'This removes every saved benchmark run from this device.';
+
+	/// en: 'Benchmark history cleared.'
+	String get historyCleared => 'Benchmark history cleared.';
+
+	/// en: 'Could not clear benchmark history: ${error}'
+	String clearFailed({required Object error}) => 'Could not clear benchmark history: ${error}';
+
+	/// en: 'Download at least one local model to run benchmarks.'
+	String get downloadFirst => 'Download at least one local model to run benchmarks.';
+
+	/// en: 'Failed to run local benchmark: ${error}'
+	String failedLocal({required Object error}) => 'Failed to run local benchmark: ${error}';
+
+	/// en: 'Save the models and prompt you use often, then load them again in one tap. Nothing leaves the device.'
+	String get savedSetsHint => 'Save the models and prompt you use often, then load them again in one tap. Nothing leaves the device.';
+
+	/// en: 'Saved sets were written by a newer version of InstaLLM, so they can be loaded but not changed here.'
+	String get savedSetsReadOnly => 'Saved sets were written by a newer version of InstaLLM, so they can be loaded but not changed here.';
+
+	/// en: 'Stop the current chat response before comparing models.'
+	String get stopChatCompare => 'Stop the current chat response before comparing models.';
+}
+
+// Path: models
+class Translations$models$en {
+	Translations$models$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Models'
+	String get title => 'Models';
+
+	/// en: 'Back'
+	String get back => 'Back';
+
+	/// en: 'Estimating...'
+	String get estimating => 'Estimating...';
+
+	/// en: 'Could not estimate'
+	String get couldNotEstimate => 'Could not estimate';
+
+	/// en: 'Install to estimate'
+	String get installToEstimate => 'Install to estimate';
+
+	/// en: 'Metadata unavailable'
+	String get metadataUnavailable => 'Metadata unavailable';
+
+	/// en: 'Needs about ${required} · device memory unknown'
+	String needsAbout({required Object required}) => 'Needs about ${required} · device memory unknown';
+
+	/// en: 'Clear filters'
+	String get clearFilters => 'Clear filters';
+
+	/// en: 'Add model'
+	String get addModel => 'Add model';
+
+	/// en: 'Clear'
+	String get clear => 'Clear';
+
+	/// en: 'Search models'
+	String get searchHint => 'Search models';
+
+	/// en: 'Clear search'
+	String get clearSearch => 'Clear search';
+
+	/// en: 'Sort: Best fit'
+	String get sortBestFit => 'Sort: Best fit';
+
+	/// en: 'Sort: Smallest'
+	String get sortSmallest => 'Sort: Smallest';
+
+	/// en: 'Sort models'
+	String get sortModels => 'Sort models';
+
+	/// en: 'Best fit for this device'
+	String get bestFitOption => 'Best fit for this device';
+
+	/// en: 'Smallest first'
+	String get smallestFirst => 'Smallest first';
+
+	/// en: 'Best fit'
+	String get bestFit => 'Best fit';
+
+	/// en: 'Only what fits here'
+	String get onlyFits => 'Only what fits here';
+
+	/// en: 'FILTERS'
+	String get filters => 'FILTERS';
+
+	/// en: 'Task'
+	String get task => 'Task';
+
+	/// en: 'All models'
+	String get allModels => 'All models';
+
+	/// en: 'Parameters'
+	String get parameters => 'Parameters';
+
+	/// en: 'This Mac'
+	String get thisMac => 'This Mac';
+
+	/// en: 'This device'
+	String get thisDevice => 'This device';
+
+	/// en: 'DISK'
+	String get disk => 'DISK';
+
+	/// en: 'Storage unknown'
+	String get storageUnknown => 'Storage unknown';
+
+	/// en: 'INSTALLED'
+	String get installed => 'INSTALLED';
+
+	/// en: 'CATALOG'
+	String get catalog => 'CATALOG';
+
+	/// en: 'Load more models'
+	String get loadMore => 'Load more models';
+
+	/// en: 'File missing — download again'
+	String get fileMissing => 'File missing — download again';
+
+	/// en: 'Hide details'
+	String get hideDetails => 'Hide details';
+
+	/// en: 'Show details'
+	String get showDetails => 'Show details';
+
+	/// en: 'Custom'
+	String get custom => 'Custom';
+
+	/// en: 'On this device'
+	String get onThisDevice => 'On this device';
+
+	/// en: 'File'
+	String get file => 'File';
+
+	/// en: 'In use'
+	String get inUse => 'In use';
+
+	/// en: 'Use this model'
+	String get useThisModel => 'Use this model';
+
+	/// en: 'Download'
+	String get download => 'Download';
+
+	/// en: 'Quant'
+	String get quant => 'Quant';
+
+	/// en: 'Fit on this device'
+	String get fitOnDevice => 'Fit on this device';
+
+	/// en: 'Fit'
+	String get fit => 'Fit';
+
+	/// en: 'Context'
+	String get context => 'Context';
+
+	/// en: 'Size'
+	String get size => 'Size';
+
+	/// en: 'Action'
+	String get action => 'Action';
+
+	/// en: 'Context is read from the GGUF file once the model is installed.'
+	String get contextFromGguf => 'Context is read from the GGUF file once the model is installed.';
+
+	/// en: 'The model provides ${context} context'
+	String modelProvides({required Object context}) => 'The model provides ${context} context';
+
+	/// en: 'The model provides ${context} context; about ${requested} is requested.'
+	String modelProvidesAbout({required Object context, required Object requested}) => 'The model provides ${context} context; about ${requested} is requested.';
+
+	/// en: 'Download ${quant}'
+	String downloadQuant({required Object quant}) => 'Download ${quant}';
+
+	/// en: 'Fit is not known for this file'
+	String get fitUnknown => 'Fit is not known for this file';
+
+	/// en: 'Reading this device's memory…'
+	String get readingMemory => 'Reading this device\'s memory…';
+
+	/// en: 'Fits'
+	String get fits => 'Fits';
+
+	/// en: 'Slow'
+	String get slow => 'Slow';
+
+	/// en: 'Risk'
+	String get risk => 'Risk';
+
+	/// en: 'Kind'
+	String get kind => 'Kind';
+
+	/// en: 'Built-in'
+	String get builtIn => 'Built-in';
+
+	/// en: 'Source'
+	String get source => 'Source';
+
+	/// en: 'Prompt format'
+	String get promptFormat => 'Prompt format';
+
+	/// en: 'Vision projector'
+	String get visionProjector => 'Vision projector';
+
+	/// en: 'Downloads with the model'
+	String get downloadsWith => 'Downloads with the model';
+
+	/// en: 'None'
+	String get none => 'None';
+
+	/// en: 'Installed'
+	String get installedLabel => 'Installed';
+
+	/// en: 'File missing'
+	String get fileMissingShort => 'File missing';
+
+	/// en: 'Capabilities'
+	String get capabilities => 'Capabilities';
+
+	/// en: 'Local file'
+	String get localFile => 'Local file';
+
+	/// en: 'External file'
+	String get externalFile => 'External file';
+
+	/// en: 'Download URL'
+	String get downloadUrl => 'Download URL';
+
+	/// en: 'Unknown'
+	String get unknown => 'Unknown';
+
+	/// en: 'Remove'
+	String get remove => 'Remove';
+
+	/// en: 'Delete'
+	String get delete => 'Delete';
+
+	/// en: 'Pause download'
+	String get pauseDownload => 'Pause download';
+
+	/// en: 'No models yet.'
+	String get noModelsYet => 'No models yet.';
+
+	/// en: 'No models match the search query and selected filters.'
+	String get noMatchQueryFilters => 'No models match the search query and selected filters.';
+
+	/// en: 'No models match your search.'
+	String get noMatchQuery => 'No models match your search.';
+
+	/// en: 'No models match the selected filters.'
+	String get noMatchFilters => 'No models match the selected filters.';
+
+	/// en: 'The list is read from Hugging Face, not compiled into the app. Connect to the internet and load it again.'
+	String get catalogOffline => 'The list is read from Hugging Face, not compiled into the app. Connect to the internet and load it again.';
+
+	/// en: 'Try adjusting your search or removing filters to see more.'
+	String get adjustSearch => 'Try adjusting your search or removing filters to see more.';
+
+	/// en: 'Load models'
+	String get loadModels => 'Load models';
+
+	/// en: 'Clear Search'
+	String get clearSearchTitle => 'Clear Search';
+
+	/// en: 'Clear Filters'
+	String get clearFiltersTitle => 'Clear Filters';
+
+	/// en: 'Add a model'
+	String get addAModel => 'Add a model';
+
+	/// en: 'Import GGUF from this device'
+	String get importFromDevice => 'Import GGUF from this device';
+
+	/// en: 'Read metadata, then copy it in or keep it where it is'
+	String get importFromDeviceHint => 'Read metadata, then copy it in or keep it where it is';
+
+	/// en: 'Browse a Hugging Face repository'
+	String get browseRepository => 'Browse a Hugging Face repository';
+
+	/// en: 'Add a direct download link'
+	String get addDirectLink => 'Add a direct download link';
+
+	/// en: 'Any direct .gguf URL'
+	String get directLinkHint => 'Any direct .gguf URL';
+
+	/// en: 'Add a Hugging Face token'
+	String get addToken => 'Add a Hugging Face token';
+
+	/// en: 'Higher download limits; sent only to huggingface.co'
+	String get addTokenHint => 'Higher download limits; sent only to huggingface.co';
+
+	/// en: 'Token saved. The catalog and downloads will use it.'
+	String get tokenSaved => 'Token saved. The catalog and downloads will use it.';
+
+	/// en: 'Token removed. Downloads are anonymous again.'
+	String get tokenRemoved => 'Token removed. Downloads are anonymous again.';
+
+	/// en: 'Add Model'
+	String get addModelTitle => 'Add Model';
+
+	/// en: 'Model link'
+	String get modelLink => 'Model link';
+
+	/// en: 'Name'
+	String get modelName => 'Name';
+
+	/// en: 'Parameter size'
+	String get parameterSize => 'Parameter size';
+
+	/// en: 'Description (optional)'
+	String get description => 'Description (optional)';
+
+	/// en: 'Capabilities (optional)'
+	String get capabilitiesOptional => 'Capabilities (optional)';
+
+	/// en: 'Choose one or more chips. If this is a Hugging Face model, the app will also try to infer matching capabilities automatically.'
+	String get capabilitiesHint => 'Choose one or more chips. If this is a Hugging Face model, the app will also try to infer matching capabilities automatically.';
+
+	/// en: 'Model file location is unknown.'
+	String get fileLocationUnknown => 'Model file location is unknown.';
+
+	/// en: 'GGUF metadata'
+	String get ggufMetadata => 'GGUF metadata';
+
+	/// en: 'The model provides ${context} context; this device cannot estimate how much of it fits.'
+	String modelProvidesNoFit({required Object context}) => 'The model provides ${context} context; this device cannot estimate how much of it fits.';
+
+	/// en: 'The model provides ${context} context; about ${runnable} fit this device.'
+	String modelProvidesFit({required Object context, required Object runnable}) => 'The model provides ${context} context; about ${runnable} fit this device.';
+
+	/// en: 'Remove ${name} from InstaLLM? The original file at ${path} stays on your device.'
+	String removeExternal({required Object name, required Object path}) => 'Remove ${name} from InstaLLM? The original file at ${path} stays on your device.';
+
+	/// en: 'Remove ${name}? The imported copy stored by InstaLLM will be deleted to free up storage space.'
+	String removeImported({required Object name}) => 'Remove ${name}? The imported copy stored by InstaLLM will be deleted to free up storage space.';
+
+	/// en: 'Are you sure you want to delete ${name}? This will free up storage space.'
+	String deleteConfirm({required Object name}) => 'Are you sure you want to delete ${name}? This will free up storage space.';
+
+	/// en: 'Remove Model?'
+	String get removeModelTitle => 'Remove Model?';
+
+	/// en: 'Delete Model?'
+	String get deleteModelTitle => 'Delete Model?';
+
+	/// en: 'Storage'
+	String get storage => 'Storage';
+
+	/// en: 'Delete ${name}'
+	String deleteNamed({required Object name}) => 'Delete ${name}';
+
+	/// en: 'Enter a valid http/https URL.'
+	String get urlError => 'Enter a valid http/https URL.';
+
+	/// en: 'Name is required.'
+	String get nameError => 'Name is required.';
+
+	/// en: 'Use format like 1.5B, 800M, 360M.'
+	String get sizeError => 'Use format like 1.5B, 800M, 360M.';
+
+	/// en: 'Add'
+	String get add => 'Add';
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -2247,6 +3048,265 @@ extension on Translations {
 			'language.indonesian' => 'Bahasa Indonesia',
 			'language.saveError' => 'Could not save the language. Check available storage and try again.',
 			'language.changed' => 'Language changed.',
+			'profiles.title' => 'Inference Profiles',
+			'profiles.newProfile' => 'New profile',
+			'profiles.bundleTitle' => 'Profiles bundle runtime settings',
+			'profiles.bundleBody' => 'Context size, threads, GPU offload and sampling. The active profile is used for every request, and a profile only changes what you set in it — everything else keeps the app default for this device.',
+			'profiles.builtIn' => 'Built-in',
+			'profiles.builtInNote' => 'Shipped with InstaLLM. Duplicate one to change it.',
+			'profiles.custom' => 'Custom',
+			'profiles.customEmpty' => 'No custom profiles yet. Create one for a device, a model size or a workflow you keep coming back to.',
+			'profiles.savedNamed' => ({required Object name}) => 'Saved "${name}".',
+			'profiles.activate' => 'Activate',
+			'profiles.createdNamed' => ({required Object name}) => 'Created "${name}".',
+			'profiles.deleteTitle' => ({required Object name}) => 'Delete "${name}"?',
+			'profiles.deleteBody' => 'The profile is removed from this device. Conversations are not affected.',
+			'profiles.delete' => 'Delete',
+			'profiles.deletedNamed' => ({required Object name}) => 'Deleted "${name}".',
+			'profiles.failed' => 'That did not work.',
+			'profiles.activeNamed' => ({required Object name}) => 'Active: ${name}',
+			'profiles.actions' => 'Profile actions',
+			'profiles.duplicate' => 'Duplicate',
+			'profiles.edit' => 'Edit',
+			'profiles.editTitle' => 'Edit profile',
+			'profiles.saving' => 'Saving...',
+			'profiles.save' => 'Save',
+			'profiles.onThisDevice' => 'On this device',
+			'profiles.name' => 'Name',
+			'profiles.description' => 'Description (optional)',
+			'profiles.contextSize' => 'Context size',
+			'profiles.contextSizeHint' => 'How much conversation the model can see at once',
+			_ => null,
+		} ?? switch (path) {
+			'profiles.contextWindow' => 'Context window',
+			'profiles.promptBatch' => 'Prompt batch size',
+			'profiles.promptBatchHint' => 'Tokens processed per batch while reading the prompt',
+			'profiles.batchSize' => 'Batch size',
+			'profiles.threads' => 'Threads',
+			'profiles.threadsHint' => 'Compute threads for generation and prompt processing',
+			'profiles.generationThreads' => 'Generation threads',
+			'profiles.promptThreads' => 'Prompt threads',
+			'profiles.gpuOffload' => 'GPU offload',
+			'profiles.gpuOffloadHint' => 'Layers kept on the GPU and where the KV cache lives',
+			'profiles.keepKv' => 'Keep KV cache on GPU',
+			'profiles.sampling' => 'Sampling',
+			'profiles.samplingHint' => 'Overrides the sampling settings in Settings',
+			'profiles.temperature' => 'Temperature',
+			'profiles.topP' => 'Top-p',
+			'profiles.topK' => 'Top-k',
+			'profiles.answerLength' => 'Answer length',
+			'profiles.answerLengthHint' => 'Maximum tokens generated for one answer',
+			'profiles.maximumOutput' => 'Maximum output',
+			'profiles.nameRequired' => 'Give the profile a name.',
+			'profiles.saveFailed' => 'Could not save the profile.',
+			'profiles.gpuLayers' => 'GPU layers',
+			'benchmark.title' => 'Benchmark',
+			'benchmark.tabLocal' => 'Local Benchmark',
+			'benchmark.tabCompare' => 'Compare',
+			'benchmark.tabTools' => 'Tool Calls',
+			'benchmark.localTitle' => 'Local LLM Benchmark',
+			'benchmark.localSubtitle' => 'Runs the same short prompt across every downloaded model for a fair on-device comparison.',
+			'benchmark.prompt' => 'Prompt',
+			'benchmark.maxOutput' => 'Max output',
+			'benchmark.run' => 'Run Benchmark',
+			'benchmark.running' => 'Running Benchmark...',
+			'benchmark.stopChat' => 'Stop the current chat response before running the local benchmark.',
+			'benchmark.benchmarkingCount' => ({required Object count}) => 'Benchmarking ${count} downloaded model(s)...',
+			'benchmark.noModels' => 'No local models are available yet. Download one from Model Selection to start benchmarking.',
+			'benchmark.results' => 'Results',
+			'benchmark.history' => 'History',
+			'benchmark.clear' => 'Clear',
+			'benchmark.historyEmpty' => 'No saved runs yet. Every benchmark is stored on this device so you can compare configurations over time.',
+			'benchmark.historyNote' => 'Saved runs include the runtime configuration and device snapshot, so results stay comparable across releases.',
+			'benchmark.latency' => 'Latency',
+			'benchmark.tokensPerSec' => 'Tokens/sec',
+			'benchmark.output' => 'Output',
+			'benchmark.firstToken' => 'First token',
+			'benchmark.promptTokEst' => 'Prompt tok/s (est.)',
+			'benchmark.peakMemory' => 'Peak memory',
+			'benchmark.unknownError' => 'Unknown benchmark error.',
+			'benchmark.responsePreview' => 'Response Preview',
+			'benchmark.kvOnGpu' => 'KV on GPU',
+			'benchmark.runtimeMissing' => 'Runtime configuration was not reported by this build.',
+			'benchmark.error' => 'Error',
+			'benchmark.deviceSummary' => ({required Object summary}) => 'Device: ${summary}',
+			'benchmark.editSuitePrompt' => 'Edit suite prompt',
+			'benchmark.save' => 'Save',
+			'benchmark.modelComparison' => 'Model Comparison',
+			'benchmark.compareSubtitle' => ({required Object min, required Object max}) => 'Send one prompt to ${min}–${max} installed models and see each answer with its own speed, tokens and memory numbers.',
+			'benchmark.models' => 'Models',
+			'benchmark.ggufNeeded' => 'Choose at least two downloaded GGUF models, or install a GGUF model to compare one.',
+			'benchmark.oneAtATime' => 'Models run one at a time — the next is loaded only after the previous answer finishes — so two models are never resident at once.',
+			'benchmark.promptHint' => 'What should every model answer?',
+			'benchmark.promptNote' => ({required Object tokens}) => 'Sent unchanged to every model, with the same ${tokens}-token output budget and the same context window.',
+			'benchmark.promptSuite' => 'Prompt suite',
+			'benchmark.promptsCount' => ({required Object count, required Object max}) => '${count} of ${max} prompts',
+			'benchmark.suiteHint' => ({required Object count}) => 'Add prompts to send the same models a whole set of questions in one run. Each prompt keeps its own answers, and “Run ${count} prompts” runs them in order.',
+			'benchmark.suiteEditTooltip' => 'Tap to edit, ✕ to remove',
+			'benchmark.suiteAddHint' => 'Another prompt for the same models',
+			'benchmark.add' => 'Add',
+			'benchmark.clearSuiteAnswers' => 'Clear suite answers',
+			'benchmark.blind' => 'Blind comparison',
+			'benchmark.blindOn' => 'Answers are labelled A, B, C… without model names until you reveal or pick one.',
+			'benchmark.blindOff' => 'Model names stay visible next to each answer.',
+			'benchmark.savedSets' => 'Saved sets',
+			'benchmark.saveCurrent' => 'Save current',
+			'benchmark.loadingSets' => 'Loading saved sets…',
+			'benchmark.newerVersion' => 'Saved sets were written by a newer version of InstaLLM and cannot be read here.',
+			'benchmark.comparing' => 'Comparing...',
+			'benchmark.compareModels' => 'Compare Models',
+			'benchmark.stop' => 'Stop',
+			'benchmark.runPrompts' => ({required Object count}) => 'Run ${count} prompts',
+			'benchmark.clearResults' => 'Clear Results',
+			'benchmark.suiteAnswers' => 'Suite answers',
+			'benchmark.answers' => 'Answers',
+			'benchmark.stoppedPartial' => 'Stopped — the last answer may be partial',
+			'benchmark.preferredLabel' => ({required Object label}) => 'Preferred: ${label}',
+			'benchmark.preferredAnswer' => 'Preferred answer: ',
+			'benchmark.export' => 'Export',
+			'benchmark.revealAll' => 'Reveal all',
+			'benchmark.clearPreferred' => 'Clear preferred',
+			'benchmark.suitePromptPosition' => ({required Object position, required Object total}) => 'Suite prompt ${position} of ${total}',
+			'benchmark.finishing' => 'Finishing comparison...',
+			'benchmark.runningPosition' => ({required Object position, required Object total, required Object model}) => 'Running ${position} of ${total}: ${model}...',
+			'benchmark.promptPosition' => ({required Object index, required Object total}) => 'Prompt ${index} of ${total}',
+			'benchmark.notRun' => 'Not run: the suite was stopped before this prompt.',
+			'benchmark.deleteSetTitle' => 'Delete this saved set?',
+			'benchmark.saveSetTitle' => 'Save comparison set',
+			'benchmark.name' => 'Name',
+			'benchmark.exportStoppedSuite' => 'Export a stopped suite?',
+			'benchmark.exportStoppedSuiteBody' => 'The suite was stopped early: the last answer may be partial and some prompts were not run. The export says so.',
+			'benchmark.exportAnyway' => 'Export anyway',
+			'benchmark.suiteCopied' => ({required Object format}) => 'Suite copied as ${format}.',
+			'benchmark.nothingToExport' => 'There is nothing to export yet.',
+			'benchmark.exportFailed' => ({required Object error}) => 'Export failed: ${error}',
+			'benchmark.exportStoppedRun' => 'Export a stopped run?',
+			'benchmark.exportStoppedRunBody' => 'The last answer may be partial. The export says the run was stopped.',
+			'benchmark.comparisonCopied' => ({required Object format}) => 'Comparison copied as ${format}.',
+			'benchmark.revealModel' => 'Reveal this model',
+			'benchmark.copyAnswer' => 'Copy answer',
+			'benchmark.answerCopied' => 'Answer copied.',
+			'benchmark.clearHistoryTitle' => 'Clear benchmark history?',
+			'benchmark.clearHistoryBody' => 'This removes every saved benchmark run from this device.',
+			'benchmark.historyCleared' => 'Benchmark history cleared.',
+			'benchmark.clearFailed' => ({required Object error}) => 'Could not clear benchmark history: ${error}',
+			'benchmark.downloadFirst' => 'Download at least one local model to run benchmarks.',
+			'benchmark.failedLocal' => ({required Object error}) => 'Failed to run local benchmark: ${error}',
+			'benchmark.savedSetsHint' => 'Save the models and prompt you use often, then load them again in one tap. Nothing leaves the device.',
+			'benchmark.savedSetsReadOnly' => 'Saved sets were written by a newer version of InstaLLM, so they can be loaded but not changed here.',
+			'benchmark.stopChatCompare' => 'Stop the current chat response before comparing models.',
+			'models.title' => 'Models',
+			'models.back' => 'Back',
+			'models.estimating' => 'Estimating...',
+			'models.couldNotEstimate' => 'Could not estimate',
+			'models.installToEstimate' => 'Install to estimate',
+			'models.metadataUnavailable' => 'Metadata unavailable',
+			'models.needsAbout' => ({required Object required}) => 'Needs about ${required} · device memory unknown',
+			'models.clearFilters' => 'Clear filters',
+			'models.addModel' => 'Add model',
+			'models.clear' => 'Clear',
+			'models.searchHint' => 'Search models',
+			'models.clearSearch' => 'Clear search',
+			'models.sortBestFit' => 'Sort: Best fit',
+			'models.sortSmallest' => 'Sort: Smallest',
+			'models.sortModels' => 'Sort models',
+			'models.bestFitOption' => 'Best fit for this device',
+			'models.smallestFirst' => 'Smallest first',
+			'models.bestFit' => 'Best fit',
+			'models.onlyFits' => 'Only what fits here',
+			'models.filters' => 'FILTERS',
+			'models.task' => 'Task',
+			'models.allModels' => 'All models',
+			'models.parameters' => 'Parameters',
+			'models.thisMac' => 'This Mac',
+			'models.thisDevice' => 'This device',
+			'models.disk' => 'DISK',
+			'models.storageUnknown' => 'Storage unknown',
+			'models.installed' => 'INSTALLED',
+			'models.catalog' => 'CATALOG',
+			'models.loadMore' => 'Load more models',
+			'models.fileMissing' => 'File missing — download again',
+			'models.hideDetails' => 'Hide details',
+			'models.showDetails' => 'Show details',
+			'models.custom' => 'Custom',
+			'models.onThisDevice' => 'On this device',
+			'models.file' => 'File',
+			'models.inUse' => 'In use',
+			'models.useThisModel' => 'Use this model',
+			'models.download' => 'Download',
+			'models.quant' => 'Quant',
+			'models.fitOnDevice' => 'Fit on this device',
+			'models.fit' => 'Fit',
+			'models.context' => 'Context',
+			'models.size' => 'Size',
+			'models.action' => 'Action',
+			'models.contextFromGguf' => 'Context is read from the GGUF file once the model is installed.',
+			'models.modelProvides' => ({required Object context}) => 'The model provides ${context} context',
+			'models.modelProvidesAbout' => ({required Object context, required Object requested}) => 'The model provides ${context} context; about ${requested} is requested.',
+			'models.downloadQuant' => ({required Object quant}) => 'Download ${quant}',
+			'models.fitUnknown' => 'Fit is not known for this file',
+			'models.readingMemory' => 'Reading this device\'s memory…',
+			'models.fits' => 'Fits',
+			'models.slow' => 'Slow',
+			'models.risk' => 'Risk',
+			'models.kind' => 'Kind',
+			'models.builtIn' => 'Built-in',
+			'models.source' => 'Source',
+			'models.promptFormat' => 'Prompt format',
+			'models.visionProjector' => 'Vision projector',
+			'models.downloadsWith' => 'Downloads with the model',
+			'models.none' => 'None',
+			'models.installedLabel' => 'Installed',
+			'models.fileMissingShort' => 'File missing',
+			'models.capabilities' => 'Capabilities',
+			'models.localFile' => 'Local file',
+			'models.externalFile' => 'External file',
+			'models.downloadUrl' => 'Download URL',
+			'models.unknown' => 'Unknown',
+			'models.remove' => 'Remove',
+			'models.delete' => 'Delete',
+			'models.pauseDownload' => 'Pause download',
+			'models.noModelsYet' => 'No models yet.',
+			'models.noMatchQueryFilters' => 'No models match the search query and selected filters.',
+			'models.noMatchQuery' => 'No models match your search.',
+			'models.noMatchFilters' => 'No models match the selected filters.',
+			'models.catalogOffline' => 'The list is read from Hugging Face, not compiled into the app. Connect to the internet and load it again.',
+			'models.adjustSearch' => 'Try adjusting your search or removing filters to see more.',
+			'models.loadModels' => 'Load models',
+			'models.clearSearchTitle' => 'Clear Search',
+			'models.clearFiltersTitle' => 'Clear Filters',
+			'models.addAModel' => 'Add a model',
+			'models.importFromDevice' => 'Import GGUF from this device',
+			'models.importFromDeviceHint' => 'Read metadata, then copy it in or keep it where it is',
+			'models.browseRepository' => 'Browse a Hugging Face repository',
+			'models.addDirectLink' => 'Add a direct download link',
+			'models.directLinkHint' => 'Any direct .gguf URL',
+			'models.addToken' => 'Add a Hugging Face token',
+			'models.addTokenHint' => 'Higher download limits; sent only to huggingface.co',
+			'models.tokenSaved' => 'Token saved. The catalog and downloads will use it.',
+			'models.tokenRemoved' => 'Token removed. Downloads are anonymous again.',
+			'models.addModelTitle' => 'Add Model',
+			'models.modelLink' => 'Model link',
+			'models.modelName' => 'Name',
+			'models.parameterSize' => 'Parameter size',
+			'models.description' => 'Description (optional)',
+			'models.capabilitiesOptional' => 'Capabilities (optional)',
+			'models.capabilitiesHint' => 'Choose one or more chips. If this is a Hugging Face model, the app will also try to infer matching capabilities automatically.',
+			'models.fileLocationUnknown' => 'Model file location is unknown.',
+			'models.ggufMetadata' => 'GGUF metadata',
+			'models.modelProvidesNoFit' => ({required Object context}) => 'The model provides ${context} context; this device cannot estimate how much of it fits.',
+			'models.modelProvidesFit' => ({required Object context, required Object runnable}) => 'The model provides ${context} context; about ${runnable} fit this device.',
+			'models.removeExternal' => ({required Object name, required Object path}) => 'Remove ${name} from InstaLLM? The original file at ${path} stays on your device.',
+			'models.removeImported' => ({required Object name}) => 'Remove ${name}? The imported copy stored by InstaLLM will be deleted to free up storage space.',
+			'models.deleteConfirm' => ({required Object name}) => 'Are you sure you want to delete ${name}? This will free up storage space.',
+			'models.removeModelTitle' => 'Remove Model?',
+			'models.deleteModelTitle' => 'Delete Model?',
+			'models.storage' => 'Storage',
+			'models.deleteNamed' => ({required Object name}) => 'Delete ${name}',
+			'models.urlError' => 'Enter a valid http/https URL.',
+			'models.nameError' => 'Name is required.',
+			'models.sizeError' => 'Use format like 1.5B, 800M, 360M.',
+			'models.add' => 'Add',
 			_ => null,
 		};
 	}

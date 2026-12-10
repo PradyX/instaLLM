@@ -23,6 +23,7 @@ import 'package:installm/features/model_selection/presentation/model_selection_c
 import 'package:installm/features/settings/presentation/hugging_face_token_dialog.dart';
 import 'package:installm/features/model_selection/presentation/model_selection_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:installm/i18n/strings.g.dart';
 
 /// Choices offered when the user taps "Add Model".
 enum _AddModelAction { importFile, huggingFaceRepo, directUrl, token }
@@ -187,7 +188,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
           .read(modelStorageServiceProvider)
           .resolveModelPath(model);
       if (path == null || path.trim().isEmpty) {
-        throw const GgufFormatException('Model file location is unknown.');
+        throw GgufFormatException(t.models.fileLocationUnknown);
       }
       final metadata = await const GgufReader().info(path);
       if (!mounted) return;
@@ -296,23 +297,23 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
 
   /// Label describing the estimate (or why there is none yet).
   String _fitLabel(LlmModel model) {
-    if (_fitRequests.contains(model.id)) return 'Estimating...';
+    if (_fitRequests.contains(model.id)) return t.models.estimating;
     final report = _fitReports[model.id];
     if (report == null && !_fitReports.containsKey(model.id)) {
-      return 'Estimating...';
+      return t.models.estimating;
     }
-    if (report == null) return 'Could not estimate';
+    if (report == null) return t.models.couldNotEstimate;
 
     final estimate = report.estimate;
     if (estimate == null) {
-      if (!report.hasLocalFile) return 'Install to estimate';
-      return 'Metadata unavailable';
+      if (!report.hasLocalFile) return t.models.installToEstimate;
+      return t.models.metadataUnavailable;
     }
     final rating = estimate.rating;
     final required = ModelMemoryEstimate.formatBytes(estimate.requiredBytes);
     final budget = estimate.budgetBytes;
     if (rating == null || budget == null) {
-      return 'Needs about $required · device memory unknown';
+      return t.models.needsAbout(required: required);
     }
     return '${rating.label} · needs about $required of '
         '${ModelMemoryEstimate.formatBytes(budget)}';
@@ -466,7 +467,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
             backgroundColor: colorScheme.error,
             behavior: SnackBarBehavior.floating,
             action: SnackBarAction(
-              label: 'Dismiss',
+              label: t.composer.dismiss,
               textColor: colorScheme.onError,
               onPressed: () {
                 ref
@@ -584,17 +585,17 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
             IconButton(
               onPressed: () => Navigator.maybePop(context),
               icon: const Icon(Icons.arrow_back_rounded, size: 22),
-              tooltip: 'Back',
+              tooltip: t.models.back,
               visualDensity: VisualDensity.compact,
             ),
           Text(
-            'Models',
+            t.models.title,
             style: textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w600,
               letterSpacing: -0.3,
             ),
           ),
-          const SizedBox(width: 10),
+          SizedBox(width: 10),
           Text(
             '$modelCount models · $installedCount installed',
             style: textTheme.labelSmall?.copyWith(
@@ -603,20 +604,20 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
           ),
           const Spacer(),
           SizedBox(width: 250, child: _buildSearchField(context, state)),
-          const SizedBox(width: 10),
+          SizedBox(width: 10),
           _buildSortButton(context, state, iconOnly: false),
           if (_hasActiveFilters(state)) ...[
-            const SizedBox(width: 4),
+            SizedBox(width: 4),
             TextButton(
               onPressed: _resetFilters,
-              child: const Text('Clear filters'),
+              child: Text(t.models.clearFilters),
             ),
           ],
-          const SizedBox(width: 10),
+          SizedBox(width: 10),
           FilledButton.icon(
             onPressed: _showAddModelSheet,
             icon: const Icon(Icons.add_rounded, size: 18),
-            label: const Text('Add model'),
+            label: Text(t.models.addModel),
             style: FilledButton.styleFrom(
               minimumSize: const Size(0, 40),
               padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -647,10 +648,10 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
             IconButton(
               onPressed: () => Navigator.maybePop(context),
               icon: const Icon(Icons.arrow_back_rounded, size: 22),
-              tooltip: 'Back',
+              tooltip: t.models.back,
             ),
           Text(
-            'Models',
+            t.models.title,
             style: textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w600,
               letterSpacing: -0.3,
@@ -664,12 +665,12 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                 visualDensity: VisualDensity.compact,
                 foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
-              child: const Text('Clear'),
+              child: Text(t.models.clear),
             ),
           IconButton(
             onPressed: _showAddModelSheet,
             icon: const Icon(Icons.add_rounded, size: 22),
-            tooltip: 'Add model',
+            tooltip: t.models.addModel,
           ),
         ],
       ),
@@ -703,12 +704,12 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
       controller: _searchController,
       style: Theme.of(context).textTheme.bodyMedium,
       decoration: InputDecoration(
-        hintText: 'Search models',
+        hintText: t.models.searchHint,
         prefixIcon: const Icon(Icons.search_rounded, size: 20),
         suffixIcon: state.searchQuery.isNotEmpty
             ? IconButton(
                 icon: const Icon(Icons.clear_rounded, size: 18),
-                tooltip: 'Clear search',
+                tooltip: t.models.clearSearch,
                 onPressed: () {
                   _searchController.clear();
                   ref
@@ -744,17 +745,19 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
   }) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final label = state.sortByFit ? 'Sort: Best fit' : 'Sort: Smallest';
+    final label = state.sortByFit
+        ? t.models.sortBestFit
+        : t.models.sortSmallest;
 
     return PopupMenuButton<bool>(
-      tooltip: 'Sort models',
+      tooltip: t.models.sortModels,
       initialValue: state.sortByFit,
       onSelected: (value) => ref
           .read(modelSelectionControllerProvider.notifier)
           .setSortByFit(value),
-      itemBuilder: (context) => const [
-        PopupMenuItem(value: true, child: Text('Best fit for this device')),
-        PopupMenuItem(value: false, child: Text('Smallest first')),
+      itemBuilder: (context) => [
+        PopupMenuItem(value: true, child: Text(t.models.bestFitOption)),
+        PopupMenuItem(value: false, child: Text(t.models.smallestFirst)),
       ],
       child: Container(
         width: iconOnly ? 40 : null,
@@ -777,7 +780,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                       color: colorScheme.onSurface,
                     ),
                   ),
-                  const SizedBox(width: 6),
+                  SizedBox(width: 6),
                   Icon(
                     Icons.expand_more_rounded,
                     size: 18,
@@ -806,7 +809,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
     final segments = <Widget>[
       _buildSegment(
         context,
-        label: 'Best fit',
+        label: t.models.bestFit,
         width: 92,
         selected: state.sortByFit && state.selectedCapabilityFilters.isEmpty,
         onTap: () {
@@ -844,11 +847,11 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
           Row(
             children: [
               Expanded(child: _buildSearchField(context, state)),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               _buildSortButton(context, state, iconOnly: true),
             ],
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Container(
             height: 34,
             clipBehavior: Clip.antiAlias,
@@ -861,7 +864,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
               child: Row(mainAxisSize: MainAxisSize.min, children: segments),
             ),
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: 6),
           Container(
             height: 34,
             clipBehavior: Clip.antiAlias,
@@ -896,12 +899,12 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
             child: Row(
               children: [
                 Text(
-                  'Only what fits here',
+                  t.models.onlyFits,
                   style: textTheme.bodyMedium?.copyWith(
                     color: colorScheme.onSurface,
                   ),
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: 8),
                 _buildFitsSwitch(
                   context,
                   value: _onlyWhatFits,
@@ -939,7 +942,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
 
     return Semantics(
       toggled: value,
-      label: 'Only what fits here',
+      label: t.models.onlyFits,
       child: GestureDetector(
         onTap: () => onChanged(!value),
         behavior: HitTestBehavior.opaque,
@@ -1070,22 +1073,22 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
         padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
         children: [
           Text(
-            'FILTERS',
+            t.models.filters,
             style: textTheme.labelSmall?.copyWith(
               letterSpacing: 0.8,
               fontWeight: FontWeight.w700,
               color: colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 14),
+          SizedBox(height: 14),
           Text(
-            'Task',
+            t.models.task,
             style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: 6),
           _buildRailRow(
             context,
-            label: 'All models',
+            label: t.models.allModels,
             icon: Icons.apps_rounded,
             selected: state.selectedCapabilityFilters.isEmpty,
             onTap: () => ref
@@ -1103,14 +1106,14 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                   .read(modelSelectionControllerProvider.notifier)
                   .toggleCapabilityFilter(capability),
             ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           Divider(height: 1, color: colorScheme.outlineVariant),
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           Text(
-            'Parameters',
+            t.models.parameters,
             style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           Wrap(
             spacing: 6,
             runSpacing: 6,
@@ -1132,20 +1135,20 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                 ),
             ],
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           Divider(height: 1, color: colorScheme.outlineVariant),
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           Text(
             // The wide layout's filter column is the same panel on a desktop and
             // a tablet; naming a Mac there told an Android tablet it was one.
-            _isAppleDesktop ? 'This Mac' : 'This device',
+            _isAppleDesktop ? t.models.thisMac : t.models.thisDevice,
             style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
           ),
           Row(
             children: [
               Expanded(
                 child: Text(
-                  'Only what fits here',
+                  t.models.onlyFits,
                   style: textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurface,
                   ),
@@ -1159,7 +1162,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
             ],
           ),
           if (deviceMemory != null) ...[
-            const SizedBox(height: 4),
+            SizedBox(height: 4),
             Text(
               '${_formatBytes(deviceMemory)} '
               '${_isAppleDesktop ? 'unified memory' : 'memory'}',
@@ -1168,21 +1171,21 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
               ),
             ),
           ],
-          const SizedBox(height: 22),
+          SizedBox(height: 22),
           Text(
-            'DISK',
+            t.models.disk,
             style: textTheme.labelSmall?.copyWith(
               letterSpacing: 0.8,
               fontWeight: FontWeight.w700,
               color: colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           _buildStorageBar(context, state),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Text(
             free == null || total == null
-                ? 'Storage unknown'
+                ? t.models.storageUnknown
                 : '${_formatBytes(free)} free of ${_formatBytes(total)}',
             style: textTheme.labelSmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
@@ -1196,7 +1199,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                 padding: EdgeInsets.zero,
                 visualDensity: VisualDensity.compact,
               ),
-              child: const Text('Manage'),
+              child: Text(t.common.manage),
             ),
           ),
         ],
@@ -1233,7 +1236,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                     ? colorScheme.primary
                     : colorScheme.onSurfaceVariant,
               ),
-              const SizedBox(width: 9),
+              SizedBox(width: 9),
               Expanded(
                 child: Text(
                   label,
@@ -1338,7 +1341,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
       child: Column(
         children: [
           _buildStorageBar(context, state),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Row(
             children: [
               Expanded(
@@ -1356,7 +1359,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                   visualDensity: VisualDensity.compact,
                   minimumSize: const Size(0, 32),
                 ),
-                child: const Text('Manage'),
+                child: Text(t.common.manage),
               ),
             ],
           ),
@@ -1394,7 +1397,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
           if (state.isLoadingModels)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 32),
               child: Center(
                 child: SizedBox(
@@ -1432,14 +1435,14 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
         padding: EdgeInsets.only(bottom: wide ? 16 : 8),
         children: [
           if (state.isLoadingModels)
-            const Padding(
+            Padding(
               padding: EdgeInsets.fromLTRB(12, 6, 12, 0),
               child: LinearProgressIndicator(minHeight: 2),
             ),
           if (installed.isNotEmpty) ...[
             _buildSectionHeader(
               context,
-              'INSTALLED',
+              t.models.installed,
               wide: wide,
               trailing: installed.length > 1
                   ? '${installed.length} installed'
@@ -1451,7 +1454,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
           if (catalog.isNotEmpty) ...[
             _buildSectionHeader(
               context,
-              'CATALOG',
+              t.models.catalog,
               wide: wide,
               trailing: '${catalog.length} more',
             ),
@@ -1476,12 +1479,12 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                             .read(modelSelectionControllerProvider.notifier)
                             .loadMoreModels(),
                   child: state.isLoadingMore
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 18,
                           height: 18,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Load more models'),
+                      : Text(t.models.loadMore),
                 ),
               ),
             ),
@@ -1616,9 +1619,9 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                             ),
 
                             if (family.hasMissingFile) ...[
-                              const SizedBox(width: 6),
+                              SizedBox(width: 6),
                               Tooltip(
-                                message: 'File missing — download again',
+                                message: t.models.fileMissing,
                                 child: Icon(
                                   Icons.report_gmailerrorred_rounded,
                                   size: 15,
@@ -1628,7 +1631,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                             ],
                           ],
                         ),
-                        const SizedBox(height: 3),
+                        SizedBox(height: 3),
                         Text(
                           meta,
                           maxLines: 1,
@@ -1638,7 +1641,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                           ),
                         ),
                         if (fit != null) ...[
-                          const SizedBox(height: 2),
+                          SizedBox(height: 2),
                           Text(
                             fit.text,
                             maxLines: 1,
@@ -1691,7 +1694,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
     final colorScheme = Theme.of(context).colorScheme;
     return IconButton(
       onPressed: onTap,
-      tooltip: expanded ? 'Hide details' : 'Show details',
+      tooltip: expanded ? t.models.hideDetails : t.models.showDetails,
       padding: EdgeInsets.zero,
       constraints: const BoxConstraints.tightFor(width: 34, height: 40),
       iconSize: 22,
@@ -1733,7 +1736,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
     final identity = <String>[
       family.parameterRange,
       model.promptFormatId,
-      model.isCustom ? 'Custom' : model.effectiveSource.label,
+      model.isCustom ? t.models.custom : model.effectiveSource.label,
     ].join(' · ');
 
     final progress = ref.watch(
@@ -1753,7 +1756,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
               color: colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: 6),
           Text(
             model.description,
             style: textTheme.bodyMedium?.copyWith(
@@ -1761,7 +1764,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
             ),
           ),
           if (model.isCustom) ...[
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             Align(
               alignment: Alignment.centerLeft,
               child: Container(
@@ -1771,7 +1774,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
-                  'Custom',
+                  t.models.custom,
                   style: textTheme.labelSmall?.copyWith(
                     fontWeight: FontWeight.w700,
                     color: colorScheme.onTertiaryContainer,
@@ -1781,7 +1784,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
             ),
           ],
           if (model.capabilities.isNotEmpty) ...[
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             Wrap(
               spacing: 8,
               runSpacing: 8,
@@ -1799,7 +1802,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
           // The ledger is where a variant is downloaded, so it is always here
           // for a model that is not; a choice between variants keeps it too.
           if (family.variantCount > 1 || !model.isDownloaded) ...[
-            const SizedBox(height: 18),
+            SizedBox(height: 18),
             _buildVariantLedger(
               context,
               family,
@@ -1810,28 +1813,32 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
           // "install to estimate" and an empty file table would only repeat
           // what the row already says.
           if (model.isDownloaded) ...[
-            const SizedBox(height: 18),
+            SizedBox(height: 18),
             _buildDetailSection(
               context,
-              'On this device',
+              t.models.onThisDevice,
               _buildFitMeter(context, model),
             ),
-            const SizedBox(height: 16),
-            _buildDetailSection(context, 'File', _buildFacts(context, model)),
+            SizedBox(height: 16),
+            _buildDetailSection(
+              context,
+              t.models.file,
+              _buildFacts(context, model),
+            ),
           ],
           // A file that is here has actions of its own; a file that is coming
           // down keeps its progress and pause. A catalog row with nothing in
           // flight is downloaded from the ledger above it.
           if (model.isDownloaded || progress != null) ...[
-            const SizedBox(height: 14),
+            SizedBox(height: 14),
             Divider(
               height: 1,
               color: colorScheme.outlineVariant.withValues(alpha: 0.6),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             if (model.fileMissing) ...[
               _buildMissingFileNotice(context, model),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
             ],
             _buildDetailActions(context, model, isSelected: isSelected),
           ],
@@ -1937,7 +1944,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
         // what the chat is running.
         if (inUse) {
           return Tooltip(
-            message: 'In use',
+            message: t.models.inUse,
             child: SizedBox(
               width: 40,
               height: 40,
@@ -1962,7 +1969,9 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
           onPressed: model.isDownloaded
               ? () => controller.selectModel(model)
               : () => _handleDownload(model),
-          tooltip: model.isDownloaded ? 'Use this model' : 'Download',
+          tooltip: model.isDownloaded
+              ? t.models.useThisModel
+              : t.models.download,
           padding: EdgeInsets.zero,
           constraints: const BoxConstraints.tightFor(width: 36, height: 40),
           iconSize: model.isDownloaded ? 21 : 22,
@@ -2041,7 +2050,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
             size: 20,
             color: colorScheme.error,
           ),
-          const SizedBox(width: 10),
+          SizedBox(width: 10),
           Expanded(
             child: Text(
               "This model's file is missing from this device. Download it "
@@ -2130,32 +2139,32 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                   children: [
                     SizedBox(
                       width: sizeColumnWidth,
-                      child: columnHeader('Quant'),
+                      child: columnHeader(t.models.quant),
                     ),
                     Expanded(
                       child: columnHeader(
-                        compact ? 'Fit' : 'Fit on this device',
+                        compact ? t.models.fit : t.models.fitOnDevice,
                       ),
                     ),
                     if (showContext)
                       SizedBox(
                         width: contextColumnWidth,
                         child: columnHeader(
-                          'Context',
+                          t.models.context,
                           alignment: Alignment.centerRight,
                         ),
                       ),
                     SizedBox(
                       width: costColumnWidth,
                       child: columnHeader(
-                        'Size',
+                        t.models.size,
                         alignment: Alignment.centerRight,
                       ),
                     ),
                     SizedBox(
                       width: actionColumnWidth,
                       child: columnHeader(
-                        'Action',
+                        t.models.action,
                         alignment: Alignment.centerRight,
                       ),
                     ),
@@ -2256,8 +2265,6 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
       });
     }
     final remoteContext = repoId == null ? null : _remoteContextByRepo[repoId];
-    final contextFromRemote =
-        metadata?.contextLength == null && remoteContext != null;
     final providedContext = metadata?.contextLength ?? remoteContext;
     int? runnableContext;
     if (metadata != null) {
@@ -2282,13 +2289,13 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
         : '${_formatContext(providedContext)} / '
               '${_formatContext(runnableContext)}';
     final contextTooltip = !hasContext
-        ? 'Context is read from the GGUF file once the model is installed.'
+        ? t.models.contextFromGguf
         : runnableContext == null || runnableContext <= 0
-        ? 'The model provides ${_formatContext(providedContext)} context'
-              '${contextFromRemote ? ', read from Hugging Face' : ''}; this '
-              'device cannot estimate how much of it fits.'
-        : 'The model provides ${_formatContext(providedContext)} context; about '
-              '${_formatContext(runnableContext)} fit this device.';
+        ? t.models.modelProvidesNoFit(context: _formatContext(providedContext))
+        : t.models.modelProvidesFit(
+            context: _formatContext(providedContext),
+            runnable: _formatContext(runnableContext),
+          );
 
     // The ledger's action column is that variant's own control: a download for
     // a file that is not here, the circle the rows use once it is, a live
@@ -2309,7 +2316,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
       action = IconButton(
         onPressed: () => _handleDownload(variant.model),
         tooltip: variant.quantization == null
-            ? 'Download'
+            ? t.models.download
             : 'Download ${variant.quantization}',
         visualDensity: VisualDensity.compact,
         iconSize: 20,
@@ -2325,7 +2332,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
     } else {
       action = IconButton(
         onPressed: () => controller.selectModel(variant.model),
-        tooltip: 'Use this model',
+        tooltip: t.models.useThisModel,
         visualDensity: VisualDensity.compact,
         iconSize: 20,
         color: colorScheme.primary,
@@ -2371,8 +2378,8 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                     child: badgeColor == null
                         ? Tooltip(
                             message: device == null
-                                ? 'Reading this device\'s memory…'
-                                : 'Fit is not known for this file',
+                                ? t.models.readingMemory
+                                : t.models.fitUnknown,
                             child: Text(
                               '—',
                               style: textTheme.labelSmall?.copyWith(
@@ -2398,13 +2405,13 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                                 compact
                                     ? switch (rating!) {
                                         ModelCompatibilityRating.recommended =>
-                                          'Fits',
+                                          t.models.fits,
                                         ModelCompatibilityRating.shouldRun =>
                                           'OK',
                                         ModelCompatibilityRating.mayBeSlow =>
-                                          'Slow',
+                                          t.models.slow,
                                         ModelCompatibilityRating.memoryRisk =>
-                                          'Risk',
+                                          t.models.risk,
                                         ModelCompatibilityRating
                                             .notRecommended =>
                                           'No',
@@ -2446,7 +2453,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                       alignment: Alignment.centerRight,
                       child: Text(
                         sizeBytes == null
-                            ? (compact ? '—' : 'Install to estimate')
+                            ? (compact ? '—' : t.models.installToEstimate)
                             : exactBytes == null
                             ? '~${_formatBytes(sizeBytes)}'
                             : _formatBytes(exactBytes),
@@ -2466,7 +2473,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                       child: action,
                     ),
                   ),
-                  const SizedBox(width: 6),
+                  SizedBox(width: 6),
                 ],
               ),
             ),
@@ -2490,7 +2497,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
             color: colorScheme.onSurfaceVariant,
           ),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         child,
       ],
     );
@@ -2523,7 +2530,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
             color: color,
             backgroundColor: colorScheme.surfaceContainerHighest,
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
         ],
         Text(
           _fitLabel(model),
@@ -2537,35 +2544,37 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
 
   Widget _buildFacts(BuildContext context, LlmModel model) {
     final facts = <(String, String)>[
-      ('Kind', model.isCustom ? 'Custom' : 'Built-in'),
-      ('Source', model.effectiveSource.label),
-      ('Prompt format', model.promptFormatId),
+      (t.models.kind, model.isCustom ? t.models.custom : t.models.builtIn),
+      (t.models.source, model.effectiveSource.label),
+      (t.models.promptFormat, model.promptFormatId),
       (
-        'Vision projector',
+        t.models.visionProjector,
         model.mmprojLocalFileName ??
             (model.mmprojDownloadUrl != null
-                ? 'Downloads with the model'
-                : 'None'),
+                ? t.models.downloadsWith
+                : t.models.none),
       ),
       (
-        'Installed',
+        t.models.installedLabel,
         model.isDownloaded
-            ? 'Yes'
+            ? t.common.yes
             : model.fileMissing
-            ? 'File missing'
+            ? t.models.fileMissingShort
             : 'No',
       ),
       (
-        'Capabilities',
+        t.models.capabilities,
         model.capabilities.isEmpty
-            ? 'None'
+            ? t.models.none
             : model.capabilities
                   .map((capability) => capability.label)
                   .join(', '),
       ),
-      if (model.localFileName != null) ('Local file', model.localFileName!),
-      if (model.isExternal) ('External file', model.externalPath ?? 'Unknown'),
-      if (model.downloadUrl != null) ('Download URL', model.downloadUrl!),
+      if (model.localFileName != null)
+        (t.models.localFile, model.localFileName!),
+      if (model.isExternal)
+        (t.models.externalFile, model.externalPath ?? t.models.unknown),
+      if (model.downloadUrl != null) (t.models.downloadUrl, model.downloadUrl!),
       ('ID', model.id),
     ];
 
@@ -2646,9 +2655,9 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                   size: 18,
                   color: colorScheme.primary,
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: 8),
                 Text(
-                  'In use',
+                  t.models.inUse,
                   style: textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w600,
                     color: colorScheme.primary,
@@ -2659,7 +2668,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
           else
             FilledButton.tonal(
               onPressed: () => controller.selectModel(model),
-              child: const Text('Use this model'),
+              child: Text(t.models.useThisModel),
             ),
           // A quiet action, not an outlined pill: the file's metadata is
           // reference material, while Delete is the only action here that
@@ -2667,7 +2676,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
           TextButton.icon(
             onPressed: () => context.push(AppRoutes.modelDetailsFor(model.id)),
             icon: const Icon(Icons.science_outlined, size: 16),
-            label: const Text('GGUF metadata'),
+            label: Text(t.models.ggufMetadata),
             style: TextButton.styleFrom(
               foregroundColor: colorScheme.onSurfaceVariant,
               visualDensity: VisualDensity.compact,
@@ -2679,7 +2688,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
               foregroundColor: colorScheme.error,
               visualDensity: VisualDensity.compact,
             ),
-            child: Text(model.isExternal ? 'Remove' : 'Delete'),
+            child: Text(model.isExternal ? t.models.remove : t.models.delete),
           ),
         ],
       );
@@ -2691,11 +2700,11 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
           Expanded(
             child: _ModelDownloadBar(modelId: model.id, isSelected: false),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           IconButton(
             onPressed: () => controller.pauseDownload(model.id),
             icon: const Icon(Icons.pause_circle_outline_rounded),
-            tooltip: 'Pause download',
+            tooltip: t.models.pauseDownload,
             color: colorScheme.primary,
           ),
         ],
@@ -2705,13 +2714,15 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
     return FilledButton.icon(
       onPressed: loading ? null : () => _handleDownload(model),
       icon: loading
-          ? const SizedBox(
+          ? SizedBox(
               width: 16,
               height: 16,
               child: CircularProgressIndicator(strokeWidth: 2),
             )
           : const Icon(Icons.download_rounded, size: 18),
-      label: Text(quantization == null ? 'Download' : 'Download $quantization'),
+      label: Text(
+        quantization == null ? t.models.download : 'Download $quantization',
+      ),
     );
   }
 
@@ -2732,12 +2743,12 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
     // either it has not been read yet or the last read failed.
     final isEmptyCatalog = !hasSearch && !hasFilters;
     final message = isEmptyCatalog
-        ? 'No models yet.'
+        ? t.models.noModelsYet
         : hasSearch && hasFilters
-        ? 'No models match the search query and selected filters.'
+        ? t.models.noMatchQueryFilters
         : hasSearch
-        ? 'No models match your search.'
-        : 'No models match the selected filters.';
+        ? t.models.noMatchQuery
+        : t.models.noMatchFilters;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -2754,28 +2765,26 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 6),
+              SizedBox(height: 6),
               Text(
                 isEmptyCatalog
-                    ? 'The list is read from Hugging Face, not compiled into '
-                          'the app. Connect to the internet and load it again.'
-                    : 'Try adjusting your search or removing filters to see '
-                          'more models.',
+                    ? t.models.catalogOffline
+                    : t.models.adjustSearch,
                 style: textTheme.bodyMedium?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
               if (isEmptyCatalog) ...[
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 FilledButton.tonal(
                   onPressed: () => ref
                       .read(modelSelectionControllerProvider.notifier)
                       .refreshCatalog(),
-                  child: const Text('Load models'),
+                  child: Text(t.models.loadModels),
                 ),
               ],
               if (hasSearch || hasFilters) ...[
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -2788,7 +2797,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                               .read(modelSelectionControllerProvider.notifier)
                               .clearSearch();
                         },
-                        child: const Text('Clear Search'),
+                        child: Text(t.models.clearSearchTitle),
                       ),
                     if (hasFilters)
                       FilledButton.tonal(
@@ -2805,7 +2814,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                           unawaited(controller.setParameterRange(null));
                           controller.clearFilters();
                         },
-                        child: const Text('Clear Filters'),
+                        child: Text(t.models.clearFiltersTitle),
                       ),
                   ],
                 ),
@@ -2882,7 +2891,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
               fontWeight: FontWeight.w700,
             ),
           ),
-          const SizedBox(height: 2),
+          SizedBox(height: 2),
           SelectableText(
             value,
             style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurface),
@@ -2916,7 +2925,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(_capabilityIcon(capability), size: 16, color: foregroundColor),
-          const SizedBox(width: 6),
+          SizedBox(width: 6),
           Text(
             capability.label.toLowerCase(),
             style: textTheme.labelMedium?.copyWith(
@@ -2955,7 +2964,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Add a model',
+                  t.models.addAModel,
                   style: Theme.of(sheetContext).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -2964,38 +2973,34 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
             ),
             ListTile(
               leading: const Icon(Icons.folder_open_rounded),
-              title: const Text('Import GGUF from this device'),
-              subtitle: const Text(
-                'Read metadata, then copy it in or keep it where it is',
-              ),
+              title: Text(t.models.importFromDevice),
+              subtitle: Text(t.models.importFromDeviceHint),
               onTap: () =>
                   Navigator.of(sheetContext).pop(_AddModelAction.importFile),
             ),
             ListTile(
               leading: const Icon(Icons.travel_explore_rounded),
-              title: const Text('Browse a Hugging Face repository'),
-              subtitle: const Text('author/repository or huggingface.co link'),
+              title: Text(t.models.browseRepository),
+              subtitle: Text('author/repository or huggingface.co link'),
               onTap: () => Navigator.of(
                 sheetContext,
               ).pop(_AddModelAction.huggingFaceRepo),
             ),
             ListTile(
               leading: const Icon(Icons.link_rounded),
-              title: const Text('Add a direct download link'),
-              subtitle: const Text('Any direct .gguf URL'),
+              title: Text(t.models.addDirectLink),
+              subtitle: Text(t.models.directLinkHint),
               onTap: () =>
                   Navigator.of(sheetContext).pop(_AddModelAction.directUrl),
             ),
             ListTile(
               leading: const Icon(Icons.vpn_key_outlined),
-              title: const Text('Add a Hugging Face token'),
-              subtitle: const Text(
-                'Higher download limits; sent only to huggingface.co',
-              ),
+              title: Text(t.models.addToken),
+              subtitle: Text(t.models.addTokenHint),
               onTap: () =>
                   Navigator.of(sheetContext).pop(_AddModelAction.token),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
           ],
         ),
       ),
@@ -3017,8 +3022,8 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
           SnackBar(
             content: Text(
               change == HuggingFaceTokenChange.saved
-                  ? 'Token saved. The catalog and downloads will use it.'
-                  : 'Token removed. Downloads are anonymous again.',
+                  ? t.models.tokenSaved
+                  : t.models.tokenRemoved,
             ),
             behavior: SnackBarBehavior.floating,
           ),
@@ -3042,7 +3047,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return AlertDialog(
-              title: const Text('Add Model'),
+              title: Text(t.models.addModelTitle),
               content: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -3050,7 +3055,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                     TextField(
                       autofocus: true,
                       decoration: InputDecoration(
-                        labelText: 'Model link *',
+                        labelText: t.models.modelLink,
                         hintText: 'https://.../model.gguf',
                         errorText: urlError,
                         border: const OutlineInputBorder(),
@@ -3064,10 +3069,10 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                         }
                       },
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     TextField(
                       decoration: InputDecoration(
-                        labelText: 'Name *',
+                        labelText: t.models.modelName,
                         errorText: nameError,
                         border: const OutlineInputBorder(),
                       ),
@@ -3079,10 +3084,10 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                         }
                       },
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     TextField(
                       decoration: InputDecoration(
-                        labelText: 'Parameter size *',
+                        labelText: t.models.parameterSize,
                         hintText: 'e.g. 1.5B or 800M',
                         errorText: sizeError,
                         border: const OutlineInputBorder(),
@@ -3095,37 +3100,37 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                         }
                       },
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     TextField(
-                      decoration: const InputDecoration(
-                        labelText: 'Description (optional)',
+                      decoration: InputDecoration(
+                        labelText: t.models.description,
                         border: OutlineInputBorder(),
                       ),
                       minLines: 2,
                       maxLines: 4,
                       onChanged: (value) => description = value,
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16),
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        'Capabilities (optional)',
+                        t.models.capabilitiesOptional,
                         style: Theme.of(context).textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        'Choose one or more chips. If this is a Hugging Face model, the app will also try to infer matching capabilities automatically.',
+                        t.models.capabilitiesHint,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10),
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Wrap(
@@ -3163,7 +3168,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel'),
+                  child: Text(t.common.cancel),
                 ),
                 FilledButton(
                   onPressed: () async {
@@ -3173,19 +3178,19 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
 
                     if (!_isValidUrl(downloadUrl)) {
                       setDialogState(() {
-                        urlError = 'Enter a valid http/https URL.';
+                        urlError = t.models.urlError;
                       });
                       hasError = true;
                     }
                     if (normalizedName.isEmpty) {
                       setDialogState(() {
-                        nameError = 'Name is required.';
+                        nameError = t.models.nameError;
                       });
                       hasError = true;
                     }
                     if (!_isValidParameterSize(normalizedSize)) {
                       setDialogState(() {
-                        sizeError = 'Use format like 1.5B, 800M, 360M.';
+                        sizeError = t.models.sizeError;
                       });
                       hasError = true;
                     }
@@ -3202,7 +3207,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
                           capabilities: selectedCapabilities.toList(),
                         );
                   },
-                  child: const Text('Add'),
+                  child: Text(t.models.add),
                 ),
               ],
             );
@@ -3227,22 +3232,26 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
 
   void _showDeleteConfirmation(BuildContext context, LlmModel model) {
     final message = model.isExternal
-        ? 'Remove ${model.name} from InstaLLM? The original file at '
-              '${model.externalPath} stays on your device.'
+        ? t.models.removeExternal(
+            name: model.name,
+            path: '${model.externalPath}',
+          )
         : model.modelSource == ModelSource.imported
-        ? 'Remove ${model.name}? The imported copy stored by InstaLLM will '
-              'be deleted to free up storage space.'
-        : 'Are you sure you want to delete ${model.name}? This will free up '
-              'storage space.';
+        ? t.models.removeImported(name: model.name)
+        : t.models.deleteConfirm(name: model.name);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(model.isExternal ? 'Remove Model?' : 'Delete Model?'),
+        title: Text(
+          model.isExternal
+              ? t.models.removeModelTitle
+              : t.models.deleteModelTitle,
+        ),
         content: Text(message),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text('Cancel'),
           ),
           TextButton(
             onPressed: () {
@@ -3254,7 +3263,7 @@ class _ModelSelectionPageState extends ConsumerState<ModelSelectionPage> {
             style: TextButton.styleFrom(
               foregroundColor: Theme.of(context).colorScheme.error,
             ),
-            child: const Text('Delete'),
+            child: Text(t.models.delete),
           ),
         ],
       ),
@@ -3311,12 +3320,12 @@ class _StorageSheetState extends ConsumerState<_StorageSheet> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Storage',
+                t.models.storage,
                 style: textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 4),
+              SizedBox(height: 4),
               Text(
                 [
                   installed.length == 1
@@ -3329,7 +3338,7 @@ class _StorageSheetState extends ConsumerState<_StorageSheet> {
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               if (installed.isEmpty)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8),
@@ -3378,7 +3387,7 @@ class _StorageSheetState extends ConsumerState<_StorageSheet> {
               style: textTheme.bodyMedium,
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           FutureBuilder<int>(
             future: _sizeOf(model),
             builder: (context, snapshot) {
@@ -3396,7 +3405,7 @@ class _StorageSheetState extends ConsumerState<_StorageSheet> {
               );
             },
           ),
-          const SizedBox(width: 4),
+          SizedBox(width: 4),
           IconButton(
             onPressed: () {
               // Measured again if the deletion does not go through.
@@ -3404,7 +3413,7 @@ class _StorageSheetState extends ConsumerState<_StorageSheet> {
               widget.onDelete(model);
             },
             icon: const Icon(Icons.delete_outline, size: 20),
-            tooltip: 'Delete ${model.name}',
+            tooltip: t.models.deleteNamed(name: model.name),
             color: colorScheme.error,
             visualDensity: VisualDensity.compact,
           ),
@@ -3437,13 +3446,13 @@ class _ModelDownloadBar extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         LinearProgressIndicator(
           value: progress.progress,
           backgroundColor: colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(4),
         ),
-        const SizedBox(height: 4),
+        SizedBox(height: 4),
         Text(
           '${_formatBytes(progress.received)} / ${_formatBytes(progress.total)}',
           style: Theme.of(context).textTheme.labelSmall?.copyWith(

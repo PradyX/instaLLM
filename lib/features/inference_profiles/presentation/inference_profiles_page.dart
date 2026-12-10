@@ -5,6 +5,7 @@ import 'package:installm/features/conversations/domain/context_policy.dart'
     show formatTokens;
 import 'package:installm/features/inference_profiles/application/inference_profiles_controller.dart';
 import 'package:installm/features/inference_profiles/domain/inference_profile.dart';
+import 'package:installm/i18n/strings.g.dart';
 
 /// Lists built-in and custom inference profiles and lets one be activated.
 class InferenceProfilesPage extends ConsumerWidget {
@@ -18,13 +19,13 @@ class InferenceProfilesPage extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Inference Profiles')),
+      appBar: AppBar(title: Text(t.profiles.title)),
       floatingActionButton: state.isReadOnly
           ? null
           : FloatingActionButton.extended(
               onPressed: () => _openEditor(context, ref, null),
               icon: const Icon(Icons.add),
-              label: const Text('New profile'),
+              label: Text(t.profiles.newProfile),
             ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
@@ -36,18 +37,9 @@ class InferenceProfilesPage extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Profiles bundle runtime settings',
-                    style: textTheme.titleSmall,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Context size, threads, GPU offload and sampling. The '
-                    'active profile is used for every request, and a profile '
-                    'only changes what you set in it — everything else keeps '
-                    'the app default for this device.',
-                    style: textTheme.bodySmall,
-                  ),
+                  Text(t.profiles.bundleTitle, style: textTheme.titleSmall),
+                  SizedBox(height: 6),
+                  Text(t.profiles.bundleBody, style: textTheme.bodySmall),
                 ],
               ),
             ),
@@ -67,19 +59,19 @@ class InferenceProfilesPage extends ConsumerWidget {
                   ),
                 ),
                 trailing: IconButton(
-                  tooltip: 'Dismiss',
+                  tooltip: t.composer.dismiss,
                   icon: const Icon(Icons.close),
                   onPressed: notifier.clearError,
                 ),
               ),
             ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           _ActiveProfilePreview(profile: state.activeProfile),
-          const SizedBox(height: 16),
-          Text('Built-in', style: textTheme.titleSmall),
-          const SizedBox(height: 4),
+          SizedBox(height: 16),
+          Text(t.profiles.builtIn, style: textTheme.titleSmall),
+          SizedBox(height: 4),
           Text(
-            'Shipped with InstaLLM. Duplicate one to change it.',
+            t.profiles.builtInNote,
             style: textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
@@ -91,13 +83,12 @@ class InferenceProfilesPage extends ConsumerWidget {
               onSelect: () => notifier.select(profile.id),
               onDuplicate: () => _duplicate(context, ref, profile),
             ),
-          const SizedBox(height: 16),
-          Text('Custom', style: textTheme.titleSmall),
-          const SizedBox(height: 4),
+          SizedBox(height: 16),
+          Text(t.profiles.custom, style: textTheme.titleSmall),
+          SizedBox(height: 4),
           if (state.customProfiles.isEmpty)
             Text(
-              'No custom profiles yet. Create one for a device, a model size '
-              'or a workflow you keep coming back to.',
+              t.profiles.customEmpty,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
@@ -134,9 +125,9 @@ class InferenceProfilesPage extends ConsumerWidget {
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Saved "${saved.name}".'),
+        content: Text(t.profiles.savedNamed(name: saved.name)),
         action: SnackBarAction(
-          label: 'Activate',
+          label: t.profiles.activate,
           onPressed: () =>
               ref.read(inferenceProfilesProvider.notifier).select(saved.id),
         ),
@@ -157,9 +148,9 @@ class InferenceProfilesPage extends ConsumerWidget {
       _showError(context, ref);
       return;
     }
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('Created "${copy.name}".')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(t.profiles.createdNamed(name: copy.name))),
+    );
   }
 
   Future<void> _confirmDelete(
@@ -170,19 +161,16 @@ class InferenceProfilesPage extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text('Delete "${profile.name}"?'),
-        content: const Text(
-          'The profile is removed from this device. Conversations are not '
-          'affected.',
-        ),
+        title: Text(t.profiles.deleteTitle(name: profile.name)),
+        content: Text(t.profiles.deleteBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: Text(t.common.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Delete'),
+            child: Text(t.profiles.delete),
           ),
         ],
       ),
@@ -197,16 +185,16 @@ class InferenceProfilesPage extends ConsumerWidget {
       _showError(context, ref);
       return;
     }
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('Deleted "${profile.name}".')));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(t.profiles.deletedNamed(name: profile.name))),
+    );
   }
 
   void _showError(BuildContext context, WidgetRef ref) {
     final message = ref.read(inferenceProfilesProvider).errorMessage;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(message ?? 'That did not work.')));
+    ).showSnackBar(SnackBar(content: Text(message ?? t.profiles.failed)));
   }
 }
 
@@ -240,21 +228,21 @@ class _ActiveProfilePreview extends ConsumerWidget {
                   size: 18,
                   color: colorScheme.primary,
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Active: ${profile.name}',
+                    t.profiles.activeNamed(name: profile.name),
                     style: textTheme.titleSmall,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8),
             Text(resolved.summaryLabel, style: textTheme.bodySmall),
-            const SizedBox(height: 2),
+            SizedBox(height: 2),
             Text(resolved.outputLabel, style: textTheme.bodySmall),
             for (final note in resolved.notes) ...[
-              const SizedBox(height: 6),
+              SizedBox(height: 6),
               Text(
                 '• $note',
                 style: textTheme.bodySmall?.copyWith(
@@ -314,7 +302,7 @@ class _ProfileTile extends StatelessWidget {
         ),
         onTap: onSelect,
         trailing: PopupMenuButton<_ProfileAction>(
-          tooltip: 'Profile actions',
+          tooltip: t.profiles.actions,
           onSelected: (action) {
             switch (action) {
               case _ProfileAction.duplicate:
@@ -326,19 +314,19 @@ class _ProfileTile extends StatelessWidget {
             }
           },
           itemBuilder: (context) => [
-            const PopupMenuItem(
+            PopupMenuItem(
               value: _ProfileAction.duplicate,
-              child: Text('Duplicate'),
+              child: Text(t.profiles.duplicate),
             ),
             if (onEdit != null)
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: _ProfileAction.edit,
-                child: Text('Edit'),
+                child: Text(t.profiles.edit),
               ),
             if (onDelete != null)
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: _ProfileAction.delete,
-                child: Text('Delete'),
+                child: Text(t.profiles.delete),
               ),
           ],
         ),
@@ -408,11 +396,13 @@ class _InferenceProfileEditorPageState
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.profile == null ? 'New profile' : 'Edit profile'),
+        title: Text(
+          widget.profile == null ? t.profiles.newProfile : t.profiles.editTitle,
+        ),
         actions: [
           TextButton(
             onPressed: _isSaving ? null : _save,
-            child: Text(_isSaving ? 'Saving...' : 'Save'),
+            child: Text(_isSaving ? t.profiles.saving : t.profiles.save),
           ),
         ],
       ),
@@ -426,12 +416,12 @@ class _InferenceProfileEditorPageState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('On this device', style: textTheme.titleSmall),
-                  const SizedBox(height: 6),
+                  Text(t.profiles.onThisDevice, style: textTheme.titleSmall),
+                  SizedBox(height: 6),
                   Text(resolved.summaryLabel, style: textTheme.bodySmall),
                   Text(resolved.outputLabel, style: textTheme.bodySmall),
                   for (final note in resolved.notes) ...[
-                    const SizedBox(height: 6),
+                    SizedBox(height: 6),
                     Text(
                       '• $note',
                       style: textTheme.bodySmall?.copyWith(
@@ -443,32 +433,32 @@ class _InferenceProfileEditorPageState
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           TextField(
             controller: _nameController,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(
-              labelText: 'Name',
+            decoration: InputDecoration(
+              labelText: t.profiles.name,
               border: OutlineInputBorder(),
             ),
             onChanged: (value) =>
                 setState(() => _draft = _draft.copyWith(name: value)),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           TextField(
             controller: _descriptionController,
             maxLines: 2,
-            decoration: const InputDecoration(
-              labelText: 'Description (optional)',
+            decoration: InputDecoration(
+              labelText: t.profiles.description,
               border: OutlineInputBorder(),
             ),
             onChanged: (value) =>
                 setState(() => _draft = _draft.copyWith(description: value)),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16),
           _overrideGroup(
-            title: 'Context size',
-            subtitle: 'How much conversation the model can see at once',
+            title: t.profiles.contextSize,
+            subtitle: t.profiles.contextSizeHint,
             enabled: _draft.contextTokens != null,
             onToggle: (enabled) => setState(() {
               _draft = enabled
@@ -476,7 +466,7 @@ class _InferenceProfileEditorPageState
                   : _draft.copyWith(clearContextTokens: true);
             }),
             child: _choiceSlider(
-              label: 'Context window',
+              label: t.profiles.contextWindow,
               choices: _contextChoices,
               value: _draft.contextTokens ?? 4096,
               onChanged: (value) => setState(
@@ -485,8 +475,8 @@ class _InferenceProfileEditorPageState
             ),
           ),
           _overrideGroup(
-            title: 'Prompt batch size',
-            subtitle: 'Tokens processed per batch while reading the prompt',
+            title: t.profiles.promptBatch,
+            subtitle: t.profiles.promptBatchHint,
             enabled: _draft.batchTokens != null,
             onToggle: (enabled) => setState(() {
               _draft = enabled
@@ -494,7 +484,7 @@ class _InferenceProfileEditorPageState
                   : _draft.copyWith(clearBatchTokens: true);
             }),
             child: _choiceSlider(
-              label: 'Batch size',
+              label: t.profiles.batchSize,
               choices: _batchChoices,
               value: _draft.batchTokens ?? 512,
               onChanged: (value) =>
@@ -502,8 +492,8 @@ class _InferenceProfileEditorPageState
             ),
           ),
           _overrideGroup(
-            title: 'Threads',
-            subtitle: 'Compute threads for generation and prompt processing',
+            title: t.profiles.threads,
+            subtitle: t.profiles.threadsHint,
             enabled: _draft.threads != null || _draft.threadsBatch != null,
             onToggle: (enabled) => setState(() {
               _draft = enabled
@@ -516,7 +506,7 @@ class _InferenceProfileEditorPageState
             child: Column(
               children: [
                 _intSlider(
-                  label: 'Generation threads',
+                  label: t.profiles.generationThreads,
                   value: _draft.threads ?? 4,
                   min: 1,
                   max: 16,
@@ -524,7 +514,7 @@ class _InferenceProfileEditorPageState
                       setState(() => _draft = _draft.copyWith(threads: value)),
                 ),
                 _intSlider(
-                  label: 'Prompt threads',
+                  label: t.profiles.promptThreads,
                   value: _draft.threadsBatch ?? 4,
                   min: 1,
                   max: 16,
@@ -536,8 +526,8 @@ class _InferenceProfileEditorPageState
             ),
           ),
           _overrideGroup(
-            title: 'GPU offload',
-            subtitle: 'Layers kept on the GPU and where the KV cache lives',
+            title: t.profiles.gpuOffload,
+            subtitle: t.profiles.gpuOffloadHint,
             enabled: _draft.gpuLayers != null || _draft.offloadKqv != null,
             onToggle: (enabled) => setState(() {
               _draft = enabled
@@ -550,7 +540,7 @@ class _InferenceProfileEditorPageState
             child: Column(
               children: [
                 _intSlider(
-                  label: 'GPU layers',
+                  label: t.profiles.gpuLayers,
                   value: _draft.gpuLayers ?? 32,
                   min: 0,
                   max: 200,
@@ -561,7 +551,7 @@ class _InferenceProfileEditorPageState
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Keep KV cache on GPU'),
+                  title: Text(t.profiles.keepKv),
                   value: _draft.offloadKqv ?? false,
                   onChanged: (value) => setState(
                     () => _draft = _draft.copyWith(offloadKqv: value),
@@ -571,8 +561,8 @@ class _InferenceProfileEditorPageState
             ),
           ),
           _overrideGroup(
-            title: 'Sampling',
-            subtitle: 'Overrides the sampling settings in Settings',
+            title: t.profiles.sampling,
+            subtitle: t.profiles.samplingHint,
             enabled:
                 _draft.temperature != null ||
                 _draft.topP != null ||
@@ -589,7 +579,7 @@ class _InferenceProfileEditorPageState
             child: Column(
               children: [
                 _doubleSlider(
-                  label: 'Temperature',
+                  label: t.profiles.temperature,
                   value: _draft.temperature ?? 0.7,
                   min: 0,
                   max: 2,
@@ -598,7 +588,7 @@ class _InferenceProfileEditorPageState
                   ),
                 ),
                 _doubleSlider(
-                  label: 'Top-p',
+                  label: t.profiles.topP,
                   value: _draft.topP ?? 0.9,
                   min: 0.1,
                   max: 1,
@@ -606,7 +596,7 @@ class _InferenceProfileEditorPageState
                       setState(() => _draft = _draft.copyWith(topP: value)),
                 ),
                 _intSlider(
-                  label: 'Top-k',
+                  label: t.profiles.topK,
                   value: _draft.topK ?? 40,
                   min: 1,
                   max: 100,
@@ -617,8 +607,8 @@ class _InferenceProfileEditorPageState
             ),
           ),
           _overrideGroup(
-            title: 'Answer length',
-            subtitle: 'Maximum tokens generated for one answer',
+            title: t.profiles.answerLength,
+            subtitle: t.profiles.answerLengthHint,
             enabled: _draft.maxOutputTokens != null,
             onToggle: (enabled) => setState(() {
               _draft = enabled
@@ -626,7 +616,7 @@ class _InferenceProfileEditorPageState
                   : _draft.copyWith(clearMaxOutputTokens: true);
             }),
             child: _choiceSlider(
-              label: 'Maximum output',
+              label: t.profiles.maximumOutput,
               choices: _outputChoices,
               value: _draft.maxOutputTokens ?? 512,
               onChanged: (value) => setState(
@@ -644,7 +634,7 @@ class _InferenceProfileEditorPageState
     if (name.isEmpty) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Give the profile a name.')));
+      ).showSnackBar(SnackBar(content: Text(t.profiles.nameRequired)));
       return;
     }
 
@@ -662,9 +652,9 @@ class _InferenceProfileEditorPageState
 
     if (saved == null) {
       final message = ref.read(inferenceProfilesProvider).errorMessage;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message ?? 'Could not save the profile.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message ?? t.profiles.saveFailed)));
       return;
     }
     Navigator.of(context).pop(saved);

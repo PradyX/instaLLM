@@ -540,3 +540,266 @@ language:
   indonesian: Bahasa Indonesia
   saveError: Could not save the language. Check available storage and try again.
   changed: Language changed.
+
+profiles:
+  title: Inference Profiles
+  newProfile: New profile
+  bundleTitle: Profiles bundle runtime settings
+  bundleBody: "Context size, threads, GPU offload and sampling. The active profile is used for every request, and a profile only changes what you set in it — everything else keeps the app default for this device."
+  builtIn: Built-in
+  builtInNote: Shipped with InstaLLM. Duplicate one to change it.
+  custom: Custom
+  customEmpty: "No custom profiles yet. Create one for a device, a model size or a workflow you keep coming back to."
+  savedNamed: "Saved \"${name}\"."
+  activate: Activate
+  createdNamed: "Created \"${name}\"."
+  deleteTitle: "Delete \"${name}\"?"
+  deleteBody: The profile is removed from this device. Conversations are not affected.
+  delete: Delete
+  deletedNamed: "Deleted \"${name}\"."
+  failed: That did not work.
+  activeNamed: "Active: ${name}"
+  actions: Profile actions
+  duplicate: Duplicate
+  edit: Edit
+  editTitle: Edit profile
+  saving: Saving...
+  save: Save
+  onThisDevice: On this device
+  name: Name
+  description: Description (optional)
+  contextSize: Context size
+  contextSizeHint: How much conversation the model can see at once
+  contextWindow: Context window
+  promptBatch: Prompt batch size
+  promptBatchHint: Tokens processed per batch while reading the prompt
+  batchSize: Batch size
+  threads: Threads
+  threadsHint: Compute threads for generation and prompt processing
+  generationThreads: Generation threads
+  promptThreads: Prompt threads
+  gpuOffload: GPU offload
+  gpuOffloadHint: Layers kept on the GPU and where the KV cache lives
+  keepKv: Keep KV cache on GPU
+  sampling: Sampling
+  samplingHint: Overrides the sampling settings in Settings
+  temperature: Temperature
+  topP: Top-p
+  topK: Top-k
+  answerLength: Answer length
+  answerLengthHint: Maximum tokens generated for one answer
+  maximumOutput: Maximum output
+  nameRequired: Give the profile a name.
+  saveFailed: Could not save the profile.
+  gpuLayers: GPU layers
+
+benchmark:
+  title: Benchmark
+  tabLocal: Local Benchmark
+  tabCompare: Compare
+  tabTools: Tool Calls
+  localTitle: Local LLM Benchmark
+  localSubtitle: Runs the same short prompt across every downloaded model for a fair on-device comparison.
+  prompt: Prompt
+  maxOutput: Max output
+  run: Run Benchmark
+  running: Running Benchmark...
+  stopChat: Stop the current chat response before running the local benchmark.
+  benchmarkingCount: "Benchmarking ${count} downloaded model(s)..."
+  noModels: No local models are available yet. Download one from Model Selection to start benchmarking.
+  results: Results
+  history: History
+  clear: Clear
+  historyEmpty: No saved runs yet. Every benchmark is stored on this device so you can compare configurations over time.
+  historyNote: Saved runs include the runtime configuration and device snapshot, so results stay comparable across releases.
+  latency: Latency
+  tokensPerSec: Tokens/sec
+  output: Output
+  firstToken: First token
+  promptTokEst: Prompt tok/s (est.)
+  peakMemory: Peak memory
+  unknownError: Unknown benchmark error.
+  responsePreview: Response Preview
+  kvOnGpu: KV on GPU
+  runtimeMissing: Runtime configuration was not reported by this build.
+  error: Error
+  deviceSummary: "Device: ${summary}"
+  editSuitePrompt: Edit suite prompt
+  save: Save
+  modelComparison: Model Comparison
+  compareSubtitle: "Send one prompt to ${min}–${max} installed models and see each answer with its own speed, tokens and memory numbers."
+  models: Models
+  ggufNeeded: "Choose at least two downloaded GGUF models, or install a GGUF model to compare one."
+  oneAtATime: Models run one at a time — the next is loaded only after the previous answer finishes — so two models are never resident at once.
+  promptHint: What should every model answer?
+  promptNote: "Sent unchanged to every model, with the same ${tokens}-token output budget and the same context window."
+  promptSuite: Prompt suite
+  promptsCount: "${count} of ${max} prompts"
+  suiteHint: "Add prompts to send the same models a whole set of questions in one run. Each prompt keeps its own answers, and “Run ${count} prompts” runs them in order."
+  suiteEditTooltip: Tap to edit, ✕ to remove
+  suiteAddHint: Another prompt for the same models
+  add: Add
+  clearSuiteAnswers: Clear suite answers
+  blind: Blind comparison
+  blindOn: Answers are labelled A, B, C… without model names until you reveal or pick one.
+  blindOff: Model names stay visible next to each answer.
+  savedSets: Saved sets
+  saveCurrent: Save current
+  loadingSets: Loading saved sets…
+  newerVersion: Saved sets were written by a newer version of InstaLLM and cannot be read here.
+  comparing: Comparing...
+  compareModels: Compare Models
+  stop: Stop
+  runPrompts: "Run ${count} prompts"
+  clearResults: Clear Results
+  suiteAnswers: Suite answers
+  answers: Answers
+  stoppedPartial: Stopped — the last answer may be partial
+  preferredLabel: "Preferred: ${label}"
+  preferredAnswer: "Preferred answer: "
+  export: Export
+  revealAll: Reveal all
+  clearPreferred: Clear preferred
+  suitePromptPosition: "Suite prompt ${position} of ${total}"
+  finishing: Finishing comparison...
+  runningPosition: "Running ${position} of ${total}: ${model}..."
+  promptPosition: "Prompt ${index} of ${total}"
+  notRun: "Not run: the suite was stopped before this prompt."
+  deleteSetTitle: Delete this saved set?
+  saveSetTitle: Save comparison set
+  name: Name
+  exportStoppedSuite: Export a stopped suite?
+  exportStoppedSuiteBody: "The suite was stopped early: the last answer may be partial and some prompts were not run. The export says so."
+  exportAnyway: Export anyway
+  suiteCopied: "Suite copied as ${format}."
+  nothingToExport: There is nothing to export yet.
+  exportFailed: "Export failed: ${error}"
+  exportStoppedRun: Export a stopped run?
+  exportStoppedRunBody: The last answer may be partial. The export says the run was stopped.
+  comparisonCopied: "Comparison copied as ${format}."
+  revealModel: Reveal this model
+  copyAnswer: Copy answer
+  answerCopied: Answer copied.
+  clearHistoryTitle: Clear benchmark history?
+  clearHistoryBody: This removes every saved benchmark run from this device.
+  historyCleared: Benchmark history cleared.
+  clearFailed: "Could not clear benchmark history: ${error}"
+  downloadFirst: Download at least one local model to run benchmarks.
+  failedLocal: "Failed to run local benchmark: ${error}"
+  savedSetsHint: Save the models and prompt you use often, then load them again in one tap. Nothing leaves the device.
+  savedSetsReadOnly: Saved sets were written by a newer version of InstaLLM, so they can be loaded but not changed here.
+  stopChatCompare: Stop the current chat response before comparing models.
+
+models:
+  title: Models
+  back: Back
+  estimating: Estimating...
+  couldNotEstimate: Could not estimate
+  installToEstimate: Install to estimate
+  metadataUnavailable: Metadata unavailable
+  needsAbout: "Needs about ${required} · device memory unknown"
+  clearFilters: Clear filters
+  addModel: Add model
+  clear: Clear
+  searchHint: Search models
+  clearSearch: Clear search
+  sortBestFit: "Sort: Best fit"
+  sortSmallest: "Sort: Smallest"
+  sortModels: Sort models
+  bestFitOption: Best fit for this device
+  smallestFirst: Smallest first
+  bestFit: Best fit
+  onlyFits: Only what fits here
+  filters: FILTERS
+  task: Task
+  allModels: All models
+  parameters: Parameters
+  thisMac: This Mac
+  thisDevice: This device
+  disk: DISK
+  storageUnknown: Storage unknown
+  installed: INSTALLED
+  catalog: CATALOG
+  loadMore: Load more models
+  fileMissing: File missing — download again
+  hideDetails: Hide details
+  showDetails: Show details
+  custom: Custom
+  onThisDevice: On this device
+  file: File
+  inUse: In use
+  useThisModel: Use this model
+  download: Download
+  quant: Quant
+  fitOnDevice: Fit on this device
+  fit: Fit
+  context: Context
+  size: Size
+  action: Action
+  contextFromGguf: Context is read from the GGUF file once the model is installed.
+  modelProvides: "The model provides ${context} context"
+  modelProvidesAbout: "The model provides ${context} context; about ${requested} is requested."
+  downloadQuant: "Download ${quant}"
+  fitUnknown: Fit is not known for this file
+  readingMemory: Reading this device's memory…
+  fits: Fits
+  slow: Slow
+  risk: Risk
+  kind: Kind
+  builtIn: Built-in
+  source: Source
+  promptFormat: Prompt format
+  visionProjector: Vision projector
+  downloadsWith: Downloads with the model
+  none: None
+  installedLabel: Installed
+  fileMissingShort: File missing
+  capabilities: Capabilities
+  localFile: Local file
+  externalFile: External file
+  downloadUrl: Download URL
+  unknown: Unknown
+  remove: Remove
+  delete: Delete
+  pauseDownload: Pause download
+  noModelsYet: No models yet.
+  noMatchQueryFilters: No models match the search query and selected filters.
+  noMatchQuery: No models match your search.
+  noMatchFilters: No models match the selected filters.
+  catalogOffline: The list is read from Hugging Face, not compiled into the app. Connect to the internet and load it again.
+  adjustSearch: Try adjusting your search or removing filters to see more.
+  loadModels: Load models
+  clearSearchTitle: Clear Search
+  clearFiltersTitle: Clear Filters
+  addAModel: Add a model
+  importFromDevice: Import GGUF from this device
+  importFromDeviceHint: Read metadata, then copy it in or keep it where it is
+  browseRepository: Browse a Hugging Face repository
+  addDirectLink: Add a direct download link
+  directLinkHint: Any direct .gguf URL
+  addToken: Add a Hugging Face token
+  addTokenHint: Higher download limits; sent only to huggingface.co
+  tokenSaved: Token saved. The catalog and downloads will use it.
+  tokenRemoved: Token removed. Downloads are anonymous again.
+  addModelTitle: Add Model
+  modelLink: Model link
+  modelName: Name
+  parameterSize: Parameter size
+  description: Description (optional)
+  capabilitiesOptional: Capabilities (optional)
+  capabilitiesHint: Choose one or more chips. If this is a Hugging Face model, the app will also try to infer matching capabilities automatically.
+  fileLocationUnknown: Model file location is unknown.
+  ggufMetadata: GGUF metadata
+  modelProvidesNoFit: "The model provides ${context} context; this device cannot estimate how much of it fits."
+  modelProvidesFit: "The model provides ${context} context; about ${runnable} fit this device."
+  removeExternal: "Remove ${name} from InstaLLM? The original file at ${path} stays on your device."
+  removeImported: "Remove ${name}? The imported copy stored by InstaLLM will be deleted to free up storage space."
+  deleteConfirm: "Are you sure you want to delete ${name}? This will free up storage space."
+  removeModelTitle: Remove Model?
+  deleteModelTitle: Delete Model?
+  storage: Storage
+  deleteNamed: "Delete ${name}"
+  urlError: Enter a valid http/https URL.
+  nameError: Name is required.
+  sizeError: Use format like 1.5B, 800M, 360M.
+  add: Add

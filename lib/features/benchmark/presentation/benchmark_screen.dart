@@ -14,6 +14,7 @@ import 'package:installm/features/benchmark/presentation/tool_calling_tab.dart';
 import 'package:installm/features/home/presentation/home_controller.dart';
 import 'package:installm/features/model_selection/domain/llm_model.dart';
 import 'package:installm/features/model_selection/presentation/model_selection_controller.dart';
+import 'package:installm/i18n/strings.g.dart';
 
 class BenchmarkScreen extends ConsumerStatefulWidget {
   const BenchmarkScreen({super.key});
@@ -54,21 +55,19 @@ class _BenchmarkScreenState extends ConsumerState<BenchmarkScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Clear benchmark history?'),
-        content: const Text(
-          'This removes every saved benchmark run from this device.',
-        ),
+        title: Text(t.benchmark.clearHistoryTitle),
+        content: Text(t.benchmark.clearHistoryBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: Text(t.common.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
             style: TextButton.styleFrom(
               foregroundColor: Theme.of(dialogContext).colorScheme.error,
             ),
-            child: const Text('Clear'),
+            child: Text(t.benchmark.clear),
           ),
         ],
       ),
@@ -80,24 +79,22 @@ class _BenchmarkScreenState extends ConsumerState<BenchmarkScreen> {
       history.clearRuns();
       if (!mounted) return;
       setState(() => _history = const []);
-      _showSnackBar('Benchmark history cleared.');
+      _showSnackBar(t.benchmark.historyCleared);
     } catch (error) {
       if (!mounted) return;
-      _showSnackBar('Could not clear benchmark history: $error');
+      _showSnackBar(t.benchmark.clearFailed(error: '$error'));
     }
   }
 
   Future<void> _runLocalBenchmark(List<LlmModel> models) async {
     if (models.isEmpty) {
-      _showSnackBar('Download at least one local model to run benchmarks.');
+      _showSnackBar(t.benchmark.downloadFirst);
       return;
     }
 
     final generationStatus = ref.read(homeGenerationStatusProvider);
     if (generationStatus.isGenerating) {
-      _showSnackBar(
-        'Stop the current chat response before running a local benchmark.',
-      );
+      _showSnackBar(t.benchmark.stopChat);
       return;
     }
 
@@ -134,7 +131,7 @@ class _BenchmarkScreenState extends ConsumerState<BenchmarkScreen> {
     } catch (error) {
       if (!mounted) return;
       setState(() {
-        _localError = 'Failed to run local benchmark: $error';
+        _localError = t.benchmark.failedLocal(error: '$error');
       });
     } finally {
       if (mounted) {
@@ -164,9 +161,9 @@ class _BenchmarkScreenState extends ConsumerState<BenchmarkScreen> {
         .isBusy;
 
     final tabs = <Widget>[
-      const Tab(text: 'Local Benchmark'),
-      const Tab(text: 'Compare'),
-      const Tab(text: 'Tool Calls'),
+      Tab(text: t.benchmark.tabLocal),
+      Tab(text: t.benchmark.tabCompare),
+      Tab(text: t.benchmark.tabTools),
     ];
     final views = <Widget>[
       _buildLocalBenchmarkTab(
@@ -184,7 +181,7 @@ class _BenchmarkScreenState extends ConsumerState<BenchmarkScreen> {
         length: tabs.length,
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Benchmark'),
+            title: Text(t.benchmark.title),
             bottom: TabBar(tabs: tabs),
           ),
           body: TabBarView(children: views),
@@ -225,20 +222,20 @@ class _BenchmarkScreenState extends ConsumerState<BenchmarkScreen> {
                         color: colorScheme.onPrimaryContainer,
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Local LLM Benchmark',
+                            t.benchmark.localTitle,
                             style: textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
                           ),
-                          const SizedBox(height: 4),
+                          SizedBox(height: 4),
                           Text(
-                            'Runs the same short prompt across every downloaded model for a fair on-device comparison.',
+                            t.benchmark.localSubtitle,
                             style: textTheme.bodySmall?.copyWith(
                               color: colorScheme.onSurfaceVariant,
                             ),
@@ -248,30 +245,30 @@ class _BenchmarkScreenState extends ConsumerState<BenchmarkScreen> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: 16),
                 _InfoPill(
-                  label: 'Prompt',
+                  label: t.benchmark.prompt,
                   value: BenchmarkService.benchmarkPrompt,
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 _InfoPill(
-                  label: 'Max output',
+                  label: t.benchmark.maxOutput,
                   value: '${BenchmarkService.benchmarkMaxTokens} tokens',
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: 16),
                 FilledButton.icon(
                   onPressed: _isRunningLocal || chatGenerationActive
                       ? null
                       : () => _runLocalBenchmark(downloadedModels),
                   icon: _isRunningLocal
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 18,
                           height: 18,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.play_arrow_rounded),
                   label: Text(
-                    _isRunningLocal ? 'Running Benchmark...' : 'Run Benchmark',
+                    _isRunningLocal ? t.benchmark.running : t.benchmark.run,
                   ),
                 ),
               ],
@@ -283,8 +280,7 @@ class _BenchmarkScreenState extends ConsumerState<BenchmarkScreen> {
             padding: const EdgeInsets.only(top: 12),
             child: _NoticeCard(
               icon: Icons.info_outline_rounded,
-              text:
-                  'Stop the current chat response before running the local benchmark.',
+              text: t.benchmark.stopChat,
             ),
           ),
         if (_localError != null)
@@ -307,12 +303,14 @@ class _BenchmarkScreenState extends ConsumerState<BenchmarkScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Benchmarking ${downloadedModels.length} downloaded model(s)...',
+                      t.benchmark.benchmarkingCount(
+                        count: downloadedModels.length,
+                      ),
                       style: textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10),
                     const LinearProgressIndicator(),
                   ],
                 ),
@@ -332,7 +330,7 @@ class _BenchmarkScreenState extends ConsumerState<BenchmarkScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
             child: Text(
-              'Results',
+              t.benchmark.results,
               style: textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
               ),
@@ -350,7 +348,7 @@ class _BenchmarkScreenState extends ConsumerState<BenchmarkScreen> {
           child: Row(
             children: [
               Text(
-                'History',
+                t.benchmark.history,
                 style: textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
@@ -360,27 +358,26 @@ class _BenchmarkScreenState extends ConsumerState<BenchmarkScreen> {
                 TextButton.icon(
                   onPressed: _isRunningLocal ? null : _clearHistory,
                   icon: const Icon(Icons.delete_outline_rounded, size: 18),
-                  label: const Text('Clear'),
+                  label: Text(t.benchmark.clear),
                 ),
             ],
           ),
         ),
         if (_isLoadingHistory)
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
             child: LinearProgressIndicator(),
           )
         else if (_history.isEmpty)
-          const _NoticeCard(
+          _NoticeCard(
             icon: Icons.history_rounded,
-            text:
-                'No saved runs yet. Every benchmark is stored on this device so you can compare configurations over time.',
+            text: t.benchmark.historyEmpty,
           )
         else ...[
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
-              'Saved runs include the runtime configuration and device snapshot, so results stay comparable across releases.',
+              t.benchmark.historyNote,
               style: textTheme.bodySmall?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
@@ -464,7 +461,7 @@ class _LocalBenchmarkResultCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
-                    isError ? 'Error' : result.model.parameterSize,
+                    isError ? t.benchmark.error : result.model.parameterSize,
                     style: textTheme.labelMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                       color: isError
@@ -475,37 +472,37 @@ class _LocalBenchmarkResultCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             if (!isError)
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
                   _MetricChip(
-                    label: 'Latency',
+                    label: t.benchmark.latency,
                     value: '${result.latencyMs} ms',
                   ),
                   _MetricChip(
-                    label: 'Tokens/sec',
+                    label: t.benchmark.tokensPerSec,
                     value: result.tokensPerSecond.toStringAsFixed(1),
                   ),
                   _MetricChip(
-                    label: 'Output',
+                    label: t.benchmark.output,
                     value: '${result.generatedTokens} tok',
                   ),
                   if (result.ttftMs != null)
                     _MetricChip(
-                      label: 'First token',
+                      label: t.benchmark.firstToken,
                       value: '${result.ttftMs} ms',
                     ),
                   if (result.promptTokensPerSecond != null)
                     _MetricChip(
-                      label: 'Prompt tok/s (est.)',
+                      label: t.benchmark.promptTokEst,
                       value: result.promptTokensPerSecond!.toStringAsFixed(1),
                     ),
                   if (result.peakMemoryBytes != null)
                     _MetricChip(
-                      label: 'Peak memory',
+                      label: t.benchmark.peakMemory,
                       value: formatBytesCompact(result.peakMemoryBytes!),
                     ),
                 ],
@@ -522,17 +519,17 @@ class _LocalBenchmarkResultCard extends StatelessWidget {
               ),
             if (isError)
               Text(
-                result.errorMessage ?? 'Unknown benchmark error.',
+                result.errorMessage ?? t.benchmark.unknownError,
                 style: textTheme.bodyMedium?.copyWith(color: colorScheme.error),
               )
             else ...[
               Text(
-                'Response Preview',
+                t.benchmark.responsePreview,
                 style: textTheme.labelLarge?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 6),
+              SizedBox(height: 6),
               Text(
                 result.responsePreview,
                 maxLines: 4,
@@ -558,12 +555,10 @@ String _resultConfigurationLabel(LocalBenchmarkResult result) {
     if (result.threads != null) '${result.threads} threads',
     if (result.gpuLayers != null && result.gpuLayers! > 0)
       '${result.gpuLayers} GPU layers',
-    if (result.offloadKqv == true) 'KV on GPU',
+    if (result.offloadKqv == true) t.benchmark.kvOnGpu,
     if (quantization != null && quantization.isNotEmpty) quantization,
   ];
-  return parts.isEmpty
-      ? 'Runtime configuration was not reported by this build.'
-      : parts.join(' · ');
+  return parts.isEmpty ? t.benchmark.runtimeMissing : parts.join(' · ');
 }
 
 /// One persisted benchmark run.
@@ -606,7 +601,7 @@ class _BenchmarkHistoryCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
-                      'Error',
+                      t.benchmark.error,
                       style: textTheme.labelSmall?.copyWith(
                         color: colorScheme.onErrorContainer,
                         fontWeight: FontWeight.w700,
@@ -615,7 +610,7 @@ class _BenchmarkHistoryCard extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: 4),
             Text(
               '${formatRunTimestamp(record.timestamp)} · '
               '${record.configurationLabel}',
@@ -624,43 +619,43 @@ class _BenchmarkHistoryCard extends StatelessWidget {
               ),
             ),
             if (!isError) ...[
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
                   _MetricChip(
-                    label: 'Tokens/sec',
+                    label: t.benchmark.tokensPerSec,
                     value: record.tokensPerSecond.toStringAsFixed(1),
                   ),
                   if (record.ttftMs != null)
                     _MetricChip(
-                      label: 'First token',
+                      label: t.benchmark.firstToken,
                       value: '${record.ttftMs} ms',
                     ),
                   if (record.promptTokensPerSecond != null)
                     _MetricChip(
-                      label: 'Prompt tok/s (est.)',
+                      label: t.benchmark.promptTokEst,
                       value: record.promptTokensPerSecond!.toStringAsFixed(1),
                     ),
                   if (record.peakMemoryBytes != null)
                     _MetricChip(
-                      label: 'Peak memory',
+                      label: t.benchmark.peakMemory,
                       value: formatBytesCompact(record.peakMemoryBytes!),
                     ),
                 ],
               ),
               if (record.deviceSummary != null) ...[
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Text(
-                  'Device: ${record.deviceSummary}',
+                  t.benchmark.deviceSummary(summary: record.deviceSummary!),
                   style: textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
               ],
             ] else if (record.errorMessage != null) ...[
-              const SizedBox(height: 6),
+              SizedBox(height: 6),
               Text(
                 record.errorMessage!,
                 style: textTheme.bodySmall?.copyWith(color: colorScheme.error),
@@ -747,7 +742,7 @@ class _InfoPill extends StatelessWidget {
               fontWeight: FontWeight.w700,
             ),
           ),
-          const SizedBox(height: 4),
+          SizedBox(height: 4),
           Text(value, style: textTheme.bodyMedium),
         ],
       ),
@@ -786,7 +781,7 @@ class _NoticeCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Icon(icon, color: foregroundColor, size: 20),
-            const SizedBox(width: 10),
+            SizedBox(width: 10),
             Expanded(
               child: Text(
                 text,
@@ -848,24 +843,24 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
     final edited = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Edit suite prompt'),
+        title: Text(t.benchmark.editSuitePrompt),
         content: TextField(
           controller: editController,
           autofocus: true,
           minLines: 2,
           maxLines: 5,
           maxLength: ComparisonSet.maximumPromptLength,
-          decoration: const InputDecoration(border: OutlineInputBorder()),
+          decoration: InputDecoration(border: OutlineInputBorder()),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(t.common.cancel),
           ),
           FilledButton(
             onPressed: () =>
                 Navigator.of(dialogContext).pop(editController.text.trim()),
-            child: const Text('Save'),
+            child: Text(t.benchmark.save),
           ),
         ],
       ),
@@ -907,24 +902,23 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                     color: colorScheme.onTertiaryContainer,
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Model Comparison',
+                        t.benchmark.modelComparison,
                         style: textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: 4),
                       Text(
-                        'Send one prompt to '
-                        '${ModelComparisonService.minimumModels}–'
-                        '${ModelComparisonService.maximumModels} installed '
-                        'models and see each answer with its own speed, tokens '
-                        'and memory numbers.',
+                        t.benchmark.compareSubtitle(
+                          min: ModelComparisonService.minimumModels,
+                          max: ModelComparisonService.maximumModels,
+                        ),
                         style: textTheme.bodySmall?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                         ),
@@ -936,7 +930,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         Card(
           clipBehavior: Clip.antiAlias,
           child: Padding(
@@ -948,7 +942,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                   children: [
                     Expanded(
                       child: Text(
-                        'Models',
+                        t.benchmark.models,
                         style: textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
@@ -963,11 +957,10 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 if (installedModels.isEmpty)
                   Text(
-                    'No local models are installed yet. Download or import a '
-                    'GGUF model to compare one.',
+                    t.benchmark.ggufNeeded,
                     style: textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
@@ -985,11 +978,9 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                         ),
                     ],
                   ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 Text(
-                  'Models run one at a time — the next is loaded only after '
-                  'the previous answer finishes — so two models are never '
-                  'resident at once.',
+                  t.benchmark.oneAtATime,
                   style: textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),
@@ -998,7 +989,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: 12),
         Card(
           clipBehavior: Clip.antiAlias,
           child: Padding(
@@ -1007,38 +998,38 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Prompt',
+                  t.benchmark.prompt,
                   style: textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 TextField(
                   controller: _promptController,
                   enabled: !state.isBusy,
                   minLines: 2,
                   maxLines: 4,
                   onChanged: controller.setPrompt,
-                  decoration: const InputDecoration(
-                    hintText: 'What should every model answer?',
+                  decoration: InputDecoration(
+                    hintText: t.benchmark.promptHint,
                     border: OutlineInputBorder(),
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Text(
-                  'Sent unchanged to every model, with the same '
-                  '${ModelComparisonService.defaultMaxTokens}-token output '
-                  'budget and the same context window.',
+                  t.benchmark.promptNote(
+                    tokens: ModelComparisonService.defaultMaxTokens,
+                  ),
                   style: textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
-                const SizedBox(height: 14),
+                SizedBox(height: 14),
                 Row(
                   children: [
                     Expanded(
                       child: Text(
-                        'Prompt suite',
+                        t.benchmark.promptSuite,
                         style: textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
@@ -1053,18 +1044,15 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 6),
+                SizedBox(height: 6),
                 Text(
-                  'Add prompts to send the same models a whole set of '
-                  'questions in one run. Each prompt keeps its own answers, '
-                  'and “Run ${state.activePrompts.length} prompts” runs them '
-                  'in order.',
+                  t.benchmark.suiteHint(count: state.activePrompts.length),
                   style: textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
                 if (state.suitePrompts.isNotEmpty) ...[
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -1079,7 +1067,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                             state.suitePrompts[index],
                             overflow: TextOverflow.ellipsis,
                           ),
-                          tooltip: 'Tap to edit, ✕ to remove',
+                          tooltip: t.benchmark.suiteEditTooltip,
                           onPressed: state.isBusy
                               ? null
                               : () => _editSuitePrompt(index),
@@ -1092,7 +1080,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                 ],
                 if (state.activePrompts.length <
                     ComparisonSet.maximumPrompts) ...[
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10),
                   Row(
                     children: [
                       Expanded(
@@ -1102,17 +1090,17 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                           minLines: 1,
                           maxLines: 3,
                           onSubmitted: (_) => _addSuitePrompt(),
-                          decoration: const InputDecoration(
-                            hintText: 'Another prompt for the same models',
+                          decoration: InputDecoration(
+                            hintText: t.benchmark.suiteAddHint,
                             border: OutlineInputBorder(),
                             isDense: true,
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: 8),
                       OutlinedButton(
                         onPressed: state.isBusy ? null : _addSuitePrompt,
-                        child: const Text('Add'),
+                        child: Text(t.benchmark.add),
                       ),
                     ],
                   ),
@@ -1123,10 +1111,10 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                     child: TextButton.icon(
                       onPressed: controller.clearSuite,
                       icon: const Icon(Icons.delete_sweep_outlined, size: 18),
-                      label: const Text('Clear suite answers'),
+                      label: Text(t.benchmark.clearSuiteAnswers),
                     ),
                   ),
-                const SizedBox(height: 6),
+                SizedBox(height: 6),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   dense: true,
@@ -1134,23 +1122,20 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                   onChanged: state.isBusy
                       ? null
                       : (value) => controller.setBlind(value),
-                  title: const Text('Blind comparison'),
+                  title: Text(t.benchmark.blind),
                   subtitle: Text(
-                    state.blind
-                        ? 'Answers are labelled A, B, C… without model names '
-                              'until you reveal or pick one.'
-                        : 'Model names stay visible next to each answer.',
+                    state.blind ? t.benchmark.blindOn : t.benchmark.blindOff,
                     style: textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ),
-                const SizedBox(height: 14),
+                SizedBox(height: 14),
                 Row(
                   children: [
                     Expanded(
                       child: Text(
-                        'Saved sets',
+                        t.benchmark.savedSets,
                         style: textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
@@ -1159,21 +1144,20 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                     TextButton.icon(
                       onPressed: state.isBusy ? null : _saveCurrentAsSet,
                       icon: const Icon(Icons.bookmark_add_outlined, size: 18),
-                      label: const Text('Save current'),
+                      label: Text(t.benchmark.saveCurrent),
                     ),
                   ],
                 ),
                 if (!state.savedSetsReady)
                   Text(
-                    'Loading saved sets…',
+                    t.benchmark.loadingSets,
                     style: textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
                   )
                 else if (state.savedSets.isEmpty)
                   Text(
-                    'Save the models and prompt you use often, then load them '
-                    'again in one tap. Nothing leaves the device.',
+                    t.benchmark.savedSetsHint,
                     style: textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
@@ -1207,8 +1191,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                     Padding(
                       padding: const EdgeInsets.only(top: 6),
                       child: Text(
-                        'Saved sets were written by a newer version of InstaLLM '
-                        ', so they can be loaded but not changed here.',
+                        t.benchmark.savedSetsReadOnly,
                         style: textTheme.bodySmall?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                         ),
@@ -1231,13 +1214,13 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                         IconButton(
                           onPressed: controller.dismissNotice,
                           iconSize: 16,
-                          tooltip: 'Dismiss',
+                          tooltip: t.composer.dismiss,
                           icon: const Icon(Icons.close_rounded),
                         ),
                       ],
                     ),
                   ),
-                const SizedBox(height: 14),
+                SizedBox(height: 14),
                 Wrap(
                   spacing: 10,
                   runSpacing: 10,
@@ -1247,21 +1230,23 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                           ? controller.run
                           : null,
                       icon: state.isBusy
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 18,
                               height: 18,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : const Icon(Icons.play_arrow_rounded),
                       label: Text(
-                        state.isBusy ? 'Comparing...' : 'Compare Models',
+                        state.isBusy
+                            ? t.benchmark.comparing
+                            : t.benchmark.compareModels,
                       ),
                     ),
                     if (state.isBusy)
                       OutlinedButton.icon(
                         onPressed: controller.cancel,
                         icon: const Icon(Icons.stop_rounded),
-                        label: const Text('Stop'),
+                        label: Text(t.benchmark.stop),
                       ),
                     if (state.activePrompts.length >= 2)
                       FilledButton.tonalIcon(
@@ -1270,7 +1255,9 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                             : null,
                         icon: const Icon(Icons.playlist_play_rounded),
                         label: Text(
-                          'Run ${state.activePrompts.length} prompts',
+                          t.benchmark.runPrompts(
+                            count: state.activePrompts.length,
+                          ),
                         ),
                       ),
                     if ((state.hasResults || state.hasSuiteResults) &&
@@ -1278,7 +1265,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                       TextButton.icon(
                         onPressed: controller.clear,
                         icon: const Icon(Icons.clear_all_rounded),
-                        label: const Text('Clear Results'),
+                        label: Text(t.benchmark.clearResults),
                       ),
                   ],
                 ),
@@ -1287,11 +1274,11 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
           ),
         ),
         if (chatBusy)
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(top: 12),
             child: _NoticeCard(
               icon: Icons.info_outline_rounded,
-              text: 'Stop the current chat response before comparing models.',
+              text: t.benchmark.stopChatCompare,
             ),
           ),
         if (state.errorMessage != null)
@@ -1319,7 +1306,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10),
                     LinearProgressIndicator(value: _progressValue(state)),
                   ],
                 ),
@@ -1333,7 +1320,9 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
               children: [
                 Expanded(
                   child: Text(
-                    state.hasSuiteResults ? 'Suite answers' : 'Answers',
+                    state.hasSuiteResults
+                        ? t.benchmark.suiteAnswers
+                        : t.benchmark.answers,
                     style: textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
@@ -1341,7 +1330,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                 ),
                 if (state.wasStopped)
                   Text(
-                    'Stopped — the last answer may be partial',
+                    t.benchmark.stoppedPartial,
                     style: textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
@@ -1355,8 +1344,10 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
               child: _NoticeCard(
                 icon: Icons.favorite_rounded,
                 text: state.isBlindFor(state.preferredModelId!)
-                    ? 'Preferred: ${state.blindLabelFor(state.preferredModelId!)}'
-                    : 'Preferred answer: '
+                    ? t.benchmark.preferredLabel(
+                        label: state.blindLabelFor(state.preferredModelId!),
+                      )
+                    : '${t.benchmark.preferredAnswer}'
                           '${_modelNameFor(state, state.preferredModelId!)}',
               ),
             ),
@@ -1368,7 +1359,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  'Export',
+                  t.benchmark.export,
                   style: textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),
@@ -1394,13 +1385,13 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
                   TextButton.icon(
                     onPressed: state.isBusy ? null : controller.revealAll,
                     icon: const Icon(Icons.visibility_outlined, size: 18),
-                    label: const Text('Reveal all'),
+                    label: Text(t.benchmark.revealAll),
                   ),
                 if (!state.hasSuiteResults && state.preferredModelId != null)
                   TextButton.icon(
                     onPressed: state.isBusy ? null : controller.clearPreferred,
                     icon: const Icon(Icons.clear_rounded, size: 18),
-                    label: const Text('Clear preferred'),
+                    label: Text(t.benchmark.clearPreferred),
                   ),
               ],
             ),
@@ -1457,12 +1448,16 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
     if (suitePrompt != null) {
       final total = state.activePrompts.length;
       final position = (state.suiteRuns.length + 1).clamp(1, total);
-      return 'Suite prompt $position of $total'
+      return '${t.benchmark.suitePromptPosition(position: position, total: total)}'
           '${running == null ? '' : ' · $running'}...';
     }
-    if (running == null) return 'Finishing comparison...';
+    if (running == null) return t.benchmark.finishing;
     final position = state.results.length + 1;
-    return 'Running $position of ${state.queuedModelCount}: $running...';
+    return t.benchmark.runningPosition(
+      position: position,
+      total: state.queuedModelCount,
+      model: running,
+    );
   }
 
   /// Progress of the running work: prompts for a suite, models for one run.
@@ -1496,7 +1491,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 6),
             child: Text(
-              'Prompt ${index + 1} of ${state.suiteRuns.length}'
+              '${t.benchmark.promptPosition(index: index + 1, total: state.suiteRuns.length)}'
               '${run.results.isEmpty ? '' : ' · $successful of '
                         '${run.results.length} answered'}',
               style: textTheme.titleSmall?.copyWith(
@@ -1519,7 +1514,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
 
       if (run.wasSkipped) {
         widgets.add(
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(bottom: 16),
             child: _NoticeCard(
               icon: Icons.stop_circle_outlined,
@@ -1546,7 +1541,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
           ),
         );
       }
-      widgets.add(const SizedBox(height: 4));
+      widgets.add(SizedBox(height: 4));
     }
 
     return widgets;
@@ -1578,7 +1573,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete this saved set?'),
+        title: Text(t.benchmark.deleteSetTitle),
         content: Text(
           '“$name” will be forgotten. Models, the prompt in the box and '
           'finished results are not affected.',
@@ -1586,11 +1581,11 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: Text(t.common.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Delete'),
+            child: Text(t.profiles.delete),
           ),
         ],
       ),
@@ -1605,13 +1600,13 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
     return showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Save comparison set'),
+        title: Text(t.benchmark.saveSetTitle),
         content: TextField(
           controller: nameController,
           autofocus: true,
           maxLength: ComparisonSet.maximumNameLength,
-          decoration: const InputDecoration(
-            labelText: 'Name',
+          decoration: InputDecoration(
+            labelText: t.benchmark.name,
             hintText: 'e.g. Small models, short answers',
             border: OutlineInputBorder(),
           ),
@@ -1620,12 +1615,12 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(t.common.cancel),
           ),
           FilledButton(
             onPressed: () =>
                 Navigator.of(dialogContext).pop(nameController.text.trim()),
-            child: const Text('Save'),
+            child: Text(t.benchmark.save),
           ),
         ],
       ),
@@ -1641,19 +1636,16 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('Export a stopped suite?'),
-          content: const Text(
-            'The suite was stopped early: the last answer may be partial and '
-            'some prompts were not run. The export says so.',
-          ),
+          title: Text(t.benchmark.exportStoppedSuite),
+          content: Text(t.benchmark.exportStoppedSuiteBody),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Cancel'),
+              child: Text(t.common.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text('Export anyway'),
+              child: Text(t.benchmark.exportAnyway),
             ),
           ],
         ),
@@ -1669,7 +1661,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
           content: Text(
             copied
                 ? 'Suite copied as ${format.label}.'
-                : 'There is nothing to export yet.',
+                : t.benchmark.nothingToExport,
           ),
           behavior: SnackBarBehavior.floating,
         ),
@@ -1678,7 +1670,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Export failed: $error'),
+          content: Text(t.benchmark.exportFailed(error: '$error')),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -1694,19 +1686,16 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
       final proceed = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('Export a stopped run?'),
-          content: const Text(
-            'The last answer may be partial. The export says the run was '
-            'stopped, so the numbers are still labelled.',
-          ),
+          title: Text(t.benchmark.exportStoppedRun),
+          content: Text(t.benchmark.exportStoppedRunBody),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Cancel'),
+              child: Text(t.common.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text('Export anyway'),
+              child: Text(t.benchmark.exportAnyway),
             ),
           ],
         ),
@@ -1727,7 +1716,7 @@ class _ModelComparisonTabState extends ConsumerState<_ModelComparisonTab> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Export failed: $error'),
+          content: Text(t.benchmark.exportFailed(error: '$error')),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -1796,9 +1785,9 @@ class _ComparisonResultCard extends StatelessWidget {
                         ),
                       ),
                       if (blind) ...[
-                        const SizedBox(width: 6),
+                        SizedBox(width: 6),
                         IconButton(
-                          tooltip: 'Reveal this model',
+                          tooltip: t.benchmark.revealModel,
                           visualDensity: VisualDensity.compact,
                           onPressed: onReveal,
                           icon: const Icon(Icons.visibility_outlined, size: 18),
@@ -1819,7 +1808,7 @@ class _ComparisonResultCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
-                    isError ? 'Error' : result.model.parameterSize,
+                    isError ? t.benchmark.error : result.model.parameterSize,
                     style: textTheme.labelMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                       color: isError
@@ -1830,13 +1819,13 @@ class _ComparisonResultCard extends StatelessWidget {
                 ),
                 if (!isError)
                   IconButton(
-                    tooltip: 'Copy answer',
+                    tooltip: t.benchmark.copyAnswer,
                     visualDensity: VisualDensity.compact,
                     onPressed: () {
                       Clipboard.setData(ClipboardData(text: answer));
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Answer copied.'),
+                        SnackBar(
+                          content: Text(t.benchmark.answerCopied),
                           behavior: SnackBarBehavior.floating,
                         ),
                       );
@@ -1845,7 +1834,7 @@ class _ComparisonResultCard extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             if (isError)
               Text(
                 result.errorMessage ?? 'Unknown comparison error.',
@@ -1857,11 +1846,11 @@ class _ComparisonResultCard extends StatelessWidget {
                 runSpacing: 8,
                 children: [
                   _MetricChip(
-                    label: 'Latency',
+                    label: t.benchmark.latency,
                     value: '${result.latencyMs} ms',
                   ),
                   _MetricChip(
-                    label: 'Tokens/sec',
+                    label: t.benchmark.tokensPerSec,
                     value: result.tokensPerSecond.toStringAsFixed(1),
                   ),
                   _MetricChip(
@@ -1870,36 +1859,36 @@ class _ComparisonResultCard extends StatelessWidget {
                   ),
                   if (result.ttftMs != null)
                     _MetricChip(
-                      label: 'First token',
+                      label: t.benchmark.firstToken,
                       value: '${result.ttftMs} ms',
                     ),
                   if (result.promptTokensPerSecond != null)
                     _MetricChip(
-                      label: 'Prompt tok/s (est.)',
+                      label: t.benchmark.promptTokEst,
                       value: result.promptTokensPerSecond!.toStringAsFixed(1),
                     ),
                   if (result.peakMemoryBytes != null)
                     _MetricChip(
-                      label: 'Peak memory',
+                      label: t.benchmark.peakMemory,
                       value: formatBytesCompact(result.peakMemoryBytes!),
                     ),
                 ],
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Text(
                 _resultConfigurationLabel(result),
                 style: textTheme.bodySmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               SelectableText(
                 answer.isEmpty
                     ? 'No text was produced before the run ended.'
                     : answer,
                 style: textTheme.bodyMedium,
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Align(
                 alignment: Alignment.centerLeft,
                 child: preferred
@@ -1908,7 +1897,7 @@ class _ComparisonResultCard extends StatelessWidget {
                             ? onChoosePreferred
                             : null,
                         icon: const Icon(Icons.favorite_rounded, size: 18),
-                        label: const Text('Preferred'),
+                        label: Text('Preferred'),
                       )
                     : OutlinedButton.icon(
                         onPressed: canChoosePreferred
@@ -1918,7 +1907,7 @@ class _ComparisonResultCard extends StatelessWidget {
                           Icons.favorite_border_rounded,
                           size: 18,
                         ),
-                        label: const Text('Prefer this answer'),
+                        label: Text('Prefer this answer'),
                       ),
               ),
             ],

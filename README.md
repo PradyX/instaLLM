@@ -35,14 +35,14 @@ Every reply is generated on your own device from a model in the app's private st
 
 ## Everything in the app
 
-| | |
-|---|---|
-| ✓ Streaming replies, stop and regenerate | ✓ Vision models and image attachments |
-| ✓ Switch model without losing the chat | ✓ Voice mode with offline Whisper |
-| ✓ Personas and saved memory | ✓ Knowledge collections over your files |
-| ✓ Inference profiles per device class | ✓ Bots, rooms, skills and MCP tools |
-| ✓ Resumable model downloads | ✓ Benchmark across installed models |
-| ✓ Light, dark and accent themes | ✓ Backup and restore in one file |
+<table>
+  <tr><td>✓ Streaming replies, stop and regenerate</td><td>✓ Vision models and image attachments</td></tr>
+  <tr><td>✓ Switch model without losing the chat</td><td>✓ Voice mode with offline Whisper</td></tr>
+  <tr><td>✓ Personas and saved memory</td><td>✓ Knowledge collections over your files</td></tr>
+  <tr><td>✓ Inference profiles per device class</td><td>✓ Bots, rooms, skills and MCP tools</td></tr>
+  <tr><td>✓ Resumable model downloads</td><td>✓ Benchmark across installed models</td></tr>
+  <tr><td>✓ Light, dark and accent themes</td><td>✓ Backup and restore in one file</td></tr>
+</table>
 
 **Chat.** Streaming answers, stop, regenerate, edit and resend. Every reply records the model that wrote it, with speed and token counts. Switch model mid-conversation and the history stays. A context readout shows the budget in use and says when older turns were trimmed.
 

@@ -58,7 +58,7 @@ Every reply is generated on your own device from a model in the app's private st
 
 **Control.** Inference profiles bundle context size, threads, GPU offload and sampling. Sampling presets and manual `temperature` / `top-p` stay available. The theme offers light, dark or system, solid or translucent surfaces, accent colour and contrast.
 
-## Twenty languages
+## Languages supported
 
 | | | | | |
 |---|---|---|---|---|
@@ -129,7 +129,6 @@ The command copies through a temporary directory, keeps partial or corrupt files
 ## Documentation
 
 - [Privacy policy](docs/play_store/privacy_policy.md)
-- [Play Store copy and answers](docs/play_store/README.md)
 - [Linux build notes](scripts/BUILD_LINUX.md)
 - [Native runtime build](scripts/BUILD_LLAMA_CPP_PREBUILTS.md)
 - Local API and tool contract: [`AGENTS.md`](AGENTS.md)

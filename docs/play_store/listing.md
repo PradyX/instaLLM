@@ -74,5 +74,5 @@ Tools
 ## Contact details
 
 Support email: info@prady.website
-Website: https://github.com/PradyX/instaLLM
+Website: https://installm.prady.tech
 Privacy policy: https://prady.website/privacy/insta-llm/

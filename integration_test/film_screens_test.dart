@@ -57,10 +57,8 @@ void main() {
     await _settle(tester, within: const Duration(seconds: 3));
     await _shoot(tester, root, '2-models.png');
 
-    // 3 — a conversation with a reply in it, opened the way a tap opens it.
-    await _go(tester, AppRoutes.home);
-    await _settle(tester, within: const Duration(milliseconds: 1200));
-    await _tap(tester, 'Hey');
+    // 3 — the conversations, with each turn's speed and context beside it.
+    await _go(tester, AppRoutes.conversations);
     await _settle(tester, within: const Duration(seconds: 2));
     await _shoot(tester, root, '3-chat.png');
 
@@ -76,7 +74,7 @@ void main() {
     // 6 — the composer's attach menu, opened but nothing attached.
     await _go(tester, AppRoutes.home);
     await _settle(tester, within: const Duration(seconds: 2));
-    await _tapIcon(tester, Icons.attach_file);
+    await _tapIcon(tester, Icons.attach_file_rounded);
     await _settle(tester, within: const Duration(milliseconds: 1500));
     await _shoot(tester, root, '6-documents.png');
 
@@ -125,27 +123,6 @@ Future<void> _go(WidgetTester tester, String route) async {
   final context = tester.element(find.byType(Navigator).first);
   GoRouter.of(context).go(route);
   await tester.pump(const Duration(milliseconds: 600));
-}
-
-/// Taps the first control labelled [label], and says so when there is none, so
-/// a layout change shows up as a missing page rather than a failed run.
-Future<void> _tap(WidgetTester tester, String label) async {
-  final candidates = [
-    find.text(label),
-    find.text(label, findRichText: true),
-    find.textContaining(label),
-  ];
-  final target = candidates.firstWhere(
-    (finder) => finder.evaluate().isNotEmpty,
-    orElse: () => find.text(label),
-  );
-  if (target.evaluate().isEmpty) {
-    // ignore: avoid_print
-    print('no control labelled "$label"');
-    return;
-  }
-  await tester.tap(target.first);
-  await tester.pump(const Duration(milliseconds: 400));
 }
 
 /// Taps the first [icon], and says so when there is none.

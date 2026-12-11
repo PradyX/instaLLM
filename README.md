@@ -22,13 +22,13 @@
 </p>
 
 <p align="center">
-  <img src="screens/framed/phone/1.png" width="23%" alt="Home">
+  <img src="screens/framed/phone/5.png" width="23%" alt="Home">
+  <img src="screens/framed/phone/1.png" width="23%" alt="Chat">
   <img src="screens/framed/phone/3.png" width="23%" alt="Model catalog">
-  <img src="screens/framed/phone/4.png" width="23%" alt="Appearance">
   <img src="screens/framed/phone/6.png" width="23%" alt="Voice mode">
 </p>
 <p align="center">
-  <sub>Home &nbsp;·&nbsp; Model catalog &nbsp;·&nbsp; Appearance &nbsp;·&nbsp; Voice mode</sub>
+  <sub>Home &nbsp;·&nbsp; Chat &nbsp;·&nbsp; Model catalog &nbsp;·&nbsp; Voice mode</sub>
 </p>
 
 Every reply is generated on your own device from a model in the app's private storage. The app keeps working with the network off once a model is installed.

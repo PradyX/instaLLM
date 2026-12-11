@@ -13,7 +13,7 @@
 migrate_working_dir/
 
 # Xcode resolves the Flutter plugin packages again on every macOS build
-macos/**/xcshareddata/swiftpm/
+**/xcshareddata/swiftpm/
 
 # Signing material is local only: the upload keystore and the passwords that
 # point at it must never be committed from anywhere in the tree.

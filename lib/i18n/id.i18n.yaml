@@ -120,6 +120,7 @@ voice:
   choose: Pilih
   missingVoice: Suara itu tidak lagi terpasang; suara default perangkat digunakan sebagai gantinya.
   speed: Kecepatan
+  sendNow: Kirim sekarang
 common:
   cancel: Batal
   manage: Kelola

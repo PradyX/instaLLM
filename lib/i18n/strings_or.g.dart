@@ -220,6 +220,7 @@ class _Translations$voice$or extends Translations$voice$en {
 	@override String get choose => 'ବାଛନ୍ତୁ';
 	@override String get missingVoice => 'ସେହି କଣ୍ଠ ଏବେ ଇନଷ୍ଟଲ୍ ହୋଇନାହିଁ; ବଦଳରେ ଡିଭାଇସ୍ ଡିଫଲ୍ଟ ବ୍ୟବହାର ହୁଏ।';
 	@override String get speed => 'ଗତି';
+	@override String get sendNow => 'ବର୍ତ୍ତମାନ ପଠାନ୍ତୁ';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsOr {
 			'voice.choose' => 'ବାଛନ୍ତୁ',
 			'voice.missingVoice' => 'ସେହି କଣ୍ଠ ଏବେ ଇନଷ୍ଟଲ୍ ହୋଇନାହିଁ; ବଦଳରେ ଡିଭାଇସ୍ ଡିଫଲ୍ଟ ବ୍ୟବହାର ହୁଏ।',
 			'voice.speed' => 'ଗତି',
+			'voice.sendNow' => 'ବର୍ତ୍ତମାନ ପଠାନ୍ତୁ',
 			'common.cancel' => 'ବାତିଲ୍ କରନ୍ତୁ',
 			'common.manage' => 'ପରିଚାଳନା କରନ୍ତୁ',
 			'common.close' => 'ବନ୍ଦ କରନ୍ତୁ',
@@ -1593,9 +1595,9 @@ extension on TranslationsOr {
 			'profiles.name' => 'ନାମ',
 			'profiles.description' => 'ବର୍ଣ୍ଣନା (ବ al କଳ୍ପିକ)',
 			'profiles.contextSize' => 'ପ୍ରସଙ୍ଗ ଆକାର |',
-			'profiles.contextSizeHint' => 'ମଡେଲ ଏକାଥରକେ କେତେ ବାର୍ତ୍ତାଳାପ ଦେଖିପାରେ |',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'ମଡେଲ ଏକାଥରକେ କେତେ ବାର୍ତ୍ତାଳାପ ଦେଖିପାରେ |',
 			'profiles.contextWindow' => 'ପ୍ରସଙ୍ଗ ୱିଣ୍ଡୋ |',
 			'profiles.promptBatch' => 'ତୁରନ୍ତ ବ୍ୟାଚ୍ ଆକାର |',
 			'profiles.promptBatchHint' => 'ପ୍ରମ୍ପ୍ଟ ପ reading ିବାବେଳେ ପ୍ରତି ବ୍ୟାଚ୍ ଟୋକେନ୍ ପ୍ରକ୍ରିୟାକରଣ |',

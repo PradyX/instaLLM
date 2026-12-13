@@ -120,6 +120,7 @@ voice:
   choose: निवडा
   missingVoice: ती आवाज आता इन्स्टॉल नाही; त्याऐवजी डिव्हाइसचा डीफॉल्ट वापरला जातो.
   speed: वेग
+  sendNow: आता पाठवा
 common:
   cancel: रद्द करा
   manage: व्यवस्थापित करा

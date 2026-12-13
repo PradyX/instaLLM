@@ -220,6 +220,7 @@ class _Translations$voice$as extends Translations$voice$en {
 	@override String get choose => 'বাছক';
 	@override String get missingVoice => 'সেই কণ্ঠ এতিয়া ইনষ্টল হৈ নাই; ইয়াৰ সলনি ডিভাইচ ডিফল্ট ব্যৱহাৰ হয়।';
 	@override String get speed => 'গতি';
+	@override String get sendNow => 'এতিয়াই পঠিয়াওক';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsAs {
 			'voice.choose' => 'বাছক',
 			'voice.missingVoice' => 'সেই কণ্ঠ এতিয়া ইনষ্টল হৈ নাই; ইয়াৰ সলনি ডিভাইচ ডিফল্ট ব্যৱহাৰ হয়।',
 			'voice.speed' => 'গতি',
+			'voice.sendNow' => 'এতিয়াই পঠিয়াওক',
 			'common.cancel' => 'বাতিল কৰক',
 			'common.manage' => 'পৰিচালনা কৰক',
 			'common.close' => 'বন্ধ কৰক',
@@ -1593,9 +1595,9 @@ extension on TranslationsAs {
 			'profiles.name' => 'নাম',
 			'profiles.description' => 'বিৱৰণ (ঐচ্ছিক)',
 			'profiles.contextSize' => 'প্ৰসংগ আকাৰ',
-			'profiles.contextSizeHint' => 'মডেলজনে এবাৰতে কিমান কথা-বতৰা চাব পাৰে',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'মডেলজনে এবাৰতে কিমান কথা-বতৰা চাব পাৰে',
 			'profiles.contextWindow' => 'প্ৰসংগ উইণ্ড\'',
 			'profiles.promptBatch' => 'বেচৰ আকাৰ প্ৰমপ্ট কৰক',
 			'profiles.promptBatchHint' => 'প্ৰমপ্ট পঢ়ি থকাৰ সময়ত প্ৰতিটো বেচত প্ৰক্ৰিয়া কৰা টোকেনসমূহ',

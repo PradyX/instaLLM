@@ -220,6 +220,7 @@ class _Translations$voice$te extends Translations$voice$en {
 	@override String get choose => 'ఎంచుకోండి';
 	@override String get missingVoice => 'ఆ వాయిస్ ఇక ఇన్‌స్టాల్ చేయబడలేదు; బదులుగా పరికర డిఫాల్ట్ ఉపయోగించబడుతుంది.';
 	@override String get speed => 'వేగం';
+	@override String get sendNow => 'ఇప్పుడే పంపండి';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsTe {
 			'voice.choose' => 'ఎంచుకోండి',
 			'voice.missingVoice' => 'ఆ వాయిస్ ఇక ఇన్‌స్టాల్ చేయబడలేదు; బదులుగా పరికర డిఫాల్ట్ ఉపయోగించబడుతుంది.',
 			'voice.speed' => 'వేగం',
+			'voice.sendNow' => 'ఇప్పుడే పంపండి',
 			'common.cancel' => 'రద్దు',
 			'common.manage' => 'నిర్వహించండి',
 			'common.close' => 'మూసివేయండి',
@@ -1593,9 +1595,9 @@ extension on TranslationsTe {
 			'profiles.name' => 'పేరు',
 			'profiles.description' => 'వివరణ (ఐచ్ఛికం)',
 			'profiles.contextSize' => 'సందర్భ పరిమాణం',
-			'profiles.contextSizeHint' => 'మోడల్ ఒకేసారి ఎంత సంభాషణను చూడగలదు',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'మోడల్ ఒకేసారి ఎంత సంభాషణను చూడగలదు',
 			'profiles.contextWindow' => 'సందర్భ విండో',
 			'profiles.promptBatch' => 'ప్రాంప్ట్ బ్యాచ్ పరిమాణం',
 			'profiles.promptBatchHint' => 'ప్రాంప్ట్ చదివేటప్పుడు ఒక్కో బ్యాచ్‌కి టోకెన్‌లు ప్రాసెస్ చేయబడతాయి',

@@ -220,6 +220,7 @@ class _Translations$voice$ml extends Translations$voice$en {
 	@override String get choose => 'തിരഞ്ഞെടുക്കുക';
 	@override String get missingVoice => 'ആ ശബ്ദം ഇനി ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല; പകരം ഡിവൈസ് സ്ഥിരം ഉപയോഗിക്കുന്നു.';
 	@override String get speed => 'വേഗത';
+	@override String get sendNow => 'ഇപ്പോൾ അയയ്ക്കുക';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsMl {
 			'voice.choose' => 'തിരഞ്ഞെടുക്കുക',
 			'voice.missingVoice' => 'ആ ശബ്ദം ഇനി ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല; പകരം ഡിവൈസ് സ്ഥിരം ഉപയോഗിക്കുന്നു.',
 			'voice.speed' => 'വേഗത',
+			'voice.sendNow' => 'ഇപ്പോൾ അയയ്ക്കുക',
 			'common.cancel' => 'റദ്ദാക്കുക',
 			'common.manage' => 'നിയന്ത്രിക്കുക',
 			'common.close' => 'അടയ്ക്കുക',
@@ -1593,9 +1595,9 @@ extension on TranslationsMl {
 			'profiles.name' => 'പേര്',
 			'profiles.description' => 'വിവരണം (ഓപ്ഷണൽ)',
 			'profiles.contextSize' => 'സന്ദർഭ വലുപ്പം',
-			'profiles.contextSizeHint' => 'മോഡലിന് ഒരേസമയം എത്ര സംഭാഷണം കാണാൻ കഴിയും',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'മോഡലിന് ഒരേസമയം എത്ര സംഭാഷണം കാണാൻ കഴിയും',
 			'profiles.contextWindow' => 'സന്ദർഭ വിൻഡോ',
 			'profiles.promptBatch' => 'പ്രോംപ്റ്റ് ബാച്ച് വലുപ്പം',
 			'profiles.promptBatchHint' => 'പ്രോംപ്റ്റ് വായിക്കുമ്പോൾ ഓരോ ബാച്ചിലും ടോക്കണുകൾ പ്രോസസ്സ് ചെയ്യുന്നു',

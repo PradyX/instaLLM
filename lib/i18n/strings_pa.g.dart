@@ -220,6 +220,7 @@ class _Translations$voice$pa extends Translations$voice$en {
 	@override String get choose => 'ਚੁਣੋ';
 	@override String get missingVoice => 'ਉਹ ਆਵਾਜ਼ ਹੁਣ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ; ਇਸ ਦੀ ਬਜਾਏ ਡਿਵਾਈਸ ਮੂਲ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।';
 	@override String get speed => 'ਰਫ਼ਤਾਰ';
+	@override String get sendNow => 'ਹੁਣੇ ਭੇਜੋ';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsPa {
 			'voice.choose' => 'ਚੁਣੋ',
 			'voice.missingVoice' => 'ਉਹ ਆਵਾਜ਼ ਹੁਣ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ; ਇਸ ਦੀ ਬਜਾਏ ਡਿਵਾਈਸ ਮੂਲ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।',
 			'voice.speed' => 'ਰਫ਼ਤਾਰ',
+			'voice.sendNow' => 'ਹੁਣੇ ਭੇਜੋ',
 			'common.cancel' => 'ਰੱਦ ਕਰੋ',
 			'common.manage' => 'ਪ੍ਰਬੰਧਿਤ ਕਰੋ',
 			'common.close' => 'ਬੰਦ ਕਰੋ',
@@ -1593,9 +1595,9 @@ extension on TranslationsPa {
 			'profiles.name' => 'ਨਾਮ',
 			'profiles.description' => 'ਵਰਣਨ (ਵਿਕਲਪਿਕ)',
 			'profiles.contextSize' => 'ਸੰਦਰਭ ਆਕਾਰ',
-			'profiles.contextSizeHint' => 'ਮਾਡਲ ਇੱਕ ਵਾਰ ਵਿੱਚ ਕਿੰਨੀ ਗੱਲਬਾਤ ਦੇਖ ਸਕਦਾ ਹੈ',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'ਮਾਡਲ ਇੱਕ ਵਾਰ ਵਿੱਚ ਕਿੰਨੀ ਗੱਲਬਾਤ ਦੇਖ ਸਕਦਾ ਹੈ',
 			'profiles.contextWindow' => 'ਸੰਦਰਭ ਵਿੰਡੋ',
 			'profiles.promptBatch' => 'ਪ੍ਰੋਂਪਟ ਬੈਚ ਦਾ ਆਕਾਰ',
 			'profiles.promptBatchHint' => 'ਪ੍ਰੋਂਪਟ ਨੂੰ ਪੜ੍ਹਦੇ ਸਮੇਂ ਪ੍ਰਤੀ ਬੈਚ \'ਤੇ ਪ੍ਰਕਿਰਿਆ ਕੀਤੇ ਟੋਕਨ',

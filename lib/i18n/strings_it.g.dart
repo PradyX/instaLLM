@@ -220,6 +220,7 @@ class _Translations$voice$it extends Translations$voice$en {
 	@override String get choose => 'Scegli';
 	@override String get missingVoice => 'Quella voce non è più installata; viene usata invece quella predefinita del dispositivo.';
 	@override String get speed => 'Velocità';
+	@override String get sendNow => 'Invia ora';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsIt {
 			'voice.choose' => 'Scegli',
 			'voice.missingVoice' => 'Quella voce non è più installata; viene usata invece quella predefinita del dispositivo.',
 			'voice.speed' => 'Velocità',
+			'voice.sendNow' => 'Invia ora',
 			'common.cancel' => 'Annulla',
 			'common.manage' => 'Gestisci',
 			'common.close' => 'Chiudi',
@@ -1593,9 +1595,9 @@ extension on TranslationsIt {
 			'profiles.name' => 'Nome',
 			'profiles.description' => 'Descrizione (facoltativa)',
 			'profiles.contextSize' => 'Dimensione del contesto',
-			'profiles.contextSizeHint' => 'Quanta conversazione il modello può vedere contemporaneamente',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'Quanta conversazione il modello può vedere contemporaneamente',
 			'profiles.contextWindow' => 'Finestra di contesto',
 			'profiles.promptBatch' => 'Richiesta dimensione del lotto',
 			'profiles.promptBatchHint' => 'Token elaborati per batch durante la lettura del prompt',

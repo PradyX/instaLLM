@@ -220,6 +220,7 @@ class _Translations$voice$mr extends Translations$voice$en {
 	@override String get choose => 'निवडा';
 	@override String get missingVoice => 'ती आवाज आता इन्स्टॉल नाही; त्याऐवजी डिव्हाइसचा डीफॉल्ट वापरला जातो.';
 	@override String get speed => 'वेग';
+	@override String get sendNow => 'आता पाठवा';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsMr {
 			'voice.choose' => 'निवडा',
 			'voice.missingVoice' => 'ती आवाज आता इन्स्टॉल नाही; त्याऐवजी डिव्हाइसचा डीफॉल्ट वापरला जातो.',
 			'voice.speed' => 'वेग',
+			'voice.sendNow' => 'आता पाठवा',
 			'common.cancel' => 'रद्द करा',
 			'common.manage' => 'व्यवस्थापित करा',
 			'common.close' => 'बंद करा',
@@ -1593,9 +1595,9 @@ extension on TranslationsMr {
 			'profiles.name' => 'नाव',
 			'profiles.description' => 'वर्णन (पर्यायी)',
 			'profiles.contextSize' => 'संदर्भ आकार',
-			'profiles.contextSizeHint' => 'मॉडेल एकाच वेळी किती संभाषण पाहू शकते',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'मॉडेल एकाच वेळी किती संभाषण पाहू शकते',
 			'profiles.contextWindow' => 'संदर्भ विंडो',
 			'profiles.promptBatch' => 'प्रॉम्प्ट बॅच आकार',
 			'profiles.promptBatchHint' => 'प्रॉम्प्ट वाचताना प्रति बॅचवर प्रक्रिया केलेले टोकन',

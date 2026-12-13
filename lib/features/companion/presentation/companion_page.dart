@@ -11,6 +11,7 @@ import 'package:installm/core/settings/reasoning_settings_provider.dart';
 import 'package:installm/core/widgets/gear_icon.dart';
 import 'package:installm/core/widgets/llm_chip_icon.dart';
 import 'package:installm/features/companion/application/companion_controller.dart';
+import 'package:installm/i18n/strings.g.dart';
 import 'package:installm/features/companion/application/companion_settings_controller.dart';
 import 'package:installm/features/model_selection/domain/llm_model.dart';
 import 'package:installm/features/model_selection/domain/model_reasoning.dart';
@@ -1054,7 +1055,7 @@ class _VoicePill extends ConsumerWidget {
     return Semantics(
       button: true,
       label: listening
-          ? 'Finish speaking'
+          ? 'Finish speaking now'
           : busy
           ? 'Stop the Companion'
           : 'Talk to the Companion',
@@ -1094,6 +1095,36 @@ class _VoicePill extends ConsumerWidget {
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: colors.onSurfaceVariant,
                         fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                // Send at once: the pause in the settings ends a sentence, but
+                // the user may be done speaking before it arrives. This sits
+                // left of the stop control and runs the same turn the end of
+                // the capture does.
+                if (listening)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Tooltip(
+                      message: context.t.voice.sendNow,
+                      child: Material(
+                        color: colors.primary.withValues(alpha: 0.12),
+                        shape: const CircleBorder(),
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          key: const Key('companion-send-now'),
+                          customBorder: const CircleBorder(),
+                          onTap: controller.stop,
+                          child: SizedBox(
+                            width: 32,
+                            height: 32,
+                            child: Icon(
+                              Icons.arrow_upward_rounded,
+                              size: 18,
+                              color: colors.primary,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ),

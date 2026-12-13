@@ -220,6 +220,7 @@ class _Translations$voice$pt extends Translations$voice$en {
 	@override String get choose => 'Escolher';
 	@override String get missingVoice => 'Essa voz não está mais instalada; a voz padrão do dispositivo é usada.';
 	@override String get speed => 'Velocidade';
+	@override String get sendNow => 'Enviar agora';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsPt {
 			'voice.choose' => 'Escolher',
 			'voice.missingVoice' => 'Essa voz não está mais instalada; a voz padrão do dispositivo é usada.',
 			'voice.speed' => 'Velocidade',
+			'voice.sendNow' => 'Enviar agora',
 			'common.cancel' => 'Cancelar',
 			'common.manage' => 'Gerenciar',
 			'common.close' => 'Fechar',
@@ -1593,9 +1595,9 @@ extension on TranslationsPt {
 			'profiles.name' => 'Nome',
 			'profiles.description' => 'Descrição (opcional)',
 			'profiles.contextSize' => 'Tamanho do contexto',
-			'profiles.contextSizeHint' => 'Quanta conversa a modelo pode ver de uma vez',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'Quanta conversa a modelo pode ver de uma vez',
 			'profiles.contextWindow' => 'Janela de contexto',
 			'profiles.promptBatch' => 'Tamanho do lote imediato',
 			'profiles.promptBatchHint' => 'Tokens processados por lote durante a leitura do prompt',

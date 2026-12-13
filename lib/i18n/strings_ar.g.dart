@@ -220,6 +220,7 @@ class _Translations$voice$ar extends Translations$voice$en {
 	@override String get choose => 'اختر';
 	@override String get missingVoice => 'ذلك الصوت لم يعد مثبتاً؛ يُستخدم صوت الجهاز الافتراضي بدلاً منه.';
 	@override String get speed => 'السرعة';
+	@override String get sendNow => 'أرسل الآن';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsAr {
 			'voice.choose' => 'اختر',
 			'voice.missingVoice' => 'ذلك الصوت لم يعد مثبتاً؛ يُستخدم صوت الجهاز الافتراضي بدلاً منه.',
 			'voice.speed' => 'السرعة',
+			'voice.sendNow' => 'أرسل الآن',
 			'common.cancel' => 'إلغاء',
 			'common.manage' => 'إدارة',
 			'common.close' => 'إغلاق',
@@ -1593,9 +1595,9 @@ extension on TranslationsAr {
 			'profiles.name' => 'الاسم',
 			'profiles.description' => 'الوصف (اختياري)',
 			'profiles.contextSize' => 'حجم السياق',
-			'profiles.contextSizeHint' => 'مقدار المحادثة التي يمكن للنموذج رؤيتها في وقت واحد',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'مقدار المحادثة التي يمكن للنموذج رؤيتها في وقت واحد',
 			'profiles.contextWindow' => 'نافذة السياق',
 			'profiles.promptBatch' => 'حجم الدفعة الفوري',
 			'profiles.promptBatchHint' => 'تتم معالجة الرموز المميزة لكل دفعة أثناء قراءة المطالبة',

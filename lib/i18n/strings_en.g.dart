@@ -1288,6 +1288,9 @@ class Translations$voice$en {
 
 	/// en: 'Speed'
 	String get speed => 'Speed';
+
+	/// en: 'Send now'
+	String get sendNow => 'Send now';
 }
 
 // Path: shell
@@ -2919,6 +2922,7 @@ extension on Translations {
 			'voice.choose' => 'Choose',
 			'voice.missingVoice' => 'That voice is not installed any more; the device default is used instead.',
 			'voice.speed' => 'Speed',
+			'voice.sendNow' => 'Send now',
 			'shell.voiceMode' => 'Voice mode',
 			'shell.voiceModeSubtitle' => 'Talk, hands free',
 			'shell.newChat' => 'New chat',
@@ -3081,9 +3085,9 @@ extension on Translations {
 			'profiles.name' => 'Name',
 			'profiles.description' => 'Description (optional)',
 			'profiles.contextSize' => 'Context size',
-			'profiles.contextSizeHint' => 'How much conversation the model can see at once',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'How much conversation the model can see at once',
 			'profiles.contextWindow' => 'Context window',
 			'profiles.promptBatch' => 'Prompt batch size',
 			'profiles.promptBatchHint' => 'Tokens processed per batch while reading the prompt',

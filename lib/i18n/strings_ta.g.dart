@@ -220,6 +220,7 @@ class _Translations$voice$ta extends Translations$voice$en {
 	@override String get choose => 'தேர்ந்தெடு';
 	@override String get missingVoice => 'அந்தக் குரல் இனி நிறுவப்படவில்லை; அதற்குப் பதிலாக சாதன இயல்புநிலை பயன்படுத்தப்படுகிறது.';
 	@override String get speed => 'வேகம்';
+	@override String get sendNow => 'இப்போது அனுப்பு';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsTa {
 			'voice.choose' => 'தேர்ந்தெடு',
 			'voice.missingVoice' => 'அந்தக் குரல் இனி நிறுவப்படவில்லை; அதற்குப் பதிலாக சாதன இயல்புநிலை பயன்படுத்தப்படுகிறது.',
 			'voice.speed' => 'வேகம்',
+			'voice.sendNow' => 'இப்போது அனுப்பு',
 			'common.cancel' => 'ரத்து',
 			'common.manage' => 'நிர்வகி',
 			'common.close' => 'மூடு',
@@ -1593,9 +1595,9 @@ extension on TranslationsTa {
 			'profiles.name' => 'பெயர்',
 			'profiles.description' => 'விளக்கம் (விரும்பினால்)',
 			'profiles.contextSize' => 'சூழல் அளவு',
-			'profiles.contextSizeHint' => 'எவ்வளவு உரையாடல் மாதிரி ஒரே நேரத்தில் பார்க்க முடியும்',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'எவ்வளவு உரையாடல் மாதிரி ஒரே நேரத்தில் பார்க்க முடியும்',
 			'profiles.contextWindow' => 'சூழல் சாளரம்',
 			'profiles.promptBatch' => 'உடனடி தொகுதி அளவு',
 			'profiles.promptBatchHint' => 'ப்ராம்ப்ட்டைப் படிக்கும்போது ஒரு தொகுதிக்கு டோக்கன்கள் செயலாக்கப்படும்',

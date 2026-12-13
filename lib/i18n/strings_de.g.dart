@@ -588,6 +588,7 @@ class _Translations$voice$de extends Translations$voice$en {
 	@override String get choose => 'Auswählen';
 	@override String get missingVoice => 'Diese Stimme ist nicht mehr installiert; stattdessen wird die Geräte-Standardstimme verwendet.';
 	@override String get speed => 'Tempo';
+	@override String get sendNow => 'Jetzt senden';
 }
 
 // Path: shell
@@ -1431,6 +1432,7 @@ extension on TranslationsDe {
 			'voice.choose' => 'Auswählen',
 			'voice.missingVoice' => 'Diese Stimme ist nicht mehr installiert; stattdessen wird die Geräte-Standardstimme verwendet.',
 			'voice.speed' => 'Tempo',
+			'voice.sendNow' => 'Jetzt senden',
 			'shell.voiceMode' => 'Voice mode',
 			'shell.voiceModeSubtitle' => 'Sprechen, freihändig',
 			'shell.newChat' => 'Neuer Chat',
@@ -1593,9 +1595,9 @@ extension on TranslationsDe {
 			'profiles.name' => 'Name',
 			'profiles.description' => 'Beschreibung (optional)',
 			'profiles.contextSize' => 'Kontextgröße',
-			'profiles.contextSizeHint' => 'Wie viel Chat das Modell auf einmal sieht',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'Wie viel Chat das Modell auf einmal sieht',
 			'profiles.contextWindow' => 'Kontextfenster',
 			'profiles.promptBatch' => 'Prompt-Batchgröße',
 			'profiles.promptBatchHint' => 'Tokens pro Batch beim Lesen des Prompts',

@@ -220,6 +220,7 @@ class _Translations$voice$kn extends Translations$voice$en {
 	@override String get choose => 'ಆಯ್ಕೆಮಾಡಿ';
 	@override String get missingVoice => 'ಆ ಧ್ವನಿ ಇನ್ನು ಸ್ಥಾಪಿತವಾಗಿಲ್ಲ; ಬದಲಿಗೆ ಸಾಧನದ ಡೀಫಾಲ್ಟ್ ಬಳಸಲಾಗುತ್ತದೆ.';
 	@override String get speed => 'ವೇಗ';
+	@override String get sendNow => 'ಈಗ ಕಳುಹಿಸಿ';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsKn {
 			'voice.choose' => 'ಆಯ್ಕೆಮಾಡಿ',
 			'voice.missingVoice' => 'ಆ ಧ್ವನಿ ಇನ್ನು ಸ್ಥಾಪಿತವಾಗಿಲ್ಲ; ಬದಲಿಗೆ ಸಾಧನದ ಡೀಫಾಲ್ಟ್ ಬಳಸಲಾಗುತ್ತದೆ.',
 			'voice.speed' => 'ವೇಗ',
+			'voice.sendNow' => 'ಈಗ ಕಳುಹಿಸಿ',
 			'common.cancel' => 'ರದ್ದು',
 			'common.manage' => 'ನಿರ್ವಹಿಸಿ',
 			'common.close' => 'ಮುಚ್ಚಿ',
@@ -1593,9 +1595,9 @@ extension on TranslationsKn {
 			'profiles.name' => 'ಹೆಸರು',
 			'profiles.description' => 'ವಿವರಣೆ (ಐಚ್ಛಿಕ)',
 			'profiles.contextSize' => 'ಸಂದರ್ಭದ ಗಾತ್ರ',
-			'profiles.contextSizeHint' => 'ಮಾದರಿಯು ಒಮ್ಮೆಗೆ ಎಷ್ಟು ಸಂಭಾಷಣೆಯನ್ನು ನೋಡಬಹುದು',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'ಮಾದರಿಯು ಒಮ್ಮೆಗೆ ಎಷ್ಟು ಸಂಭಾಷಣೆಯನ್ನು ನೋಡಬಹುದು',
 			'profiles.contextWindow' => 'ಸಂದರ್ಭ ವಿಂಡೋ',
 			'profiles.promptBatch' => 'ಪ್ರಾಂಪ್ಟ್ ಬ್ಯಾಚ್ ಗಾತ್ರ',
 			'profiles.promptBatchHint' => 'ಪ್ರಾಂಪ್ಟ್ ಅನ್ನು ಓದುವಾಗ ಪ್ರತಿ ಬ್ಯಾಚ್‌ಗೆ ಟೋಕನ್‌ಗಳನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗುತ್ತದೆ',

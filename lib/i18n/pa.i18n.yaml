@@ -120,6 +120,7 @@ voice:
   choose: ਚੁਣੋ
   missingVoice: ਉਹ ਆਵਾਜ਼ ਹੁਣ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ; ਇਸ ਦੀ ਬਜਾਏ ਡਿਵਾਈਸ ਮੂਲ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।
   speed: ਰਫ਼ਤਾਰ
+  sendNow: ਹੁਣੇ ਭੇਜੋ
 common:
   cancel: ਰੱਦ ਕਰੋ
   manage: ਪ੍ਰਬੰਧਿਤ ਕਰੋ

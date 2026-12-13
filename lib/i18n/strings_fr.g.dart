@@ -220,6 +220,7 @@ class _Translations$voice$fr extends Translations$voice$en {
 	@override String get choose => 'Choisir';
 	@override String get missingVoice => 'Cette voix n’est plus installée ; la voix par défaut de l’appareil est utilisée à la place.';
 	@override String get speed => 'Vitesse';
+	@override String get sendNow => 'Envoyer maintenant';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsFr {
 			'voice.choose' => 'Choisir',
 			'voice.missingVoice' => 'Cette voix n’est plus installée ; la voix par défaut de l’appareil est utilisée à la place.',
 			'voice.speed' => 'Vitesse',
+			'voice.sendNow' => 'Envoyer maintenant',
 			'common.cancel' => 'Annuler',
 			'common.manage' => 'Gérer',
 			'common.close' => 'Fermer',
@@ -1593,9 +1595,9 @@ extension on TranslationsFr {
 			'profiles.name' => 'Nom',
 			'profiles.description' => 'Description (facultatif)',
 			'profiles.contextSize' => 'Taille du contexte',
-			'profiles.contextSizeHint' => 'Combien de conversations le modèle peut voir en même temps',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'Combien de conversations le modèle peut voir en même temps',
 			'profiles.contextWindow' => 'Fenêtre contextuelle',
 			'profiles.promptBatch' => 'Taille du lot d\'invite',
 			'profiles.promptBatchHint' => 'Jetons traités par lot lors de la lecture de l\'invite',

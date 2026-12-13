@@ -220,6 +220,7 @@ class _Translations$voice$gu extends Translations$voice$en {
 	@override String get choose => 'પસંદ કરો';
 	@override String get missingVoice => 'એ અવાજ હવે ઇન્સ્ટોલ નથી; તેના બદલે ઉપકરણનો ડિફોલ્ટ વપરાય છે.';
 	@override String get speed => 'ઝડપ';
+	@override String get sendNow => 'હમણાં મોકલો';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsGu {
 			'voice.choose' => 'પસંદ કરો',
 			'voice.missingVoice' => 'એ અવાજ હવે ઇન્સ્ટોલ નથી; તેના બદલે ઉપકરણનો ડિફોલ્ટ વપરાય છે.',
 			'voice.speed' => 'ઝડપ',
+			'voice.sendNow' => 'હમણાં મોકલો',
 			'common.cancel' => 'રદ કરો',
 			'common.manage' => 'મેનેજ કરો',
 			'common.close' => 'બંધ કરો',
@@ -1593,9 +1595,9 @@ extension on TranslationsGu {
 			'profiles.name' => 'નામ',
 			'profiles.description' => 'વર્ણન (વૈકલ્પિક)',
 			'profiles.contextSize' => 'સંદર્ભ કદ',
-			'profiles.contextSizeHint' => 'મોડલ એક જ સમયે કેટલી વાતચીત જોઈ શકે છે',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'મોડલ એક જ સમયે કેટલી વાતચીત જોઈ શકે છે',
 			'profiles.contextWindow' => 'સંદર્ભ વિન્ડો',
 			'profiles.promptBatch' => 'પ્રોમ્પ્ટ બેચ કદ',
 			'profiles.promptBatchHint' => 'પ્રોમ્પ્ટ વાંચતી વખતે બેચ દીઠ ટોકન્સ પર પ્રક્રિયા કરવામાં આવે છે',

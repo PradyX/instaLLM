@@ -391,6 +391,7 @@ voice:
   choose: Choose
   missingVoice: That voice is not installed any more; the device default is used instead.
   speed: Speed
+  sendNow: Send now
 
 shell:
   voiceMode: Voice mode

@@ -120,6 +120,7 @@ voice:
   choose: ಆಯ್ಕೆಮಾಡಿ
   missingVoice: ಆ ಧ್ವನಿ ಇನ್ನು ಸ್ಥಾಪಿತವಾಗಿಲ್ಲ; ಬದಲಿಗೆ ಸಾಧನದ ಡೀಫಾಲ್ಟ್ ಬಳಸಲಾಗುತ್ತದೆ.
   speed: ವೇಗ
+  sendNow: ಈಗ ಕಳುಹಿಸಿ
 common:
   cancel: ರದ್ದು
   manage: ನಿರ್ವಹಿಸಿ

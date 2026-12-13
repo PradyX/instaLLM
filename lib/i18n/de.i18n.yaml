@@ -389,6 +389,7 @@ voice:
   choose: "Auswählen"
   missingVoice: "Diese Stimme ist nicht mehr installiert; stattdessen wird die Geräte-Standardstimme verwendet."
   speed: "Tempo"
+  sendNow: "Jetzt senden"
 
 shell:
   voiceMode: "Voice mode"

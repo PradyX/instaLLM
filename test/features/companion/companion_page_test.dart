@@ -19,6 +19,7 @@ import 'package:installm/features/voice/application/tts_controller.dart';
 import 'package:installm/features/voice/data/microphone_recorder.dart';
 import 'package:installm/features/voice/data/platform_tts_service.dart';
 import 'package:installm/features/voice/domain/speech_voice.dart';
+import 'package:installm/i18n/strings.g.dart';
 import 'package:path/path.dart' as p;
 
 const String _clipPath = '/tmp/installm-companion-clip.wav';
@@ -189,7 +190,9 @@ Future<void> _pumpPage(
         chatModelsProvider.overrideWithValue(const <LlmModel>[]),
         selectedChatModelProvider.overrideWithValue(null),
       ],
-      child: const MaterialApp(home: CompanionPage()),
+      // The pill speaks through the app's catalog, so the page needs the same
+      // provider the real app wraps around it.
+      child: TranslationProvider(child: MaterialApp(home: CompanionPage())),
     ),
   );
   await _settle(tester);
@@ -268,6 +271,45 @@ void main() {
     // The turn stays on the page, faded, and nothing claims it was saved.
     expect(find.text('what is the time'), findsOneWidget);
     expect(find.text('It is just after nine.'), findsOneWidget);
+  });
+
+  testWidgets('the send button finishes the capture without waiting', (
+    tester,
+  ) async {
+    _useSettings();
+    final recorder = _FakeRecorder();
+    final transcriber = _FakeTranscriber(heard: 'open the camera');
+    final runner = _FakeRunner(reply: 'Opening it.');
+    await _pumpPage(
+      tester,
+      recorder,
+      transcriber: transcriber,
+      runner: runner,
+      speech: _FakeSpeechEngine(),
+    );
+
+    // The button belongs to a live capture only.
+    expect(find.byKey(const Key('companion-send-now')), findsNothing);
+
+    await tester.tap(find.text('Ready'));
+    await _settle(tester);
+    final send = find.byKey(const Key('companion-send-now'));
+    expect(send, findsOneWidget);
+
+    recorder.emit(0.05);
+    await tester.pump(const Duration(milliseconds: 60));
+    for (var reading = 0; reading < 3; reading++) {
+      recorder.emit(0.8);
+      await tester.pump(const Duration(milliseconds: 60));
+    }
+
+    // No silence: the press itself ends the capture and sends it on.
+    await tester.tap(send);
+    await _settle(tester);
+
+    expect(recorder.stopCalls, 1);
+    expect(transcriber.clips, [_clipPath]);
+    expect(runner.transcripts, ['open the camera']);
   });
 
   testWidgets('a pause ends the turn and the answer reopens the microphone', (

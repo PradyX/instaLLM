@@ -120,6 +120,7 @@ voice:
   choose: اختر
   missingVoice: ذلك الصوت لم يعد مثبتاً؛ يُستخدم صوت الجهاز الافتراضي بدلاً منه.
   speed: السرعة
+  sendNow: أرسل الآن
 common:
   cancel: إلغاء
   manage: إدارة

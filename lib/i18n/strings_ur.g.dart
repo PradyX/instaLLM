@@ -220,6 +220,7 @@ class _Translations$voice$ur extends Translations$voice$en {
 	@override String get choose => 'منتخب کریں';
 	@override String get missingVoice => 'وہ آواز اب انسٹال نہیں ہے؛ اس کے بجائے آلے کی طے شدہ آواز استعمال ہوتی ہے۔';
 	@override String get speed => 'رفتار';
+	@override String get sendNow => 'ابھی بھیجیں';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsUr {
 			'voice.choose' => 'منتخب کریں',
 			'voice.missingVoice' => 'وہ آواز اب انسٹال نہیں ہے؛ اس کے بجائے آلے کی طے شدہ آواز استعمال ہوتی ہے۔',
 			'voice.speed' => 'رفتار',
+			'voice.sendNow' => 'ابھی بھیجیں',
 			'common.cancel' => 'منسوخ کریں',
 			'common.manage' => 'منظم کریں',
 			'common.close' => 'بند کریں',
@@ -1593,9 +1595,9 @@ extension on TranslationsUr {
 			'profiles.name' => 'نام',
 			'profiles.description' => 'تفصیل (اختیاری)',
 			'profiles.contextSize' => 'سیاق و سباق کا سائز',
-			'profiles.contextSizeHint' => 'ماڈل ایک ساتھ کتنی گفتگو دیکھ سکتا ہے۔',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'ماڈل ایک ساتھ کتنی گفتگو دیکھ سکتا ہے۔',
 			'profiles.contextWindow' => 'سیاق و سباق کی کھڑکی',
 			'profiles.promptBatch' => 'فوری بیچ کا سائز',
 			'profiles.promptBatchHint' => 'پرامپٹ کو پڑھتے ہوئے فی بیچ پروسیس شدہ ٹوکنز',

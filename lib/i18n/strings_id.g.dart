@@ -220,6 +220,7 @@ class _Translations$voice$id extends Translations$voice$en {
 	@override String get choose => 'Pilih';
 	@override String get missingVoice => 'Suara itu tidak lagi terpasang; suara default perangkat digunakan sebagai gantinya.';
 	@override String get speed => 'Kecepatan';
+	@override String get sendNow => 'Kirim sekarang';
 }
 
 // Path: common
@@ -1198,6 +1199,7 @@ extension on TranslationsId {
 			'voice.choose' => 'Pilih',
 			'voice.missingVoice' => 'Suara itu tidak lagi terpasang; suara default perangkat digunakan sebagai gantinya.',
 			'voice.speed' => 'Kecepatan',
+			'voice.sendNow' => 'Kirim sekarang',
 			'common.cancel' => 'Batal',
 			'common.manage' => 'Kelola',
 			'common.close' => 'Tutup',
@@ -1593,9 +1595,9 @@ extension on TranslationsId {
 			'profiles.name' => 'Nama',
 			'profiles.description' => 'Deskripsi (opsional)',
 			'profiles.contextSize' => 'Ukuran konteks',
-			'profiles.contextSizeHint' => 'Berapa banyak percakapan yang dapat dilihat model sekaligus',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.contextSizeHint' => 'Berapa banyak percakapan yang dapat dilihat model sekaligus',
 			'profiles.contextWindow' => 'Jendela konteks',
 			'profiles.promptBatch' => 'Ukuran batch yang cepat',
 			'profiles.promptBatchHint' => 'Token diproses per batch saat membaca perintah',

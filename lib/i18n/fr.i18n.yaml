@@ -120,6 +120,7 @@ voice:
   choose: Choisir
   missingVoice: Cette voix n’est plus installée ; la voix par défaut de l’appareil est utilisée à la place.
   speed: Vitesse
+  sendNow: Envoyer maintenant
 common:
   cancel: Annuler
   manage: Gérer

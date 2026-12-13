@@ -120,6 +120,7 @@ voice:
   choose: বাছুন
   missingVoice: সেই কণ্ঠ আর ইনস্টল নেই; বদলে ডিভাইসের ডিফল্ট ব্যবহার হয়।
   speed: গতি
+  sendNow: এখনই পাঠান
 common:
   cancel: বাতিল
   manage: পরিচালনা

@@ -28,7 +28,7 @@ import 'package:installm/features/conversations/presentation/conversation_contro
 import 'package:installm/core/settings/tool_permission_settings_provider.dart';
 import 'package:installm/core/settings/voice_settings_provider.dart';
 import 'package:installm/features/documents/application/documents_controller.dart';
-import 'package:installm/core/widgets/chat_bubble.dart';
+import 'package:installm/features/home/presentation/chat_transcript.dart';
 import 'package:installm/core/widgets/chat_composer.dart';
 import 'package:installm/core/widgets/composer_model_pill.dart';
 import 'package:installm/features/home/presentation/composer_attach_button.dart';
@@ -910,7 +910,11 @@ class _HomePageState extends ConsumerState<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final messages = ref.watch(homeControllerProvider);
+    // Only whether there is history here: the messages themselves are watched
+    // by [ChatTranscript], so a streamed token does not rebuild this page.
+    final hasMessages = ref.watch(
+      homeControllerProvider.select((messages) => messages.isNotEmpty),
+    );
     // True while an app is waiting for an answer it can put back into an
     // editable selection (Ask with InstaLLM). A read-only selection, and no
     // request at all, both leave it false.
@@ -980,7 +984,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                 icon: Icons.settings_outlined,
                 onPressed: () => showRoomSettings(context, room.id),
               ),
-            if (room == null && messages.isNotEmpty) ...[
+            if (room == null && hasMessages) ...[
               PopupMenuButton<ChatExportFormat>(
                 tooltip: t.chatHome.saveChatAs,
                 padding: EdgeInsets.zero,
@@ -1018,71 +1022,22 @@ class _HomePageState extends ConsumerState<HomePage> {
                 : Column(
                     children: [
                       Expanded(
-                        child: messages.isEmpty
-                            ? _buildEmptyState(context, colorScheme, textTheme)
-                            : ListView.builder(
-                                controller: _scrollController,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 8,
-                                ),
-                                itemCount: messages.length,
-                                itemBuilder: (context, index) {
-                                  final message = messages[index];
-                                  return ChatBubble(
-                                    message: message,
-                                    onRegenerate:
-                                        (!isGenerating && message.isAssistant)
-                                        ? () => _regenerateMessage(message)
-                                        : null,
-                                    onEditResend:
-                                        (!isGenerating &&
-                                            message.isUser &&
-                                            message.attachments.isEmpty)
-                                        ? () => _editAndResendMessage(message)
-                                        : null,
-                                    onReadAloud:
-                                        (ttsState.isSupported &&
-                                            !message.isUser &&
-                                            message.content.trim().isNotEmpty)
-                                        ? () => _toggleReadAloud(message)
-                                        : null,
-                                    isReading:
-                                        ttsState.isSpeaking &&
-                                        _readingMessageId == message.id,
-                                    isPaused: ttsState.isPaused,
-                                    onPauseReading: () => _toggleReadingPause(),
-                                    // Ask with InstaLLM: an editable selection
-                                    // can be replaced by this answer, so the
-                                    // caller gets a way to hand it back. A
-                                    // read-only one never shows this.
-                                    extraActions:
-                                        canReplaceSelection &&
-                                            message.isAssistant &&
-                                            index == messages.length - 1
-                                        ? [
-                                            OutlinedButton.icon(
-                                              onPressed: () =>
-                                                  _replaceSelection(
-                                                    message.content,
-                                                  ),
-                                              icon: const Icon(
-                                                Icons
-                                                    .subdirectory_arrow_left_rounded,
-                                                size: 16,
-                                              ),
-                                              label: Text(
-                                                context
-                                                    .t
-                                                    .chatHome
-                                                    .replaceSelection,
-                                              ),
-                                            ),
-                                          ]
-                                        : const [],
-                                  );
-                                },
-                              ),
+                        child: hasMessages
+                            ? ChatTranscript(
+                                scrollController: _scrollController,
+                                isGenerating: isGenerating,
+                                canReplaceSelection: canReplaceSelection,
+                                ttsSupported: ttsState.isSupported,
+                                isReading: ttsState.isSpeaking,
+                                readingMessageId: _readingMessageId,
+                                isPaused: ttsState.isPaused,
+                                onRegenerate: _regenerateMessage,
+                                onEditResend: _editAndResendMessage,
+                                onReadAloud: _toggleReadAloud,
+                                onPauseReading: _toggleReadingPause,
+                                onReplaceSelection: _replaceSelection,
+                              )
+                            : _buildEmptyState(context, colorScheme, textTheme),
                       ),
                       _buildInputBar(
                         context,

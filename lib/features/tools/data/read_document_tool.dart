@@ -93,6 +93,12 @@ ToolEntry buildReadDocumentTool({
   return ToolEntry(
     definition: const ToolDefinition(
       name: 'read_document',
+      aliases: [
+        'read document',
+        'read the document',
+        'open document',
+        'summarize document',
+      ],
       description:
           'Reads the text of one document the user added to the active '
           'knowledge collection, so its details can be discussed. Read-only; '

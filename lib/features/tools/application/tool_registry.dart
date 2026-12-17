@@ -98,6 +98,53 @@ const Set<String> _fillerWords = {
   'they',
 };
 
+/// Verbs that name a tool's action but say nothing about which tool it is.
+///
+/// A request such as `set my sleep schedule` or `read this book` must not
+/// score a tool just because its name starts with the same verb; a whole name
+/// phrase or an explicit alias still matches.
+const Set<String> _genericActionWords = {
+  'add',
+  'app',
+  'apps',
+  'chat',
+  'check',
+  'create',
+  'current',
+  'day',
+  'document',
+  'documents',
+  'email',
+  'event',
+  'files',
+  'find',
+  'get',
+  'history',
+  'inbox',
+  'launch',
+  'light',
+  'list',
+  'local',
+  'mail',
+  'make',
+  'message',
+  'models',
+  'navigate',
+  'read',
+  'search',
+  'send',
+  'set',
+  'show',
+  'start',
+  'stop',
+  'summarize',
+  'text',
+  'toggle',
+  'turn',
+  'use',
+  'write',
+};
+
 /// A plausible value for every required parameter, for the one-tool example.
 Map<String, Object?> _exampleArguments(
   ToolDefinition tool, {
@@ -344,43 +391,111 @@ class ToolRegistry {
 
   /// Every supported tool with how well [query] fits it, best first.
   ///
-  /// Words are matched against a tool's name and aliases (worth most), its
-  /// description and its parameters. The same score serves two decisions: which
-  /// tools a model is offered, and whether one tool is such a clear match that
-  /// it can run without a model at all.
+  /// Only a tool's name and its aliases count, compared as whole words or whole
+  /// phrases. A word from a description or a parameter used to add a point, and
+  /// a substring check matched any word inside a tool name, so `sleeping
+  /// advice for the day` offered `check_my_day` and an LFM model called it. A
+  /// description word is not evidence that the user asked for that tool.
   List<ScoredTool> scoreTools(String query) {
     final supported = supportedDefinitions;
-    final words = query
-        .toLowerCase()
-        .split(RegExp(r'[^a-z0-9]+'))
+    final allWords = _words(query);
+    final words = allWords
         .where((word) => word.length > 2 && !_fillerWords.contains(word))
         .toSet();
     if (words.isEmpty) {
       return [for (final tool in supported) ScoredTool(tool, 0)];
     }
+    final phrase = ' ${allWords.join(' ')} ';
 
     final scored = <ScoredTool>[];
     for (final tool in supported) {
-      final names = ['${tool.name} ${tool.aliases.join(' ')}'.toLowerCase()];
-      final description = tool.description.toLowerCase();
-      final parameters = tool.parameters
-          .map((parameter) => '${parameter.name} ${parameter.description}')
-          .join(' ')
-          .toLowerCase();
       var score = 0;
-      for (final word in words) {
-        if (names.any((name) => name.contains(word))) {
-          score += 3;
-        } else if (description.contains(word)) {
-          score += 1;
-        } else if (parameters.contains(word)) {
-          score += 1;
+      for (final alias in tool.aliases) {
+        final aliasWords = _words(alias);
+        if (aliasWords.isEmpty) continue;
+        if (aliasWords.length == 1) {
+          if (words.contains(aliasWords.first)) score += 3;
+        } else if (phrase.contains(' ${aliasWords.join(' ')} ')) {
+          score += 4;
+        }
+      }
+      final nameWords = _words(tool.name.replaceAll('_', ' '));
+      if (nameWords.length == 1) {
+        if (words.contains(nameWords.first)) score += 3;
+      } else if (phrase.contains(' ${nameWords.join(' ')} ')) {
+        score += 4;
+      } else {
+        for (final word in nameWords) {
+          if (word.length <= 2 ||
+              _fillerWords.contains(word) ||
+              _genericActionWords.contains(word)) {
+            continue;
+          }
+          if (words.contains(word)) score += 3;
         }
       }
       scored.add(ScoredTool(tool, score));
     }
     scored.sort((a, b) => b.score.compareTo(a.score));
     return scored;
+  }
+
+  static List<String> _words(String text) => text
+      .toLowerCase()
+      .split(RegExp(r'[^a-z0-9]+'))
+      .where((word) => word.isNotEmpty)
+      .toList(growable: false);
+
+  /// A statement about a tool is not a request to run it.
+  ///
+  /// `I wake up at 6 and feel tired` and `How can I sleep better?` are talk
+  /// about sleep, not a request for an alarm; only a sentence that asks for
+  /// something is offered a tool contract.
+  static bool _looksLikeRequest(String text) {
+    final words = _words(text);
+    if (words.isEmpty) return false;
+    const statements = {
+      'i',
+      'im',
+      'ive',
+      'id',
+      'ill',
+      'my',
+      'we',
+      'weve',
+      'our',
+      'he',
+      'hes',
+      'she',
+      'shes',
+      'they',
+      'theyre',
+      'their',
+      'it',
+      'its',
+      'there',
+      'this',
+      'that',
+      'these',
+      'those',
+      'yesterday',
+      'today',
+      'tomorrow',
+      'some',
+      'any',
+      'maybe',
+      'also',
+      'and',
+      'but',
+      'so',
+      'because',
+      'while',
+      'after',
+      'before',
+      'how',
+      'why',
+    };
+    return !statements.contains(words.first);
   }
 
   /// The tools worth offering for one request.
@@ -412,6 +527,7 @@ class ToolRegistry {
                 if (tool.name == name) tool,
           ]
         : const <ToolDefinition>[];
+    if (!_looksLikeRequest(query)) return webTools;
     final scored = scoreTools(query);
     if (scored.isEmpty) return webTools;
     final top = scored.first.score;

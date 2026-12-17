@@ -75,6 +75,21 @@ bool _isCommand(String text) {
     'would',
     'will',
     'tell',
+    // A statement about a tool is not a command to run it: `I wake up at 6`
+    // used to read as an instruction to set an alarm.
+    'i',
+    'im',
+    'ive',
+    'my',
+    'we',
+    'our',
+    'it',
+    'its',
+    'there',
+    'this',
+    'that',
+    'these',
+    'those',
   };
   return !questionStarters.contains(first);
 }

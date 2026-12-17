@@ -15,6 +15,7 @@ ToolEntry buildCalculatorTool() {
   return ToolEntry(
     definition: const ToolDefinition(
       name: 'calculator',
+      aliases: ['calculate', 'compute', 'math'],
       description:
           'Evaluates an arithmetic expression and returns the result exactly.',
       risk: ToolRiskLevel.safe,

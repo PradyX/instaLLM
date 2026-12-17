@@ -3,6 +3,7 @@ import 'package:installm/core/services/android_tool_executor_service.dart';
 import 'package:installm/features/tools/application/tool_intent.dart';
 import 'package:installm/features/tools/application/tool_registry.dart';
 import 'package:installm/features/tools/data/android_action_tools.dart';
+import 'package:installm/features/tools/data/local_context_tools.dart';
 import 'package:installm/features/tools/domain/tool_definition.dart';
 
 ToolRegistry _registry({List<String>? ran}) {
@@ -91,6 +92,68 @@ void main() {
 
     test('a request with no clear tool is left alone', () {
       expect(_match('tell me a story'), isNull);
+    });
+
+    test('casual talk about sleep offers no tool and runs none', () {
+      // The full phone registry: alarm and calendar actions plus the local
+      // calendar tool whose name carries the word `day`.
+      final registry = ToolRegistry(
+        tools: [
+          ...buildAndroidActionTools(
+            runAction: (name, arguments) async =>
+                AndroidToolExecutionResult.success(message: '$name ran'),
+          ),
+          buildCalendarTool(icsPaths: () => const []),
+        ],
+        platform: ToolPlatform.android,
+      );
+      const sentences = [
+        'I wake up at 6 every morning and feel tired. Any sleeping advice?',
+        'Give me some sleeping advice for the day',
+        'Can you suggest sleeping advice if I read in bed with the light on',
+        'I read that blue light before bed is bad',
+        'What tips can help me wake up early',
+        'Set my sleep schedule better',
+        'My calendar is full today',
+      ];
+      for (final sentence in sentences) {
+        expect(
+          registry.describeCompactForPrompt(query: sentence),
+          isEmpty,
+          reason: sentence,
+        );
+        expect(
+          registry.describeForLfm2Prompt(query: sentence),
+          isEmpty,
+          reason: sentence,
+        );
+        expect(
+          matchToolIntent(request: sentence, registry: registry),
+          isNull,
+          reason: sentence,
+        );
+      }
+    });
+
+    test('a clear request still offers its tool', () {
+      final registry = ToolRegistry(
+        tools: [
+          ...buildAndroidActionTools(
+            runAction: (name, arguments) async =>
+                AndroidToolExecutionResult.success(message: '$name ran'),
+          ),
+          buildCalendarTool(icsPaths: () => const []),
+        ],
+        platform: ToolPlatform.android,
+      );
+      expect(
+        registry.describeCompactForPrompt(query: 'what is on my calendar'),
+        contains('check_my_day'),
+      );
+      expect(
+        registry.describeCompactForPrompt(query: 'set an alarm for 7:30'),
+        contains('set_alarm'),
+      );
     });
 
     test('a missing required argument is left alone', () {

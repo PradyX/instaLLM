@@ -14,6 +14,14 @@ ToolEntry buildCurrentDateTimeTool({Clock? clock}) {
   return ToolEntry(
     definition: const ToolDefinition(
       name: 'current_datetime',
+      aliases: [
+        'what time',
+        'current time',
+        'current date',
+        'what date',
+        'today date',
+        'time and date',
+      ],
       description:
           'Returns the current date and time on this device, with the weekday.',
       risk: ToolRiskLevel.safe,

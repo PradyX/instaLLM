@@ -19,17 +19,24 @@ typedef AndroidActionRunner =
 /// step, but it needs the Contacts permission and says so when it is missing.
 /// Words people use for the Android actions when they do not name the tool.
 const Map<String, List<String>> _androidAliases = {
-  'set_alarm': ['alarm', 'wake up'],
+  'set_alarm': ['alarm', 'wake me up'],
   'set_timer': ['timer', 'countdown'],
-  'create_event': ['calendar', 'event', 'appointment', 'meeting'],
-  'send_sms': ['text', 'sms', 'message'],
-  'find_contact': ['contact'],
-  'open_app': ['launch', 'app'],
+  'create_event': [
+    'calendar',
+    'calendar event',
+    'add event',
+    'new event',
+    'appointment',
+    'meeting',
+  ],
+  'send_sms': ['sms', 'text message', 'send text', 'send a text'],
+  'find_contact': ['contact', 'phone number'],
+  'open_app': ['launch', 'open'],
   'call': ['dial', 'phone'],
-  'send_email': ['email', 'mail'],
-  'navigate_to': ['directions', 'map', 'route'],
+  'send_email': ['send email', 'send an email', 'compose email'],
+  'navigate_to': ['directions', 'route'],
   'play_media': ['play', 'music', 'song'],
-  'toggle_flashlight': ['torch', 'light', 'lamp'],
+  'toggle_flashlight': ['torch', 'flashlight', 'lamp'],
 };
 
 List<ToolEntry> buildAndroidActionTools({

@@ -71,6 +71,7 @@ ToolEntry buildInstalledModelsTool({
   return ToolEntry(
     definition: const ToolDefinition(
       name: 'list_installed_models',
+      aliases: ['installed models', 'downloaded models', 'list models'],
       description:
           'Lists the AI models installed on this device with their size, '
           'quantization, context length and whether they accept images. '

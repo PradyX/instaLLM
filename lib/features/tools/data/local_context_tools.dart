@@ -14,6 +14,13 @@ ToolEntry buildCalendarTool({required List<String> Function() icsPaths}) {
   return ToolEntry(
     definition: const ToolDefinition(
       name: 'check_my_day',
+      aliases: [
+        'check my day',
+        'my day',
+        'my calendar',
+        'my schedule',
+        'today schedule',
+      ],
       description:
           'Reads the calendars the user added (local ICS files) and lists '
           'what is scheduled. Read-only and offline; nothing is fetched.',
@@ -75,6 +82,7 @@ ToolEntry buildInboxTool({required List<String> Function() mboxPaths}) {
   return ToolEntry(
     definition: const ToolDefinition(
       name: 'summarize_inbox',
+      aliases: ['summarize inbox', 'my inbox', 'check inbox', 'my mailbox'],
       description:
           'Lists recent subjects of the mailbox files the user added. '
           'Read-only and offline; nothing is fetched.',

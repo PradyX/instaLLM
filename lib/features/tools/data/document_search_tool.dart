@@ -67,6 +67,12 @@ ToolEntry buildDocumentSearchTool({
   return ToolEntry(
     definition: const ToolDefinition(
       name: 'search_local_documents',
+      aliases: [
+        'search documents',
+        'search my documents',
+        'my documents',
+        'local documents',
+      ],
       description:
           "Searches the local documents the user added to the active "
           'knowledge collection and returns the best matching excerpts with '

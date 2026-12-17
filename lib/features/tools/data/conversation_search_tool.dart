@@ -95,6 +95,13 @@ ToolEntry buildConversationSearchTool({
   return ToolEntry(
     definition: const ToolDefinition(
       name: 'search_chat_history',
+      aliases: [
+        'chat history',
+        'search chat history',
+        'search my chats',
+        'previous chats',
+        'past chats',
+      ],
       description:
           "Searches the user's local chat history for a word or phrase and "
           'returns matching message excerpts with the conversation each came '

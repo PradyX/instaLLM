@@ -71,6 +71,20 @@ void main() {
       platform: ToolPlatform.android,
     );
 
+    // An ordinary chat sentence about sleep used to be handed a calendar or
+    // alarm contract, and an LFM2 model then called it.
+    expect(
+      registry.describeForLfm2Prompt(
+        query:
+            'I wake up at 6 every morning and feel tired. Any sleeping advice?',
+      ),
+      isEmpty,
+    );
+    expect(
+      registry.describeForLfm2Prompt(query: 'Give me some sleeping advice'),
+      isEmpty,
+    );
+
     final contract = registry.describeForLfm2Prompt();
 
     expect(contract, contains('<|tool_list_start|>'));

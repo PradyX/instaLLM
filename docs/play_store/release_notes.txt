@@ -6,7 +6,7 @@
 - Play allows 500 characters per language; each heading counts its own block.
 - One bullet per user-visible change, one line each, newest version only.
 
-## Long block — versionName 1.10.1 · versionCode 10 · 165/500 characters
+## Long block — versionName 1.10.1 · versionCode 10 · 199/500 characters
 
 What's new in 1.10.1
 
@@ -14,6 +14,6 @@ What's new in 1.10.1
 • Voice mode has a send button for your spoken turn
 • Replies stream without redrawing the whole screen
 
-## Shorter variant — 75/500 characters
+## Shorter variant — 69/500 characters
 
 • 1.10.1: tools run only when asked, and Voice mode can send at once.

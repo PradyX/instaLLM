@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.10.1] - 2026-12-18
+
+### Added
+
+- **A spoken turn can be sent at once** (`a61c6426`): while the Voice mode microphone is open, a send button left of stop ends the capture and runs the turn immediately, on the same path the pause uses.
+
+### Changed
+
+- **The chat transcript redraws only the growing reply** (`5f94b67c`): a streamed token no longer rebuilds the app bar, drawer and composer.
+
+### Fixed
+
+- **Tool calls start only when the request asks for one** (`b08f8064`): a question or note that mentions words like "day", "event", "alarm" or "text" no longer offers or runs a tool. A tool now needs its name or alias as a whole phrase and a request that asks for it, so sleep advice stays normal chat while "set an alarm for 7:30" still runs. `Chat` and Voice mode share the same matcher and contract.
+- **The iOS project links the llama libraries per SDK** (`e2fb8c00`), so a simulator build links as well as a device build.
+
 ## [1.10.0] - 2026-12-10
 
 ### Added

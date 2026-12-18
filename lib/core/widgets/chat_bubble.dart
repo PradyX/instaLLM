@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:installm/features/conversations/domain/message.dart';
 import 'package:installm/features/conversations/domain/message_attachment.dart';
@@ -75,8 +76,6 @@ class ChatBubble extends StatelessWidget {
     final actionForeground = isUser
         ? colorScheme.onPrimary
         : colorScheme.primary;
-
-    final hasCodeFences = !isUser && text.contains('```');
 
     final bubble = Container(
       margin: EdgeInsets.only(
@@ -152,10 +151,10 @@ class ChatBubble extends StatelessWidget {
                 text.trim().isNotEmpty)
               const SizedBox(height: 8),
           ],
-          if (hasCodeFences)
-            _MarkdownCodeMessage(
+          if (!isUser && text.trim().isNotEmpty)
+            _MarkdownMessage(
               text: text,
-              textColor: isUser ? colorScheme.onPrimary : colorScheme.onSurface,
+              textColor: colorScheme.onSurface,
               textTheme: textTheme,
               colorScheme: colorScheme,
             )
@@ -163,7 +162,7 @@ class ChatBubble extends StatelessWidget {
             SelectableText(
               text,
               style: textTheme.bodyMedium?.copyWith(
-                color: isUser ? colorScheme.onPrimary : colorScheme.onSurface,
+                color: colorScheme.onPrimary,
               ),
             ),
           if (!isUser &&
@@ -590,13 +589,18 @@ class _MessageImage extends StatelessWidget {
   }
 }
 
-class _MarkdownCodeMessage extends StatelessWidget {
+/// An assistant reply: markdown prose around any fenced code blocks.
+///
+/// Models write headings, bold labels and numbered lists. Drawing that text
+/// as a plain string left the markers visible in the bubble, so prose goes
+/// through the markdown renderer while fenced code keeps its own block.
+class _MarkdownMessage extends StatelessWidget {
   final String text;
   final Color textColor;
   final TextTheme textTheme;
   final ColorScheme colorScheme;
 
-  const _MarkdownCodeMessage({
+  const _MarkdownMessage({
     required this.text,
     required this.textColor,
     required this.textTheme,
@@ -606,22 +610,80 @@ class _MarkdownCodeMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final segments = _parseSegments(text);
+    final styleSheet = _markdownStyleSheet(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (final segment in segments)
-          if (segment.isCode)
-            _buildCodeBlock(context, segment)
-          else if (segment.text.trim().isNotEmpty)
+        for (var i = 0; i < segments.length; i++)
+          if (segments[i].isCode)
+            _buildCodeBlock(context, segments[i])
+          else if (segments[i].text.trim().isNotEmpty)
             Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: SelectableText(
-                segment.text,
-                style: textTheme.bodyMedium?.copyWith(color: textColor),
+              padding: EdgeInsets.only(bottom: i < segments.length - 1 ? 8 : 0),
+              child: MarkdownBody(
+                data: segments[i].text.trim(),
+                selectable: true,
+                styleSheet: styleSheet,
+                onTapLink: (text, href, title) {
+                  if (href == null) return;
+                  final uri = Uri.tryParse(href);
+                  if (uri != null) launchUrl(uri);
+                },
               ),
             ),
       ],
+    );
+  }
+
+  MarkdownStyleSheet _markdownStyleSheet(BuildContext context) {
+    final body = textTheme.bodyMedium?.copyWith(color: textColor, height: 1.4);
+    final heading = textTheme.titleSmall?.copyWith(
+      color: textColor,
+      fontWeight: FontWeight.w700,
+      height: 1.3,
+    );
+
+    return MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
+      a: body?.copyWith(
+        color: colorScheme.primary,
+        decoration: TextDecoration.underline,
+      ),
+      p: body,
+      pPadding: EdgeInsets.zero,
+      strong: TextStyle(fontWeight: FontWeight.w700, color: textColor),
+      em: TextStyle(fontStyle: FontStyle.italic, color: textColor),
+      h1: heading?.copyWith(fontSize: textTheme.titleLarge?.fontSize),
+      h2: heading,
+      h3: heading,
+      h4: heading,
+      h5: heading,
+      h6: heading,
+      h1Padding: const EdgeInsets.only(top: 4, bottom: 6),
+      h2Padding: const EdgeInsets.only(top: 4, bottom: 4),
+      h3Padding: const EdgeInsets.only(top: 4, bottom: 4),
+      h4Padding: const EdgeInsets.only(top: 4, bottom: 4),
+      h5Padding: const EdgeInsets.only(top: 4, bottom: 4),
+      h6Padding: const EdgeInsets.only(top: 4, bottom: 4),
+      blockSpacing: 6,
+      listIndent: 18,
+      listBullet: body,
+      listBulletPadding: const EdgeInsets.only(right: 4),
+      blockquote: body?.copyWith(color: colorScheme.onSurfaceVariant),
+      blockquotePadding: const EdgeInsets.only(left: 10, top: 2, bottom: 2),
+      blockquoteDecoration: BoxDecoration(
+        border: Border(left: BorderSide(color: colorScheme.primary, width: 2)),
+      ),
+      code: body?.copyWith(
+        fontFamily: 'monospace',
+        fontSize: (body.fontSize ?? 14) - 1,
+        backgroundColor: colorScheme.surfaceContainerHigh,
+      ),
+      horizontalRuleDecoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(color: colorScheme.outlineVariant, width: 1),
+        ),
+      ),
     );
   }
 

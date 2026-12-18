@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.10.2] - 2026-12-18
+
+### Fixed
+
+- **Chat replies show markdown instead of raw markers** (`5dca3149`): assistant answers now render bold text, headings, numbered and bulleted lists, inline code and links in a compact style that fits the bubble. User messages stay as typed, and fenced code blocks keep their own block.
+
 ## [1.10.1] - 2026-12-18
 
 ### Added

@@ -1,17 +1,17 @@
 # Building InstaLLM llama.cpp libraries
 
-The app pins commit `e607e19` of `netdur/llama_cpp_dart`, the `0.9.0-dev.13`
-release plus its Apple binary-target fix. That build moves the runtime pin from
-llama.cpp b11819 to b13023:
+The app pins commit `9578f00` of `PradyX/llama_cpp_dart`, the
+`0.9.0-dev.14` release. That build moves the runtime pin from llama.cpp b13023
+to v1.2.0:
 
 ```
-7258196bf3df9cd7d78e8a00111f5412cf8c55da (b13023)
+7b923e60af99239b876f33c192b736623ab573cf (v1.2.0)
 ```
 
-b13023 is past llama.cpp v1.0.0, so it carries the Liquid AI LFM3
-architectures (b11938) and newer MiniCPM releases. The Apple xcframework
-built from that commit is published at
-https://github.com/netdur/llama_cpp_dart/releases/tag/v0.9.0-dev.13 and
+v1.2.0 is 345 upstream commits past b13023 and carries the Clef2,
+Cohere-ASR-v2 and Bienenelfe1 architectures beside the LFM3 and v1.0.0
+families. The Apple xcframework built from that commit is published at
+https://github.com/PradyX/llama_cpp_dart/releases/tag/v0.9.0-dev.14 and
 `darwin/llama_cpp_dart/Package.swift` points at it. The packaging that
 `0.9.0-dev.12` introduced is what this app relies on:
 macOS and iOS resolve through Swift Package Manager and link `llama.framework`
@@ -24,10 +24,10 @@ The 0.9 API is a rewrite: InstaLLM uses `LlamaEngine` worker isolates,
 `EngineSession`, streaming token events, and `LlamaMedia` for images.
 
 The pinned native source includes `qwen35`, `qwen35moe`, and `qwen3next`
-architectures, and b13023 adds the LFM3 family (`llama_model_lfm3`, LFM3-VL and
-LFM3-Audio) plus whatever else landed after b11819. Individual GGUF files still
-need compatible quantization, adequate memory, and (for vision) a matching
-projector.
+architectures, the LFM3 family (`llama_model_lfm3`, LFM3-VL and LFM3-Audio),
+and v1.2.0's `clef2`, `cohere_asr_v2` and `bienenelfe1` models. Individual GGUF
+files still need compatible quantization, adequate memory, and (for vision) a
+matching projector.
 
 ## Build
 
@@ -113,7 +113,7 @@ that requires a full vision model and its matching projector.
 ## Linux release artifact alternative
 
 On a non-Linux build machine, the exact upstream release also provides
-[Ubuntu x64 binaries](https://github.com/ggml-org/llama.cpp/releases/download/b13023/llama-b13023-bin-ubuntu-x64.tar.gz).
+[Ubuntu x64 binaries](https://github.com/ggml-org/llama.cpp/releases/download/v1.2.0/llama-v1.2.0-bin-ubuntu-x64.tar.gz).
 The archive SHA-256 is
 `f5bdd1bd1d7eec4619564063e03dbfb6ed454bc504bd6f93d1ba49d69504c648`.
 The local Linux bundle has not been refreshed from it yet: install that archive

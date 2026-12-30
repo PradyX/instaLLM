@@ -848,11 +848,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: e607e19f1caa924b67fe1996717de45591546f25
-      resolved-ref: e607e19f1caa924b67fe1996717de45591546f25
-      url: "https://github.com/netdur/llama_cpp_dart.git"
+      ref: ef932aad4c0993d43787c1a1c5264b148de3844e
+      resolved-ref: ef932aad4c0993d43787c1a1c5264b148de3844e
+      url: "https://github.com/PradyX/llama_cpp_dart.git"
     source: git
-    version: "0.9.0-dev.13"
+    version: "0.9.0-dev.14"
   logging:
     dependency: transitive
     description:

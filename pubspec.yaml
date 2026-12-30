@@ -32,16 +32,16 @@ dependencies:
   # Runtime". macOS links the plugin's `llama.framework` through Swift Package
   # Manager and Android uses this repository's own three-ABI jniLibs (see the
   # `hooks` section below), so no platform here runs the package's bundled
-  # Android AAR. This commit is the `0.9.0-dev.13` release plus its Apple
-  # binary-target fix, built against llama.cpp b13023 (7258196b), which carries
-  # llama.cpp v1.0.0 and the Liquid AI LFM3 architectures. Pinned to a commit
-  # rather than a branch: the native libraries in android/ and ios/ are built
-  # from exactly this pin, and a branch would let the Dart binding drift from
-  # them. Bump the ref together with a native rebuild.
+  # Android AAR. This commit is the `0.9.0-dev.14` release, built against
+  # llama.cpp v1.2.0 (7b923e60), which adds the Clef2, Cohere-ASR-v2 and
+  # Bienenelfe1 architectures to the LFM3 and v1.0.0 families. Pinned to a
+  # commit rather than a branch: the native libraries in android/ and ios/ are
+  # built from exactly this pin, and a branch would let the Dart binding drift
+  # from them. Bump the ref together with a native rebuild.
   llama_cpp_dart:
     git:
-      url: https://github.com/netdur/llama_cpp_dart.git
-      ref: e607e19f1caa924b67fe1996717de45591546f25
+      url: https://github.com/PradyX/llama_cpp_dart.git
+      ref: ef932aad4c0993d43787c1a1c5264b148de3844e
   image_picker: ^1.1.2
   image: ^4.5.4
   path_provider: ^2.1.2

@@ -187,6 +187,24 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
                     ),
                   ),
                 ),
+                if (message != null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Text(
+                        message,
+                        maxLines: 4,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: isError
+                              ? Theme.of(context).colorScheme.error
+                              : Theme.of(context).colorScheme.onSurfaceVariant,
+                          height: 1.5,
+                        ),
+                      ),
+                    ),
+                  ),
                 // The dock: everything that starts a session sits on one
                 // flat surface — the model, the live words, and the one
                 // control that starts or ends a turn. Tapping the model
@@ -202,7 +220,6 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
                       .selectModel(model),
                   onOpenLibrary: () => context.push(AppRoutes.modelSelection),
                   message: message,
-                  isError: isError,
                   partial: heardPartial,
                   progress: transcriptionProgress,
                   needsSpeechModel: needsSpeechModel,
@@ -720,7 +737,6 @@ class _VoiceDock extends ConsumerStatefulWidget {
     required this.onSelected,
     required this.onOpenLibrary,
     required this.message,
-    required this.isError,
     required this.partial,
     required this.progress,
     required this.needsSpeechModel,
@@ -742,8 +758,9 @@ class _VoiceDock extends ConsumerStatefulWidget {
   /// False while the settings load, so the voice row cannot start before the
   /// page knows what the Companion is called.
   final bool controlEnabled;
+
+  /// Held so the idle hint hides while a notice or error shows above the dock.
   final String? message;
-  final bool isError;
 
   /// Live words from the speech model while the clip decodes.
   final String partial;
@@ -879,25 +896,7 @@ class _VoiceDockState extends ConsumerState<_VoiceDock> {
                   ),
                 ),
               ],
-              if (widget.message != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 7),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: Text(
-                      widget.message!,
-                      maxLines: 4,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: widget.isError
-                            ? colors.error
-                            : colors.onSurfaceVariant,
-                        height: 1.5,
-                      ),
-                    ),
-                  ),
-                )
-              else if (showHint)
+              if (showHint)
                 Padding(
                   padding: const EdgeInsets.only(top: 7),
                   child: SizedBox(

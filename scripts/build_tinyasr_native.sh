@@ -5,7 +5,7 @@
 # native-library folder.
 #
 # Usage:
-#   scripts/build_tinyasr_native.sh [all|macos|ios|ios-simulator|android]
+#   scripts/build_tinyasr_native.sh [all|macos|ios|ios-simulator|android|linux]
 #
 # Environment:
 #   TINYASR_DIR    Source checkout of github.com/dkaraush/tinyasr
@@ -17,10 +17,12 @@
 #   iOS device       ios/libtinyasr.dylib
 #   iOS simulator    ios/Frameworks/libtinyasr.dylib
 #   Android          android/app/src/main/jniLibs/<abi>/libtinyasr.so
+#   Linux            linux/lib/libtinyasr.so
 #
 # Requires Rust (cargo + rustup) and the Rust targets for each platform:
 #   rustup target add aarch64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim \
 #     aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+#   The Linux target uses the host x86_64-unknown-linux-gnu toolchain.
 #
 # The crate ships no cdylib target, so the library is built with an extra
 # crate type instead of editing the upstream Cargo.toml.
@@ -41,12 +43,13 @@ command -v cargo >/dev/null || die "cargo not found. Install Rust (rustup)."
 
 build_target() {
   local triple="$1"
+  local library_name="${2:-libtinyasr.dylib}"
   log "Building libtinyasr for ${triple}" >&2
   (
     cd "${TINYASR_DIR}"
     cargo rustc --release --features c-api --crate-type cdylib --target "${triple}"
   ) >&2
-  printf '%s\n' "${TINYASR_DIR}/target/${triple}/release/libtinyasr.dylib"
+  printf '%s\n' "${TINYASR_DIR}/target/${triple}/release/${library_name}"
 }
 
 copy_to() {
@@ -85,6 +88,13 @@ build_ios_simulator() {
   local lib
   lib="$(build_target aarch64-apple-ios-sim)"
   copy_to "${lib}" "${PROJECT_DIR}/ios/Frameworks/libtinyasr.dylib"
+}
+
+build_linux() {
+  [[ "$(uname -s)" == "Linux" ]] || die "Linux builds require a Linux host."
+  local lib
+  lib="$(build_target x86_64-unknown-linux-gnu libtinyasr.so)"
+  copy_to "${lib}" "${PROJECT_DIR}/linux/lib/libtinyasr.so"
 }
 
 build_android() {
@@ -135,12 +145,14 @@ for target in "${targets[@]}"; do
   case "${target}" in
     all)
       [[ "$(uname -s)" == "Darwin" ]] && build_macos && build_ios && build_ios_simulator
+      [[ "$(uname -s)" == "Linux" ]] && build_linux
       build_android
       ;;
     macos) build_macos ;;
     ios) build_ios ;;
     ios-simulator) build_ios_simulator ;;
     android) build_android ;;
+    linux) build_linux ;;
     -h|--help)
       sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
       exit 0

@@ -96,7 +96,7 @@ Then use the script for your target instead of a bare `flutter run`:
 | Android bundle | `scripts/build_android_bundle.sh` — signed `.aab` for Play Console |
 | macOS DMG | `scripts/build_mac_dmg.sh` |
 | Linux archive | `scripts/build_linux_archive.sh` |
-| TinyASR library | `scripts/build_tinyasr_native.sh` — builds `libtinyasr` for macOS, iOS and Android |
+| TinyASR library | `scripts/build_tinyasr_native.sh` — builds `libtinyasr` for macOS, iOS, Android and Linux |
 
 `flutter analyze` and `flutter test` cover the Dart side. Desktop and device builds need their platform toolchain; the build notes in `scripts/` cover each target. Riverpod annotations regenerate with `dart run build_runner build --delete-conflicting-outputs`, and the i18n catalogues with `dart run slang`.
 

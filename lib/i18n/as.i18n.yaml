@@ -139,6 +139,9 @@ voice:
 
   device: 'ডিভাইচ'
   readingReplies: 'উত্তৰ পঢ়া'
+
+  downloadPack: 'ভাষা পেক ডাউনলোড কৰক'
+  suggested: 'প্ৰস্তাৱিত'
 common:
   cancel: বাতিল কৰক
   manage: পৰিচালনা কৰক

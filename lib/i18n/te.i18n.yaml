@@ -139,6 +139,9 @@ voice:
 
   device: 'పరికరం'
   readingReplies: 'ప్రతిస్పందనలు చదవడం'
+
+  downloadPack: 'భాషా ప్యాక్ డౌన్‌లోడ్ చేయండి'
+  suggested: 'సూచించినది'
 common:
   cancel: రద్దు
   manage: నిర్వహించండి

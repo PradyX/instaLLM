@@ -139,6 +139,9 @@ voice:
 
   device: 'ಸಾಧನ'
   readingReplies: 'ಉತ್ತರಗಳನ್ನು ಓದುವುದು'
+
+  downloadPack: 'ಭಾಷಾ ಪ್ಯಾಕ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ'
+  suggested: 'ಸೂಚಿಸಲಾಗಿದೆ'
 common:
   cancel: ರದ್ದು
   manage: ನಿರ್ವಹಿಸಿ

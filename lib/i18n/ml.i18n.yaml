@@ -139,6 +139,9 @@ voice:
 
   device: 'ഉപകരണം'
   readingReplies: 'മറുപടികൾ വായിക്കൽ'
+
+  downloadPack: 'ഭാഷാ പാക്ക് ഡൗൺലോഡ് ചെയ്യുക'
+  suggested: 'നിർദ്ദേശിച്ചത്'
 common:
   cancel: റദ്ദാക്കുക
   manage: നിയന്ത്രിക്കുക

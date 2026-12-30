@@ -605,6 +605,8 @@ class _Translations$voice$de extends Translations$voice$en {
 	@override String get remove => 'Entfernen';
 	@override String get device => 'Gerät';
 	@override String get readingReplies => 'Antworten vorlesen';
+	@override String get downloadPack => 'Sprachpaket herunterladen';
+	@override String get suggested => 'Vorgeschlagen';
 }
 
 // Path: shell
@@ -1465,6 +1467,8 @@ extension on TranslationsDe {
 			'voice.remove' => 'Entfernen',
 			'voice.device' => 'Gerät',
 			'voice.readingReplies' => 'Antworten vorlesen',
+			'voice.downloadPack' => 'Sprachpaket herunterladen',
+			'voice.suggested' => 'Vorgeschlagen',
 			'shell.voiceMode' => 'Voice mode',
 			'shell.voiceModeSubtitle' => 'Sprechen, freihändig',
 			'shell.newChat' => 'Neuer Chat',
@@ -1609,10 +1613,10 @@ extension on TranslationsDe {
 			'profiles.custom' => 'Eigene',
 			'profiles.customEmpty' => 'Noch keine eigenen Profile. Erstelle eines für ein Gerät, eine Modellgröße oder einen Ablauf, zu dem du oft zurückkommst.',
 			'profiles.savedNamed' => ({required Object name}) => '"${name}" gespeichert.',
-			'profiles.activate' => 'Aktivieren',
-			'profiles.createdNamed' => ({required Object name}) => '"${name}" erstellt.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.activate' => 'Aktivieren',
+			'profiles.createdNamed' => ({required Object name}) => '"${name}" erstellt.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" löschen?',
 			'profiles.deleteBody' => 'Das Profil wird von diesem Gerät entfernt. Chats sind nicht betroffen.',
 			'profiles.delete' => 'Löschen',

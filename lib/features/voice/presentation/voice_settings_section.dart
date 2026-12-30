@@ -175,7 +175,16 @@ class VoiceSettingsSection extends ConsumerWidget {
             child: _EngineSegments(
               engine: settings.sttEngine,
               platformAvailable: platformAvailable,
-              onSelected: settingsController.setSttEngine,
+              onSelected: (engine) {
+                if (engine == settings.sttEngine) return;
+                settingsController.setSttEngine(engine);
+                if (engine != SttEngine.tinyasr) return;
+                final models = ref.read(tinyAsrModelsProvider);
+                if (models.isLoading || models.hasInstalled) return;
+                // Switching to TinyASR with no pack opens the pack picker,
+                // so the missing download is the next thing the user sees.
+                showTinyAsrModelPicker(context);
+              },
             ),
           ),
           Padding(
@@ -200,15 +209,26 @@ class VoiceSettingsSection extends ConsumerWidget {
               onTap: () => showWhisperModelPicker(context),
             ),
           if (settings.sttEngine == SttEngine.tinyasr)
-            _EngineModelRow(
-              title: t.voice.tinyAsrPacks,
-              detail: tinyAsrModels.hasInstalled
-                  ? t.voice.tinyAsrInstalled(
-                      count: tinyAsrModels.installed.length,
-                    )
-                  : t.voice.chooseModel,
-              onTap: () => showTinyAsrModelPicker(context),
-            ),
+            if (tinyAsrModels.hasInstalled)
+              _EngineModelRow(
+                title: t.voice.tinyAsrPacks,
+                detail: t.voice.tinyAsrInstalled(
+                  count: tinyAsrModels.installed.length,
+                ),
+                onTap: () => showTinyAsrModelPicker(context),
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: FilledButton.tonalIcon(
+                    onPressed: () => showTinyAsrModelPicker(context),
+                    icon: const Icon(Icons.download_rounded, size: 18),
+                    label: Text(t.voice.downloadPack),
+                  ),
+                ),
+              ),
           if (platformStatus == PlatformSpeechStatus.notAuthorized &&
               canAskFromHere)
             const _AllowDeviceRecognitionButton(),

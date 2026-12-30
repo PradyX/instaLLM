@@ -410,6 +410,9 @@ voice:
 
   device: 'Device'
   readingReplies: 'Reading replies'
+
+  downloadPack: 'Download a language pack'
+  suggested: 'Suggested'
 shell:
   voiceMode: Voice mode
   voiceModeSubtitle: Talk, hands free

@@ -20,6 +20,7 @@ import 'package:installm/features/model_selection/presentation/model_reasoning_p
 import 'package:installm/features/model_selection/presentation/model_selection_controller.dart';
 import 'package:installm/features/voice/application/transcription_controller.dart'
     show missingTinyAsrModelMessage, missingWhisperModelMessage;
+import 'package:installm/features/voice/presentation/tiny_asr_model_picker.dart';
 
 /// The Companion: a voice surface, not a chat.
 ///
@@ -92,6 +93,11 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
         (state) =>
             state.errorMessage == missingWhisperModelMessage ||
             state.errorMessage == missingTinyAsrModelMessage,
+      ),
+    );
+    final needsTinyAsrPack = ref.watch(
+      companionControllerProvider.select(
+        (state) => state.errorMessage == missingTinyAsrModelMessage,
       ),
     );
     final phase = ref.watch(
@@ -199,6 +205,9 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
                       message: message,
                       isError: isError,
                       needsSpeechModel: needsSpeechModel,
+                      needsTinyAsrPack: needsTinyAsrPack,
+                      onDownloadTinyAsrPack: () =>
+                          showTinyAsrModelPicker(context),
                       onOpenVoiceSettings: () =>
                           context.push('${AppRoutes.settings}?section=voice'),
                     ),
@@ -715,6 +724,8 @@ class _VoiceDock extends ConsumerStatefulWidget {
     required this.message,
     required this.isError,
     required this.needsSpeechModel,
+    required this.needsTinyAsrPack,
+    required this.onDownloadTinyAsrPack,
     required this.onOpenVoiceSettings,
   });
 
@@ -733,10 +744,15 @@ class _VoiceDock extends ConsumerStatefulWidget {
   final String? message;
   final bool isError;
 
-  /// True when the error is a missing Whisper model, which the voice settings
-  /// fix and this page can open.
+  /// True when the error is a missing Whisper model or TinyASR pack, which the
+  /// voice settings fix and this page can open.
   final bool needsSpeechModel;
 
+  /// True when the missing piece is a TinyASR pack: the picker opens right
+  /// here instead of sending the user through Settings first.
+  final bool needsTinyAsrPack;
+
+  final VoidCallback onDownloadTinyAsrPack;
   final VoidCallback onOpenVoiceSettings;
 
   @override
@@ -810,8 +826,14 @@ class _VoiceDockState extends ConsumerState<_VoiceDock> {
               if (widget.needsSpeechModel) ...[
                 const SizedBox(height: 8),
                 FilledButton.tonal(
-                  onPressed: widget.onOpenVoiceSettings,
-                  child: const Text('Open voice settings'),
+                  onPressed: widget.needsTinyAsrPack
+                      ? widget.onDownloadTinyAsrPack
+                      : widget.onOpenVoiceSettings,
+                  child: Text(
+                    widget.needsTinyAsrPack
+                        ? context.t.voice.downloadPack
+                        : 'Open voice settings',
+                  ),
                 ),
               ],
             ],

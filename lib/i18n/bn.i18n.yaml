@@ -139,6 +139,9 @@ voice:
 
   device: 'ডিভাইস'
   readingReplies: 'উত্তর পড়া'
+
+  downloadPack: 'একটি ভাষা প্যাক ডাউনলোড করুন'
+  suggested: 'প্রস্তাবিত'
 common:
   cancel: বাতিল
   manage: পরিচালনা

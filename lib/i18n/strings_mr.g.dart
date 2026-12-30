@@ -237,6 +237,8 @@ class _Translations$voice$mr extends Translations$voice$en {
 	@override String get remove => 'काढा';
 	@override String get device => 'डिव्हाइस';
 	@override String get readingReplies => 'उत्तरे वाचणे';
+	@override String get downloadPack => 'भाषा पॅक डाउनलोड करा';
+	@override String get suggested => 'सुचवलेले';
 }
 
 // Path: common
@@ -1232,6 +1234,8 @@ extension on TranslationsMr {
 			'voice.remove' => 'काढा',
 			'voice.device' => 'डिव्हाइस',
 			'voice.readingReplies' => 'उत्तरे वाचणे',
+			'voice.downloadPack' => 'भाषा पॅक डाउनलोड करा',
+			'voice.suggested' => 'सुचवलेले',
 			'common.cancel' => 'रद्द करा',
 			'common.manage' => 'व्यवस्थापित करा',
 			'common.close' => 'बंद करा',
@@ -1609,10 +1613,10 @@ extension on TranslationsMr {
 			'profiles.custom' => 'सानुकूल',
 			'profiles.customEmpty' => 'अद्याप कोणतेही सानुकूल प्रोफाइल नाहीत. डिव्हाइस, मॉडेल आकार किंवा वर्कफ्लोसाठी एक तयार करा ज्यावर तुम्ही परत येत आहात.',
 			'profiles.savedNamed' => ({required Object name}) => '"${name}" जतन केले.',
-			'profiles.activate' => 'सक्रिय करा',
-			'profiles.createdNamed' => ({required Object name}) => '"${name}" तयार केले.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.activate' => 'सक्रिय करा',
+			'profiles.createdNamed' => ({required Object name}) => '"${name}" तयार केले.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" हटवायचे?',
 			'profiles.deleteBody' => 'प्रोफाइल या डिव्हाइसवरून काढले आहे. संभाषणांवर परिणाम होत नाही.',
 			'profiles.delete' => 'हटवा',

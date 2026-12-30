@@ -237,6 +237,8 @@ class _Translations$voice$te extends Translations$voice$en {
 	@override String get remove => 'తొలగించు';
 	@override String get device => 'పరికరం';
 	@override String get readingReplies => 'ప్రతిస్పందనలు చదవడం';
+	@override String get downloadPack => 'భాషా ప్యాక్ డౌన్‌లోడ్ చేయండి';
+	@override String get suggested => 'సూచించినది';
 }
 
 // Path: common
@@ -1232,6 +1234,8 @@ extension on TranslationsTe {
 			'voice.remove' => 'తొలగించు',
 			'voice.device' => 'పరికరం',
 			'voice.readingReplies' => 'ప్రతిస్పందనలు చదవడం',
+			'voice.downloadPack' => 'భాషా ప్యాక్ డౌన్‌లోడ్ చేయండి',
+			'voice.suggested' => 'సూచించినది',
 			'common.cancel' => 'రద్దు',
 			'common.manage' => 'నిర్వహించండి',
 			'common.close' => 'మూసివేయండి',
@@ -1609,10 +1613,10 @@ extension on TranslationsTe {
 			'profiles.custom' => 'కస్టమ్',
 			'profiles.customEmpty' => 'ఇంకా అనుకూల ప్రొఫైల్‌లు లేవు. పరికరం, మోడల్ పరిమాణం లేదా మీరు తిరిగి వచ్చే వర్క్‌ఫ్లో కోసం ఒకదాన్ని సృష్టించండి.',
 			'profiles.savedNamed' => ({required Object name}) => '"${name}" సేవ్ చేయబడింది.',
-			'profiles.activate' => 'యాక్టివేట్ చేయండి',
-			'profiles.createdNamed' => ({required Object name}) => '"${name}" సృష్టించబడింది.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.activate' => 'యాక్టివేట్ చేయండి',
+			'profiles.createdNamed' => ({required Object name}) => '"${name}" సృష్టించబడింది.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}"ని తొలగించాలా?',
 			'profiles.deleteBody' => 'ఈ పరికరం నుండి ప్రొఫైల్ తీసివేయబడింది. సంభాషణలు ప్రభావితం కావు.',
 			'profiles.delete' => 'తొలగించు',

@@ -237,6 +237,8 @@ class _Translations$voice$ml extends Translations$voice$en {
 	@override String get remove => 'നീക്കുക';
 	@override String get device => 'ഉപകരണം';
 	@override String get readingReplies => 'മറുപടികൾ വായിക്കൽ';
+	@override String get downloadPack => 'ഭാഷാ പാക്ക് ഡൗൺലോഡ് ചെയ്യുക';
+	@override String get suggested => 'നിർദ്ദേശിച്ചത്';
 }
 
 // Path: common
@@ -1232,6 +1234,8 @@ extension on TranslationsMl {
 			'voice.remove' => 'നീക്കുക',
 			'voice.device' => 'ഉപകരണം',
 			'voice.readingReplies' => 'മറുപടികൾ വായിക്കൽ',
+			'voice.downloadPack' => 'ഭാഷാ പാക്ക് ഡൗൺലോഡ് ചെയ്യുക',
+			'voice.suggested' => 'നിർദ്ദേശിച്ചത്',
 			'common.cancel' => 'റദ്ദാക്കുക',
 			'common.manage' => 'നിയന്ത്രിക്കുക',
 			'common.close' => 'അടയ്ക്കുക',
@@ -1609,10 +1613,10 @@ extension on TranslationsMl {
 			'profiles.custom' => 'കസ്റ്റം',
 			'profiles.customEmpty' => 'ഇതുവരെ ഇഷ്‌ടാനുസൃത പ്രൊഫൈലുകളൊന്നുമില്ല. ഒരു ഉപകരണത്തിനോ മോഡൽ വലുപ്പത്തിനോ വർക്ക്ഫ്ലോയ്‌ക്കോ വേണ്ടി ഒരെണ്ണം സൃഷ്‌ടിക്കുക.',
 			'profiles.savedNamed' => ({required Object name}) => '"${name}" സംരക്ഷിച്ചു.',
-			'profiles.activate' => 'സജീവമാക്കുക',
-			'profiles.createdNamed' => ({required Object name}) => '"${name}" സൃഷ്‌ടിച്ചു.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.activate' => 'സജീവമാക്കുക',
+			'profiles.createdNamed' => ({required Object name}) => '"${name}" സൃഷ്‌ടിച്ചു.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" ഇല്ലാതാക്കണോ?',
 			'profiles.deleteBody' => 'ഈ ഉപകരണത്തിൽ നിന്ന് പ്രൊഫൈൽ നീക്കം ചെയ്‌തു. സംഭാഷണങ്ങളെ ബാധിക്കില്ല.',
 			'profiles.delete' => 'ഇല്ലാതാക്കുക',

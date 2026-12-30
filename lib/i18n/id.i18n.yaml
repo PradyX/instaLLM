@@ -139,6 +139,9 @@ voice:
 
   device: 'Perangkat'
   readingReplies: 'Membaca balasan'
+
+  downloadPack: 'Unduh paket bahasa'
+  suggested: 'Disarankan'
 common:
   cancel: Batal
   manage: Kelola

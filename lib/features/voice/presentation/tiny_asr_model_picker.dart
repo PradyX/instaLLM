@@ -65,6 +65,14 @@ class _TinyAsrModelSheetState extends ConsumerState<_TinyAsrModelSheet> {
     final theme = Theme.of(context);
     final state = ref.watch(tinyAsrModelsProvider);
     final controller = ref.read(tinyAsrModelsProvider.notifier);
+    // With no pack yet, the pack for this device's language comes first and is
+    // marked, so the first download is one tap away.
+    final suggested = state.hasInstalled ? null : _suggestedForDevice();
+    final options = [
+      ?suggested,
+      for (final option in TinyAsrModelCatalog.models)
+        if (option.id != suggested?.id) option,
+    ];
 
     return SafeArea(
       child: Padding(
@@ -114,12 +122,13 @@ class _TinyAsrModelSheetState extends ConsumerState<_TinyAsrModelSheet> {
               child: ListView(
                 shrinkWrap: true,
                 children: [
-                  for (final option in TinyAsrModelCatalog.models)
+                  for (final option in options)
                     _TinyAsrModelTile(
                       option: option,
                       installed: state.isInstalled(option.id),
                       downloading: state.downloadingId == option.id,
                       progress: state.progressFor(option.id),
+                      suggested: option.id == suggested?.id,
                       onDownload: () => _download(option),
                       onCancel: controller.cancelDownload,
                       onRemove: () => _remove(option),
@@ -134,12 +143,23 @@ class _TinyAsrModelSheetState extends ConsumerState<_TinyAsrModelSheet> {
   }
 }
 
+/// The first-device-language pack, or null when the device has no language
+/// a pack covers.
+TinyAsrModelOption? _suggestedForDevice() {
+  for (final locale in WidgetsBinding.instance.platformDispatcher.locales) {
+    final option = suggestedTinyAsrModel(locale);
+    if (option != null) return option;
+  }
+  return null;
+}
+
 class _TinyAsrModelTile extends StatelessWidget {
   const _TinyAsrModelTile({
     required this.option,
     required this.installed,
     required this.downloading,
     required this.progress,
+    required this.suggested,
     required this.onDownload,
     required this.onCancel,
     required this.onRemove,
@@ -149,6 +169,7 @@ class _TinyAsrModelTile extends StatelessWidget {
   final bool installed;
   final bool downloading;
   final double? progress;
+  final bool suggested;
   final VoidCallback onDownload;
   final VoidCallback onCancel;
   final VoidCallback onRemove;
@@ -160,7 +181,33 @@ class _TinyAsrModelTile extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ListTile(
-          title: Text(option.name),
+          title: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: Text(option.name)),
+              if (suggested)
+                Padding(
+                  padding: const EdgeInsets.only(left: 8, top: 1),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      t.voice.suggested,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: theme.colorScheme.onPrimaryContainer,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
           subtitle: Text(
             downloading
                 ? t.voice.downloadingSize(size: option.sizeLabel)

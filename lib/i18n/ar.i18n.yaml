@@ -139,6 +139,9 @@ voice:
 
   device: 'الجهاز'
   readingReplies: 'قراءة الردود'
+
+  downloadPack: 'تنزيل حزمة لغة'
+  suggested: 'مقترحة'
 common:
   cancel: إلغاء
   manage: إدارة

@@ -1339,6 +1339,12 @@ class Translations$voice$en {
 
 	/// en: 'Reading replies'
 	String get readingReplies => 'Reading replies';
+
+	/// en: 'Download a language pack'
+	String get downloadPack => 'Download a language pack';
+
+	/// en: 'Suggested'
+	String get suggested => 'Suggested';
 }
 
 // Path: shell
@@ -2987,6 +2993,8 @@ extension on Translations {
 			'voice.remove' => 'Remove',
 			'voice.device' => 'Device',
 			'voice.readingReplies' => 'Reading replies',
+			'voice.downloadPack' => 'Download a language pack',
+			'voice.suggested' => 'Suggested',
 			'shell.voiceMode' => 'Voice mode',
 			'shell.voiceModeSubtitle' => 'Talk, hands free',
 			'shell.newChat' => 'New chat',
@@ -3131,10 +3139,10 @@ extension on Translations {
 			'profiles.custom' => 'Custom',
 			'profiles.customEmpty' => 'No custom profiles yet. Create one for a device, a model size or a workflow you keep coming back to.',
 			'profiles.savedNamed' => ({required Object name}) => 'Saved "${name}".',
-			'profiles.activate' => 'Activate',
-			'profiles.createdNamed' => ({required Object name}) => 'Created "${name}".',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.activate' => 'Activate',
+			'profiles.createdNamed' => ({required Object name}) => 'Created "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'Delete "${name}"?',
 			'profiles.deleteBody' => 'The profile is removed from this device. Conversations are not affected.',
 			'profiles.delete' => 'Delete',

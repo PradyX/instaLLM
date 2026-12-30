@@ -1,3 +1,5 @@
+import 'dart:ui' show Locale;
+
 import 'package:installm/features/model_selection/domain/model_compatibility.dart';
 
 /// One compressed file TinyASR ships: what is downloaded and what it becomes.
@@ -532,4 +534,34 @@ abstract final class TinyAsrModelCatalog {
     }
     return null;
   }
+}
+
+/// The pack that best fits [locale], or null when no pack covers its language.
+///
+/// The pack id lists its own language codes (`en-ru-uk`, `ta-te-kn-ml`), so
+/// the match needs no second table. A pack for that one language wins over a
+/// multi-language pack that also includes it; otherwise the first pack that
+/// contains the language is chosen.
+TinyAsrModelOption? suggestedTinyAsrModel(Locale locale) {
+  final code = _languageCode(locale.languageCode);
+  if (code == null) return null;
+  TinyAsrModelOption? shared;
+  for (final option in TinyAsrModelCatalog.models) {
+    final languages = option.id.split('-');
+    if (languages.length == 1 && languages.first == code) return option;
+    if (shared == null && languages.contains(code)) shared = option;
+  }
+  return shared;
+}
+
+/// Device locales use a few codes that differ from the pack ids.
+String? _languageCode(String raw) {
+  final code = raw.trim().toLowerCase();
+  if (code.isEmpty) return null;
+  return switch (code) {
+    'nb' || 'nn' => 'no',
+    'iw' => 'he',
+    'in' => 'id',
+    _ => code,
+  };
 }

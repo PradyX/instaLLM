@@ -111,6 +111,30 @@ void main() {
       expect(TinyAsrModelCatalog.byId(null), isNull);
       expect(TinyAsrModelCatalog.byId('  '), isNull);
     });
+
+    test('suggests the pack for the device language', () {
+      expect(suggestedTinyAsrModel(const Locale('en'))?.id, 'en-es-it-pt');
+      expect(suggestedTinyAsrModel(const Locale('es'))?.id, 'en-es-it-pt');
+      expect(suggestedTinyAsrModel(const Locale('hi'))?.id, 'hi-mr-ur');
+      expect(suggestedTinyAsrModel(const Locale('ta'))?.id, 'ta-te-kn-ml');
+      expect(suggestedTinyAsrModel(const Locale('fr'))?.id, 'fr-de');
+      expect(suggestedTinyAsrModel(const Locale('ru'))?.id, 'en-ru-uk');
+      // Single-language packs win over shared ones.
+      expect(suggestedTinyAsrModel(const Locale('bn'))?.id, 'bn');
+      expect(suggestedTinyAsrModel(const Locale('ar'))?.id, 'ar');
+      expect(suggestedTinyAsrModel(const Locale('fa'))?.id, 'fa');
+      // Device codes that differ from the pack ids.
+      expect(
+        suggestedTinyAsrModel(const Locale('nb'))?.id,
+        'nl-sv-no-da-is-af',
+      );
+      expect(suggestedTinyAsrModel(const Locale('zz')), isNull);
+      for (final locale in ['en', 'hi', 'ta', 'bn', 'fr', 'ru', 'ar', 'ja']) {
+        final option = suggestedTinyAsrModel(Locale(locale));
+        expect(option, isNotNull, reason: locale);
+        expect(option!.id.split('-').contains(locale), isTrue, reason: locale);
+      }
+    });
   });
 
   group('resampleTo16k', () {
@@ -419,6 +443,47 @@ void main() {
         findsOneWidget,
       );
     });
+
+    testWidgets(
+      'suggests the device-language pack first when none is installed',
+      (tester) async {
+        service = _MemoryTinyAsrService([]);
+        tester.binding.platformDispatcher.localesTestValue = const [
+          Locale('hi', 'IN'),
+        ];
+        addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              tinyAsrModelServiceProvider.overrideWithValue(service),
+              modelDownloadNoticeProvider.overrideWithValue((name) async {}),
+            ],
+            child: MaterialApp(
+              home: Scaffold(
+                body: Builder(
+                  builder: (context) => TextButton(
+                    onPressed: () => showTinyAsrModelPicker(context),
+                    child: const Text('open'),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('open'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Suggested'), findsOneWidget);
+        final firstTile = find.byType(ListTile).first;
+        expect(
+          find.descendant(
+            of: firstTile,
+            matching: find.text('Hindi, Marathi, Urdu'),
+          ),
+          findsOneWidget,
+        );
+      },
+    );
   });
 }
 

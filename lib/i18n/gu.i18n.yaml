@@ -139,6 +139,9 @@ voice:
 
   device: 'ઉપકરણ'
   readingReplies: 'જવાબો વાંચવા'
+
+  downloadPack: 'ભાષા પૅક ડાઉનલોડ કરો'
+  suggested: 'સૂચવેલું'
 common:
   cancel: રદ કરો
   manage: મેનેજ કરો

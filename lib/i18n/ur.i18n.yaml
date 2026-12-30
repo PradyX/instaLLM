@@ -139,6 +139,9 @@ voice:
 
   device: 'آلہ'
   readingReplies: 'جوابات پڑھنا'
+
+  downloadPack: 'زبان پیک ڈاؤن لوڈ کریں'
+  suggested: 'تجویز کردہ'
 common:
   cancel: منسوخ کریں
   manage: منظم کریں

@@ -237,6 +237,8 @@ class _Translations$voice$pa extends Translations$voice$en {
 	@override String get remove => 'ਹਟਾਓ';
 	@override String get device => 'ਡਿਵਾਈਸ';
 	@override String get readingReplies => 'ਜਵਾਬ ਪੜ੍ਹਨਾ';
+	@override String get downloadPack => 'ਭਾਸ਼ਾ ਪੈਕ ਡਾਊਨਲੋਡ ਕਰੋ';
+	@override String get suggested => 'ਸੁਝਾਇਆ';
 }
 
 // Path: common
@@ -1232,6 +1234,8 @@ extension on TranslationsPa {
 			'voice.remove' => 'ਹਟਾਓ',
 			'voice.device' => 'ਡਿਵਾਈਸ',
 			'voice.readingReplies' => 'ਜਵਾਬ ਪੜ੍ਹਨਾ',
+			'voice.downloadPack' => 'ਭਾਸ਼ਾ ਪੈਕ ਡਾਊਨਲੋਡ ਕਰੋ',
+			'voice.suggested' => 'ਸੁਝਾਇਆ',
 			'common.cancel' => 'ਰੱਦ ਕਰੋ',
 			'common.manage' => 'ਪ੍ਰਬੰਧਿਤ ਕਰੋ',
 			'common.close' => 'ਬੰਦ ਕਰੋ',
@@ -1609,10 +1613,10 @@ extension on TranslationsPa {
 			'profiles.custom' => 'ਕਸਟਮ',
 			'profiles.customEmpty' => 'ਅਜੇ ਤੱਕ ਕੋਈ ਕਸਟਮ ਪ੍ਰੋਫਾਈਲ ਨਹੀਂ ਹਨ। ਇੱਕ ਡਿਵਾਈਸ, ਇੱਕ ਮਾਡਲ ਆਕਾਰ ਜਾਂ ਇੱਕ ਵਰਕਫਲੋ ਲਈ ਇੱਕ ਬਣਾਓ ਜਿਸ \'ਤੇ ਤੁਸੀਂ ਵਾਪਸ ਆਉਂਦੇ ਰਹਿੰਦੇ ਹੋ।',
 			'profiles.savedNamed' => ({required Object name}) => '"${name}" ਨੂੰ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ।',
-			'profiles.activate' => 'ਸਰਗਰਮ ਕਰੋ',
-			'profiles.createdNamed' => ({required Object name}) => '"${name}" ਬਣਾਇਆ ਗਿਆ।',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.activate' => 'ਸਰਗਰਮ ਕਰੋ',
+			'profiles.createdNamed' => ({required Object name}) => '"${name}" ਬਣਾਇਆ ਗਿਆ।',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ?',
 			'profiles.deleteBody' => 'ਪ੍ਰੋਫਾਈਲ ਨੂੰ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਗੱਲਬਾਤ ਪ੍ਰਭਾਵਿਤ ਨਹੀਂ ਹੁੰਦੀ।',
 			'profiles.delete' => 'ਮਿਟਾਓ',

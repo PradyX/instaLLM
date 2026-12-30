@@ -237,6 +237,8 @@ class _Translations$voice$bn extends Translations$voice$en {
 	@override String get remove => 'মুছুন';
 	@override String get device => 'ডিভাইস';
 	@override String get readingReplies => 'উত্তর পড়া';
+	@override String get downloadPack => 'একটি ভাষা প্যাক ডাউনলোড করুন';
+	@override String get suggested => 'প্রস্তাবিত';
 }
 
 // Path: common
@@ -1232,6 +1234,8 @@ extension on TranslationsBn {
 			'voice.remove' => 'মুছুন',
 			'voice.device' => 'ডিভাইস',
 			'voice.readingReplies' => 'উত্তর পড়া',
+			'voice.downloadPack' => 'একটি ভাষা প্যাক ডাউনলোড করুন',
+			'voice.suggested' => 'প্রস্তাবিত',
 			'common.cancel' => 'বাতিল',
 			'common.manage' => 'পরিচালনা',
 			'common.close' => 'বন্ধ করুন',
@@ -1609,10 +1613,10 @@ extension on TranslationsBn {
 			'profiles.custom' => 'কাস্টম',
 			'profiles.customEmpty' => 'এখনো কোনো কাস্টম প্রোফাইল নেই. একটি ডিভাইসের জন্য একটি তৈরি করুন, একটি মডেলের আকার বা একটি ওয়ার্কফ্লোতে আপনি ফিরে আসছেন৷',
 			'profiles.savedNamed' => ({required Object name}) => 'সংরক্ষিত "${name}"।',
-			'profiles.activate' => 'সক্রিয় করুন',
-			'profiles.createdNamed' => ({required Object name}) => '"${name}" তৈরি করা হয়েছে।',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.activate' => 'সক্রিয় করুন',
+			'profiles.createdNamed' => ({required Object name}) => '"${name}" তৈরি করা হয়েছে।',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" মুছবেন?',
 			'profiles.deleteBody' => 'প্রোফাইলটি এই ডিভাইস থেকে সরানো হয়েছে৷ কথোপকথন প্রভাবিত হয় না.',
 			'profiles.delete' => 'মুছুন',

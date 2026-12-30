@@ -237,6 +237,8 @@ class _Translations$voice$ur extends Translations$voice$en {
 	@override String get remove => 'ہٹائیں';
 	@override String get device => 'آلہ';
 	@override String get readingReplies => 'جوابات پڑھنا';
+	@override String get downloadPack => 'زبان پیک ڈاؤن لوڈ کریں';
+	@override String get suggested => 'تجویز کردہ';
 }
 
 // Path: common
@@ -1232,6 +1234,8 @@ extension on TranslationsUr {
 			'voice.remove' => 'ہٹائیں',
 			'voice.device' => 'آلہ',
 			'voice.readingReplies' => 'جوابات پڑھنا',
+			'voice.downloadPack' => 'زبان پیک ڈاؤن لوڈ کریں',
+			'voice.suggested' => 'تجویز کردہ',
 			'common.cancel' => 'منسوخ کریں',
 			'common.manage' => 'منظم کریں',
 			'common.close' => 'بند کریں',
@@ -1609,10 +1613,10 @@ extension on TranslationsUr {
 			'profiles.custom' => 'حسب ضرورت',
 			'profiles.customEmpty' => 'ابھی تک کوئی حسب ضرورت پروفائلز نہیں ہیں۔ ایک ڈیوائس، ماڈل سائز یا ورک فلو کے لیے ایک بنائیں جس پر آپ واپس آتے رہتے ہیں۔',
 			'profiles.savedNamed' => ({required Object name}) => '"${name}" کو محفوظ کیا گیا۔',
-			'profiles.activate' => 'چالو کریں۔',
-			'profiles.createdNamed' => ({required Object name}) => '"${name}" بنایا گیا۔',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.activate' => 'چالو کریں۔',
+			'profiles.createdNamed' => ({required Object name}) => '"${name}" بنایا گیا۔',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" کو حذف کریں؟',
 			'profiles.deleteBody' => 'پروفائل کو اس آلہ سے ہٹا دیا گیا ہے۔ بات چیت متاثر نہیں ہوتی۔',
 			'profiles.delete' => 'حذف کریں۔',

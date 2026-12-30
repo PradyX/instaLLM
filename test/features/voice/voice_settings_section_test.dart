@@ -61,16 +61,27 @@ class _InstalledTinyAsr extends TinyAsrModelsController {
   );
 }
 
+class _EmptyTinyAsr extends TinyAsrModelsController {
+  @override
+  TinyAsrModelsState build() => const TinyAsrModelsState(isLoading: false);
+
+  @override
+  Future<void> refresh({bool clearError = true}) async {}
+}
+
 ProviderContainer _container({
   VoiceSettingsState settings = const VoiceSettingsState(),
   PlatformSpeechStatus status = PlatformSpeechStatus.ready,
   bool canAsk = true,
+  bool hasTinyAsrPacks = true,
 }) {
   return ProviderContainer(
     overrides: [
       voiceSettingsProvider.overrideWith(() => _MemoryVoiceSettings(settings)),
       whisperModelsProvider.overrideWith(_InstalledWhisper.new),
-      tinyAsrModelsProvider.overrideWith(_InstalledTinyAsr.new),
+      tinyAsrModelsProvider.overrideWith(
+        hasTinyAsrPacks ? _InstalledTinyAsr.new : _EmptyTinyAsr.new,
+      ),
       platformSttStatusProvider.overrideWith((ref) async => status),
       systemPermissionPromptOwnershipProvider.overrideWithValue(canAsk),
       speechSynthesisSupportedProvider.overrideWithValue(false),
@@ -198,6 +209,43 @@ void main() {
 
     expect(container.read(voiceSettingsProvider).readRepliesAloud, isTrue);
     expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
+  });
+
+  testWidgets('choosing TinyASR with no pack opens the pack picker', (
+    tester,
+  ) async {
+    final container = _container(hasTinyAsrPacks: false);
+    addTearDown(container.dispose);
+    await _pump(tester, container);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('TinyASR'));
+    await tester.pumpAndSettle();
+
+    expect(container.read(voiceSettingsProvider).sttEngine, SttEngine.tinyasr);
+    expect(find.text('TinyASR language packs'), findsOneWidget);
+    expect(find.text('Suggested'), findsOneWidget);
+  });
+
+  testWidgets('TinyASR with no pack offers a download button, not a row', (
+    tester,
+  ) async {
+    final container = _container(
+      settings: const VoiceSettingsState(sttEngine: SttEngine.tinyasr),
+      hasTinyAsrPacks: false,
+    );
+    addTearDown(container.dispose);
+    await _pump(tester, container);
+    await tester.pumpAndSettle();
+
+    // Opening settings with TinyASR already chosen does not open the sheet.
+    expect(find.text('TinyASR language packs'), findsNothing);
+    expect(find.text('Download a language pack'), findsOneWidget);
+
+    await tester.tap(find.text('Download a language pack'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('TinyASR language packs'), findsOneWidget);
   });
 
   testWidgets('renders the same controls in dark mode', (tester) async {

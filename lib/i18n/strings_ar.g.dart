@@ -237,6 +237,8 @@ class _Translations$voice$ar extends Translations$voice$en {
 	@override String get remove => 'إزالة';
 	@override String get device => 'الجهاز';
 	@override String get readingReplies => 'قراءة الردود';
+	@override String get downloadPack => 'تنزيل حزمة لغة';
+	@override String get suggested => 'مقترحة';
 }
 
 // Path: common
@@ -1232,6 +1234,8 @@ extension on TranslationsAr {
 			'voice.remove' => 'إزالة',
 			'voice.device' => 'الجهاز',
 			'voice.readingReplies' => 'قراءة الردود',
+			'voice.downloadPack' => 'تنزيل حزمة لغة',
+			'voice.suggested' => 'مقترحة',
 			'common.cancel' => 'إلغاء',
 			'common.manage' => 'إدارة',
 			'common.close' => 'إغلاق',
@@ -1609,10 +1613,10 @@ extension on TranslationsAr {
 			'profiles.custom' => 'مخصص',
 			'profiles.customEmpty' => 'لا توجد ملفات تعريف مخصصة حتى الآن. قم بإنشاء واحد لجهاز أو حجم نموذج أو سير عمل تستمر في العودة إليه.',
 			'profiles.savedNamed' => ({required Object name}) => 'تم الحفظ "${name}".',
-			'profiles.activate' => 'تفعيل',
-			'profiles.createdNamed' => ({required Object name}) => 'تم إنشاء "${name}".',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.activate' => 'تفعيل',
+			'profiles.createdNamed' => ({required Object name}) => 'تم إنشاء "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'هل تريد حذف "${name}"؟',
 			'profiles.deleteBody' => 'تتم إزالة الملف الشخصي من هذا الجهاز. المحادثات لا تتأثر',
 			'profiles.delete' => 'حذف',

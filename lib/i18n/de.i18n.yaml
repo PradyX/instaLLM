@@ -409,6 +409,9 @@ voice:
   device: 'Gerät'
   readingReplies: 'Antworten vorlesen'
 
+  downloadPack: 'Sprachpaket herunterladen'
+  suggested: 'Vorgeschlagen'
+
 shell:
   voiceMode: "Voice mode"
   voiceModeSubtitle: "Sprechen, freihändig"

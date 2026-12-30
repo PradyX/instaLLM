@@ -237,6 +237,8 @@ class _Translations$voice$pt extends Translations$voice$en {
 	@override String get remove => 'Remover';
 	@override String get device => 'Dispositivo';
 	@override String get readingReplies => 'Ler respostas';
+	@override String get downloadPack => 'Baixar um pacote de idioma';
+	@override String get suggested => 'Sugerido';
 }
 
 // Path: common
@@ -1232,6 +1234,8 @@ extension on TranslationsPt {
 			'voice.remove' => 'Remover',
 			'voice.device' => 'Dispositivo',
 			'voice.readingReplies' => 'Ler respostas',
+			'voice.downloadPack' => 'Baixar um pacote de idioma',
+			'voice.suggested' => 'Sugerido',
 			'common.cancel' => 'Cancelar',
 			'common.manage' => 'Gerenciar',
 			'common.close' => 'Fechar',
@@ -1609,10 +1613,10 @@ extension on TranslationsPt {
 			'profiles.custom' => 'Personalizado',
 			'profiles.customEmpty' => 'Ainda não há perfis personalizados. Crie um para um dispositivo, tamanho de modelo ou fluxo de trabalho ao qual você sempre volta.',
 			'profiles.savedNamed' => ({required Object name}) => 'Salvo "${name}".',
-			'profiles.activate' => 'Ativar',
-			'profiles.createdNamed' => ({required Object name}) => 'Criado "${name}".',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.activate' => 'Ativar',
+			'profiles.createdNamed' => ({required Object name}) => 'Criado "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'Excluir "${name}"?',
 			'profiles.deleteBody' => 'O perfil é removido deste dispositivo. As conversas não são afetadas.',
 			'profiles.delete' => 'Excluir',

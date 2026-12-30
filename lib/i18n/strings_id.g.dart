@@ -237,6 +237,8 @@ class _Translations$voice$id extends Translations$voice$en {
 	@override String get remove => 'Hapus';
 	@override String get device => 'Perangkat';
 	@override String get readingReplies => 'Membaca balasan';
+	@override String get downloadPack => 'Unduh paket bahasa';
+	@override String get suggested => 'Disarankan';
 }
 
 // Path: common
@@ -1232,6 +1234,8 @@ extension on TranslationsId {
 			'voice.remove' => 'Hapus',
 			'voice.device' => 'Perangkat',
 			'voice.readingReplies' => 'Membaca balasan',
+			'voice.downloadPack' => 'Unduh paket bahasa',
+			'voice.suggested' => 'Disarankan',
 			'common.cancel' => 'Batal',
 			'common.manage' => 'Kelola',
 			'common.close' => 'Tutup',
@@ -1609,10 +1613,10 @@ extension on TranslationsId {
 			'profiles.custom' => 'Adat',
 			'profiles.customEmpty' => 'Belum ada profil khusus. Buat satu untuk perangkat, ukuran model, atau alur kerja yang selalu Anda gunakan.',
 			'profiles.savedNamed' => ({required Object name}) => 'Menyimpan "${name}".',
-			'profiles.activate' => 'Aktifkan',
-			'profiles.createdNamed' => ({required Object name}) => 'Dibuat "${name}".',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.activate' => 'Aktifkan',
+			'profiles.createdNamed' => ({required Object name}) => 'Dibuat "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'Hapus "${name}"?',
 			'profiles.deleteBody' => 'Profil dihapus dari perangkat ini. Percakapan tidak terpengaruh.',
 			'profiles.delete' => 'Hapus',

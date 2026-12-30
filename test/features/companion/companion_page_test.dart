@@ -13,8 +13,9 @@ import 'package:installm/features/companion/presentation/companion_page.dart';
 import 'package:installm/features/model_selection/domain/llm_model.dart';
 import 'package:installm/features/model_selection/presentation/chat_models_provider.dart';
 import 'package:installm/features/voice/application/recording_controller.dart';
+import 'package:installm/features/voice/application/tiny_asr_models_controller.dart';
 import 'package:installm/features/voice/application/transcription_controller.dart'
-    show missingWhisperModelMessage;
+    show missingTinyAsrModelMessage, missingWhisperModelMessage;
 import 'package:installm/features/voice/application/tts_controller.dart';
 import 'package:installm/features/voice/data/microphone_recorder.dart';
 import 'package:installm/features/voice/data/platform_tts_service.dart';
@@ -168,6 +169,14 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
+class _EmptyTinyAsrModels extends TinyAsrModelsController {
+  @override
+  TinyAsrModelsState build() => const TinyAsrModelsState(isLoading: false);
+
+  @override
+  Future<void> refresh({bool clearError = true}) async {}
+}
+
 Future<void> _pumpPage(
   WidgetTester tester,
   MicrophoneRecorder recorder, {
@@ -179,6 +188,7 @@ Future<void> _pumpPage(
     ProviderScope(
       overrides: [
         microphoneRecorderProvider.overrideWithValue(recorder),
+        tinyAsrModelsProvider.overrideWith(_EmptyTinyAsrModels.new),
         companionSettingsStoreProvider.overrideWith((ref) async => _store),
         companionTranscriberProvider.overrideWithValue(
           transcriber ?? _FakeTranscriber(),
@@ -492,6 +502,38 @@ void main() {
     // The words say where the model is; the button is the way there.
     expect(find.text(missingWhisperModelMessage), findsOneWidget);
     expect(find.text('Open voice settings'), findsOneWidget);
+  });
+
+  testWidgets('a missing TinyASR pack opens the pack picker from the dock', (
+    tester,
+  ) async {
+    _useSettings();
+    final recorder = _FakeRecorder();
+    final transcriber = _FakeTranscriber(failure: missingTinyAsrModelMessage);
+    await _pumpPage(tester, recorder, transcriber: transcriber);
+
+    await tester.tap(find.text('Ready'));
+    await _settle(tester);
+    recorder.emit(0.05);
+    await tester.pump(const Duration(milliseconds: 60));
+    for (var reading = 0; reading < 3; reading++) {
+      recorder.emit(0.8);
+      await tester.pump(const Duration(milliseconds: 60));
+    }
+    await tester.tap(find.text('Listening…'));
+    await _settle(tester);
+
+    expect(find.text(missingTinyAsrModelMessage), findsOneWidget);
+    expect(find.text('Download a language pack'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Download a language pack'));
+    await tester.tap(find.text('Download a language pack'));
+    for (var frame = 0; frame < 24; frame++) {
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+
+    expect(find.text('TinyASR language packs'), findsOneWidget);
+    expect(find.text('Suggested'), findsOneWidget);
   });
 
   testWidgets('a turn with no model says why instead of going silent', (

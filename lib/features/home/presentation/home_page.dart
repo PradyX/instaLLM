@@ -33,6 +33,9 @@ import 'package:installm/core/widgets/chat_composer.dart';
 import 'package:installm/core/widgets/composer_model_pill.dart';
 import 'package:installm/features/home/presentation/composer_attach_button.dart';
 import 'package:installm/features/voice/application/composer_dictation_controller.dart';
+import 'package:installm/features/voice/application/transcription_controller.dart'
+    show missingTinyAsrModelMessage;
+import 'package:installm/features/voice/presentation/tiny_asr_model_picker.dart';
 import 'package:installm/features/home/presentation/composer_shortcuts.dart';
 import 'package:installm/core/nudges/post_reply_nudge.dart';
 import 'package:installm/features/home/presentation/home_controller.dart';
@@ -1380,7 +1383,18 @@ class _HomePageState extends ConsumerState<HomePage> {
       final error = next.errorMessage;
       if (error != null && error != previous?.errorMessage) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(error), behavior: SnackBarBehavior.floating),
+          SnackBar(
+            content: Text(error),
+            behavior: SnackBarBehavior.floating,
+            // TinyASR has nothing to hear with until a pack is downloaded, so
+            // the notice offers the pack picker right where the mic was tapped.
+            action: error == missingTinyAsrModelMessage
+                ? SnackBarAction(
+                    label: t.voice.download,
+                    onPressed: () => showTinyAsrModelPicker(context),
+                  )
+                : null,
+          ),
         );
       }
     });

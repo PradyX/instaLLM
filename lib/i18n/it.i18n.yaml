@@ -139,6 +139,9 @@ voice:
 
   device: 'Dispositivo'
   readingReplies: 'Lettura delle risposte'
+
+  downloadPack: 'Scarica un pacchetto lingua'
+  suggested: 'Suggerito'
 common:
   cancel: Annulla
   manage: Gestisci

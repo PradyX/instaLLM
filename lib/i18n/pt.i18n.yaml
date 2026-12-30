@@ -136,6 +136,9 @@ voice:
   downloadingSize: 'Baixando ${size}...'
   keep: 'Manter'
   remove: 'Remover'
+
+  device: 'Dispositivo'
+  readingReplies: 'Ler respostas'
 common:
   cancel: Cancelar
   manage: Gerenciar

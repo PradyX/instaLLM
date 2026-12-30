@@ -26,9 +26,7 @@ class _TinyAsrVoiceSettings extends VoiceSettingsNotifier {
 
 /// A runner that answers with fixed words and records what it was asked.
 class _FakeTinyAsrRunner implements TinyAsrRunner {
-  _FakeTinyAsrRunner({this.result = 'hello from tinyasr'});
-
-  final String result;
+  final String result = 'hello from tinyasr';
   List<String>? modelPaths;
   String? vadPath;
   String? tinylidPath;

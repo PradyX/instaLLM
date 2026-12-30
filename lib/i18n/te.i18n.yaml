@@ -136,6 +136,9 @@ voice:
   downloadingSize: 'డౌన్‌లోడ్ అవుతోంది ${size}...'
   keep: 'ఉంచు'
   remove: 'తొలగించు'
+
+  device: 'పరికరం'
+  readingReplies: 'ప్రతిస్పందనలు చదవడం'
 common:
   cancel: రద్దు
   manage: నిర్వహించండి

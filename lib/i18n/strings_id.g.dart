@@ -235,6 +235,8 @@ class _Translations$voice$id extends Translations$voice$en {
 	@override String downloadingSize({required Object size}) => 'Mengunduh ${size}...';
 	@override String get keep => 'Simpan';
 	@override String get remove => 'Hapus';
+	@override String get device => 'Perangkat';
+	@override String get readingReplies => 'Membaca balasan';
 }
 
 // Path: common
@@ -1228,6 +1230,8 @@ extension on TranslationsId {
 			'voice.downloadingSize' => ({required Object size}) => 'Mengunduh ${size}...',
 			'voice.keep' => 'Simpan',
 			'voice.remove' => 'Hapus',
+			'voice.device' => 'Perangkat',
+			'voice.readingReplies' => 'Membaca balasan',
 			'common.cancel' => 'Batal',
 			'common.manage' => 'Kelola',
 			'common.close' => 'Tutup',
@@ -1607,10 +1611,10 @@ extension on TranslationsId {
 			'profiles.savedNamed' => ({required Object name}) => 'Menyimpan "${name}".',
 			'profiles.activate' => 'Aktifkan',
 			'profiles.createdNamed' => ({required Object name}) => 'Dibuat "${name}".',
-			'profiles.deleteTitle' => ({required Object name}) => 'Hapus "${name}"?',
-			'profiles.deleteBody' => 'Profil dihapus dari perangkat ini. Percakapan tidak terpengaruh.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.deleteTitle' => ({required Object name}) => 'Hapus "${name}"?',
+			'profiles.deleteBody' => 'Profil dihapus dari perangkat ini. Percakapan tidak terpengaruh.',
 			'profiles.delete' => 'Hapus',
 			'profiles.deletedNamed' => ({required Object name}) => 'Menghapus "${name}".',
 			'profiles.failed' => 'Itu tidak berhasil.',

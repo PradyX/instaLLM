@@ -1333,6 +1333,12 @@ class Translations$voice$en {
 
 	/// en: 'Remove'
 	String get remove => 'Remove';
+
+	/// en: 'Device'
+	String get device => 'Device';
+
+	/// en: 'Reading replies'
+	String get readingReplies => 'Reading replies';
 }
 
 // Path: shell
@@ -2979,6 +2985,8 @@ extension on Translations {
 			'voice.downloadingSize' => ({required Object size}) => 'Downloading ${size}...',
 			'voice.keep' => 'Keep',
 			'voice.remove' => 'Remove',
+			'voice.device' => 'Device',
+			'voice.readingReplies' => 'Reading replies',
 			'shell.voiceMode' => 'Voice mode',
 			'shell.voiceModeSubtitle' => 'Talk, hands free',
 			'shell.newChat' => 'New chat',
@@ -3125,10 +3133,10 @@ extension on Translations {
 			'profiles.savedNamed' => ({required Object name}) => 'Saved "${name}".',
 			'profiles.activate' => 'Activate',
 			'profiles.createdNamed' => ({required Object name}) => 'Created "${name}".',
-			'profiles.deleteTitle' => ({required Object name}) => 'Delete "${name}"?',
-			'profiles.deleteBody' => 'The profile is removed from this device. Conversations are not affected.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.deleteTitle' => ({required Object name}) => 'Delete "${name}"?',
+			'profiles.deleteBody' => 'The profile is removed from this device. Conversations are not affected.',
 			'profiles.delete' => 'Delete',
 			'profiles.deletedNamed' => ({required Object name}) => 'Deleted "${name}".',
 			'profiles.failed' => 'That did not work.',

@@ -136,6 +136,9 @@ voice:
   downloadingSize: 'ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ ${size}...'
   keep: 'ਰੱਖੋ'
   remove: 'ਹਟਾਓ'
+
+  device: 'ਡਿਵਾਈਸ'
+  readingReplies: 'ਜਵਾਬ ਪੜ੍ਹਨਾ'
 common:
   cancel: ਰੱਦ ਕਰੋ
   manage: ਪ੍ਰਬੰਧਿਤ ਕਰੋ

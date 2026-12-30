@@ -235,6 +235,8 @@ class _Translations$voice$pa extends Translations$voice$en {
 	@override String downloadingSize({required Object size}) => 'ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ ${size}...';
 	@override String get keep => 'ਰੱਖੋ';
 	@override String get remove => 'ਹਟਾਓ';
+	@override String get device => 'ਡਿਵਾਈਸ';
+	@override String get readingReplies => 'ਜਵਾਬ ਪੜ੍ਹਨਾ';
 }
 
 // Path: common
@@ -1228,6 +1230,8 @@ extension on TranslationsPa {
 			'voice.downloadingSize' => ({required Object size}) => 'ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ ${size}...',
 			'voice.keep' => 'ਰੱਖੋ',
 			'voice.remove' => 'ਹਟਾਓ',
+			'voice.device' => 'ਡਿਵਾਈਸ',
+			'voice.readingReplies' => 'ਜਵਾਬ ਪੜ੍ਹਨਾ',
 			'common.cancel' => 'ਰੱਦ ਕਰੋ',
 			'common.manage' => 'ਪ੍ਰਬੰਧਿਤ ਕਰੋ',
 			'common.close' => 'ਬੰਦ ਕਰੋ',
@@ -1607,10 +1611,10 @@ extension on TranslationsPa {
 			'profiles.savedNamed' => ({required Object name}) => '"${name}" ਨੂੰ ਸੁਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ।',
 			'profiles.activate' => 'ਸਰਗਰਮ ਕਰੋ',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" ਬਣਾਇਆ ਗਿਆ।',
-			'profiles.deleteTitle' => ({required Object name}) => '"${name}" ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ?',
-			'profiles.deleteBody' => 'ਪ੍ਰੋਫਾਈਲ ਨੂੰ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਗੱਲਬਾਤ ਪ੍ਰਭਾਵਿਤ ਨਹੀਂ ਹੁੰਦੀ।',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.deleteTitle' => ({required Object name}) => '"${name}" ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ?',
+			'profiles.deleteBody' => 'ਪ੍ਰੋਫਾਈਲ ਨੂੰ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਗੱਲਬਾਤ ਪ੍ਰਭਾਵਿਤ ਨਹੀਂ ਹੁੰਦੀ।',
 			'profiles.delete' => 'ਮਿਟਾਓ',
 			'profiles.deletedNamed' => ({required Object name}) => 'ਮਿਟਾਇਆ ਗਿਆ "${name}"।',
 			'profiles.failed' => 'ਜੋ ਕਿ ਕੰਮ ਨਾ ਕੀਤਾ.',

@@ -136,6 +136,9 @@ voice:
   downloadingSize: 'ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ ${size}...'
   keep: 'ಇರಿಸಿ'
   remove: 'ತೆಗೆದುಹಾಕಿ'
+
+  device: 'ಸಾಧನ'
+  readingReplies: 'ಉತ್ತರಗಳನ್ನು ಓದುವುದು'
 common:
   cancel: ರದ್ದು
   manage: ನಿರ್ವಹಿಸಿ

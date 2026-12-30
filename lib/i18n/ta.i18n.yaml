@@ -136,6 +136,9 @@ voice:
   downloadingSize: 'பதிவிறக்குகிறது ${size}...'
   keep: 'வைத்திரு'
   remove: 'அகற்று'
+
+  device: 'சாதனம்'
+  readingReplies: 'பதில்களை வாசித்தல்'
 common:
   cancel: ரத்து
   manage: நிர்வகி

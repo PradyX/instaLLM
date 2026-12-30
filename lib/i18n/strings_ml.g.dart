@@ -235,6 +235,8 @@ class _Translations$voice$ml extends Translations$voice$en {
 	@override String downloadingSize({required Object size}) => 'ഡൗൺലോഡ് ചെയ്യുന്നു ${size}...';
 	@override String get keep => 'സൂക്ഷിക്കുക';
 	@override String get remove => 'നീക്കുക';
+	@override String get device => 'ഉപകരണം';
+	@override String get readingReplies => 'മറുപടികൾ വായിക്കൽ';
 }
 
 // Path: common
@@ -1228,6 +1230,8 @@ extension on TranslationsMl {
 			'voice.downloadingSize' => ({required Object size}) => 'ഡൗൺലോഡ് ചെയ്യുന്നു ${size}...',
 			'voice.keep' => 'സൂക്ഷിക്കുക',
 			'voice.remove' => 'നീക്കുക',
+			'voice.device' => 'ഉപകരണം',
+			'voice.readingReplies' => 'മറുപടികൾ വായിക്കൽ',
 			'common.cancel' => 'റദ്ദാക്കുക',
 			'common.manage' => 'നിയന്ത്രിക്കുക',
 			'common.close' => 'അടയ്ക്കുക',
@@ -1607,10 +1611,10 @@ extension on TranslationsMl {
 			'profiles.savedNamed' => ({required Object name}) => '"${name}" സംരക്ഷിച്ചു.',
 			'profiles.activate' => 'സജീവമാക്കുക',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" സൃഷ്‌ടിച്ചു.',
-			'profiles.deleteTitle' => ({required Object name}) => '"${name}" ഇല്ലാതാക്കണോ?',
-			'profiles.deleteBody' => 'ഈ ഉപകരണത്തിൽ നിന്ന് പ്രൊഫൈൽ നീക്കം ചെയ്‌തു. സംഭാഷണങ്ങളെ ബാധിക്കില്ല.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.deleteTitle' => ({required Object name}) => '"${name}" ഇല്ലാതാക്കണോ?',
+			'profiles.deleteBody' => 'ഈ ഉപകരണത്തിൽ നിന്ന് പ്രൊഫൈൽ നീക്കം ചെയ്‌തു. സംഭാഷണങ്ങളെ ബാധിക്കില്ല.',
 			'profiles.delete' => 'ഇല്ലാതാക്കുക',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" ഇല്ലാതാക്കി.',
 			'profiles.failed' => 'അത് ഫലിച്ചില്ല.',

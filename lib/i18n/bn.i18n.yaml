@@ -136,6 +136,9 @@ voice:
   downloadingSize: 'ডাউনলোড হচ্ছে ${size}...'
   keep: 'রাখুন'
   remove: 'মুছুন'
+
+  device: 'ডিভাইস'
+  readingReplies: 'উত্তর পড়া'
 common:
   cancel: বাতিল
   manage: পরিচালনা

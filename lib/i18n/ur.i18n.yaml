@@ -136,6 +136,9 @@ voice:
   downloadingSize: 'ڈاؤن لوڈ ہو رہا ہے ${size}...'
   keep: 'رکھیں'
   remove: 'ہٹائیں'
+
+  device: 'آلہ'
+  readingReplies: 'جوابات پڑھنا'
 common:
   cancel: منسوخ کریں
   manage: منظم کریں

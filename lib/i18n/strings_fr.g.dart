@@ -235,6 +235,8 @@ class _Translations$voice$fr extends Translations$voice$en {
 	@override String downloadingSize({required Object size}) => 'Téléchargement de ${size}...';
 	@override String get keep => 'Garder';
 	@override String get remove => 'Supprimer';
+	@override String get device => 'Appareil';
+	@override String get readingReplies => 'Lecture des réponses';
 }
 
 // Path: common
@@ -1228,6 +1230,8 @@ extension on TranslationsFr {
 			'voice.downloadingSize' => ({required Object size}) => 'Téléchargement de ${size}...',
 			'voice.keep' => 'Garder',
 			'voice.remove' => 'Supprimer',
+			'voice.device' => 'Appareil',
+			'voice.readingReplies' => 'Lecture des réponses',
 			'common.cancel' => 'Annuler',
 			'common.manage' => 'Gérer',
 			'common.close' => 'Fermer',
@@ -1607,10 +1611,10 @@ extension on TranslationsFr {
 			'profiles.savedNamed' => ({required Object name}) => '"${name} enregistré".',
 			'profiles.activate' => 'Activer',
 			'profiles.createdNamed' => ({required Object name}) => 'Créé "${name}".',
-			'profiles.deleteTitle' => ({required Object name}) => 'Supprimer "${name}" ?',
-			'profiles.deleteBody' => 'Le profil est supprimé de cet appareil. Les conversations ne sont pas affectées.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.deleteTitle' => ({required Object name}) => 'Supprimer "${name}" ?',
+			'profiles.deleteBody' => 'Le profil est supprimé de cet appareil. Les conversations ne sont pas affectées.',
 			'profiles.delete' => 'Supprimer',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" supprimé.',
 			'profiles.failed' => 'Cela n\'a pas fonctionné.',

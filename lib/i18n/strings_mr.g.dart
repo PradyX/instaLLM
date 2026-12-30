@@ -235,6 +235,8 @@ class _Translations$voice$mr extends Translations$voice$en {
 	@override String downloadingSize({required Object size}) => 'डाउनलोड होत आहे ${size}...';
 	@override String get keep => 'ठेवा';
 	@override String get remove => 'काढा';
+	@override String get device => 'डिव्हाइस';
+	@override String get readingReplies => 'उत्तरे वाचणे';
 }
 
 // Path: common
@@ -1228,6 +1230,8 @@ extension on TranslationsMr {
 			'voice.downloadingSize' => ({required Object size}) => 'डाउनलोड होत आहे ${size}...',
 			'voice.keep' => 'ठेवा',
 			'voice.remove' => 'काढा',
+			'voice.device' => 'डिव्हाइस',
+			'voice.readingReplies' => 'उत्तरे वाचणे',
 			'common.cancel' => 'रद्द करा',
 			'common.manage' => 'व्यवस्थापित करा',
 			'common.close' => 'बंद करा',
@@ -1607,10 +1611,10 @@ extension on TranslationsMr {
 			'profiles.savedNamed' => ({required Object name}) => '"${name}" जतन केले.',
 			'profiles.activate' => 'सक्रिय करा',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" तयार केले.',
-			'profiles.deleteTitle' => ({required Object name}) => '"${name}" हटवायचे?',
-			'profiles.deleteBody' => 'प्रोफाइल या डिव्हाइसवरून काढले आहे. संभाषणांवर परिणाम होत नाही.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.deleteTitle' => ({required Object name}) => '"${name}" हटवायचे?',
+			'profiles.deleteBody' => 'प्रोफाइल या डिव्हाइसवरून काढले आहे. संभाषणांवर परिणाम होत नाही.',
 			'profiles.delete' => 'हटवा',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" हटवले.',
 			'profiles.failed' => 'ते काम झाले नाही.',

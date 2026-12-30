@@ -136,6 +136,9 @@ voice:
   downloadingSize: 'ଡାଉନଲୋଡ୍ ହେଉଛି ${size}...'
   keep: 'ରଖନ୍ତୁ'
   remove: 'ହଟାନ୍ତୁ'
+
+  device: 'ଡିଭାଇସ୍'
+  readingReplies: 'ଉତ୍ତର ପଢ଼ିବା'
 common:
   cancel: ବାତିଲ୍ କରନ୍ତୁ
   manage: ପରିଚାଳନା କରନ୍ତୁ

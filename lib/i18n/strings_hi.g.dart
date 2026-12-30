@@ -235,6 +235,8 @@ class _Translations$voice$hi extends Translations$voice$en {
 	@override String downloadingSize({required Object size}) => 'डाउनलोड हो रहा है ${size}...';
 	@override String get keep => 'रखें';
 	@override String get remove => 'हटाएँ';
+	@override String get device => 'डिवाइस';
+	@override String get readingReplies => 'जवाब पढ़ना';
 }
 
 // Path: common
@@ -1228,6 +1230,8 @@ extension on TranslationsHi {
 			'voice.downloadingSize' => ({required Object size}) => 'डाउनलोड हो रहा है ${size}...',
 			'voice.keep' => 'रखें',
 			'voice.remove' => 'हटाएँ',
+			'voice.device' => 'डिवाइस',
+			'voice.readingReplies' => 'जवाब पढ़ना',
 			'common.cancel' => 'रद्द करें',
 			'common.manage' => 'प्रबंधित करें',
 			'common.close' => 'बंद करें',
@@ -1607,10 +1611,10 @@ extension on TranslationsHi {
 			'profiles.savedNamed' => ({required Object name}) => 'सहेजा गया "${name}"।',
 			'profiles.activate' => 'सक्रिय करें',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" बनाया गया।',
-			'profiles.deleteTitle' => ({required Object name}) => '"${name}" हटाएं?',
-			'profiles.deleteBody' => 'प्रोफ़ाइल को इस डिवाइस से हटा दिया गया है. बातचीत प्रभावित नहीं होती.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.deleteTitle' => ({required Object name}) => '"${name}" हटाएं?',
+			'profiles.deleteBody' => 'प्रोफ़ाइल को इस डिवाइस से हटा दिया गया है. बातचीत प्रभावित नहीं होती.',
 			'profiles.delete' => 'हटाएँ',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" हटा दिया गया।',
 			'profiles.failed' => 'वह काम नहीं आया.',

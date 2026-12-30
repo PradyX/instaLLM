@@ -407,6 +407,9 @@ voice:
   downloadingSize: 'Downloading ${size}...'
   keep: 'Keep'
   remove: 'Remove'
+
+  device: 'Device'
+  readingReplies: 'Reading replies'
 shell:
   voiceMode: Voice mode
   voiceModeSubtitle: Talk, hands free

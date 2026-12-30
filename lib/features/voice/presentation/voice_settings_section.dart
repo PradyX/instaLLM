@@ -132,134 +132,390 @@ class VoiceSettingsSection extends ConsumerWidget {
     final tts = ref.watch(ttsControllerProvider);
     final ttsController = ref.read(ttsControllerProvider.notifier);
 
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final titleStyle = theme.textTheme.bodyMedium?.copyWith(
+      fontWeight: FontWeight.w500,
+      color: colors.onSurface,
+    );
+    final detailStyle = theme.textTheme.bodySmall?.copyWith(
+      color: colors.onSurfaceVariant,
+      height: 1.4,
+    );
+
+    final String engineSummary;
+    if (settings.sttEngine == SttEngine.platform) {
+      engineSummary = platformAvailable
+          ? t.voice.deviceFast
+          : _platformLimit(
+              platformStatus,
+              canAskFromHere: canAskFromHere,
+              t: t,
+            );
+    } else if (settings.sttEngine == SttEngine.tinyasr) {
+      engineSummary = tinyAsrModels.hasInstalled
+          ? t.voice.tinyAsrReady
+          : t.voice.tinyAsrMissing;
+    } else {
+      engineSummary = whisperModel == null
+          ? t.voice.whisperMissing
+          : t.voice.whisperReady(
+              model: whisperModel.option.name,
+              size: whisperModel.option.sizeLabel,
+            );
+    }
+
     return Card(
       clipBehavior: Clip.antiAlias,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          RadioGroup<SttEngine>(
-            groupValue: settings.sttEngine,
-            onChanged: (engine) {
-              if (engine != null) settingsController.setSttEngine(engine);
-            },
-            child: Column(
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+            child: _EngineSegments(
+              engine: settings.sttEngine,
+              platformAvailable: platformAvailable,
+              onSelected: settingsController.setSttEngine,
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              16,
+              12,
+              16,
+              settings.sttEngine == SttEngine.platform ? 12 : 0,
+            ),
+            child: Text(engineSummary, style: detailStyle),
+          ),
+          if (settings.sttEngine == SttEngine.whisper)
+            _EngineModelRow(
+              title: t.voice.whisperModel,
+              detail: whisperModel == null
+                  ? t.voice.chooseModel
+                  : t.voice.modelSummary(
+                      model: whisperModel.option.name,
+                      size: whisperModel.option.sizeLabel,
+                      detail: whisperModel.option.detail,
+                    ),
+              onTap: () => showWhisperModelPicker(context),
+            ),
+          if (settings.sttEngine == SttEngine.tinyasr)
+            _EngineModelRow(
+              title: t.voice.tinyAsrPacks,
+              detail: tinyAsrModels.hasInstalled
+                  ? t.voice.tinyAsrInstalled(
+                      count: tinyAsrModels.installed.length,
+                    )
+                  : t.voice.chooseModel,
+              onTap: () => showTinyAsrModelPicker(context),
+            ),
+          if (platformStatus == PlatformSpeechStatus.notAuthorized &&
+              canAskFromHere)
+            const _AllowDeviceRecognitionButton(),
+          const Divider(height: 1, indent: 16, endIndent: 16),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 2),
+            child: Text(
+              t.voice.readingReplies,
+              style: theme.textTheme.labelSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.6,
+                color: colors.onSurfaceVariant,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 10, 8),
+            child: Row(
               children: [
-                RadioListTile<SttEngine>(
-                  value: SttEngine.platform,
-                  enabled: platformAvailable,
-                  title: Text(t.voice.deviceRecognition),
-                  subtitle: Text(
-                    platformAvailable
-                        ? t.voice.deviceFast
-                        : _platformLimit(
-                            platformStatus,
-                            canAskFromHere: canAskFromHere,
-                            t: t,
-                          ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(t.voice.readAloud, style: titleStyle),
+                      const SizedBox(height: 2),
+                      Text(t.voice.readAloudHint, style: detailStyle),
+                    ],
                   ),
                 ),
-                RadioListTile<SttEngine>(
-                  value: SttEngine.whisper,
-                  title: Text(t.voice.whisper),
-                  subtitle: Text(
-                    whisperModel == null
-                        ? t.voice.whisperMissing
-                        : t.voice.whisperReady(
-                            model: whisperModel.option.name,
-                            size: whisperModel.option.sizeLabel,
-                          ),
-                  ),
-                ),
-                RadioListTile<SttEngine>(
-                  value: SttEngine.tinyasr,
-                  title: Text(t.voice.tinyAsr),
-                  subtitle: Text(
-                    tinyAsrModels.hasInstalled
-                        ? t.voice.tinyAsrReady
-                        : t.voice.tinyAsrMissing,
-                  ),
+                const SizedBox(width: 12),
+                Switch(
+                  value: settings.readRepliesAloud,
+                  onChanged: settingsController.setReadRepliesAloud,
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
               ],
             ),
           ),
-          if (platformStatus == PlatformSpeechStatus.notAuthorized &&
-              canAskFromHere)
-            const _AllowDeviceRecognitionButton(),
-          if (settings.sttEngine == SttEngine.whisper) ...[
-            ListTile(
-              leading: const Icon(Icons.graphic_eq_rounded),
-              title: Text(t.voice.whisperModel),
-              subtitle: Text(
-                whisperModel == null
-                    ? t.voice.chooseModel
-                    : t.voice.modelSummary(
-                        model: whisperModel.option.name,
-                        size: whisperModel.option.sizeLabel,
-                        detail: whisperModel.option.detail,
-                      ),
-              ),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => showWhisperModelPicker(context),
-            ),
-          ],
-          if (settings.sttEngine == SttEngine.tinyasr)
-            ListTile(
-              leading: const Icon(Icons.graphic_eq_rounded),
-              title: Text(t.voice.tinyAsrPacks),
-              subtitle: Text(
-                tinyAsrModels.hasInstalled
-                    ? t.voice.tinyAsrInstalled(
-                        count: tinyAsrModels.installed.length,
-                      )
-                    : t.voice.chooseModel,
-              ),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => showTinyAsrModelPicker(context),
-            ),
-          SwitchListTile(
-            title: Text(t.voice.readAloud),
-            subtitle: Text(t.voice.readAloudHint),
-            value: settings.readRepliesAloud,
-            onChanged: (value) => settingsController.setReadRepliesAloud(value),
-          ),
-          ListTile(
-            leading: const Icon(Icons.record_voice_over_outlined),
-            title: Text(t.voice.title),
-            subtitle: Text(tts.voiceLabel),
-            trailing: TextButton(
-              onPressed: () => showSpeechVoicePicker(context),
-              child: Text(t.voice.choose),
+          const Divider(height: 1, indent: 16, endIndent: 16),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(t.voice.title, style: titleStyle),
+                      const SizedBox(height: 2),
+                      Text(tts.voiceLabel, style: detailStyle),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                TextButton(
+                  onPressed: () => showSpeechVoicePicker(context),
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    minimumSize: const Size(0, 36),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  child: Text(t.voice.choose),
+                ),
+              ],
             ),
           ),
           if (tts.selectedVoiceIsMissing)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(t.voice.missingVoice),
-              ),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+              child: Text(t.voice.missingVoice, style: detailStyle),
             ),
+          const Divider(height: 1, indent: 16, endIndent: 16),
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 0, 16, 4),
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 6),
             child: Row(
               children: [
-                Expanded(child: Text(t.voice.speed)),
+                Text(t.voice.speed, style: titleStyle),
+                const SizedBox(width: 12),
                 Expanded(
-                  flex: 3,
-                  child: Slider(
-                    value: tts.rate,
-                    min: minimumSpeechRate,
-                    max: maximumSpeechRate,
-                    divisions: 15,
-                    label: tts.rate.toStringAsFixed(2),
-                    onChanged: ttsController.updateRate,
-                    onChangeEnd: (_) => ttsController.storeRate(),
+                  child: SliderTheme(
+                    data: SliderTheme.of(context).copyWith(
+                      padding: EdgeInsets.zero,
+                      trackHeight: 3,
+                      thumbShape: const RoundSliderThumbShape(
+                        enabledThumbRadius: 7,
+                      ),
+                      overlayShape: const RoundSliderOverlayShape(
+                        overlayRadius: 14,
+                      ),
+                      activeTrackColor: colors.primary,
+                      inactiveTrackColor: colors.outlineVariant.withValues(
+                        alpha: 0.6,
+                      ),
+                      thumbColor: colors.primary,
+                      overlayColor: colors.primary.withValues(alpha: 0.12),
+                      valueIndicatorColor: colors.primary,
+                      valueIndicatorTextStyle: theme.textTheme.labelSmall
+                          ?.copyWith(color: colors.onPrimary),
+                    ),
+                    child: Slider(
+                      value: tts.rate,
+                      min: minimumSpeechRate,
+                      max: maximumSpeechRate,
+                      divisions: 15,
+                      label: tts.rate.toStringAsFixed(2),
+                      onChanged: ttsController.updateRate,
+                      onChangeEnd: (_) => ttsController.storeRate(),
+                    ),
                   ),
                 ),
-                Text(tts.rate.toStringAsFixed(2)),
+                const SizedBox(width: 8),
+                Text(
+                  tts.rate.toStringAsFixed(2),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: colors.onSurface,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The three speech-to-text engines as one segmented switch.
+///
+/// Device recognition is dimmed and stays unselected while the platform
+/// cannot hear speech, as the old disabled radio option did.
+class _EngineSegments extends StatelessWidget {
+  const _EngineSegments({
+    required this.engine,
+    required this.platformAvailable,
+    required this.onSelected,
+  });
+
+  final SttEngine engine;
+  final bool platformAvailable;
+  final ValueChanged<SttEngine> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final dark = theme.brightness == Brightness.dark;
+    final track = colors.onSurface.withValues(alpha: 0.06);
+    final selectedColor = dark
+        ? colors.surfaceContainerHigh
+        : colors.surfaceContainerLowest;
+    final t = context.t;
+    final items = <(SttEngine, IconData, String, bool)>[
+      (
+        SttEngine.platform,
+        Icons.mic_none_rounded,
+        t.voice.device,
+        platformAvailable,
+      ),
+      (SttEngine.whisper, Icons.graphic_eq_rounded, t.voice.whisper, true),
+      (SttEngine.tinyasr, Icons.equalizer_rounded, t.voice.tinyAsr, true),
+    ];
+
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: track,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        children: [
+          for (final item in items)
+            Expanded(
+              child: _EngineSegment(
+                label: item.$3,
+                icon: item.$2,
+                selected: engine == item.$1,
+                enabled: item.$4,
+                selectedColor: selectedColor,
+                onTap: () => onSelected(item.$1),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _EngineSegment extends StatelessWidget {
+  const _EngineSegment({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.enabled,
+    required this.selectedColor,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final bool enabled;
+  final Color selectedColor;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final foreground = selected
+        ? colors.primary
+        : enabled
+        ? colors.onSurfaceVariant
+        : colors.onSurface.withValues(alpha: 0.38);
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      enabled: enabled,
+      child: Material(
+        color: selected ? selectedColor : Colors.transparent,
+        elevation: selected ? 1 : 0,
+        shadowColor: colors.shadow.withValues(alpha: 0.18),
+        surfaceTintColor: Colors.transparent,
+        borderRadius: BorderRadius.circular(10),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(10),
+          onTap: enabled ? onTap : null,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 18, color: foreground),
+                const SizedBox(height: 4),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: foreground,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The model or pack picker that belongs to the engine selected above it.
+class _EngineModelRow extends StatelessWidget {
+  const _EngineModelRow({
+    required this.title,
+    required this.detail,
+    required this.onTap,
+  });
+
+  final String title;
+  final String detail;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: colors.onSurface,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    detail,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                      height: 1.4,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: colors.onSurfaceVariant.withValues(alpha: 0.7),
+            ),
+          ],
+        ),
       ),
     );
   }

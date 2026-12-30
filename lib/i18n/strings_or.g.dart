@@ -235,6 +235,8 @@ class _Translations$voice$or extends Translations$voice$en {
 	@override String downloadingSize({required Object size}) => 'ଡାଉନଲୋଡ୍ ହେଉଛି ${size}...';
 	@override String get keep => 'ରଖନ୍ତୁ';
 	@override String get remove => 'ହଟାନ୍ତୁ';
+	@override String get device => 'ଡିଭାଇସ୍';
+	@override String get readingReplies => 'ଉତ୍ତର ପଢ଼ିବା';
 }
 
 // Path: common
@@ -1228,6 +1230,8 @@ extension on TranslationsOr {
 			'voice.downloadingSize' => ({required Object size}) => 'ଡାଉନଲୋଡ୍ ହେଉଛି ${size}...',
 			'voice.keep' => 'ରଖନ୍ତୁ',
 			'voice.remove' => 'ହଟାନ୍ତୁ',
+			'voice.device' => 'ଡିଭାଇସ୍',
+			'voice.readingReplies' => 'ଉତ୍ତର ପଢ଼ିବା',
 			'common.cancel' => 'ବାତିଲ୍ କରନ୍ତୁ',
 			'common.manage' => 'ପରିଚାଳନା କରନ୍ତୁ',
 			'common.close' => 'ବନ୍ଦ କରନ୍ତୁ',
@@ -1607,10 +1611,10 @@ extension on TranslationsOr {
 			'profiles.savedNamed' => ({required Object name}) => 'ସଞ୍ଚୟ "${name}" |',
 			'profiles.activate' => 'ସକ୍ରିୟ କରନ୍ତୁ |',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" ସୃଷ୍ଟି ହୋଇଛି |',
-			'profiles.deleteTitle' => ({required Object name}) => 'ବିଲୋପ କରନ୍ତୁ "${name}"?',
-			'profiles.deleteBody' => 'ଏହି ଉପକରଣରୁ ପ୍ରୋଫାଇଲ୍ ଅପସାରିତ ହୋଇଛି | ବାର୍ତ୍ତାଳାପ ପ୍ରଭାବିତ ହୁଏ ନାହିଁ |',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.deleteTitle' => ({required Object name}) => 'ବିଲୋପ କରନ୍ତୁ "${name}"?',
+			'profiles.deleteBody' => 'ଏହି ଉପକରଣରୁ ପ୍ରୋଫାଇଲ୍ ଅପସାରିତ ହୋଇଛି | ବାର୍ତ୍ତାଳାପ ପ୍ରଭାବିତ ହୁଏ ନାହିଁ |',
 			'profiles.delete' => 'ବିଲୋପ କରନ୍ତୁ |',
 			'profiles.deletedNamed' => ({required Object name}) => 'ବିଲୋପ ହୋଇଛି "${name}" |',
 			'profiles.failed' => 'ତାହା କାମ କଲା ନାହିଁ |',

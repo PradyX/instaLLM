@@ -235,6 +235,8 @@ class _Translations$voice$kn extends Translations$voice$en {
 	@override String downloadingSize({required Object size}) => 'ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ ${size}...';
 	@override String get keep => 'ಇರಿಸಿ';
 	@override String get remove => 'ತೆಗೆದುಹಾಕಿ';
+	@override String get device => 'ಸಾಧನ';
+	@override String get readingReplies => 'ಉತ್ತರಗಳನ್ನು ಓದುವುದು';
 }
 
 // Path: common
@@ -1228,6 +1230,8 @@ extension on TranslationsKn {
 			'voice.downloadingSize' => ({required Object size}) => 'ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ ${size}...',
 			'voice.keep' => 'ಇರಿಸಿ',
 			'voice.remove' => 'ತೆಗೆದುಹಾಕಿ',
+			'voice.device' => 'ಸಾಧನ',
+			'voice.readingReplies' => 'ಉತ್ತರಗಳನ್ನು ಓದುವುದು',
 			'common.cancel' => 'ರದ್ದು',
 			'common.manage' => 'ನಿರ್ವಹಿಸಿ',
 			'common.close' => 'ಮುಚ್ಚಿ',
@@ -1607,10 +1611,10 @@ extension on TranslationsKn {
 			'profiles.savedNamed' => ({required Object name}) => '"${name}" ಉಳಿಸಲಾಗಿದೆ.',
 			'profiles.activate' => 'ಸಕ್ರಿಯಗೊಳಿಸಿ',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" ರಚಿಸಲಾಗಿದೆ.',
-			'profiles.deleteTitle' => ({required Object name}) => '"${name}" ಅಳಿಸುವುದೇ?',
-			'profiles.deleteBody' => 'ಈ ಸಾಧನದಿಂದ ಪ್ರೊಫೈಲ್ ಅನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ. ಸಂಭಾಷಣೆಗಳು ಪರಿಣಾಮ ಬೀರುವುದಿಲ್ಲ.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.deleteTitle' => ({required Object name}) => '"${name}" ಅಳಿಸುವುದೇ?',
+			'profiles.deleteBody' => 'ಈ ಸಾಧನದಿಂದ ಪ್ರೊಫೈಲ್ ಅನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ. ಸಂಭಾಷಣೆಗಳು ಪರಿಣಾಮ ಬೀರುವುದಿಲ್ಲ.',
 			'profiles.delete' => 'ಅಳಿಸಿ',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" ಅಳಿಸಲಾಗಿದೆ.',
 			'profiles.failed' => 'ಅದು ಕೆಲಸ ಮಾಡಲಿಲ್ಲ.',

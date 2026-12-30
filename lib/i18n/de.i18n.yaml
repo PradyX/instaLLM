@@ -406,6 +406,9 @@ voice:
   keep: 'Behalten'
   remove: 'Entfernen'
 
+  device: 'Gerät'
+  readingReplies: 'Antworten vorlesen'
+
 shell:
   voiceMode: "Voice mode"
   voiceModeSubtitle: "Sprechen, freihändig"

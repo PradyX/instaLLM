@@ -136,6 +136,9 @@ voice:
   downloadingSize: 'ডাউনলোড হৈ আছে ${size}...'
   keep: 'ৰাখক'
   remove: 'আঁতৰাওক'
+
+  device: 'ডিভাইচ'
+  readingReplies: 'উত্তৰ পঢ়া'
 common:
   cancel: বাতিল কৰক
   manage: পৰিচালনা কৰক

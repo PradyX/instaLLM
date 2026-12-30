@@ -235,6 +235,8 @@ class _Translations$voice$ta extends Translations$voice$en {
 	@override String downloadingSize({required Object size}) => 'பதிவிறக்குகிறது ${size}...';
 	@override String get keep => 'வைத்திரு';
 	@override String get remove => 'அகற்று';
+	@override String get device => 'சாதனம்';
+	@override String get readingReplies => 'பதில்களை வாசித்தல்';
 }
 
 // Path: common
@@ -1228,6 +1230,8 @@ extension on TranslationsTa {
 			'voice.downloadingSize' => ({required Object size}) => 'பதிவிறக்குகிறது ${size}...',
 			'voice.keep' => 'வைத்திரு',
 			'voice.remove' => 'அகற்று',
+			'voice.device' => 'சாதனம்',
+			'voice.readingReplies' => 'பதில்களை வாசித்தல்',
 			'common.cancel' => 'ரத்து',
 			'common.manage' => 'நிர்வகி',
 			'common.close' => 'மூடு',
@@ -1607,10 +1611,10 @@ extension on TranslationsTa {
 			'profiles.savedNamed' => ({required Object name}) => '"${name}" சேமிக்கப்பட்டது.',
 			'profiles.activate' => 'செயல்படுத்து',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" உருவாக்கப்பட்டது.',
-			'profiles.deleteTitle' => ({required Object name}) => '"${name}" ஐ நீக்கவா?',
-			'profiles.deleteBody' => 'இந்தச் சாதனத்திலிருந்து சுயவிவரம் அகற்றப்பட்டது. உரையாடல்கள் பாதிக்கப்படவில்லை.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.deleteTitle' => ({required Object name}) => '"${name}" ஐ நீக்கவா?',
+			'profiles.deleteBody' => 'இந்தச் சாதனத்திலிருந்து சுயவிவரம் அகற்றப்பட்டது. உரையாடல்கள் பாதிக்கப்படவில்லை.',
 			'profiles.delete' => 'நீக்கு',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" நீக்கப்பட்டது.',
 			'profiles.failed' => 'அது பலனளிக்கவில்லை.',

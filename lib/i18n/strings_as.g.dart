@@ -235,6 +235,8 @@ class _Translations$voice$as extends Translations$voice$en {
 	@override String downloadingSize({required Object size}) => 'ডাউনলোড হৈ আছে ${size}...';
 	@override String get keep => 'ৰাখক';
 	@override String get remove => 'আঁতৰাওক';
+	@override String get device => 'ডিভাইচ';
+	@override String get readingReplies => 'উত্তৰ পঢ়া';
 }
 
 // Path: common
@@ -1228,6 +1230,8 @@ extension on TranslationsAs {
 			'voice.downloadingSize' => ({required Object size}) => 'ডাউনলোড হৈ আছে ${size}...',
 			'voice.keep' => 'ৰাখক',
 			'voice.remove' => 'আঁতৰাওক',
+			'voice.device' => 'ডিভাইচ',
+			'voice.readingReplies' => 'উত্তৰ পঢ়া',
 			'common.cancel' => 'বাতিল কৰক',
 			'common.manage' => 'পৰিচালনা কৰক',
 			'common.close' => 'বন্ধ কৰক',
@@ -1607,10 +1611,10 @@ extension on TranslationsAs {
 			'profiles.savedNamed' => ({required Object name}) => '"${name}" সংৰক্ষণ কৰা হৈছে।',
 			'profiles.activate' => 'সক্ৰিয় কৰক',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" সৃষ্টি কৰা হৈছে।',
-			'profiles.deleteTitle' => ({required Object name}) => '"${name}" মচি পেলাওক?',
-			'profiles.deleteBody' => 'এই ডিভাইচৰ পৰা আলেখ্যন আঁতৰোৱা হয়। কথা-বতৰাত কোনো প্ৰভাৱ নপৰে।',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.deleteTitle' => ({required Object name}) => '"${name}" মচি পেলাওক?',
+			'profiles.deleteBody' => 'এই ডিভাইচৰ পৰা আলেখ্যন আঁতৰোৱা হয়। কথা-বতৰাত কোনো প্ৰভাৱ নপৰে।',
 			'profiles.delete' => 'মচি পেলাওক',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" মচি পেলোৱা হৈছে।',
 			'profiles.failed' => 'সেইটোৱে কাম কৰা নাছিল।',

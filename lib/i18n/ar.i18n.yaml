@@ -136,6 +136,9 @@ voice:
   downloadingSize: 'جارٍ تنزيل ${size}...'
   keep: 'إبقاء'
   remove: 'إزالة'
+
+  device: 'الجهاز'
+  readingReplies: 'قراءة الردود'
 common:
   cancel: إلغاء
   manage: إدارة

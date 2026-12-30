@@ -136,6 +136,9 @@ voice:
   downloadingSize: 'Mengunduh ${size}...'
   keep: 'Simpan'
   remove: 'Hapus'
+
+  device: 'Perangkat'
+  readingReplies: 'Membaca balasan'
 common:
   cancel: Batal
   manage: Kelola

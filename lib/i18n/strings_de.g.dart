@@ -603,6 +603,8 @@ class _Translations$voice$de extends Translations$voice$en {
 	@override String downloadingSize({required Object size}) => 'Lade ${size} herunter...';
 	@override String get keep => 'Behalten';
 	@override String get remove => 'Entfernen';
+	@override String get device => 'Gerät';
+	@override String get readingReplies => 'Antworten vorlesen';
 }
 
 // Path: shell
@@ -1461,6 +1463,8 @@ extension on TranslationsDe {
 			'voice.downloadingSize' => ({required Object size}) => 'Lade ${size} herunter...',
 			'voice.keep' => 'Behalten',
 			'voice.remove' => 'Entfernen',
+			'voice.device' => 'Gerät',
+			'voice.readingReplies' => 'Antworten vorlesen',
 			'shell.voiceMode' => 'Voice mode',
 			'shell.voiceModeSubtitle' => 'Sprechen, freihändig',
 			'shell.newChat' => 'Neuer Chat',
@@ -1607,10 +1611,10 @@ extension on TranslationsDe {
 			'profiles.savedNamed' => ({required Object name}) => '"${name}" gespeichert.',
 			'profiles.activate' => 'Aktivieren',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" erstellt.',
-			'profiles.deleteTitle' => ({required Object name}) => '"${name}" löschen?',
-			'profiles.deleteBody' => 'Das Profil wird von diesem Gerät entfernt. Chats sind nicht betroffen.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.deleteTitle' => ({required Object name}) => '"${name}" löschen?',
+			'profiles.deleteBody' => 'Das Profil wird von diesem Gerät entfernt. Chats sind nicht betroffen.',
 			'profiles.delete' => 'Löschen',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" gelöscht.',
 			'profiles.failed' => 'Das hat nicht geklappt.',

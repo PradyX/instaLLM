@@ -589,6 +589,7 @@ class _Translations$voice$de extends Translations$voice$en {
 	@override String get missingVoice => 'Diese Stimme ist nicht mehr installiert; stattdessen wird die Geräte-Standardstimme verwendet.';
 	@override String get speed => 'Tempo';
 	@override String get sendNow => 'Jetzt senden';
+	@override String get tapToTalkHint => 'Zum Sprechen tippen. Nichts wird gespeichert.';
 	@override String get tinyAsr => 'TinyASR';
 	@override String get tinyAsrMissing => 'Vollständig offline mit einem TinyASR-Sprachpaket. Lade unten unter TinyASR-Pakete eines herunter.';
 	@override String get tinyAsrReady => 'Vollständig offline auf diesem Gerät mit den installierten Paketen. Audio verlässt es nie.';
@@ -1451,6 +1452,7 @@ extension on TranslationsDe {
 			'voice.missingVoice' => 'Diese Stimme ist nicht mehr installiert; stattdessen wird die Geräte-Standardstimme verwendet.',
 			'voice.speed' => 'Tempo',
 			'voice.sendNow' => 'Jetzt senden',
+			'voice.tapToTalkHint' => 'Zum Sprechen tippen. Nichts wird gespeichert.',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'Vollständig offline mit einem TinyASR-Sprachpaket. Lade unten unter TinyASR-Pakete eines herunter.',
 			'voice.tinyAsrReady' => 'Vollständig offline auf diesem Gerät mit den installierten Paketen. Audio verlässt es nie.',
@@ -1612,9 +1614,9 @@ extension on TranslationsDe {
 			'profiles.builtInNote' => 'Kommt mit InstaLLM. Dupliziere eines, um es zu ändern.',
 			'profiles.custom' => 'Eigene',
 			'profiles.customEmpty' => 'Noch keine eigenen Profile. Erstelle eines für ein Gerät, eine Modellgröße oder einen Ablauf, zu dem du oft zurückkommst.',
-			'profiles.savedNamed' => ({required Object name}) => '"${name}" gespeichert.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => '"${name}" gespeichert.',
 			'profiles.activate' => 'Aktivieren',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" erstellt.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" löschen?',

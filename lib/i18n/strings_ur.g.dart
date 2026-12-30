@@ -221,6 +221,7 @@ class _Translations$voice$ur extends Translations$voice$en {
 	@override String get missingVoice => 'وہ آواز اب انسٹال نہیں ہے؛ اس کے بجائے آلے کی طے شدہ آواز استعمال ہوتی ہے۔';
 	@override String get speed => 'رفتار';
 	@override String get sendNow => 'ابھی بھیجیں';
+	@override String get tapToTalkHint => 'بولنے کے لیے ٹیپ کریں۔ کچھ بھی محفوظ نہیں ہوتا۔';
 	@override String get tinyAsr => 'TinyASR';
 	@override String get tinyAsrMissing => 'TinyASR زبان پیک کے ساتھ مکمل آف لائن۔ پہلے نیچے TinyASR پیک سے ایک ڈاؤن لوڈ کریں۔';
 	@override String get tinyAsrReady => 'انسٹال شدہ پیک کے ساتھ اس آلے پر مکمل آف لائن۔ آڈیو کبھی باہر نہیں جاتا۔';
@@ -1218,6 +1219,7 @@ extension on TranslationsUr {
 			'voice.missingVoice' => 'وہ آواز اب انسٹال نہیں ہے؛ اس کے بجائے آلے کی طے شدہ آواز استعمال ہوتی ہے۔',
 			'voice.speed' => 'رفتار',
 			'voice.sendNow' => 'ابھی بھیجیں',
+			'voice.tapToTalkHint' => 'بولنے کے لیے ٹیپ کریں۔ کچھ بھی محفوظ نہیں ہوتا۔',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'TinyASR زبان پیک کے ساتھ مکمل آف لائن۔ پہلے نیچے TinyASR پیک سے ایک ڈاؤن لوڈ کریں۔',
 			'voice.tinyAsrReady' => 'انسٹال شدہ پیک کے ساتھ اس آلے پر مکمل آف لائن۔ آڈیو کبھی باہر نہیں جاتا۔',
@@ -1612,9 +1614,9 @@ extension on TranslationsUr {
 			'profiles.builtInNote' => 'InstaLLM کے ساتھ بھیج دیا گیا۔ اسے تبدیل کرنے کے لیے ایک کی نقل بنائیں۔',
 			'profiles.custom' => 'حسب ضرورت',
 			'profiles.customEmpty' => 'ابھی تک کوئی حسب ضرورت پروفائلز نہیں ہیں۔ ایک ڈیوائس، ماڈل سائز یا ورک فلو کے لیے ایک بنائیں جس پر آپ واپس آتے رہتے ہیں۔',
-			'profiles.savedNamed' => ({required Object name}) => '"${name}" کو محفوظ کیا گیا۔',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => '"${name}" کو محفوظ کیا گیا۔',
 			'profiles.activate' => 'چالو کریں۔',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" بنایا گیا۔',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" کو حذف کریں؟',

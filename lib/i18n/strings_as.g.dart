@@ -221,6 +221,7 @@ class _Translations$voice$as extends Translations$voice$en {
 	@override String get missingVoice => 'সেই কণ্ঠ এতিয়া ইনষ্টল হৈ নাই; ইয়াৰ সলনি ডিভাইচ ডিফল্ট ব্যৱহাৰ হয়।';
 	@override String get speed => 'গতি';
 	@override String get sendNow => 'এতিয়াই পঠিয়াওক';
+	@override String get tapToTalkHint => 'কথা ক\'বলৈ টিপক। একো সাঁচি ৰখা নহয়।';
 	@override String get tinyAsr => 'TinyASR';
 	@override String get tinyAsrMissing => 'TinyASR ভাষা পেকৰ সৈতে সম্পূৰ্ণ অফলাইন। প্ৰথমে তলৰ TinyASR পেকৰ পৰা এটা ডাউনলোড কৰক।';
 	@override String get tinyAsrReady => 'ইনষ্টল কৰা পেকৰ সৈতে এই ডিভাইচত সম্পূৰ্ণ অফলাইন। অডিঅ’ কেতিয়াও বাহিৰলৈ নাযায়।';
@@ -1218,6 +1219,7 @@ extension on TranslationsAs {
 			'voice.missingVoice' => 'সেই কণ্ঠ এতিয়া ইনষ্টল হৈ নাই; ইয়াৰ সলনি ডিভাইচ ডিফল্ট ব্যৱহাৰ হয়।',
 			'voice.speed' => 'গতি',
 			'voice.sendNow' => 'এতিয়াই পঠিয়াওক',
+			'voice.tapToTalkHint' => 'কথা ক\'বলৈ টিপক। একো সাঁচি ৰখা নহয়।',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'TinyASR ভাষা পেকৰ সৈতে সম্পূৰ্ণ অফলাইন। প্ৰথমে তলৰ TinyASR পেকৰ পৰা এটা ডাউনলোড কৰক।',
 			'voice.tinyAsrReady' => 'ইনষ্টল কৰা পেকৰ সৈতে এই ডিভাইচত সম্পূৰ্ণ অফলাইন। অডিঅ’ কেতিয়াও বাহিৰলৈ নাযায়।',
@@ -1612,9 +1614,9 @@ extension on TranslationsAs {
 			'profiles.builtInNote' => 'InstaLLM ৰ সৈতে প্ৰেৰণ কৰা হৈছে। এটা সলনি কৰিবলৈ এটা ডুপ্লিকেট কৰক।',
 			'profiles.custom' => 'কাষ্টম',
 			'profiles.customEmpty' => 'এতিয়াও কোনো কাষ্টম প্ৰফাইল নাই। এটা ডিভাইচ, এটা মডেল আকাৰ বা এটা কাৰ্য্যপ্ৰবাহৰ বাবে এটা সৃষ্টি কৰক য\'লৈ আপুনি ঘূৰি আহি থাকে।',
-			'profiles.savedNamed' => ({required Object name}) => '"${name}" সংৰক্ষণ কৰা হৈছে।',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => '"${name}" সংৰক্ষণ কৰা হৈছে।',
 			'profiles.activate' => 'সক্ৰিয় কৰক',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" সৃষ্টি কৰা হৈছে।',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" মচি পেলাওক?',

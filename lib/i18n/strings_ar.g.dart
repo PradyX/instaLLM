@@ -221,6 +221,7 @@ class _Translations$voice$ar extends Translations$voice$en {
 	@override String get missingVoice => 'ذلك الصوت لم يعد مثبتاً؛ يُستخدم صوت الجهاز الافتراضي بدلاً منه.';
 	@override String get speed => 'السرعة';
 	@override String get sendNow => 'أرسل الآن';
+	@override String get tapToTalkHint => 'اضغط للتحدث. لا يتم حفظ أي شيء.';
 	@override String get tinyAsr => 'TinyASR';
 	@override String get tinyAsrMissing => 'يعمل دون اتصال بالكامل مع حزمة لغة TinyASR. نزّل حزمة من حزم TinyASR أدناه أولًا.';
 	@override String get tinyAsrReady => 'يعمل دون اتصال بالكامل على هذا الجهاز مع الحزم المثبّتة. لا يخرج الصوت منه أبدًا.';
@@ -1218,6 +1219,7 @@ extension on TranslationsAr {
 			'voice.missingVoice' => 'ذلك الصوت لم يعد مثبتاً؛ يُستخدم صوت الجهاز الافتراضي بدلاً منه.',
 			'voice.speed' => 'السرعة',
 			'voice.sendNow' => 'أرسل الآن',
+			'voice.tapToTalkHint' => 'اضغط للتحدث. لا يتم حفظ أي شيء.',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'يعمل دون اتصال بالكامل مع حزمة لغة TinyASR. نزّل حزمة من حزم TinyASR أدناه أولًا.',
 			'voice.tinyAsrReady' => 'يعمل دون اتصال بالكامل على هذا الجهاز مع الحزم المثبّتة. لا يخرج الصوت منه أبدًا.',
@@ -1612,9 +1614,9 @@ extension on TranslationsAr {
 			'profiles.builtInNote' => 'تم الشحن باستخدام InstaLLM. تكرار واحد لتغييره.',
 			'profiles.custom' => 'مخصص',
 			'profiles.customEmpty' => 'لا توجد ملفات تعريف مخصصة حتى الآن. قم بإنشاء واحد لجهاز أو حجم نموذج أو سير عمل تستمر في العودة إليه.',
-			'profiles.savedNamed' => ({required Object name}) => 'تم الحفظ "${name}".',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => 'تم الحفظ "${name}".',
 			'profiles.activate' => 'تفعيل',
 			'profiles.createdNamed' => ({required Object name}) => 'تم إنشاء "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'هل تريد حذف "${name}"؟',

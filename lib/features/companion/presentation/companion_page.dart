@@ -122,16 +122,6 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
     final companion = ref.watch(companionSettingsProvider);
     final settingsReady = companion.isReady;
     final companionSettings = companion.settings;
-    final colors = Theme.of(context).colorScheme;
-    // Inside the dock the pill is the brighter surface, so the control that
-    // listens reads as the one thing to press.
-    final pillFill = colors.surface;
-    // Nothing has to be switched on first: the microphone opens only while this
-    // page is visible and only when the pill is pressed.
-    final Widget voiceControl = _VoicePill(
-      enabled: settingsReady,
-      fill: pillFill,
-    );
 
     return AppShell(
       section: AppSection.companion,
@@ -196,20 +186,20 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
                       ),
                     ),
                     // The dock: everything that starts a session sits on one
-                    // surface — the model, the pill, and what the pill will
-                    // do — instead of three pieces floating apart. Tapping the
-                    // model chip grows that surface in place; nothing floats
-                    // over the page, so the orb simply gives up the room.
+                    // flat surface — the model, the live words, and the one
+                    // control that starts or ends a turn. Tapping the model
+                    // row grows that surface in place; nothing floats over the
+                    // page, so the orb simply gives up the room.
                     _VoiceDock(
                       models: models,
                       selected: selected,
                       enabled: !listening && !busy,
+                      controlEnabled: settingsReady,
                       onSelected: (model) => ref
                           .read(modelSelectionControllerProvider.notifier)
                           .selectModel(model),
                       onOpenLibrary: () =>
                           context.push(AppRoutes.modelSelection),
-                      control: voiceControl,
                       message: message,
                       isError: isError,
                       partial: heardPartial,
@@ -728,9 +718,9 @@ class _VoiceDock extends ConsumerStatefulWidget {
     required this.models,
     required this.selected,
     required this.enabled,
+    required this.controlEnabled,
     required this.onSelected,
     required this.onOpenLibrary,
-    required this.control,
     required this.message,
     required this.isError,
     required this.partial,
@@ -751,8 +741,9 @@ class _VoiceDock extends ConsumerStatefulWidget {
   final ValueChanged<LlmModel> onSelected;
   final VoidCallback onOpenLibrary;
 
-  /// The pill, or the card that switches the Companion on.
-  final Widget control;
+  /// False while the settings load, so the voice row cannot start before the
+  /// page knows what the Companion is called.
+  final bool controlEnabled;
   final String? message;
   final bool isError;
 
@@ -789,6 +780,8 @@ class _VoiceDockState extends ConsumerState<_VoiceDock> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final state = ref.watch(companionControllerProvider);
+    final controller = ref.read(companionControllerProvider.notifier);
     final model = widget.selected;
     final modelId = model?.id ?? '';
     // The reasoning a model declares lives in its installed file and the pick
@@ -802,14 +795,21 @@ class _VoiceDockState extends ConsumerState<_VoiceDock> {
               reasoning.defaultChoice;
     // A growing panel is motion, so the accessibility setting can stop it.
     final still = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final listening = state.isListening;
+    final busy = state.isBusy;
+    final showHint =
+        widget.message == null &&
+        !listening &&
+        !busy &&
+        widget.progress == null;
 
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colors.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(24),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.fromLTRB(16, 11, 16, 13),
         child: AnimatedSize(
           duration: still ? Duration.zero : const Duration(milliseconds: 220),
           curve: Curves.easeOutCubic,
@@ -817,9 +817,24 @@ class _VoiceDockState extends ConsumerState<_VoiceDock> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _chip(theme.textTheme, colors),
+              Row(
+                children: [
+                  Expanded(child: _chip(theme.textTheme, colors)),
+                  if (listening) ...[
+                    const SizedBox(width: 10),
+                    Text(
+                      _elapsedLabel(state.listeningElapsed),
+                      key: const Key('companion-elapsed'),
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
               if (_open && model != null) ...[
-                const SizedBox(height: 4),
+                const SizedBox(height: 2),
                 // A long library scrolls inside the dock rather than growing
                 // it past the bottom of a short window.
                 ConstrainedBox(
@@ -837,26 +852,8 @@ class _VoiceDockState extends ConsumerState<_VoiceDock> {
                 if (reasoning != null && choice != null)
                   _reasoningRow(reasoning, choice, theme.textTheme, colors),
               ],
-              const SizedBox(height: 10),
-              widget.control,
-              const SizedBox(height: 9),
-              _StatusLine(message: widget.message, isError: widget.isError),
-              if (widget.partial.trim().isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 420),
-                    child: Text(
-                      widget.partial.trim(),
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: colors.onSurface,
-                      ),
-                    ),
-                  ),
-                ),
+              const SizedBox(height: 8),
+              _controlRow(context, state, controller, theme, colors),
               if (widget.progress != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
@@ -872,7 +869,7 @@ class _VoiceDockState extends ConsumerState<_VoiceDock> {
                   ),
                 ),
               if (widget.needsSpeechModel) ...[
-                const SizedBox(height: 8),
+                const SizedBox(height: 9),
                 FilledButton.tonal(
                   onPressed: widget.needsTinyAsrPack
                       ? widget.onDownloadTinyAsrPack
@@ -884,6 +881,40 @@ class _VoiceDockState extends ConsumerState<_VoiceDock> {
                   ),
                 ),
               ],
+              if (widget.message != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 7),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Text(
+                      widget.message!,
+                      maxLines: 4,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: widget.isError
+                            ? colors.error
+                            : colors.onSurfaceVariant,
+                        height: 1.5,
+                      ),
+                    ),
+                  ),
+                )
+              else if (showHint)
+                Padding(
+                  padding: const EdgeInsets.only(top: 7),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Text(
+                      context.t.voice.tapToTalkHint,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
@@ -891,7 +922,115 @@ class _VoiceDockState extends ConsumerState<_VoiceDock> {
     );
   }
 
-  /// The model in use: one quiet row on the panel, centred as a group, and the
+  /// The live row: input bars, the phase and live words, then one control.
+  ///
+  /// Listening shows a filled send button; every other state keeps the quiet
+  /// ring. The whole row stays tappable, so the phase text is still a broad
+  /// target for starting, finishing, or stopping the turn.
+  Widget _controlRow(
+    BuildContext context,
+    CompanionState state,
+    CompanionController controller,
+    ThemeData theme,
+    ColorScheme colors,
+  ) {
+    final enabled = widget.controlEnabled;
+    final listening = state.isListening;
+    final busy = state.isBusy;
+    final label = enabled ? state.phaseLabel : 'Ready';
+    final partial = widget.partial.trim();
+    final onTap = !enabled
+        ? null
+        : listening
+        ? controller.stop
+        : busy
+        ? controller.interrupt
+        : controller.start;
+
+    return Semantics(
+      button: true,
+      label: listening
+          ? 'Finish speaking now'
+          : busy
+          ? 'Stop the Companion'
+          : 'Talk to the Companion',
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+            child: Row(
+              children: [
+                _LevelBars(levels: state.levels, active: listening),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: listening || busy
+                              ? colors.onSurface
+                              : colors.onSurfaceVariant,
+                        ),
+                      ),
+                      if (partial.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 1),
+                          child: Text(
+                            partial,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colors.onSurface.withValues(alpha: 0.78),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                if (listening) ...[
+                  const SizedBox(width: 10),
+                  Tooltip(
+                    message: context.t.voice.sendNow,
+                    child: Material(
+                      color: colors.primary,
+                      shape: const CircleBorder(),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        key: const Key('companion-send-now'),
+                        customBorder: const CircleBorder(),
+                        onTap: enabled ? controller.stop : null,
+                        child: SizedBox(
+                          width: 36,
+                          height: 36,
+                          child: Icon(
+                            Icons.arrow_upward_rounded,
+                            size: 19,
+                            color: colors.onPrimary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ] else
+                  _PillControl(busy: busy),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The model in use: one quiet row on the panel, left aligned, and the
   /// one control that opens the list under it.
   ///
   /// A row rather than a pill of its own, because a white pill inside the grey
@@ -901,50 +1040,61 @@ class _VoiceDockState extends ConsumerState<_VoiceDock> {
   Widget _chip(TextTheme theme, ColorScheme colors) {
     final model = widget.selected;
     if (model == null) {
-      return Center(
+      return Align(
+        alignment: Alignment.centerLeft,
         child: TextButton(
+          style: TextButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+            minimumSize: const Size(0, 32),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          ),
           onPressed: widget.onOpenLibrary,
           child: const Text('Get a model'),
         ),
       );
     }
-    return InkWell(
-      key: const Key('companion-dock-model'),
-      borderRadius: BorderRadius.circular(14),
-      onTap: widget.enabled ? _toggle : null,
-      child: Tooltip(
-        message: _open ? 'Close the model list' : 'Change the companion model',
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 9),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              LlmChipIcon(size: 15, color: colors.primary),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  model.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.labelMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: InkWell(
+        key: const Key('companion-dock-model'),
+        borderRadius: BorderRadius.circular(12),
+        onTap: widget.enabled ? _toggle : null,
+        child: Tooltip(
+          message: _open
+              ? 'Close the model list'
+              : 'Change the companion model',
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 5),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                LlmChipIcon(size: 15, color: colors.primary),
+                const SizedBox(width: 7),
+                Flexible(
+                  child: Text(
+                    model.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 5),
-              Text(
-                model.parameterSize,
-                style: theme.labelSmall?.copyWith(
+                const SizedBox(width: 5),
+                Text(
+                  model.parameterSize,
+                  style: theme.labelSmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(width: 2),
+                Icon(
+                  _open ? Icons.expand_less_rounded : Icons.expand_more_rounded,
+                  size: 16,
                   color: colors.onSurfaceVariant,
                 ),
-              ),
-              const SizedBox(width: 3),
-              Icon(
-                _open ? Icons.expand_less_rounded : Icons.expand_more_rounded,
-                size: 16,
-                color: colors.onSurfaceVariant,
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -1093,123 +1243,6 @@ class _VoiceDockState extends ConsumerState<_VoiceDock> {
   }
 }
 
-/// The whole control: live input bars, the state, and start/stop.
-class _VoicePill extends ConsumerWidget {
-  const _VoicePill({required this.enabled, this.fill});
-
-  /// False while the settings are still loading, so the pill cannot be pressed
-  /// before the page knows what the Companion is called.
-  final bool enabled;
-
-  /// Surface behind the pill; the dock gives it the brighter one so the pill
-  /// stands out from the panel holding it.
-  final Color? fill;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(companionControllerProvider);
-    final controller = ref.read(companionControllerProvider.notifier);
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final listening = state.isListening;
-    final busy = state.isBusy;
-
-    final VoidCallback? onTap = !enabled
-        ? null
-        : listening
-        ? controller.stop
-        : busy
-        ? controller.interrupt
-        : controller.start;
-
-    final label = enabled ? state.phaseLabel : 'Ready';
-
-    return Semantics(
-      button: true,
-      label: listening
-          ? 'Finish speaking now'
-          : busy
-          ? 'Stop the Companion'
-          : 'Talk to the Companion',
-      child: Material(
-        color: fill ?? colors.surfaceContainerHigh,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: colors.outlineVariant.withValues(alpha: 0.6)),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 12, 12, 12),
-            child: Row(
-              children: [
-                _LevelBars(levels: state.levels, active: listening),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: listening || busy
-                          ? colors.onSurface
-                          : colors.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-                if (listening)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 10),
-                    child: Text(
-                      _elapsedLabel(state.listeningElapsed),
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: colors.onSurfaceVariant,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                  ),
-                // Send at once: the pause in the settings ends a sentence, but
-                // the user may be done speaking before it arrives. This sits
-                // left of the stop control and runs the same turn the end of
-                // the capture does.
-                if (listening)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: Tooltip(
-                      message: context.t.voice.sendNow,
-                      child: Material(
-                        color: colors.primary.withValues(alpha: 0.12),
-                        shape: const CircleBorder(),
-                        clipBehavior: Clip.antiAlias,
-                        child: InkWell(
-                          key: const Key('companion-send-now'),
-                          customBorder: const CircleBorder(),
-                          onTap: controller.stop,
-                          child: SizedBox(
-                            width: 32,
-                            height: 32,
-                            child: Icon(
-                              Icons.arrow_upward_rounded,
-                              size: 18,
-                              color: colors.primary,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                _PillControl(listening: listening, busy: busy),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// How long the microphone has been open, as `0:07`.
 String _elapsedLabel(Duration elapsed) {
   final seconds = elapsed.inSeconds;
@@ -1249,28 +1282,27 @@ class _LevelBars extends StatelessWidget {
   }
 }
 
-/// A square in a ring while listening or busy, a microphone when idle.
+/// A square in a ring while busy, a microphone when idle.
 class _PillControl extends StatelessWidget {
-  const _PillControl({required this.listening, required this.busy});
+  const _PillControl({required this.busy});
 
-  final bool listening;
   final bool busy;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return Container(
-      width: 32,
-      height: 32,
+      width: 34,
+      height: 34,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-          color: listening || busy ? colors.primary : colors.outline,
-          width: 2,
+          color: busy ? colors.primary : colors.outline,
+          width: 1.8,
         ),
       ),
       child: Center(
-        child: listening || busy
+        child: busy
             ? Container(
                 width: 10,
                 height: 10,
@@ -1281,37 +1313,9 @@ class _PillControl extends StatelessWidget {
               )
             : Icon(
                 Icons.mic_none_rounded,
-                size: 16,
+                size: 17,
                 color: colors.onSurfaceVariant,
               ),
-      ),
-    );
-  }
-}
-
-class _StatusLine extends StatelessWidget {
-  const _StatusLine({required this.message, required this.isError});
-
-  final String? message;
-  final bool isError;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final text =
-        message ??
-        'Tap the pill to talk. The microphone closes when you leave this '
-            'page, and nothing is saved.';
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 420),
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        style: theme.textTheme.labelSmall?.copyWith(
-          color: isError ? colors.error : colors.onSurfaceVariant,
-          height: 1.5,
-        ),
       ),
     );
   }

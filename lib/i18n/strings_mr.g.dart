@@ -221,6 +221,7 @@ class _Translations$voice$mr extends Translations$voice$en {
 	@override String get missingVoice => 'ती आवाज आता इन्स्टॉल नाही; त्याऐवजी डिव्हाइसचा डीफॉल्ट वापरला जातो.';
 	@override String get speed => 'वेग';
 	@override String get sendNow => 'आता पाठवा';
+	@override String get tapToTalkHint => 'बोलण्यासाठी टॅप करा. काहीही सेव्ह होत नाही.';
 	@override String get tinyAsr => 'TinyASR';
 	@override String get tinyAsrMissing => 'TinyASR भाषा पॅकसह पूर्णपणे ऑफलाइन. आधी खालील TinyASR पॅकमधून एक डाउनलोड करा.';
 	@override String get tinyAsrReady => 'इंस्टॉल केलेल्या पॅकसह या डिव्हाइसवर पूर्णपणे ऑफलाइन. ऑडिओ कधीही बाहेर जात नाही.';
@@ -1218,6 +1219,7 @@ extension on TranslationsMr {
 			'voice.missingVoice' => 'ती आवाज आता इन्स्टॉल नाही; त्याऐवजी डिव्हाइसचा डीफॉल्ट वापरला जातो.',
 			'voice.speed' => 'वेग',
 			'voice.sendNow' => 'आता पाठवा',
+			'voice.tapToTalkHint' => 'बोलण्यासाठी टॅप करा. काहीही सेव्ह होत नाही.',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'TinyASR भाषा पॅकसह पूर्णपणे ऑफलाइन. आधी खालील TinyASR पॅकमधून एक डाउनलोड करा.',
 			'voice.tinyAsrReady' => 'इंस्टॉल केलेल्या पॅकसह या डिव्हाइसवर पूर्णपणे ऑफलाइन. ऑडिओ कधीही बाहेर जात नाही.',
@@ -1612,9 +1614,9 @@ extension on TranslationsMr {
 			'profiles.builtInNote' => 'InstaLLM सह पाठवले. ते बदलण्यासाठी डुप्लिकेट करा.',
 			'profiles.custom' => 'सानुकूल',
 			'profiles.customEmpty' => 'अद्याप कोणतेही सानुकूल प्रोफाइल नाहीत. डिव्हाइस, मॉडेल आकार किंवा वर्कफ्लोसाठी एक तयार करा ज्यावर तुम्ही परत येत आहात.',
-			'profiles.savedNamed' => ({required Object name}) => '"${name}" जतन केले.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => '"${name}" जतन केले.',
 			'profiles.activate' => 'सक्रिय करा',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" तयार केले.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" हटवायचे?',

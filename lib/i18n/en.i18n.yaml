@@ -392,6 +392,7 @@ voice:
   missingVoice: That voice is not installed any more; the device default is used instead.
   speed: Speed
   sendNow: Send now
+  tapToTalkHint: "Tap to talk. Nothing is saved."
 
   tinyAsr: 'TinyASR'
   tinyAsrMissing: 'Fully offline with a TinyASR language pack. Download one from TinyASR packs below first.'

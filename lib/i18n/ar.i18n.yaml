@@ -121,6 +121,7 @@ voice:
   missingVoice: ذلك الصوت لم يعد مثبتاً؛ يُستخدم صوت الجهاز الافتراضي بدلاً منه.
   speed: السرعة
   sendNow: أرسل الآن
+  tapToTalkHint: "اضغط للتحدث. لا يتم حفظ أي شيء."
 
   tinyAsr: 'TinyASR'
   tinyAsrMissing: 'يعمل دون اتصال بالكامل مع حزمة لغة TinyASR. نزّل حزمة من حزم TinyASR أدناه أولًا.'

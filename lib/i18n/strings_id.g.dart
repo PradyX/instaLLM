@@ -221,6 +221,7 @@ class _Translations$voice$id extends Translations$voice$en {
 	@override String get missingVoice => 'Suara itu tidak lagi terpasang; suara default perangkat digunakan sebagai gantinya.';
 	@override String get speed => 'Kecepatan';
 	@override String get sendNow => 'Kirim sekarang';
+	@override String get tapToTalkHint => 'Ketuk untuk berbicara. Tidak ada yang disimpan.';
 	@override String get tinyAsr => 'TinyASR';
 	@override String get tinyAsrMissing => 'Sepenuhnya offline dengan paket bahasa TinyASR. Unduh satu dari paket TinyASR di bawah dulu.';
 	@override String get tinyAsrReady => 'Sepenuhnya offline di perangkat ini dengan paket yang terpasang. Audio tidak pernah keluar.';
@@ -1218,6 +1219,7 @@ extension on TranslationsId {
 			'voice.missingVoice' => 'Suara itu tidak lagi terpasang; suara default perangkat digunakan sebagai gantinya.',
 			'voice.speed' => 'Kecepatan',
 			'voice.sendNow' => 'Kirim sekarang',
+			'voice.tapToTalkHint' => 'Ketuk untuk berbicara. Tidak ada yang disimpan.',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'Sepenuhnya offline dengan paket bahasa TinyASR. Unduh satu dari paket TinyASR di bawah dulu.',
 			'voice.tinyAsrReady' => 'Sepenuhnya offline di perangkat ini dengan paket yang terpasang. Audio tidak pernah keluar.',
@@ -1612,9 +1614,9 @@ extension on TranslationsId {
 			'profiles.builtInNote' => 'Dikirim dengan InstalLLM. Gandakan satu untuk mengubahnya.',
 			'profiles.custom' => 'Adat',
 			'profiles.customEmpty' => 'Belum ada profil khusus. Buat satu untuk perangkat, ukuran model, atau alur kerja yang selalu Anda gunakan.',
-			'profiles.savedNamed' => ({required Object name}) => 'Menyimpan "${name}".',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => 'Menyimpan "${name}".',
 			'profiles.activate' => 'Aktifkan',
 			'profiles.createdNamed' => ({required Object name}) => 'Dibuat "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'Hapus "${name}"?',

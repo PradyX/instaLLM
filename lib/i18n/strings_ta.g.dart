@@ -221,6 +221,7 @@ class _Translations$voice$ta extends Translations$voice$en {
 	@override String get missingVoice => 'அந்தக் குரல் இனி நிறுவப்படவில்லை; அதற்குப் பதிலாக சாதன இயல்புநிலை பயன்படுத்தப்படுகிறது.';
 	@override String get speed => 'வேகம்';
 	@override String get sendNow => 'இப்போது அனுப்பு';
+	@override String get tapToTalkHint => 'பேச தட்டவும். எதுவும் சேமிக்கப்படாது.';
 	@override String get tinyAsr => 'TinyASR';
 	@override String get tinyAsrMissing => 'TinyASR மொழித் தொகுப்புடன் முழுமையாக ஆஃப்லைன். முதலில் கீழே உள்ள TinyASR தொகுப்புகளில் ஒன்றைப் பதிவிறக்கவும்.';
 	@override String get tinyAsrReady => 'நிறுவிய தொகுப்புகளுடன் இந்தச் சாதனத்தில் முழுமையாக ஆஃப்லைன். ஒலி எப்போதும் வெளியே செல்லாது.';
@@ -1218,6 +1219,7 @@ extension on TranslationsTa {
 			'voice.missingVoice' => 'அந்தக் குரல் இனி நிறுவப்படவில்லை; அதற்குப் பதிலாக சாதன இயல்புநிலை பயன்படுத்தப்படுகிறது.',
 			'voice.speed' => 'வேகம்',
 			'voice.sendNow' => 'இப்போது அனுப்பு',
+			'voice.tapToTalkHint' => 'பேச தட்டவும். எதுவும் சேமிக்கப்படாது.',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'TinyASR மொழித் தொகுப்புடன் முழுமையாக ஆஃப்லைன். முதலில் கீழே உள்ள TinyASR தொகுப்புகளில் ஒன்றைப் பதிவிறக்கவும்.',
 			'voice.tinyAsrReady' => 'நிறுவிய தொகுப்புகளுடன் இந்தச் சாதனத்தில் முழுமையாக ஆஃப்லைன். ஒலி எப்போதும் வெளியே செல்லாது.',
@@ -1612,9 +1614,9 @@ extension on TranslationsTa {
 			'profiles.builtInNote' => 'InstaLLM உடன் அனுப்பப்பட்டது. அதை மாற்ற ஒன்றை நகலெடுக்கவும்.',
 			'profiles.custom' => 'தனிப்பயன்',
 			'profiles.customEmpty' => 'இதுவரை தனிப்பயன் சுயவிவரங்கள் இல்லை. ஒரு சாதனம், மாதிரி அளவு அல்லது நீங்கள் தொடர்ந்து வரும் பணிப்பாய்வு ஆகியவற்றிற்கு ஒன்றை உருவாக்கவும்.',
-			'profiles.savedNamed' => ({required Object name}) => '"${name}" சேமிக்கப்பட்டது.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => '"${name}" சேமிக்கப்பட்டது.',
 			'profiles.activate' => 'செயல்படுத்து',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" உருவாக்கப்பட்டது.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" ஐ நீக்கவா?',

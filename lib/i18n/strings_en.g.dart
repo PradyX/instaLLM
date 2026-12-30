@@ -1292,6 +1292,9 @@ class Translations$voice$en {
 	/// en: 'Send now'
 	String get sendNow => 'Send now';
 
+	/// en: 'Tap to talk. Nothing is saved.'
+	String get tapToTalkHint => 'Tap to talk. Nothing is saved.';
+
 	/// en: 'TinyASR'
 	String get tinyAsr => 'TinyASR';
 
@@ -2977,6 +2980,7 @@ extension on Translations {
 			'voice.missingVoice' => 'That voice is not installed any more; the device default is used instead.',
 			'voice.speed' => 'Speed',
 			'voice.sendNow' => 'Send now',
+			'voice.tapToTalkHint' => 'Tap to talk. Nothing is saved.',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'Fully offline with a TinyASR language pack. Download one from TinyASR packs below first.',
 			'voice.tinyAsrReady' => 'Fully offline on this device with the installed packs. Audio never leaves it.',
@@ -3138,9 +3142,9 @@ extension on Translations {
 			'profiles.builtInNote' => 'Shipped with InstaLLM. Duplicate one to change it.',
 			'profiles.custom' => 'Custom',
 			'profiles.customEmpty' => 'No custom profiles yet. Create one for a device, a model size or a workflow you keep coming back to.',
-			'profiles.savedNamed' => ({required Object name}) => 'Saved "${name}".',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => 'Saved "${name}".',
 			'profiles.activate' => 'Activate',
 			'profiles.createdNamed' => ({required Object name}) => 'Created "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'Delete "${name}"?',

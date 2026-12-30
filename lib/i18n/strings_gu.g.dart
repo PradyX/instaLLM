@@ -221,6 +221,7 @@ class _Translations$voice$gu extends Translations$voice$en {
 	@override String get missingVoice => 'એ અવાજ હવે ઇન્સ્ટોલ નથી; તેના બદલે ઉપકરણનો ડિફોલ્ટ વપરાય છે.';
 	@override String get speed => 'ઝડપ';
 	@override String get sendNow => 'હમણાં મોકલો';
+	@override String get tapToTalkHint => 'બોલવા માટે ટૅપ કરો. કંઈપણ સેવ થતું નથી.';
 	@override String get tinyAsr => 'TinyASR';
 	@override String get tinyAsrMissing => 'TinyASR ભાષા પૅક સાથે સંપૂર્ણ ઑફલાઇન. પહેલાં નીચેનાં TinyASR પૅકમાંથી એક ડાઉનલોડ કરો.';
 	@override String get tinyAsrReady => 'ઇન્સ્ટૉલ થયેલા પૅક સાથે આ ઉપકરણ પર સંપૂર્ણ ઑફલાઇન. ઑડિયો ક્યારેય બહાર જતો નથી.';
@@ -1218,6 +1219,7 @@ extension on TranslationsGu {
 			'voice.missingVoice' => 'એ અવાજ હવે ઇન્સ્ટોલ નથી; તેના બદલે ઉપકરણનો ડિફોલ્ટ વપરાય છે.',
 			'voice.speed' => 'ઝડપ',
 			'voice.sendNow' => 'હમણાં મોકલો',
+			'voice.tapToTalkHint' => 'બોલવા માટે ટૅપ કરો. કંઈપણ સેવ થતું નથી.',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'TinyASR ભાષા પૅક સાથે સંપૂર્ણ ઑફલાઇન. પહેલાં નીચેનાં TinyASR પૅકમાંથી એક ડાઉનલોડ કરો.',
 			'voice.tinyAsrReady' => 'ઇન્સ્ટૉલ થયેલા પૅક સાથે આ ઉપકરણ પર સંપૂર્ણ ઑફલાઇન. ઑડિયો ક્યારેય બહાર જતો નથી.',
@@ -1612,9 +1614,9 @@ extension on TranslationsGu {
 			'profiles.builtInNote' => 'InstaLLM સાથે મોકલેલ. તેને બદલવા માટે ડુપ્લિકેટ કરો.',
 			'profiles.custom' => 'કસ્ટમ',
 			'profiles.customEmpty' => 'હજી સુધી કોઈ કસ્ટમ પ્રોફાઇલ નથી. એક ઉપકરણ, મોડેલ કદ અથવા વર્કફ્લો માટે એક બનાવો જેના પર તમે પાછા આવો છો.',
-			'profiles.savedNamed' => ({required Object name}) => '"${name}" સાચવેલ.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => '"${name}" સાચવેલ.',
 			'profiles.activate' => 'સક્રિય કરો',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" બનાવ્યું.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" કાઢી નાખીએ?',

@@ -221,6 +221,7 @@ class _Translations$voice$pt extends Translations$voice$en {
 	@override String get missingVoice => 'Essa voz não está mais instalada; a voz padrão do dispositivo é usada.';
 	@override String get speed => 'Velocidade';
 	@override String get sendNow => 'Enviar agora';
+	@override String get tapToTalkHint => 'Toque para falar. Nada é salvo.';
 	@override String get tinyAsr => 'TinyASR';
 	@override String get tinyAsrMissing => 'Totalmente offline com um pacote de idioma TinyASR. Baixe um nos pacotes TinyASR abaixo primeiro.';
 	@override String get tinyAsrReady => 'Totalmente offline neste dispositivo com os pacotes instalados. O áudio nunca sai dele.';
@@ -1218,6 +1219,7 @@ extension on TranslationsPt {
 			'voice.missingVoice' => 'Essa voz não está mais instalada; a voz padrão do dispositivo é usada.',
 			'voice.speed' => 'Velocidade',
 			'voice.sendNow' => 'Enviar agora',
+			'voice.tapToTalkHint' => 'Toque para falar. Nada é salvo.',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'Totalmente offline com um pacote de idioma TinyASR. Baixe um nos pacotes TinyASR abaixo primeiro.',
 			'voice.tinyAsrReady' => 'Totalmente offline neste dispositivo com os pacotes instalados. O áudio nunca sai dele.',
@@ -1612,9 +1614,9 @@ extension on TranslationsPt {
 			'profiles.builtInNote' => 'Enviado com InstaLLM. Duplique um para alterá-lo.',
 			'profiles.custom' => 'Personalizado',
 			'profiles.customEmpty' => 'Ainda não há perfis personalizados. Crie um para um dispositivo, tamanho de modelo ou fluxo de trabalho ao qual você sempre volta.',
-			'profiles.savedNamed' => ({required Object name}) => 'Salvo "${name}".',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => 'Salvo "${name}".',
 			'profiles.activate' => 'Ativar',
 			'profiles.createdNamed' => ({required Object name}) => 'Criado "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'Excluir "${name}"?',

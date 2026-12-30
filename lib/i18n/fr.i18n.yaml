@@ -121,6 +121,7 @@ voice:
   missingVoice: Cette voix n’est plus installée ; la voix par défaut de l’appareil est utilisée à la place.
   speed: Vitesse
   sendNow: Envoyer maintenant
+  tapToTalkHint: "Touchez pour parler. Rien n'est enregistré."
 
   tinyAsr: 'TinyASR'
   tinyAsrMissing: 'Entièrement hors ligne avec un pack de langue TinyASR. Téléchargez-en un dans les packs TinyASR ci-dessous.'

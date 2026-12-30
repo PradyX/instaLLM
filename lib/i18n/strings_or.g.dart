@@ -221,6 +221,7 @@ class _Translations$voice$or extends Translations$voice$en {
 	@override String get missingVoice => 'ସେହି କଣ୍ଠ ଏବେ ଇନଷ୍ଟଲ୍ ହୋଇନାହିଁ; ବଦଳରେ ଡିଭାଇସ୍ ଡିଫଲ୍ଟ ବ୍ୟବହାର ହୁଏ।';
 	@override String get speed => 'ଗତି';
 	@override String get sendNow => 'ବର୍ତ୍ତମାନ ପଠାନ୍ତୁ';
+	@override String get tapToTalkHint => 'କଥା କହିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ। କିଛି ସେଭ୍ ହୁଏ ନାହିଁ।';
 	@override String get tinyAsr => 'TinyASR';
 	@override String get tinyAsrMissing => 'TinyASR ଭାଷା ପ୍ୟାକ୍ ସହ ସମ୍ପୂର୍ଣ୍ଣ ଅଫଲାଇନ୍। ପ୍ରଥମେ ତଳେ TinyASR ପ୍ୟାକ୍ ରୁ ଗୋଟିଏ ଡାଉନଲୋଡ୍ କରନ୍ତୁ।';
 	@override String get tinyAsrReady => 'ଇନଷ୍ଟଲ୍ ହୋଇଥିବା ପ୍ୟାକ୍ ସହ ଏହି ଡିଭାଇସରେ ସମ୍ପୂର୍ଣ୍ଣ ଅଫଲାଇନ୍। ଅଡିଓ କେବେ ବାହାରକୁ ଯାଏ ନାହିଁ।';
@@ -1218,6 +1219,7 @@ extension on TranslationsOr {
 			'voice.missingVoice' => 'ସେହି କଣ୍ଠ ଏବେ ଇନଷ୍ଟଲ୍ ହୋଇନାହିଁ; ବଦଳରେ ଡିଭାଇସ୍ ଡିଫଲ୍ଟ ବ୍ୟବହାର ହୁଏ।',
 			'voice.speed' => 'ଗତି',
 			'voice.sendNow' => 'ବର୍ତ୍ତମାନ ପଠାନ୍ତୁ',
+			'voice.tapToTalkHint' => 'କଥା କହିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ। କିଛି ସେଭ୍ ହୁଏ ନାହିଁ।',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'TinyASR ଭାଷା ପ୍ୟାକ୍ ସହ ସମ୍ପୂର୍ଣ୍ଣ ଅଫଲାଇନ୍। ପ୍ରଥମେ ତଳେ TinyASR ପ୍ୟାକ୍ ରୁ ଗୋଟିଏ ଡାଉନଲୋଡ୍ କରନ୍ତୁ।',
 			'voice.tinyAsrReady' => 'ଇନଷ୍ଟଲ୍ ହୋଇଥିବା ପ୍ୟାକ୍ ସହ ଏହି ଡିଭାଇସରେ ସମ୍ପୂର୍ଣ୍ଣ ଅଫଲାଇନ୍। ଅଡିଓ କେବେ ବାହାରକୁ ଯାଏ ନାହିଁ।',
@@ -1612,9 +1614,9 @@ extension on TranslationsOr {
 			'profiles.builtInNote' => 'InstaLLM ସହିତ ପଠାଯାଇଛି | ଏହାକୁ ପରିବର୍ତ୍ତନ କରିବା ପାଇଁ ଗୋଟିଏ ନକଲ କରନ୍ତୁ |',
 			'profiles.custom' => 'କଷ୍ଟମ୍ |',
 			'profiles.customEmpty' => 'ଏପର୍ଯ୍ୟନ୍ତ କ custom ଣସି କଷ୍ଟମ୍ ପ୍ରୋଫାଇଲ୍ ନାହିଁ | ଏକ ଡିଭାଇସ୍, ଏକ ମଡେଲ୍ ସାଇଜ୍ କିମ୍ବା ଏକ ୱାର୍କଫ୍ଲୋ ପାଇଁ ଗୋଟିଏ ସୃଷ୍ଟି କରନ୍ତୁ ଯାହାକୁ ଆପଣ ଫେରି ଆସୁଛନ୍ତି |',
-			'profiles.savedNamed' => ({required Object name}) => 'ସଞ୍ଚୟ "${name}" |',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => 'ସଞ୍ଚୟ "${name}" |',
 			'profiles.activate' => 'ସକ୍ରିୟ କରନ୍ତୁ |',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" ସୃଷ୍ଟି ହୋଇଛି |',
 			'profiles.deleteTitle' => ({required Object name}) => 'ବିଲୋପ କରନ୍ତୁ "${name}"?',

@@ -121,6 +121,7 @@ voice:
   missingVoice: ती आवाज आता इन्स्टॉल नाही; त्याऐवजी डिव्हाइसचा डीफॉल्ट वापरला जातो.
   speed: वेग
   sendNow: आता पाठवा
+  tapToTalkHint: "बोलण्यासाठी टॅप करा. काहीही सेव्ह होत नाही."
 
   tinyAsr: 'TinyASR'
   tinyAsrMissing: 'TinyASR भाषा पॅकसह पूर्णपणे ऑफलाइन. आधी खालील TinyASR पॅकमधून एक डाउनलोड करा.'

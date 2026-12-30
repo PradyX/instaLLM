@@ -121,6 +121,7 @@ voice:
   missingVoice: Suara itu tidak lagi terpasang; suara default perangkat digunakan sebagai gantinya.
   speed: Kecepatan
   sendNow: Kirim sekarang
+  tapToTalkHint: "Ketuk untuk berbicara. Tidak ada yang disimpan."
 
   tinyAsr: 'TinyASR'
   tinyAsrMissing: 'Sepenuhnya offline dengan paket bahasa TinyASR. Unduh satu dari paket TinyASR di bawah dulu.'

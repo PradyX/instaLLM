@@ -121,6 +121,7 @@ voice:
   missingVoice: সেই কণ্ঠ আর ইনস্টল নেই; বদলে ডিভাইসের ডিফল্ট ব্যবহার হয়।
   speed: গতি
   sendNow: এখনই পাঠান
+  tapToTalkHint: "কথা বলতে ট্যাপ করুন। কিছুই সংরক্ষণ হয় না।"
 
   tinyAsr: 'TinyASR'
   tinyAsrMissing: 'TinyASR ভাষা প্যাক দিয়ে সম্পূর্ণ অফলাইন। আগে নিচের TinyASR প্যাক থেকে একটি ডাউনলোড করুন।'

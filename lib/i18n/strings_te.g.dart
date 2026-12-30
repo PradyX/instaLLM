@@ -221,6 +221,7 @@ class _Translations$voice$te extends Translations$voice$en {
 	@override String get missingVoice => 'ఆ వాయిస్ ఇక ఇన్‌స్టాల్ చేయబడలేదు; బదులుగా పరికర డిఫాల్ట్ ఉపయోగించబడుతుంది.';
 	@override String get speed => 'వేగం';
 	@override String get sendNow => 'ఇప్పుడే పంపండి';
+	@override String get tapToTalkHint => 'మాట్లాడటానికి నొక్కండి. ఏదీ సేవ్ కాదు.';
 	@override String get tinyAsr => 'TinyASR';
 	@override String get tinyAsrMissing => 'TinyASR భాషా ప్యాక్‌తో పూర్తిగా ఆఫ్‌లైన్. ముందుగా క్రింద TinyASR ప్యాక్‌ల నుంచి ఒకటి డౌన్‌లోడ్ చేయండి.';
 	@override String get tinyAsrReady => 'ఇన్‌స్టాల్ చేసిన ప్యాక్‌లతో ఈ పరికరంలో పూర్తిగా ఆఫ్‌లైన్. ఆడియో ఎప్పుడూ బయటికి వెళ్లదు.';
@@ -1218,6 +1219,7 @@ extension on TranslationsTe {
 			'voice.missingVoice' => 'ఆ వాయిస్ ఇక ఇన్‌స్టాల్ చేయబడలేదు; బదులుగా పరికర డిఫాల్ట్ ఉపయోగించబడుతుంది.',
 			'voice.speed' => 'వేగం',
 			'voice.sendNow' => 'ఇప్పుడే పంపండి',
+			'voice.tapToTalkHint' => 'మాట్లాడటానికి నొక్కండి. ఏదీ సేవ్ కాదు.',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'TinyASR భాషా ప్యాక్‌తో పూర్తిగా ఆఫ్‌లైన్. ముందుగా క్రింద TinyASR ప్యాక్‌ల నుంచి ఒకటి డౌన్‌లోడ్ చేయండి.',
 			'voice.tinyAsrReady' => 'ఇన్‌స్టాల్ చేసిన ప్యాక్‌లతో ఈ పరికరంలో పూర్తిగా ఆఫ్‌లైన్. ఆడియో ఎప్పుడూ బయటికి వెళ్లదు.',
@@ -1612,9 +1614,9 @@ extension on TranslationsTe {
 			'profiles.builtInNote' => 'InstaLLMతో రవాణా చేయబడింది. దాన్ని మార్చడానికి ఒకదానిని నకిలీ చేయండి.',
 			'profiles.custom' => 'కస్టమ్',
 			'profiles.customEmpty' => 'ఇంకా అనుకూల ప్రొఫైల్‌లు లేవు. పరికరం, మోడల్ పరిమాణం లేదా మీరు తిరిగి వచ్చే వర్క్‌ఫ్లో కోసం ఒకదాన్ని సృష్టించండి.',
-			'profiles.savedNamed' => ({required Object name}) => '"${name}" సేవ్ చేయబడింది.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => '"${name}" సేవ్ చేయబడింది.',
 			'profiles.activate' => 'యాక్టివేట్ చేయండి',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" సృష్టించబడింది.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}"ని తొలగించాలా?',

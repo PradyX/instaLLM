@@ -390,6 +390,7 @@ voice:
   missingVoice: "Diese Stimme ist nicht mehr installiert; stattdessen wird die Geräte-Standardstimme verwendet."
   speed: "Tempo"
   sendNow: "Jetzt senden"
+  tapToTalkHint: "Zum Sprechen tippen. Nichts wird gespeichert."
 
   tinyAsr: 'TinyASR'
   tinyAsrMissing: 'Vollständig offline mit einem TinyASR-Sprachpaket. Lade unten unter TinyASR-Pakete eines herunter.'

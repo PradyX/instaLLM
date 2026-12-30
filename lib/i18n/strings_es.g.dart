@@ -221,6 +221,7 @@ class _Translations$voice$es extends Translations$voice$en {
 	@override String get missingVoice => 'Esa voz ya no está instalada; se usa la predeterminada del dispositivo.';
 	@override String get speed => 'Velocidad';
 	@override String get sendNow => 'Enviar ahora';
+	@override String get tapToTalkHint => 'Toca para hablar. No se guarda nada.';
 	@override String get tinyAsr => 'TinyASR';
 	@override String get tinyAsrMissing => 'Completamente sin conexión con un paquete de idioma de TinyASR. Descarga uno en los paquetes de TinyASR de abajo.';
 	@override String get tinyAsrReady => 'Completamente sin conexión en este dispositivo con los paquetes instalados. El audio nunca sale de él.';
@@ -1218,6 +1219,7 @@ extension on TranslationsEs {
 			'voice.missingVoice' => 'Esa voz ya no está instalada; se usa la predeterminada del dispositivo.',
 			'voice.speed' => 'Velocidad',
 			'voice.sendNow' => 'Enviar ahora',
+			'voice.tapToTalkHint' => 'Toca para hablar. No se guarda nada.',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'Completamente sin conexión con un paquete de idioma de TinyASR. Descarga uno en los paquetes de TinyASR de abajo.',
 			'voice.tinyAsrReady' => 'Completamente sin conexión en este dispositivo con los paquetes instalados. El audio nunca sale de él.',
@@ -1612,9 +1614,9 @@ extension on TranslationsEs {
 			'profiles.builtInNote' => 'Se envía con InstaLLM. Duplica uno para cambiarlo.',
 			'profiles.custom' => 'personalizado',
 			'profiles.customEmpty' => 'Aún no hay perfiles personalizados. Crea uno para un dispositivo, un tamaño de modelo o un flujo de trabajo al que sigues volviendo.',
-			'profiles.savedNamed' => ({required Object name}) => 'Guardado "${name}".',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => 'Guardado "${name}".',
 			'profiles.activate' => 'Activar',
 			'profiles.createdNamed' => ({required Object name}) => 'Creado "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => '¿Eliminar "${name}"?',

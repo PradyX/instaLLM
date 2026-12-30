@@ -121,6 +121,7 @@ voice:
   missingVoice: وہ آواز اب انسٹال نہیں ہے؛ اس کے بجائے آلے کی طے شدہ آواز استعمال ہوتی ہے۔
   speed: رفتار
   sendNow: ابھی بھیجیں
+  tapToTalkHint: "بولنے کے لیے ٹیپ کریں۔ کچھ بھی محفوظ نہیں ہوتا۔"
 
   tinyAsr: 'TinyASR'
   tinyAsrMissing: 'TinyASR زبان پیک کے ساتھ مکمل آف لائن۔ پہلے نیچے TinyASR پیک سے ایک ڈاؤن لوڈ کریں۔'

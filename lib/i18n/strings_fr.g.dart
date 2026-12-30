@@ -221,6 +221,7 @@ class _Translations$voice$fr extends Translations$voice$en {
 	@override String get missingVoice => 'Cette voix n’est plus installée ; la voix par défaut de l’appareil est utilisée à la place.';
 	@override String get speed => 'Vitesse';
 	@override String get sendNow => 'Envoyer maintenant';
+	@override String get tapToTalkHint => 'Touchez pour parler. Rien n\'est enregistré.';
 	@override String get tinyAsr => 'TinyASR';
 	@override String get tinyAsrMissing => 'Entièrement hors ligne avec un pack de langue TinyASR. Téléchargez-en un dans les packs TinyASR ci-dessous.';
 	@override String get tinyAsrReady => 'Entièrement hors ligne sur cet appareil avec les packs installés. L’audio ne quitte jamais l’appareil.';
@@ -1218,6 +1219,7 @@ extension on TranslationsFr {
 			'voice.missingVoice' => 'Cette voix n’est plus installée ; la voix par défaut de l’appareil est utilisée à la place.',
 			'voice.speed' => 'Vitesse',
 			'voice.sendNow' => 'Envoyer maintenant',
+			'voice.tapToTalkHint' => 'Touchez pour parler. Rien n\'est enregistré.',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'Entièrement hors ligne avec un pack de langue TinyASR. Téléchargez-en un dans les packs TinyASR ci-dessous.',
 			'voice.tinyAsrReady' => 'Entièrement hors ligne sur cet appareil avec les packs installés. L’audio ne quitte jamais l’appareil.',
@@ -1612,9 +1614,9 @@ extension on TranslationsFr {
 			'profiles.builtInNote' => 'Livré avec InstaLLM. Dupliquez-en un pour le changer.',
 			'profiles.custom' => 'Personnalisé',
 			'profiles.customEmpty' => 'Aucun profil personnalisé pour l\'instant. Créez-en un pour un appareil, une taille de modèle ou un flux de travail auquel vous revenez sans cesse.',
-			'profiles.savedNamed' => ({required Object name}) => '"${name} enregistré".',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => '"${name} enregistré".',
 			'profiles.activate' => 'Activer',
 			'profiles.createdNamed' => ({required Object name}) => 'Créé "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'Supprimer "${name}" ?',

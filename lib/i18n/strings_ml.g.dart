@@ -221,6 +221,7 @@ class _Translations$voice$ml extends Translations$voice$en {
 	@override String get missingVoice => 'ആ ശബ്ദം ഇനി ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല; പകരം ഡിവൈസ് സ്ഥിരം ഉപയോഗിക്കുന്നു.';
 	@override String get speed => 'വേഗത';
 	@override String get sendNow => 'ഇപ്പോൾ അയയ്ക്കുക';
+	@override String get tapToTalkHint => 'സംസാരിക്കാൻ ടാപ്പ് ചെയ്യുക. ഒന്നും സേവ് ചെയ്യുന്നില്ല.';
 	@override String get tinyAsr => 'TinyASR';
 	@override String get tinyAsrMissing => 'TinyASR ഭാഷാ പാക്കിലൂടെ പൂർണ്ണമായും ഓഫ്‌ലൈൻ. ആദ്യം താഴെയുള്ള TinyASR പാക്കിൽ നിന്ന് ഒന്ന് ഡൗൺലോഡ് ചെയ്യുക.';
 	@override String get tinyAsrReady => 'ഇൻസ്റ്റാൾ ചെയ്ത പാക്കുകളോടെ ഈ ഉപകരണത്തിൽ പൂർണ്ണമായും ഓഫ്‌ലൈൻ. ഓഡിയോ ഒരിക്കലും പുറത്തുപോകുന്നില്ല.';
@@ -1218,6 +1219,7 @@ extension on TranslationsMl {
 			'voice.missingVoice' => 'ആ ശബ്ദം ഇനി ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല; പകരം ഡിവൈസ് സ്ഥിരം ഉപയോഗിക്കുന്നു.',
 			'voice.speed' => 'വേഗത',
 			'voice.sendNow' => 'ഇപ്പോൾ അയയ്ക്കുക',
+			'voice.tapToTalkHint' => 'സംസാരിക്കാൻ ടാപ്പ് ചെയ്യുക. ഒന്നും സേവ് ചെയ്യുന്നില്ല.',
 			'voice.tinyAsr' => 'TinyASR',
 			'voice.tinyAsrMissing' => 'TinyASR ഭാഷാ പാക്കിലൂടെ പൂർണ്ണമായും ഓഫ്‌ലൈൻ. ആദ്യം താഴെയുള്ള TinyASR പാക്കിൽ നിന്ന് ഒന്ന് ഡൗൺലോഡ് ചെയ്യുക.',
 			'voice.tinyAsrReady' => 'ഇൻസ്റ്റാൾ ചെയ്ത പാക്കുകളോടെ ഈ ഉപകരണത്തിൽ പൂർണ്ണമായും ഓഫ്‌ലൈൻ. ഓഡിയോ ഒരിക്കലും പുറത്തുപോകുന്നില്ല.',
@@ -1612,9 +1614,9 @@ extension on TranslationsMl {
 			'profiles.builtInNote' => 'InstaLLM ഉപയോഗിച്ച് അയച്ചു. അത് മാറ്റാൻ ഒന്ന് ഡ്യൂപ്ലിക്കേറ്റ് ചെയ്യുക.',
 			'profiles.custom' => 'കസ്റ്റം',
 			'profiles.customEmpty' => 'ഇതുവരെ ഇഷ്‌ടാനുസൃത പ്രൊഫൈലുകളൊന്നുമില്ല. ഒരു ഉപകരണത്തിനോ മോഡൽ വലുപ്പത്തിനോ വർക്ക്ഫ്ലോയ്‌ക്കോ വേണ്ടി ഒരെണ്ണം സൃഷ്‌ടിക്കുക.',
-			'profiles.savedNamed' => ({required Object name}) => '"${name}" സംരക്ഷിച്ചു.',
 			_ => null,
 		} ?? switch (path) {
+			'profiles.savedNamed' => ({required Object name}) => '"${name}" സംരക്ഷിച്ചു.',
 			'profiles.activate' => 'സജീവമാക്കുക',
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" സൃഷ്‌ടിച്ചു.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" ഇല്ലാതാക്കണോ?',

@@ -19,7 +19,7 @@ import 'package:installm/features/model_selection/presentation/chat_models_provi
 import 'package:installm/features/model_selection/presentation/model_reasoning_provider.dart';
 import 'package:installm/features/model_selection/presentation/model_selection_controller.dart';
 import 'package:installm/features/voice/application/transcription_controller.dart'
-    show missingWhisperModelMessage;
+    show missingTinyAsrModelMessage, missingWhisperModelMessage;
 
 /// The Companion: a voice surface, not a chat.
 ///
@@ -89,7 +89,9 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
     // to find the setting the words mention.
     final needsSpeechModel = ref.watch(
       companionControllerProvider.select(
-        (state) => state.errorMessage == missingWhisperModelMessage,
+        (state) =>
+            state.errorMessage == missingWhisperModelMessage ||
+            state.errorMessage == missingTinyAsrModelMessage,
       ),
     );
     final phase = ref.watch(

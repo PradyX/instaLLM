@@ -221,6 +221,20 @@ class _Translations$voice$ur extends Translations$voice$en {
 	@override String get missingVoice => 'وہ آواز اب انسٹال نہیں ہے؛ اس کے بجائے آلے کی طے شدہ آواز استعمال ہوتی ہے۔';
 	@override String get speed => 'رفتار';
 	@override String get sendNow => 'ابھی بھیجیں';
+	@override String get tinyAsr => 'TinyASR';
+	@override String get tinyAsrMissing => 'TinyASR زبان پیک کے ساتھ مکمل آف لائن۔ پہلے نیچے TinyASR پیک سے ایک ڈاؤن لوڈ کریں۔';
+	@override String get tinyAsrReady => 'انسٹال شدہ پیک کے ساتھ اس آلے پر مکمل آف لائن۔ آڈیو کبھی باہر نہیں جاتا۔';
+	@override String get tinyAsrPacks => 'TinyASR زبان پیک';
+	@override String get tinyAsrHint => 'ڈاؤن لوڈ کرنے کے لیے کوئی بھی پیک چنیں۔ ہر پیک اپنے نام کی زبانیں سنتا ہے، اور بولی گئی زبان انسٹال پیک میں سے پہچانی جاتی ہے۔';
+	@override String tinyAsrInstalled({required Object count}) => '${count} انسٹال';
+	@override String get download => 'ڈاؤن لوڈ';
+	@override String get cancelDownload => 'ڈاؤن لوڈ منسوخ کریں';
+	@override String get removePack => 'ڈاؤن لوڈ شدہ پیک ہٹائیں';
+	@override String removePackTitle({required Object name}) => '${name} ہٹائیں؟';
+	@override String removePackBody({required Object size}) => 'ڈاؤن لوڈ شدہ پیک (${size}) حذف ہو جائے گا۔ گفتگو اور دیگر تمام پیک برقرار رہیں گے۔';
+	@override String downloadingSize({required Object size}) => 'ڈاؤن لوڈ ہو رہا ہے ${size}...';
+	@override String get keep => 'رکھیں';
+	@override String get remove => 'ہٹائیں';
 }
 
 // Path: common
@@ -1200,6 +1214,20 @@ extension on TranslationsUr {
 			'voice.missingVoice' => 'وہ آواز اب انسٹال نہیں ہے؛ اس کے بجائے آلے کی طے شدہ آواز استعمال ہوتی ہے۔',
 			'voice.speed' => 'رفتار',
 			'voice.sendNow' => 'ابھی بھیجیں',
+			'voice.tinyAsr' => 'TinyASR',
+			'voice.tinyAsrMissing' => 'TinyASR زبان پیک کے ساتھ مکمل آف لائن۔ پہلے نیچے TinyASR پیک سے ایک ڈاؤن لوڈ کریں۔',
+			'voice.tinyAsrReady' => 'انسٹال شدہ پیک کے ساتھ اس آلے پر مکمل آف لائن۔ آڈیو کبھی باہر نہیں جاتا۔',
+			'voice.tinyAsrPacks' => 'TinyASR زبان پیک',
+			'voice.tinyAsrHint' => 'ڈاؤن لوڈ کرنے کے لیے کوئی بھی پیک چنیں۔ ہر پیک اپنے نام کی زبانیں سنتا ہے، اور بولی گئی زبان انسٹال پیک میں سے پہچانی جاتی ہے۔',
+			'voice.tinyAsrInstalled' => ({required Object count}) => '${count} انسٹال',
+			'voice.download' => 'ڈاؤن لوڈ',
+			'voice.cancelDownload' => 'ڈاؤن لوڈ منسوخ کریں',
+			'voice.removePack' => 'ڈاؤن لوڈ شدہ پیک ہٹائیں',
+			'voice.removePackTitle' => ({required Object name}) => '${name} ہٹائیں؟',
+			'voice.removePackBody' => ({required Object size}) => 'ڈاؤن لوڈ شدہ پیک (${size}) حذف ہو جائے گا۔ گفتگو اور دیگر تمام پیک برقرار رہیں گے۔',
+			'voice.downloadingSize' => ({required Object size}) => 'ڈاؤن لوڈ ہو رہا ہے ${size}...',
+			'voice.keep' => 'رکھیں',
+			'voice.remove' => 'ہٹائیں',
 			'common.cancel' => 'منسوخ کریں',
 			'common.manage' => 'منظم کریں',
 			'common.close' => 'بند کریں',
@@ -1581,6 +1609,8 @@ extension on TranslationsUr {
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" بنایا گیا۔',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" کو حذف کریں؟',
 			'profiles.deleteBody' => 'پروفائل کو اس آلہ سے ہٹا دیا گیا ہے۔ بات چیت متاثر نہیں ہوتی۔',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.delete' => 'حذف کریں۔',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" کو حذف کر دیا گیا۔',
 			'profiles.failed' => 'اس سے کام نہیں ہوا۔',
@@ -1595,8 +1625,6 @@ extension on TranslationsUr {
 			'profiles.name' => 'نام',
 			'profiles.description' => 'تفصیل (اختیاری)',
 			'profiles.contextSize' => 'سیاق و سباق کا سائز',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.contextSizeHint' => 'ماڈل ایک ساتھ کتنی گفتگو دیکھ سکتا ہے۔',
 			'profiles.contextWindow' => 'سیاق و سباق کی کھڑکی',
 			'profiles.promptBatch' => 'فوری بیچ کا سائز',

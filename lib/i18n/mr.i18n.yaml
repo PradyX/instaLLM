@@ -121,6 +121,21 @@ voice:
   missingVoice: ती आवाज आता इन्स्टॉल नाही; त्याऐवजी डिव्हाइसचा डीफॉल्ट वापरला जातो.
   speed: वेग
   sendNow: आता पाठवा
+
+  tinyAsr: 'TinyASR'
+  tinyAsrMissing: 'TinyASR भाषा पॅकसह पूर्णपणे ऑफलाइन. आधी खालील TinyASR पॅकमधून एक डाउनलोड करा.'
+  tinyAsrReady: 'इंस्टॉल केलेल्या पॅकसह या डिव्हाइसवर पूर्णपणे ऑफलाइन. ऑडिओ कधीही बाहेर जात नाही.'
+  tinyAsrPacks: 'TinyASR भाषा पॅक'
+  tinyAsrHint: 'डाउनलोड करण्यासाठी कोणताही पॅक निवडा. प्रत्येक पॅक त्याच्या नावातील भाषा ऐकतो, आणि बोललेली भाषा इंस्टॉल पॅकमधून ओळखली जाते.'
+  tinyAsrInstalled: '${count} इंस्टॉल'
+  download: 'डाउनलोड'
+  cancelDownload: 'डाउनलोड रद्द करा'
+  removePack: 'डाउनलोड केलेला पॅक काढा'
+  removePackTitle: '${name} काढायचा?'
+  removePackBody: 'डाउनलोड केलेला पॅक (${size}) हटवला जाईल. संभाषणे आणि इतर सर्व पॅक तसेच राहतील.'
+  downloadingSize: 'डाउनलोड होत आहे ${size}...'
+  keep: 'ठेवा'
+  remove: 'काढा'
 common:
   cancel: रद्द करा
   manage: व्यवस्थापित करा

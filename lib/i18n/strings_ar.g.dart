@@ -221,6 +221,20 @@ class _Translations$voice$ar extends Translations$voice$en {
 	@override String get missingVoice => 'ذلك الصوت لم يعد مثبتاً؛ يُستخدم صوت الجهاز الافتراضي بدلاً منه.';
 	@override String get speed => 'السرعة';
 	@override String get sendNow => 'أرسل الآن';
+	@override String get tinyAsr => 'TinyASR';
+	@override String get tinyAsrMissing => 'يعمل دون اتصال بالكامل مع حزمة لغة TinyASR. نزّل حزمة من حزم TinyASR أدناه أولًا.';
+	@override String get tinyAsrReady => 'يعمل دون اتصال بالكامل على هذا الجهاز مع الحزم المثبّتة. لا يخرج الصوت منه أبدًا.';
+	@override String get tinyAsrPacks => 'حزم لغة TinyASR';
+	@override String get tinyAsrHint => 'اختر أي حزم لتنزيلها. كل حزمة تغطي اللغات في اسمها، وتُكتشف اللغة المنطوقة بين الحزم المثبّتة على هذا الجهاز.';
+	@override String tinyAsrInstalled({required Object count}) => '${count} مثبّتة';
+	@override String get download => 'تنزيل';
+	@override String get cancelDownload => 'إلغاء التنزيل';
+	@override String get removePack => 'إزالة الحزمة المنزّلة';
+	@override String removePackTitle({required Object name}) => 'إزالة ${name}؟';
+	@override String removePackBody({required Object size}) => 'تُحذف الحزمة المنزّلة (${size}). تبقى المحادثات وكل الحزم الأخرى كما هي.';
+	@override String downloadingSize({required Object size}) => 'جارٍ تنزيل ${size}...';
+	@override String get keep => 'إبقاء';
+	@override String get remove => 'إزالة';
 }
 
 // Path: common
@@ -1200,6 +1214,20 @@ extension on TranslationsAr {
 			'voice.missingVoice' => 'ذلك الصوت لم يعد مثبتاً؛ يُستخدم صوت الجهاز الافتراضي بدلاً منه.',
 			'voice.speed' => 'السرعة',
 			'voice.sendNow' => 'أرسل الآن',
+			'voice.tinyAsr' => 'TinyASR',
+			'voice.tinyAsrMissing' => 'يعمل دون اتصال بالكامل مع حزمة لغة TinyASR. نزّل حزمة من حزم TinyASR أدناه أولًا.',
+			'voice.tinyAsrReady' => 'يعمل دون اتصال بالكامل على هذا الجهاز مع الحزم المثبّتة. لا يخرج الصوت منه أبدًا.',
+			'voice.tinyAsrPacks' => 'حزم لغة TinyASR',
+			'voice.tinyAsrHint' => 'اختر أي حزم لتنزيلها. كل حزمة تغطي اللغات في اسمها، وتُكتشف اللغة المنطوقة بين الحزم المثبّتة على هذا الجهاز.',
+			'voice.tinyAsrInstalled' => ({required Object count}) => '${count} مثبّتة',
+			'voice.download' => 'تنزيل',
+			'voice.cancelDownload' => 'إلغاء التنزيل',
+			'voice.removePack' => 'إزالة الحزمة المنزّلة',
+			'voice.removePackTitle' => ({required Object name}) => 'إزالة ${name}؟',
+			'voice.removePackBody' => ({required Object size}) => 'تُحذف الحزمة المنزّلة (${size}). تبقى المحادثات وكل الحزم الأخرى كما هي.',
+			'voice.downloadingSize' => ({required Object size}) => 'جارٍ تنزيل ${size}...',
+			'voice.keep' => 'إبقاء',
+			'voice.remove' => 'إزالة',
 			'common.cancel' => 'إلغاء',
 			'common.manage' => 'إدارة',
 			'common.close' => 'إغلاق',
@@ -1581,6 +1609,8 @@ extension on TranslationsAr {
 			'profiles.createdNamed' => ({required Object name}) => 'تم إنشاء "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'هل تريد حذف "${name}"؟',
 			'profiles.deleteBody' => 'تتم إزالة الملف الشخصي من هذا الجهاز. المحادثات لا تتأثر',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.delete' => 'حذف',
 			'profiles.deletedNamed' => ({required Object name}) => 'تم حذف "${name}".',
 			'profiles.failed' => 'هذا لم ينجح.',
@@ -1595,8 +1625,6 @@ extension on TranslationsAr {
 			'profiles.name' => 'الاسم',
 			'profiles.description' => 'الوصف (اختياري)',
 			'profiles.contextSize' => 'حجم السياق',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.contextSizeHint' => 'مقدار المحادثة التي يمكن للنموذج رؤيتها في وقت واحد',
 			'profiles.contextWindow' => 'نافذة السياق',
 			'profiles.promptBatch' => 'حجم الدفعة الفوري',

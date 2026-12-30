@@ -221,6 +221,20 @@ class _Translations$voice$mr extends Translations$voice$en {
 	@override String get missingVoice => 'ती आवाज आता इन्स्टॉल नाही; त्याऐवजी डिव्हाइसचा डीफॉल्ट वापरला जातो.';
 	@override String get speed => 'वेग';
 	@override String get sendNow => 'आता पाठवा';
+	@override String get tinyAsr => 'TinyASR';
+	@override String get tinyAsrMissing => 'TinyASR भाषा पॅकसह पूर्णपणे ऑफलाइन. आधी खालील TinyASR पॅकमधून एक डाउनलोड करा.';
+	@override String get tinyAsrReady => 'इंस्टॉल केलेल्या पॅकसह या डिव्हाइसवर पूर्णपणे ऑफलाइन. ऑडिओ कधीही बाहेर जात नाही.';
+	@override String get tinyAsrPacks => 'TinyASR भाषा पॅक';
+	@override String get tinyAsrHint => 'डाउनलोड करण्यासाठी कोणताही पॅक निवडा. प्रत्येक पॅक त्याच्या नावातील भाषा ऐकतो, आणि बोललेली भाषा इंस्टॉल पॅकमधून ओळखली जाते.';
+	@override String tinyAsrInstalled({required Object count}) => '${count} इंस्टॉल';
+	@override String get download => 'डाउनलोड';
+	@override String get cancelDownload => 'डाउनलोड रद्द करा';
+	@override String get removePack => 'डाउनलोड केलेला पॅक काढा';
+	@override String removePackTitle({required Object name}) => '${name} काढायचा?';
+	@override String removePackBody({required Object size}) => 'डाउनलोड केलेला पॅक (${size}) हटवला जाईल. संभाषणे आणि इतर सर्व पॅक तसेच राहतील.';
+	@override String downloadingSize({required Object size}) => 'डाउनलोड होत आहे ${size}...';
+	@override String get keep => 'ठेवा';
+	@override String get remove => 'काढा';
 }
 
 // Path: common
@@ -1200,6 +1214,20 @@ extension on TranslationsMr {
 			'voice.missingVoice' => 'ती आवाज आता इन्स्टॉल नाही; त्याऐवजी डिव्हाइसचा डीफॉल्ट वापरला जातो.',
 			'voice.speed' => 'वेग',
 			'voice.sendNow' => 'आता पाठवा',
+			'voice.tinyAsr' => 'TinyASR',
+			'voice.tinyAsrMissing' => 'TinyASR भाषा पॅकसह पूर्णपणे ऑफलाइन. आधी खालील TinyASR पॅकमधून एक डाउनलोड करा.',
+			'voice.tinyAsrReady' => 'इंस्टॉल केलेल्या पॅकसह या डिव्हाइसवर पूर्णपणे ऑफलाइन. ऑडिओ कधीही बाहेर जात नाही.',
+			'voice.tinyAsrPacks' => 'TinyASR भाषा पॅक',
+			'voice.tinyAsrHint' => 'डाउनलोड करण्यासाठी कोणताही पॅक निवडा. प्रत्येक पॅक त्याच्या नावातील भाषा ऐकतो, आणि बोललेली भाषा इंस्टॉल पॅकमधून ओळखली जाते.',
+			'voice.tinyAsrInstalled' => ({required Object count}) => '${count} इंस्टॉल',
+			'voice.download' => 'डाउनलोड',
+			'voice.cancelDownload' => 'डाउनलोड रद्द करा',
+			'voice.removePack' => 'डाउनलोड केलेला पॅक काढा',
+			'voice.removePackTitle' => ({required Object name}) => '${name} काढायचा?',
+			'voice.removePackBody' => ({required Object size}) => 'डाउनलोड केलेला पॅक (${size}) हटवला जाईल. संभाषणे आणि इतर सर्व पॅक तसेच राहतील.',
+			'voice.downloadingSize' => ({required Object size}) => 'डाउनलोड होत आहे ${size}...',
+			'voice.keep' => 'ठेवा',
+			'voice.remove' => 'काढा',
 			'common.cancel' => 'रद्द करा',
 			'common.manage' => 'व्यवस्थापित करा',
 			'common.close' => 'बंद करा',
@@ -1581,6 +1609,8 @@ extension on TranslationsMr {
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" तयार केले.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" हटवायचे?',
 			'profiles.deleteBody' => 'प्रोफाइल या डिव्हाइसवरून काढले आहे. संभाषणांवर परिणाम होत नाही.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.delete' => 'हटवा',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" हटवले.',
 			'profiles.failed' => 'ते काम झाले नाही.',
@@ -1595,8 +1625,6 @@ extension on TranslationsMr {
 			'profiles.name' => 'नाव',
 			'profiles.description' => 'वर्णन (पर्यायी)',
 			'profiles.contextSize' => 'संदर्भ आकार',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.contextSizeHint' => 'मॉडेल एकाच वेळी किती संभाषण पाहू शकते',
 			'profiles.contextWindow' => 'संदर्भ विंडो',
 			'profiles.promptBatch' => 'प्रॉम्प्ट बॅच आकार',

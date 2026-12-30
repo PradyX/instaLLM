@@ -121,6 +121,21 @@ voice:
   missingVoice: Essa voz não está mais instalada; a voz padrão do dispositivo é usada.
   speed: Velocidade
   sendNow: Enviar agora
+
+  tinyAsr: 'TinyASR'
+  tinyAsrMissing: 'Totalmente offline com um pacote de idioma TinyASR. Baixe um nos pacotes TinyASR abaixo primeiro.'
+  tinyAsrReady: 'Totalmente offline neste dispositivo com os pacotes instalados. O áudio nunca sai dele.'
+  tinyAsrPacks: 'Pacotes de idioma TinyASR'
+  tinyAsrHint: 'Escolha os pacotes que quiser baixar. Cada um cobre os idiomas do seu nome, e o idioma falado é detectado entre os pacotes instalados neste dispositivo.'
+  tinyAsrInstalled: '${count} instalados'
+  download: 'Baixar'
+  cancelDownload: 'Cancelar download'
+  removePack: 'Remover pacote baixado'
+  removePackTitle: 'Remover ${name}?'
+  removePackBody: 'O pacote baixado (${size}) é apagado. As conversas e todos os outros pacotes ficam intactos.'
+  downloadingSize: 'Baixando ${size}...'
+  keep: 'Manter'
+  remove: 'Remover'
 common:
   cancel: Cancelar
   manage: Gerenciar

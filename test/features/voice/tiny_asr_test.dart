@@ -1,0 +1,449 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:installm/core/services/app_storage_service.dart';
+import 'package:installm/core/services/model_storage_service.dart';
+import 'package:installm/core/settings/voice_settings_provider.dart';
+import 'package:installm/features/voice/application/transcription_controller.dart';
+import 'package:installm/features/voice/application/tiny_asr_models_controller.dart';
+import 'package:installm/features/voice/application/whisper_models_controller.dart';
+import 'package:installm/features/voice/data/tiny_asr_model_service.dart';
+import 'package:installm/features/voice/data/tiny_asr_speech_service.dart';
+import 'package:installm/features/voice/domain/tiny_asr_model_option.dart';
+import 'package:installm/features/voice/presentation/tiny_asr_model_picker.dart';
+import 'package:path/path.dart' as p;
+
+/// TinyASR settings that start on the TinyASR engine without touching secure
+/// storage.
+class _TinyAsrVoiceSettings extends VoiceSettingsNotifier {
+  @override
+  VoiceSettingsState build() =>
+      const VoiceSettingsState(sttEngine: SttEngine.tinyasr);
+}
+
+/// A runner that answers with fixed words and records what it was asked.
+class _FakeTinyAsrRunner implements TinyAsrRunner {
+  _FakeTinyAsrRunner({this.result = 'hello from tinyasr'});
+
+  final String result;
+  List<String>? modelPaths;
+  String? vadPath;
+  String? tinylidPath;
+  String? audioPath;
+  bool cancelled = false;
+
+  @override
+  Future<String> transcribe({
+    required List<String> modelPaths,
+    required String vadPath,
+    required String tinylidPath,
+    required String audioPath,
+  }) async {
+    this.modelPaths = modelPaths;
+    this.vadPath = vadPath;
+    this.tinylidPath = tinylidPath;
+    this.audioPath = audioPath;
+    return result;
+  }
+
+  @override
+  Future<void> cancel() async {
+    cancelled = true;
+  }
+}
+
+void main() {
+  group('TinyAsrModelCatalog', () {
+    test('lists every pack once with unique, well-formed file names', () {
+      final ids = <String>{};
+      final rawNames = <String>{};
+      final downloadNames = <String>{};
+      for (final option in TinyAsrModelCatalog.models) {
+        expect(ids.add(option.id), isTrue, reason: option.id);
+        expect(rawNames.add(option.file.rawName), isTrue, reason: option.id);
+        expect(
+          downloadNames.add(option.file.downloadName),
+          isTrue,
+          reason: option.id,
+        );
+        expect(option.file.downloadName, '${option.file.rawName}.gz');
+        expect(option.file.rawName, endsWith('.tzf'));
+        expect(
+          option.file.url,
+          '${TinyAsrModelCatalog.downloadBaseUrl}/${option.file.downloadName}',
+        );
+        expect(option.file.url, startsWith('https://'));
+        expect(option.file.bytes, greaterThan(0));
+        expect(option.name.trim(), isNotEmpty);
+      }
+      expect(ids.length, 38);
+    });
+
+    test(
+      'shared files are the VAD and language detector, owned and counted',
+      () {
+        expect(TinyAsrModelCatalog.sharedFiles, [
+          TinyAsrModelCatalog.vad,
+          TinyAsrModelCatalog.lid,
+        ]);
+        expect(TinyAsrModelCatalog.vad.rawName, 'silero_vad.onnx');
+        expect(TinyAsrModelCatalog.lid.rawName, 'tinylid.bin');
+        expect(TinyAsrModelCatalog.vad.url, endsWith('/silero_vad.onnx.gz'));
+        expect(TinyAsrModelCatalog.lid.url, endsWith('/tinylid.bin.gz'));
+        expect(
+          TinyAsrModelCatalog.sharedBytes,
+          TinyAsrModelCatalog.vad.bytes + TinyAsrModelCatalog.lid.bytes,
+        );
+        expect(
+          TinyAsrModelCatalog.ownedRawFileNames,
+          hasLength(TinyAsrModelCatalog.models.length + 2),
+        );
+      },
+    );
+
+    test('byId finds a pack and rejects unknown ids', () {
+      expect(
+        TinyAsrModelCatalog.byId('en-ru-uk')?.name,
+        'English, Russian, Ukrainian',
+      );
+      expect(TinyAsrModelCatalog.byId('nope'), isNull);
+      expect(TinyAsrModelCatalog.byId(null), isNull);
+      expect(TinyAsrModelCatalog.byId('  '), isNull);
+    });
+  });
+
+  group('resampleTo16k', () {
+    test('leaves 16 kHz and empty input unchanged', () {
+      final samples = Float32List.fromList([0.1, -0.2, 0.3]);
+      expect(identical(resampleTo16k(samples, 16000), samples), isTrue);
+      final empty = Float32List(0);
+      expect(resampleTo16k(empty, 44100), isEmpty);
+    });
+
+    test('downsamples 48 kHz to a third of the samples', () {
+      final samples = Float32List.fromList(List.generate(48, (i) => i / 48));
+      final out = resampleTo16k(samples, 48000);
+      expect(out.length, 16);
+      expect(out[0], closeTo(0, 1e-6));
+      expect(out[1], closeTo(3 / 48, 1e-6));
+      expect(out[15], closeTo(45 / 48, 1e-6));
+    });
+
+    test('upsamples 8 kHz with interpolation', () {
+      final samples = Float32List.fromList([0, 1, 0]);
+      final out = resampleTo16k(samples, 8000);
+      expect(out.length, 6);
+      expect(out[0], 0);
+      expect(out[1], closeTo(0.5, 1e-6));
+      expect(out[2], closeTo(1, 1e-6));
+      expect(out[3], closeTo(0.5, 1e-6));
+    });
+  });
+
+  group('TinyAsrModelService', () {
+    late Directory temp;
+    late TinyAsrModelService service;
+    late TinyAsrModelOption pack;
+
+    setUp(() async {
+      temp = await Directory.systemTemp.createTemp('tinyasr-service-');
+      final storage = ModelStorageService(
+        appStorage: AppStorageService(documentsDirectory: temp, mobile: true),
+      );
+      service = TinyAsrModelService(storage);
+      pack = TinyAsrModelCatalog.byId('en-ru-uk')!;
+    });
+
+    tearDown(() async {
+      if (await temp.exists()) await temp.delete(recursive: true);
+    });
+
+    Future<File> writeModel(String name, List<int> bytes) async {
+      final dir = Directory(p.join(temp.path, 'models'));
+      await dir.create(recursive: true);
+      final file = File(p.join(dir.path, name));
+      await file.writeAsBytes(bytes);
+      return file;
+    }
+
+    test(
+      'reports nothing installed and no shared files on an empty device',
+      () async {
+        expect(await service.installed(), isEmpty);
+        expect(await service.sharedReady(), isFalse);
+        expect(await service.resolveInstalled(), isNull);
+      },
+    );
+
+    test('needs the shared files as well as a pack to resolve', () async {
+      await writeModel(pack.file.rawName, [1, 2, 3]);
+      expect((await service.installed()).single.option.id, pack.id);
+      expect(await service.sharedReady(), isFalse);
+      expect(await service.resolveInstalled(), isNull);
+
+      await writeModel(TinyAsrModelCatalog.vad.rawName, [4]);
+      expect(await service.sharedReady(), isFalse);
+      await writeModel(TinyAsrModelCatalog.lid.rawName, [5]);
+
+      expect(await service.sharedReady(), isTrue);
+      final ready = await service.resolveInstalled();
+      expect(ready, isNotNull);
+      expect(ready!.modelPaths, hasLength(1));
+      expect(ready.modelPaths.single, endsWith(pack.file.rawName));
+      expect(ready.vadPath, endsWith('silero_vad.onnx'));
+      expect(ready.lidPath, endsWith('tinylid.bin'));
+    });
+
+    test('ignores an unpacked file that was left half done', () async {
+      await writeModel(pack.file.rawName, [1, 2, 3]);
+      await writeModel('${pack.file.rawName}.part', [1]);
+      expect(await service.installed(), isEmpty);
+      await writeModel('${pack.file.rawName}.part', []);
+      expect(await service.installed(), isEmpty);
+    });
+
+    test('remove deletes only the chosen pack and its partial files', () async {
+      final other = TinyAsrModelCatalog.byId('fr-de')!;
+      final raw = await writeModel(pack.file.rawName, [1, 2, 3]);
+      final gz = await writeModel(pack.file.downloadName, [9]);
+      final part = await writeModel('${pack.file.rawName}.part', [9]);
+      final keep = await writeModel(other.file.rawName, [7]);
+      final vad = await writeModel(TinyAsrModelCatalog.vad.rawName, [8]);
+
+      await service.remove(pack);
+
+      expect(raw.existsSync(), isFalse);
+      expect(gz.existsSync(), isFalse);
+      expect(part.existsSync(), isFalse);
+      expect(keep.existsSync(), isTrue);
+      expect(vad.existsSync(), isTrue);
+      expect((await service.installed()).single.option.id, other.id);
+    });
+  });
+
+  group('TinyAsrModelsController', () {
+    late Directory temp;
+    late ProviderContainer container;
+    late TinyAsrModelOption pack;
+
+    setUp(() async {
+      temp = await Directory.systemTemp.createTemp('tinyasr-controller-');
+      final storage = ModelStorageService(
+        appStorage: AppStorageService(documentsDirectory: temp, mobile: true),
+      );
+      container = ProviderContainer(
+        overrides: [
+          tinyAsrModelServiceProvider.overrideWithValue(
+            TinyAsrModelService(storage),
+          ),
+          modelDownloadNoticeProvider.overrideWithValue((name) async {}),
+        ],
+      );
+      pack = TinyAsrModelCatalog.byId('en-ru-uk')!;
+      final dir = Directory(p.join(temp.path, 'models'));
+      await dir.create(recursive: true);
+      await File(p.join(dir.path, pack.file.rawName)).writeAsBytes([1]);
+      await File(
+        p.join(dir.path, TinyAsrModelCatalog.vad.rawName),
+      ).writeAsBytes([1]);
+      await File(
+        p.join(dir.path, TinyAsrModelCatalog.lid.rawName),
+      ).writeAsBytes([1]);
+    });
+
+    tearDown(() async {
+      container.dispose();
+      if (await temp.exists()) await temp.delete(recursive: true);
+    });
+
+    test('shows the installed packs and removes one', () async {
+      final notifier = container.read(tinyAsrModelsProvider.notifier);
+      await notifier.refresh();
+      var state = container.read(tinyAsrModelsProvider);
+      expect(state.isLoading, isFalse);
+      expect(state.hasInstalled, isTrue);
+      expect(state.isInstalled(pack.id), isTrue);
+      expect(state.installed.single.option.id, pack.id);
+
+      await notifier.remove(pack);
+      state = container.read(tinyAsrModelsProvider);
+      expect(state.hasInstalled, isFalse);
+      expect(state.errorMessage, isNull);
+      expect(
+        File(p.join(temp.path, 'models', pack.file.rawName)).existsSync(),
+        isFalse,
+      );
+    });
+  });
+
+  group('Transcription with TinyASR', () {
+    late Directory temp;
+    late _FakeTinyAsrRunner runner;
+    late ProviderContainer container;
+
+    setUp(() async {
+      temp = await Directory.systemTemp.createTemp('tinyasr-transcribe-');
+      final dir = Directory(p.join(temp.path, 'models'));
+      await dir.create(recursive: true);
+      for (final name in ['en-ru-uk.tzf', 'silero_vad.onnx', 'tinylid.bin']) {
+        await File(p.join(dir.path, name)).writeAsBytes([1]);
+      }
+      runner = _FakeTinyAsrRunner();
+      container = ProviderContainer(
+        overrides: [
+          voiceSettingsProvider.overrideWith(_TinyAsrVoiceSettings.new),
+          tinyAsrModelServiceProvider.overrideWithValue(
+            TinyAsrModelService(
+              ModelStorageService(
+                appStorage: AppStorageService(
+                  documentsDirectory: temp,
+                  mobile: true,
+                ),
+              ),
+            ),
+          ),
+          tinyAsrRunnerProvider.overrideWithValue(runner),
+          voiceAudioPickerProvider.overrideWithValue(
+            () async => '/tmp/clip.wav',
+          ),
+        ],
+      );
+    });
+
+    tearDown(() async {
+      container.dispose();
+      if (await temp.exists()) await temp.delete(recursive: true);
+    });
+
+    test('runs the installed packs through the TinyASR runner', () async {
+      await container
+          .read(transcriptionControllerProvider.notifier)
+          .start(audioPath: '/tmp/clip.wav');
+      final state = container.read(transcriptionControllerProvider);
+      expect(state.stage, TranscriptionStage.finished);
+      expect(state.transcript, 'hello from tinyasr');
+      expect(state.modelName, 'English, Russian, Ukrainian');
+      expect(runner.modelPaths, hasLength(1));
+      expect(runner.modelPaths!.single, endsWith('en-ru-uk.tzf'));
+      expect(runner.vadPath, endsWith('silero_vad.onnx'));
+      expect(runner.tinylidPath, endsWith('tinylid.bin'));
+      expect(runner.audioPath, '/tmp/clip.wav');
+    });
+
+    test('explains where to add a pack when none is installed', () async {
+      await File(p.join(temp.path, 'models', 'en-ru-uk.tzf')).delete();
+      await container
+          .read(transcriptionControllerProvider.notifier)
+          .start(audioPath: '/tmp/clip.wav');
+      final state = container.read(transcriptionControllerProvider);
+      expect(state.stage, TranscriptionStage.failed);
+      expect(state.errorMessage, missingTinyAsrModelMessage);
+      expect(runner.modelPaths, isNull);
+    });
+  });
+
+  group('TinyASR picker', () {
+    late TinyAsrModelOption installed;
+    late _MemoryTinyAsrService service;
+
+    setUp(() {
+      installed = TinyAsrModelCatalog.byId('en-ru-uk')!;
+      service = _MemoryTinyAsrService([installed]);
+    });
+
+    testWidgets('lists packs and removes a downloaded one after asking', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            tinyAsrModelServiceProvider.overrideWithValue(service),
+            modelDownloadNoticeProvider.overrideWithValue((name) async {}),
+          ],
+          child: MaterialApp(
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => TextButton(
+                  onPressed: () => showTinyAsrModelPicker(context),
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('TinyASR language packs'), findsOneWidget);
+      expect(find.text('Amharic'), findsOneWidget);
+
+      await tester.scrollUntilVisible(find.text(installed.name), 300);
+      await tester.pumpAndSettle();
+      final tile = find.ancestor(
+        of: find.text(installed.name),
+        matching: find.byType(ListTile),
+      );
+      expect(
+        find.descendant(
+          of: tile,
+          matching: find.byIcon(Icons.check_circle_rounded),
+        ),
+        findsOneWidget,
+      );
+
+      await tester.tap(
+        find.descendant(
+          of: tile,
+          matching: find.byIcon(Icons.delete_outline_rounded),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Remove English, Russian, Ukrainian?'), findsOneWidget);
+
+      await tester.tap(find.text('Remove'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Remove English, Russian, Ukrainian?'), findsNothing);
+      expect(service.removed, [installed]);
+      final after = find.ancestor(
+        of: find.text(installed.name),
+        matching: find.byType(ListTile),
+      );
+      expect(
+        find.descendant(
+          of: after,
+          matching: find.byIcon(Icons.download_rounded),
+        ),
+        findsOneWidget,
+      );
+    });
+  });
+}
+
+/// A TinyASR service whose installed list lives in memory, so the widget test
+/// settles without touching real files.
+class _MemoryTinyAsrService extends TinyAsrModelService {
+  _MemoryTinyAsrService(this.options) : super(ModelStorageService());
+
+  final List<TinyAsrModelOption> options;
+  final List<TinyAsrModelOption> removed = [];
+
+  @override
+  Future<List<InstalledTinyAsrModel>> installed() async => [
+    for (final option in options)
+      if (!removed.contains(option))
+        InstalledTinyAsrModel(
+          option: option,
+          modelPath: '/models/${option.file.rawName}',
+        ),
+  ];
+
+  @override
+  Future<void> remove(TinyAsrModelOption option) async {
+    removed.add(option);
+  }
+}

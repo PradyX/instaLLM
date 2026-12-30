@@ -121,6 +121,21 @@ voice:
   missingVoice: Cette voix n’est plus installée ; la voix par défaut de l’appareil est utilisée à la place.
   speed: Vitesse
   sendNow: Envoyer maintenant
+
+  tinyAsr: 'TinyASR'
+  tinyAsrMissing: 'Entièrement hors ligne avec un pack de langue TinyASR. Téléchargez-en un dans les packs TinyASR ci-dessous.'
+  tinyAsrReady: 'Entièrement hors ligne sur cet appareil avec les packs installés. L’audio ne quitte jamais l’appareil.'
+  tinyAsrPacks: 'Packs de langue TinyASR'
+  tinyAsrHint: 'Choisissez les packs à télécharger. Chacun couvre les langues de son nom, et la langue parlée est détectée parmi les packs installés sur cet appareil.'
+  tinyAsrInstalled: '${count} installés'
+  download: 'Télécharger'
+  cancelDownload: 'Annuler le téléchargement'
+  removePack: 'Supprimer le pack téléchargé'
+  removePackTitle: 'Supprimer ${name} ?'
+  removePackBody: 'Le pack téléchargé (${size}) est supprimé. Les conversations et les autres packs ne changent pas.'
+  downloadingSize: 'Téléchargement de ${size}...'
+  keep: 'Garder'
+  remove: 'Supprimer'
 common:
   cancel: Annuler
   manage: Gérer

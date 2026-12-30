@@ -391,6 +391,21 @@ voice:
   speed: "Tempo"
   sendNow: "Jetzt senden"
 
+  tinyAsr: 'TinyASR'
+  tinyAsrMissing: 'Vollständig offline mit einem TinyASR-Sprachpaket. Lade unten unter TinyASR-Pakete eines herunter.'
+  tinyAsrReady: 'Vollständig offline auf diesem Gerät mit den installierten Paketen. Audio verlässt es nie.'
+  tinyAsrPacks: 'TinyASR-Sprachpakete'
+  tinyAsrHint: 'Wähle beliebige Pakete zum Herunterladen. Jedes deckt die Sprachen in seinem Namen ab, und die gesprochene Sprache wird unter den installierten Paketen auf diesem Gerät erkannt.'
+  tinyAsrInstalled: '${count} installiert'
+  download: 'Herunterladen'
+  cancelDownload: 'Download abbrechen'
+  removePack: 'Heruntergeladenes Paket entfernen'
+  removePackTitle: '${name} entfernen?'
+  removePackBody: 'Das heruntergeladene Paket (${size}) wird gelöscht. Unterhaltungen und alle anderen Pakete bleiben unberührt.'
+  downloadingSize: 'Lade ${size} herunter...'
+  keep: 'Behalten'
+  remove: 'Entfernen'
+
 shell:
   voiceMode: "Voice mode"
   voiceModeSubtitle: "Sprechen, freihändig"

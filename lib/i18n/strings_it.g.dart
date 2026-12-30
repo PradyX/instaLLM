@@ -221,6 +221,20 @@ class _Translations$voice$it extends Translations$voice$en {
 	@override String get missingVoice => 'Quella voce non è più installata; viene usata invece quella predefinita del dispositivo.';
 	@override String get speed => 'Velocità';
 	@override String get sendNow => 'Invia ora';
+	@override String get tinyAsr => 'TinyASR';
+	@override String get tinyAsrMissing => 'Completamente offline con un pacchetto lingua TinyASR. Scaricane uno dai pacchetti TinyASR qui sotto.';
+	@override String get tinyAsrReady => 'Completamente offline su questo dispositivo con i pacchetti installati. L’audio non esce mai.';
+	@override String get tinyAsrPacks => 'Pacchetti lingua TinyASR';
+	@override String get tinyAsrHint => 'Scegli i pacchetti da scaricare. Ognuno copre le lingue del suo nome e la lingua parlata viene rilevata tra i pacchetti installati su questo dispositivo.';
+	@override String tinyAsrInstalled({required Object count}) => '${count} installati';
+	@override String get download => 'Scarica';
+	@override String get cancelDownload => 'Annulla download';
+	@override String get removePack => 'Rimuovi pacchetto scaricato';
+	@override String removePackTitle({required Object name}) => 'Rimuovere ${name}?';
+	@override String removePackBody({required Object size}) => 'Il pacchetto scaricato (${size}) viene eliminato. Le conversazioni e gli altri pacchetti restano intatti.';
+	@override String downloadingSize({required Object size}) => 'Download di ${size}...';
+	@override String get keep => 'Mantieni';
+	@override String get remove => 'Rimuovi';
 }
 
 // Path: common
@@ -1200,6 +1214,20 @@ extension on TranslationsIt {
 			'voice.missingVoice' => 'Quella voce non è più installata; viene usata invece quella predefinita del dispositivo.',
 			'voice.speed' => 'Velocità',
 			'voice.sendNow' => 'Invia ora',
+			'voice.tinyAsr' => 'TinyASR',
+			'voice.tinyAsrMissing' => 'Completamente offline con un pacchetto lingua TinyASR. Scaricane uno dai pacchetti TinyASR qui sotto.',
+			'voice.tinyAsrReady' => 'Completamente offline su questo dispositivo con i pacchetti installati. L’audio non esce mai.',
+			'voice.tinyAsrPacks' => 'Pacchetti lingua TinyASR',
+			'voice.tinyAsrHint' => 'Scegli i pacchetti da scaricare. Ognuno copre le lingue del suo nome e la lingua parlata viene rilevata tra i pacchetti installati su questo dispositivo.',
+			'voice.tinyAsrInstalled' => ({required Object count}) => '${count} installati',
+			'voice.download' => 'Scarica',
+			'voice.cancelDownload' => 'Annulla download',
+			'voice.removePack' => 'Rimuovi pacchetto scaricato',
+			'voice.removePackTitle' => ({required Object name}) => 'Rimuovere ${name}?',
+			'voice.removePackBody' => ({required Object size}) => 'Il pacchetto scaricato (${size}) viene eliminato. Le conversazioni e gli altri pacchetti restano intatti.',
+			'voice.downloadingSize' => ({required Object size}) => 'Download di ${size}...',
+			'voice.keep' => 'Mantieni',
+			'voice.remove' => 'Rimuovi',
 			'common.cancel' => 'Annulla',
 			'common.manage' => 'Gestisci',
 			'common.close' => 'Chiudi',
@@ -1581,6 +1609,8 @@ extension on TranslationsIt {
 			'profiles.createdNamed' => ({required Object name}) => 'Creato "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'Eliminare "${name}"?',
 			'profiles.deleteBody' => 'Il profilo viene rimosso da questo dispositivo. Le conversazioni non sono influenzate.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.delete' => 'Elimina',
 			'profiles.deletedNamed' => ({required Object name}) => 'Eliminato "${name}".',
 			'profiles.failed' => 'Non ha funzionato.',
@@ -1595,8 +1625,6 @@ extension on TranslationsIt {
 			'profiles.name' => 'Nome',
 			'profiles.description' => 'Descrizione (facoltativa)',
 			'profiles.contextSize' => 'Dimensione del contesto',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.contextSizeHint' => 'Quanta conversazione il modello può vedere contemporaneamente',
 			'profiles.contextWindow' => 'Finestra di contesto',
 			'profiles.promptBatch' => 'Richiesta dimensione del lotto',

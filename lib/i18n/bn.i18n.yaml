@@ -121,6 +121,21 @@ voice:
   missingVoice: সেই কণ্ঠ আর ইনস্টল নেই; বদলে ডিভাইসের ডিফল্ট ব্যবহার হয়।
   speed: গতি
   sendNow: এখনই পাঠান
+
+  tinyAsr: 'TinyASR'
+  tinyAsrMissing: 'TinyASR ভাষা প্যাক দিয়ে সম্পূর্ণ অফলাইন। আগে নিচের TinyASR প্যাক থেকে একটি ডাউনলোড করুন।'
+  tinyAsrReady: 'ইনস্টল করা প্যাক দিয়ে এই ডিভাইসে সম্পূর্ণ অফলাইন। অডিও কখনও বাইরে যায় না।'
+  tinyAsrPacks: 'TinyASR ভাষা প্যাক'
+  tinyAsrHint: 'ডাউনলোড করতে যেকোনো প্যাক বাছুন। প্রতিটি প্যাক তার নামের ভাষাগুলো বোঝে, আর বলা ভাষাটি ইনস্টল করা প্যাকগুলোর মধ্যে শনাক্ত হয়।'
+  tinyAsrInstalled: '${count} ইনস্টল'
+  download: 'ডাউনলোড'
+  cancelDownload: 'ডাউনলোড বাতিল করুন'
+  removePack: 'ডাউনলোড করা প্যাক মুছুন'
+  removePackTitle: '${name} মুছবেন?'
+  removePackBody: 'ডাউনলোড করা প্যাক (${size}) মুছে যাবে। কথোপকথন ও অন্য সব প্যাক অক্ষত থাকবে।'
+  downloadingSize: 'ডাউনলোড হচ্ছে ${size}...'
+  keep: 'রাখুন'
+  remove: 'মুছুন'
 common:
   cancel: বাতিল
   manage: পরিচালনা

@@ -6,9 +6,11 @@ import 'package:path/path.dart' as p;
 import 'package:installm/core/services/service_providers.dart';
 import 'package:installm/core/settings/voice_settings_provider.dart';
 import 'package:installm/features/model_selection/domain/llm_model.dart';
+import 'package:installm/features/voice/application/tiny_asr_models_controller.dart';
 import 'package:installm/features/voice/application/voice_controller.dart';
 import 'package:installm/features/voice/application/whisper_models_controller.dart';
 import 'package:installm/features/voice/data/speech_to_text_service.dart';
+import 'package:installm/features/voice/data/tiny_asr_speech_service.dart';
 import 'package:installm/features/voice/data/whisper_speech_service.dart';
 
 /// The model transcription will run, or null when none is ready.
@@ -60,6 +62,11 @@ final speechToTextServiceProvider = Provider<SpeechToTextService>((ref) {
 const String missingWhisperModelMessage =
     'No Whisper model is downloaded yet. Add one in Settings › Voice, or '
     'switch back to device recognition.';
+
+/// What is shown when TinyASR is the chosen engine and no pack is installed.
+const String missingTinyAsrModelMessage =
+    'No TinyASR language pack is downloaded yet. Add one in Settings › Voice, '
+    'or switch back to device recognition.';
 
 /// Where one transcription run is.
 enum TranscriptionStage {
@@ -182,8 +189,8 @@ class TranscriptionController extends Notifier<TranscriptionState> {
   bool _cancelled = false;
   DateTime? _lastEmitAt;
 
-  /// True while a Whisper model is being resolved and run.
-  bool _whisperStarting = false;
+  /// True while a local speech model is being resolved and run.
+  bool _localEngineStarting = false;
 
   /// Chooses a clip and transcribes it with the selected speech model.
   ///
@@ -193,10 +200,16 @@ class TranscriptionController extends Notifier<TranscriptionState> {
   Future<void> start({String? audioPath}) async {
     if (state.isBusy) return;
 
-    // Whisper is its own engine with its own models: the GGUF model with an
-    // audio projector that the local engine needs has nothing to do with it.
-    if (ref.read(voiceSettingsProvider).sttEngine == SttEngine.whisper) {
+    // Whisper and TinyASR are their own engines with their own models: the
+    // GGUF model with an audio projector that the local engine needs has
+    // nothing to do with them.
+    final engine = ref.read(voiceSettingsProvider).sttEngine;
+    if (engine == SttEngine.whisper) {
       await _startWhisper(audioPath: audioPath);
+      return;
+    }
+    if (engine == SttEngine.tinyasr) {
+      await _startTinyAsr(audioPath: audioPath);
       return;
     }
 
@@ -275,8 +288,8 @@ class TranscriptionController extends Notifier<TranscriptionState> {
   Future<void> _startWhisper({String? audioPath}) async {
     // Reading the model directory takes a moment, and a double tap in that
     // window must not transcribe the same clip twice.
-    if (_whisperStarting) return;
-    _whisperStarting = true;
+    if (_localEngineStarting) return;
+    _localEngineStarting = true;
     try {
       final modelService = ref.read(whisperModelServiceProvider);
       final runner = ref.read(whisperRunnerProvider);
@@ -348,7 +361,88 @@ class TranscriptionController extends Notifier<TranscriptionState> {
         );
       }
     } finally {
-      _whisperStarting = false;
+      _localEngineStarting = false;
+    }
+  }
+
+  /// Transcribes a clip with the TinyASR packs installed on this device.
+  ///
+  /// The language detector picks the spoken language among the installed
+  /// packs, so any mix of packs works without a per-clip choice. TinyASR
+  /// decodes the whole clip and answers once, like Whisper.
+  Future<void> _startTinyAsr({String? audioPath}) async {
+    if (_localEngineStarting) return;
+    _localEngineStarting = true;
+    try {
+      final service = ref.read(tinyAsrModelServiceProvider);
+      final runner = ref.read(tinyAsrRunnerProvider);
+      final models = await service.resolveInstalled();
+      if (!ref.mounted || state.isBusy) return;
+
+      if (models == null) {
+        state = const TranscriptionState(
+          stage: TranscriptionStage.failed,
+          errorMessage: missingTinyAsrModelMessage,
+        );
+        return;
+      }
+
+      final path = audioPath ?? await ref.read(voiceAudioPickerProvider)();
+      if (path == null || path.trim().isEmpty) return;
+
+      _cancelled = false;
+      _lastEmitAt = null;
+      _buffer.clear();
+      final label = models.models.length == 1
+          ? models.models.first.option.name
+          : '${models.models.length} TinyASR packs';
+      state = TranscriptionState(
+        stage: TranscriptionStage.preparing,
+        audioPath: path,
+        audioLabel: p.basename(path),
+        modelName: label,
+        statusText: 'Preparing TinyASR...',
+      );
+
+      final stopwatch = Stopwatch()..start();
+      state = state.copyWith(
+        stage: TranscriptionStage.running,
+        statusText: 'Transcribing ${state.audioLabel ?? 'audio'}...',
+      );
+      try {
+        final transcript = await runner.transcribe(
+          modelPaths: models.modelPaths,
+          vadPath: models.vadPath,
+          tinylidPath: models.lidPath,
+          audioPath: path,
+        );
+        stopwatch.stop();
+        if (!ref.mounted) return;
+        state = state.copyWith(
+          stage: TranscriptionStage.finished,
+          transcript: transcript,
+          statusText: '',
+          wasStopped: _cancelled,
+          elapsed: stopwatch.elapsed,
+          clearError: true,
+        );
+      } catch (error) {
+        stopwatch.stop();
+        if (!ref.mounted) return;
+        state = state.copyWith(
+          stage: _cancelled
+              ? TranscriptionStage.finished
+              : TranscriptionStage.failed,
+          transcript: '',
+          statusText: '',
+          wasStopped: _cancelled,
+          errorMessage: _cancelled ? null : _messageOf(error),
+          elapsed: stopwatch.elapsed,
+          clearError: _cancelled,
+        );
+      }
+    } finally {
+      _localEngineStarting = false;
     }
   }
 
@@ -357,10 +451,15 @@ class TranscriptionController extends Notifier<TranscriptionState> {
     if (!state.isBusy) return;
     _cancelled = true;
     state = state.copyWith(statusText: 'Stopping...');
-    if (ref.read(voiceSettingsProvider).sttEngine == SttEngine.whisper) {
+    final engine = ref.read(voiceSettingsProvider).sttEngine;
+    if (engine == SttEngine.whisper) {
       // An offline Whisper decode cannot be interrupted; the runner reports
       // the stop and the pass's own words are kept (see [WhisperRunner]).
       unawaited(ref.read(whisperRunnerProvider).cancel());
+      return;
+    }
+    if (engine == SttEngine.tinyasr) {
+      unawaited(ref.read(tinyAsrRunnerProvider).cancel());
       return;
     }
     ref.read(speechToTextServiceProvider).cancel();

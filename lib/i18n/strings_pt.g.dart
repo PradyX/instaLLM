@@ -221,6 +221,20 @@ class _Translations$voice$pt extends Translations$voice$en {
 	@override String get missingVoice => 'Essa voz não está mais instalada; a voz padrão do dispositivo é usada.';
 	@override String get speed => 'Velocidade';
 	@override String get sendNow => 'Enviar agora';
+	@override String get tinyAsr => 'TinyASR';
+	@override String get tinyAsrMissing => 'Totalmente offline com um pacote de idioma TinyASR. Baixe um nos pacotes TinyASR abaixo primeiro.';
+	@override String get tinyAsrReady => 'Totalmente offline neste dispositivo com os pacotes instalados. O áudio nunca sai dele.';
+	@override String get tinyAsrPacks => 'Pacotes de idioma TinyASR';
+	@override String get tinyAsrHint => 'Escolha os pacotes que quiser baixar. Cada um cobre os idiomas do seu nome, e o idioma falado é detectado entre os pacotes instalados neste dispositivo.';
+	@override String tinyAsrInstalled({required Object count}) => '${count} instalados';
+	@override String get download => 'Baixar';
+	@override String get cancelDownload => 'Cancelar download';
+	@override String get removePack => 'Remover pacote baixado';
+	@override String removePackTitle({required Object name}) => 'Remover ${name}?';
+	@override String removePackBody({required Object size}) => 'O pacote baixado (${size}) é apagado. As conversas e todos os outros pacotes ficam intactos.';
+	@override String downloadingSize({required Object size}) => 'Baixando ${size}...';
+	@override String get keep => 'Manter';
+	@override String get remove => 'Remover';
 }
 
 // Path: common
@@ -1200,6 +1214,20 @@ extension on TranslationsPt {
 			'voice.missingVoice' => 'Essa voz não está mais instalada; a voz padrão do dispositivo é usada.',
 			'voice.speed' => 'Velocidade',
 			'voice.sendNow' => 'Enviar agora',
+			'voice.tinyAsr' => 'TinyASR',
+			'voice.tinyAsrMissing' => 'Totalmente offline com um pacote de idioma TinyASR. Baixe um nos pacotes TinyASR abaixo primeiro.',
+			'voice.tinyAsrReady' => 'Totalmente offline neste dispositivo com os pacotes instalados. O áudio nunca sai dele.',
+			'voice.tinyAsrPacks' => 'Pacotes de idioma TinyASR',
+			'voice.tinyAsrHint' => 'Escolha os pacotes que quiser baixar. Cada um cobre os idiomas do seu nome, e o idioma falado é detectado entre os pacotes instalados neste dispositivo.',
+			'voice.tinyAsrInstalled' => ({required Object count}) => '${count} instalados',
+			'voice.download' => 'Baixar',
+			'voice.cancelDownload' => 'Cancelar download',
+			'voice.removePack' => 'Remover pacote baixado',
+			'voice.removePackTitle' => ({required Object name}) => 'Remover ${name}?',
+			'voice.removePackBody' => ({required Object size}) => 'O pacote baixado (${size}) é apagado. As conversas e todos os outros pacotes ficam intactos.',
+			'voice.downloadingSize' => ({required Object size}) => 'Baixando ${size}...',
+			'voice.keep' => 'Manter',
+			'voice.remove' => 'Remover',
 			'common.cancel' => 'Cancelar',
 			'common.manage' => 'Gerenciar',
 			'common.close' => 'Fechar',
@@ -1581,6 +1609,8 @@ extension on TranslationsPt {
 			'profiles.createdNamed' => ({required Object name}) => 'Criado "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'Excluir "${name}"?',
 			'profiles.deleteBody' => 'O perfil é removido deste dispositivo. As conversas não são afetadas.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.delete' => 'Excluir',
 			'profiles.deletedNamed' => ({required Object name}) => 'Excluído "${name}".',
 			'profiles.failed' => 'Isso não funcionou.',
@@ -1595,8 +1625,6 @@ extension on TranslationsPt {
 			'profiles.name' => 'Nome',
 			'profiles.description' => 'Descrição (opcional)',
 			'profiles.contextSize' => 'Tamanho do contexto',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.contextSizeHint' => 'Quanta conversa a modelo pode ver de uma vez',
 			'profiles.contextWindow' => 'Janela de contexto',
 			'profiles.promptBatch' => 'Tamanho do lote imediato',

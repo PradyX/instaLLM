@@ -221,6 +221,20 @@ class _Translations$voice$fr extends Translations$voice$en {
 	@override String get missingVoice => 'Cette voix n’est plus installée ; la voix par défaut de l’appareil est utilisée à la place.';
 	@override String get speed => 'Vitesse';
 	@override String get sendNow => 'Envoyer maintenant';
+	@override String get tinyAsr => 'TinyASR';
+	@override String get tinyAsrMissing => 'Entièrement hors ligne avec un pack de langue TinyASR. Téléchargez-en un dans les packs TinyASR ci-dessous.';
+	@override String get tinyAsrReady => 'Entièrement hors ligne sur cet appareil avec les packs installés. L’audio ne quitte jamais l’appareil.';
+	@override String get tinyAsrPacks => 'Packs de langue TinyASR';
+	@override String get tinyAsrHint => 'Choisissez les packs à télécharger. Chacun couvre les langues de son nom, et la langue parlée est détectée parmi les packs installés sur cet appareil.';
+	@override String tinyAsrInstalled({required Object count}) => '${count} installés';
+	@override String get download => 'Télécharger';
+	@override String get cancelDownload => 'Annuler le téléchargement';
+	@override String get removePack => 'Supprimer le pack téléchargé';
+	@override String removePackTitle({required Object name}) => 'Supprimer ${name} ?';
+	@override String removePackBody({required Object size}) => 'Le pack téléchargé (${size}) est supprimé. Les conversations et les autres packs ne changent pas.';
+	@override String downloadingSize({required Object size}) => 'Téléchargement de ${size}...';
+	@override String get keep => 'Garder';
+	@override String get remove => 'Supprimer';
 }
 
 // Path: common
@@ -1200,6 +1214,20 @@ extension on TranslationsFr {
 			'voice.missingVoice' => 'Cette voix n’est plus installée ; la voix par défaut de l’appareil est utilisée à la place.',
 			'voice.speed' => 'Vitesse',
 			'voice.sendNow' => 'Envoyer maintenant',
+			'voice.tinyAsr' => 'TinyASR',
+			'voice.tinyAsrMissing' => 'Entièrement hors ligne avec un pack de langue TinyASR. Téléchargez-en un dans les packs TinyASR ci-dessous.',
+			'voice.tinyAsrReady' => 'Entièrement hors ligne sur cet appareil avec les packs installés. L’audio ne quitte jamais l’appareil.',
+			'voice.tinyAsrPacks' => 'Packs de langue TinyASR',
+			'voice.tinyAsrHint' => 'Choisissez les packs à télécharger. Chacun couvre les langues de son nom, et la langue parlée est détectée parmi les packs installés sur cet appareil.',
+			'voice.tinyAsrInstalled' => ({required Object count}) => '${count} installés',
+			'voice.download' => 'Télécharger',
+			'voice.cancelDownload' => 'Annuler le téléchargement',
+			'voice.removePack' => 'Supprimer le pack téléchargé',
+			'voice.removePackTitle' => ({required Object name}) => 'Supprimer ${name} ?',
+			'voice.removePackBody' => ({required Object size}) => 'Le pack téléchargé (${size}) est supprimé. Les conversations et les autres packs ne changent pas.',
+			'voice.downloadingSize' => ({required Object size}) => 'Téléchargement de ${size}...',
+			'voice.keep' => 'Garder',
+			'voice.remove' => 'Supprimer',
 			'common.cancel' => 'Annuler',
 			'common.manage' => 'Gérer',
 			'common.close' => 'Fermer',
@@ -1581,6 +1609,8 @@ extension on TranslationsFr {
 			'profiles.createdNamed' => ({required Object name}) => 'Créé "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'Supprimer "${name}" ?',
 			'profiles.deleteBody' => 'Le profil est supprimé de cet appareil. Les conversations ne sont pas affectées.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.delete' => 'Supprimer',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" supprimé.',
 			'profiles.failed' => 'Cela n\'a pas fonctionné.',
@@ -1595,8 +1625,6 @@ extension on TranslationsFr {
 			'profiles.name' => 'Nom',
 			'profiles.description' => 'Description (facultatif)',
 			'profiles.contextSize' => 'Taille du contexte',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.contextSizeHint' => 'Combien de conversations le modèle peut voir en même temps',
 			'profiles.contextWindow' => 'Fenêtre contextuelle',
 			'profiles.promptBatch' => 'Taille du lot d\'invite',

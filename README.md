@@ -50,7 +50,7 @@ Every reply is generated on your own device from a model in the app's private st
 
 **Vision.** Attach a photo to a vision model, or reuse one already in the chat. Images are downscaled and stripped of EXIF and GPS before the model reads them.
 
-**Voice.** Dictate with an offline Whisper model or the device recogniser, hear replies read aloud, and choose the voice.
+**Voice.** Dictate with an offline Whisper model, TinyASR language packs or the device recogniser, hear replies read aloud, and choose the voice. TinyASR lets you download only the language packs you need, and detects the spoken language among the installed packs on the device.
 
 **Knowledge.** Attach files to a chat, or index PDF, Word, Markdown, CSV and text into collections with chunking, weights, reranking and a retrieval preview. ICS calendars and mbox mailboxes are read locally.
 
@@ -96,6 +96,7 @@ Then use the script for your target instead of a bare `flutter run`:
 | Android bundle | `scripts/build_android_bundle.sh` — signed `.aab` for Play Console |
 | macOS DMG | `scripts/build_mac_dmg.sh` |
 | Linux archive | `scripts/build_linux_archive.sh` |
+| TinyASR library | `scripts/build_tinyasr_native.sh` — builds `libtinyasr` for macOS, iOS and Android |
 
 `flutter analyze` and `flutter test` cover the Dart side. Desktop and device builds need their platform toolchain; the build notes in `scripts/` cover each target. Riverpod annotations regenerate with `dart run build_runner build --delete-conflicting-outputs`, and the i18n catalogues with `dart run slang`.
 
@@ -136,6 +137,7 @@ The command copies through a temporary directory, keeps partial or corrupt files
 ## Credits and licence
 
 - [llama.cpp](https://github.com/ggerganov/llama.cpp) — inference runtime.
+- [TinyASR](https://github.com/dkaraush/tinyasr) — offline speech-to-text runtime.
 - [Flutter](https://flutter.dev) — app framework.
 
 Released under the **GNU GPL v3**. See [LICENSE](LICENSE).

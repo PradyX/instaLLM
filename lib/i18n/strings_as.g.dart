@@ -221,6 +221,20 @@ class _Translations$voice$as extends Translations$voice$en {
 	@override String get missingVoice => 'সেই কণ্ঠ এতিয়া ইনষ্টল হৈ নাই; ইয়াৰ সলনি ডিভাইচ ডিফল্ট ব্যৱহাৰ হয়।';
 	@override String get speed => 'গতি';
 	@override String get sendNow => 'এতিয়াই পঠিয়াওক';
+	@override String get tinyAsr => 'TinyASR';
+	@override String get tinyAsrMissing => 'TinyASR ভাষা পেকৰ সৈতে সম্পূৰ্ণ অফলাইন। প্ৰথমে তলৰ TinyASR পেকৰ পৰা এটা ডাউনলোড কৰক।';
+	@override String get tinyAsrReady => 'ইনষ্টল কৰা পেকৰ সৈতে এই ডিভাইচত সম্পূৰ্ণ অফলাইন। অডিঅ’ কেতিয়াও বাহিৰলৈ নাযায়।';
+	@override String get tinyAsrPacks => 'TinyASR ভাষা পেক';
+	@override String get tinyAsrHint => 'ডাউনলোড কৰিবলৈ যিকোনো পেক বাছক। প্ৰতিটো পেকে নিজৰ নামৰ ভাষা শুনে, আৰু কোৱা ভাষাটো ইনষ্টল কৰা পেকৰ মাজৰ পৰা চিনাক্ত হয়।';
+	@override String tinyAsrInstalled({required Object count}) => '${count} ইনষ্টল';
+	@override String get download => 'ডাউনলোড';
+	@override String get cancelDownload => 'ডাউনলোড বাতিল কৰক';
+	@override String get removePack => 'ডাউনলোড কৰা পেক আঁতৰাওক';
+	@override String removePackTitle({required Object name}) => '${name} আঁতৰাবনে?';
+	@override String removePackBody({required Object size}) => 'ডাউনলোড কৰা পেক (${size}) মচি পেলোৱা হ’ব। কথোপকথন আৰু বাকী সকলো পেক অক্ষত থাকিব।';
+	@override String downloadingSize({required Object size}) => 'ডাউনলোড হৈ আছে ${size}...';
+	@override String get keep => 'ৰাখক';
+	@override String get remove => 'আঁতৰাওক';
 }
 
 // Path: common
@@ -1200,6 +1214,20 @@ extension on TranslationsAs {
 			'voice.missingVoice' => 'সেই কণ্ঠ এতিয়া ইনষ্টল হৈ নাই; ইয়াৰ সলনি ডিভাইচ ডিফল্ট ব্যৱহাৰ হয়।',
 			'voice.speed' => 'গতি',
 			'voice.sendNow' => 'এতিয়াই পঠিয়াওক',
+			'voice.tinyAsr' => 'TinyASR',
+			'voice.tinyAsrMissing' => 'TinyASR ভাষা পেকৰ সৈতে সম্পূৰ্ণ অফলাইন। প্ৰথমে তলৰ TinyASR পেকৰ পৰা এটা ডাউনলোড কৰক।',
+			'voice.tinyAsrReady' => 'ইনষ্টল কৰা পেকৰ সৈতে এই ডিভাইচত সম্পূৰ্ণ অফলাইন। অডিঅ’ কেতিয়াও বাহিৰলৈ নাযায়।',
+			'voice.tinyAsrPacks' => 'TinyASR ভাষা পেক',
+			'voice.tinyAsrHint' => 'ডাউনলোড কৰিবলৈ যিকোনো পেক বাছক। প্ৰতিটো পেকে নিজৰ নামৰ ভাষা শুনে, আৰু কোৱা ভাষাটো ইনষ্টল কৰা পেকৰ মাজৰ পৰা চিনাক্ত হয়।',
+			'voice.tinyAsrInstalled' => ({required Object count}) => '${count} ইনষ্টল',
+			'voice.download' => 'ডাউনলোড',
+			'voice.cancelDownload' => 'ডাউনলোড বাতিল কৰক',
+			'voice.removePack' => 'ডাউনলোড কৰা পেক আঁতৰাওক',
+			'voice.removePackTitle' => ({required Object name}) => '${name} আঁতৰাবনে?',
+			'voice.removePackBody' => ({required Object size}) => 'ডাউনলোড কৰা পেক (${size}) মচি পেলোৱা হ’ব। কথোপকথন আৰু বাকী সকলো পেক অক্ষত থাকিব।',
+			'voice.downloadingSize' => ({required Object size}) => 'ডাউনলোড হৈ আছে ${size}...',
+			'voice.keep' => 'ৰাখক',
+			'voice.remove' => 'আঁতৰাওক',
 			'common.cancel' => 'বাতিল কৰক',
 			'common.manage' => 'পৰিচালনা কৰক',
 			'common.close' => 'বন্ধ কৰক',
@@ -1581,6 +1609,8 @@ extension on TranslationsAs {
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" সৃষ্টি কৰা হৈছে।',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" মচি পেলাওক?',
 			'profiles.deleteBody' => 'এই ডিভাইচৰ পৰা আলেখ্যন আঁতৰোৱা হয়। কথা-বতৰাত কোনো প্ৰভাৱ নপৰে।',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.delete' => 'মচি পেলাওক',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" মচি পেলোৱা হৈছে।',
 			'profiles.failed' => 'সেইটোৱে কাম কৰা নাছিল।',
@@ -1595,8 +1625,6 @@ extension on TranslationsAs {
 			'profiles.name' => 'নাম',
 			'profiles.description' => 'বিৱৰণ (ঐচ্ছিক)',
 			'profiles.contextSize' => 'প্ৰসংগ আকাৰ',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.contextSizeHint' => 'মডেলজনে এবাৰতে কিমান কথা-বতৰা চাব পাৰে',
 			'profiles.contextWindow' => 'প্ৰসংগ উইণ্ড\'',
 			'profiles.promptBatch' => 'বেচৰ আকাৰ প্ৰমপ্ট কৰক',

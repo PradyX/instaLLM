@@ -121,6 +121,21 @@ voice:
   missingVoice: وہ آواز اب انسٹال نہیں ہے؛ اس کے بجائے آلے کی طے شدہ آواز استعمال ہوتی ہے۔
   speed: رفتار
   sendNow: ابھی بھیجیں
+
+  tinyAsr: 'TinyASR'
+  tinyAsrMissing: 'TinyASR زبان پیک کے ساتھ مکمل آف لائن۔ پہلے نیچے TinyASR پیک سے ایک ڈاؤن لوڈ کریں۔'
+  tinyAsrReady: 'انسٹال شدہ پیک کے ساتھ اس آلے پر مکمل آف لائن۔ آڈیو کبھی باہر نہیں جاتا۔'
+  tinyAsrPacks: 'TinyASR زبان پیک'
+  tinyAsrHint: 'ڈاؤن لوڈ کرنے کے لیے کوئی بھی پیک چنیں۔ ہر پیک اپنے نام کی زبانیں سنتا ہے، اور بولی گئی زبان انسٹال پیک میں سے پہچانی جاتی ہے۔'
+  tinyAsrInstalled: '${count} انسٹال'
+  download: 'ڈاؤن لوڈ'
+  cancelDownload: 'ڈاؤن لوڈ منسوخ کریں'
+  removePack: 'ڈاؤن لوڈ شدہ پیک ہٹائیں'
+  removePackTitle: '${name} ہٹائیں؟'
+  removePackBody: 'ڈاؤن لوڈ شدہ پیک (${size}) حذف ہو جائے گا۔ گفتگو اور دیگر تمام پیک برقرار رہیں گے۔'
+  downloadingSize: 'ڈاؤن لوڈ ہو رہا ہے ${size}...'
+  keep: 'رکھیں'
+  remove: 'ہٹائیں'
 common:
   cancel: منسوخ کریں
   manage: منظم کریں

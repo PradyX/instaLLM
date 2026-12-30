@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:installm/core/settings/voice_settings_provider.dart';
 import 'package:installm/i18n/strings.g.dart';
+import 'package:installm/features/voice/application/tiny_asr_models_controller.dart';
 import 'package:installm/features/voice/application/tts_controller.dart';
 import 'package:installm/features/voice/application/whisper_models_controller.dart';
 import 'package:installm/features/voice/data/platform_speech_service.dart';
 import 'package:installm/features/voice/domain/speech_voice.dart';
 import 'package:installm/features/voice/presentation/speech_voice_picker.dart';
+import 'package:installm/features/voice/presentation/tiny_asr_model_picker.dart';
 import 'package:installm/features/voice/presentation/whisper_model_picker.dart';
 
 /// Why the device engine cannot be picked, in the words the settings show.
@@ -103,7 +105,8 @@ class _AllowDeviceRecognitionButtonState
 
 /// Voice settings, living in Settings since the Voice page went away.
 ///
-/// The composer mic transcribes in place with device recognition or Whisper.
+/// The composer mic transcribes in place with device recognition, Whisper or
+/// TinyASR.
 class VoiceSettingsSection extends ConsumerWidget {
   const VoiceSettingsSection({super.key});
 
@@ -117,6 +120,7 @@ class VoiceSettingsSection extends ConsumerWidget {
     // a launch another program started cannot be granted device recognition.
     final canAskFromHere = ref.watch(systemPermissionPromptOwnershipProvider);
     final whisperModels = ref.watch(whisperModelsProvider);
+    final tinyAsrModels = ref.watch(tinyAsrModelsProvider);
     // The chosen Whisper model when it is installed, otherwise what is there:
     // transcription itself falls back the same way, so the row never claims a
     // model that a run would not use.
@@ -165,6 +169,15 @@ class VoiceSettingsSection extends ConsumerWidget {
                           ),
                   ),
                 ),
+                RadioListTile<SttEngine>(
+                  value: SttEngine.tinyasr,
+                  title: Text(t.voice.tinyAsr),
+                  subtitle: Text(
+                    tinyAsrModels.hasInstalled
+                        ? t.voice.tinyAsrReady
+                        : t.voice.tinyAsrMissing,
+                  ),
+                ),
               ],
             ),
           ),
@@ -188,6 +201,20 @@ class VoiceSettingsSection extends ConsumerWidget {
               onTap: () => showWhisperModelPicker(context),
             ),
           ],
+          if (settings.sttEngine == SttEngine.tinyasr)
+            ListTile(
+              leading: const Icon(Icons.graphic_eq_rounded),
+              title: Text(t.voice.tinyAsrPacks),
+              subtitle: Text(
+                tinyAsrModels.hasInstalled
+                    ? t.voice.tinyAsrInstalled(
+                        count: tinyAsrModels.installed.length,
+                      )
+                    : t.voice.chooseModel,
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => showTinyAsrModelPicker(context),
+            ),
           SwitchListTile(
             title: Text(t.voice.readAloud),
             subtitle: Text(t.voice.readAloudHint),

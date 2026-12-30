@@ -221,6 +221,20 @@ class _Translations$voice$ta extends Translations$voice$en {
 	@override String get missingVoice => 'அந்தக் குரல் இனி நிறுவப்படவில்லை; அதற்குப் பதிலாக சாதன இயல்புநிலை பயன்படுத்தப்படுகிறது.';
 	@override String get speed => 'வேகம்';
 	@override String get sendNow => 'இப்போது அனுப்பு';
+	@override String get tinyAsr => 'TinyASR';
+	@override String get tinyAsrMissing => 'TinyASR மொழித் தொகுப்புடன் முழுமையாக ஆஃப்லைன். முதலில் கீழே உள்ள TinyASR தொகுப்புகளில் ஒன்றைப் பதிவிறக்கவும்.';
+	@override String get tinyAsrReady => 'நிறுவிய தொகுப்புகளுடன் இந்தச் சாதனத்தில் முழுமையாக ஆஃப்லைன். ஒலி எப்போதும் வெளியே செல்லாது.';
+	@override String get tinyAsrPacks => 'TinyASR மொழித் தொகுப்புகள்';
+	@override String get tinyAsrHint => 'பதிவிறக்க எந்தத் தொகுப்பையும் தேர்ந்தெடுக்கவும். ஒவ்வொன்றும் அதன் பெயரில் உள்ள மொழிகளைக் கேட்கும்; பேசப்பட்ட மொழி நிறுவிய தொகுப்புகளில் கண்டறியப்படும்.';
+	@override String tinyAsrInstalled({required Object count}) => '${count} நிறுவப்பட்டது';
+	@override String get download => 'பதிவிறக்கு';
+	@override String get cancelDownload => 'பதிவிறக்கத்தை நிறுத்து';
+	@override String get removePack => 'பதிவிறக்கிய தொகுப்பை அகற்று';
+	@override String removePackTitle({required Object name}) => '${name} அகற்றவா?';
+	@override String removePackBody({required Object size}) => 'பதிவிறக்கிய தொகுப்பு (${size}) நீக்கப்படும். உரையாடல்களும் மற்ற தொகுப்புகளும் மாறாது.';
+	@override String downloadingSize({required Object size}) => 'பதிவிறக்குகிறது ${size}...';
+	@override String get keep => 'வைத்திரு';
+	@override String get remove => 'அகற்று';
 }
 
 // Path: common
@@ -1200,6 +1214,20 @@ extension on TranslationsTa {
 			'voice.missingVoice' => 'அந்தக் குரல் இனி நிறுவப்படவில்லை; அதற்குப் பதிலாக சாதன இயல்புநிலை பயன்படுத்தப்படுகிறது.',
 			'voice.speed' => 'வேகம்',
 			'voice.sendNow' => 'இப்போது அனுப்பு',
+			'voice.tinyAsr' => 'TinyASR',
+			'voice.tinyAsrMissing' => 'TinyASR மொழித் தொகுப்புடன் முழுமையாக ஆஃப்லைன். முதலில் கீழே உள்ள TinyASR தொகுப்புகளில் ஒன்றைப் பதிவிறக்கவும்.',
+			'voice.tinyAsrReady' => 'நிறுவிய தொகுப்புகளுடன் இந்தச் சாதனத்தில் முழுமையாக ஆஃப்லைன். ஒலி எப்போதும் வெளியே செல்லாது.',
+			'voice.tinyAsrPacks' => 'TinyASR மொழித் தொகுப்புகள்',
+			'voice.tinyAsrHint' => 'பதிவிறக்க எந்தத் தொகுப்பையும் தேர்ந்தெடுக்கவும். ஒவ்வொன்றும் அதன் பெயரில் உள்ள மொழிகளைக் கேட்கும்; பேசப்பட்ட மொழி நிறுவிய தொகுப்புகளில் கண்டறியப்படும்.',
+			'voice.tinyAsrInstalled' => ({required Object count}) => '${count} நிறுவப்பட்டது',
+			'voice.download' => 'பதிவிறக்கு',
+			'voice.cancelDownload' => 'பதிவிறக்கத்தை நிறுத்து',
+			'voice.removePack' => 'பதிவிறக்கிய தொகுப்பை அகற்று',
+			'voice.removePackTitle' => ({required Object name}) => '${name} அகற்றவா?',
+			'voice.removePackBody' => ({required Object size}) => 'பதிவிறக்கிய தொகுப்பு (${size}) நீக்கப்படும். உரையாடல்களும் மற்ற தொகுப்புகளும் மாறாது.',
+			'voice.downloadingSize' => ({required Object size}) => 'பதிவிறக்குகிறது ${size}...',
+			'voice.keep' => 'வைத்திரு',
+			'voice.remove' => 'அகற்று',
 			'common.cancel' => 'ரத்து',
 			'common.manage' => 'நிர்வகி',
 			'common.close' => 'மூடு',
@@ -1581,6 +1609,8 @@ extension on TranslationsTa {
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" உருவாக்கப்பட்டது.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" ஐ நீக்கவா?',
 			'profiles.deleteBody' => 'இந்தச் சாதனத்திலிருந்து சுயவிவரம் அகற்றப்பட்டது. உரையாடல்கள் பாதிக்கப்படவில்லை.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.delete' => 'நீக்கு',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" நீக்கப்பட்டது.',
 			'profiles.failed' => 'அது பலனளிக்கவில்லை.',
@@ -1595,8 +1625,6 @@ extension on TranslationsTa {
 			'profiles.name' => 'பெயர்',
 			'profiles.description' => 'விளக்கம் (விரும்பினால்)',
 			'profiles.contextSize' => 'சூழல் அளவு',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.contextSizeHint' => 'எவ்வளவு உரையாடல் மாதிரி ஒரே நேரத்தில் பார்க்க முடியும்',
 			'profiles.contextWindow' => 'சூழல் சாளரம்',
 			'profiles.promptBatch' => 'உடனடி தொகுதி அளவு',

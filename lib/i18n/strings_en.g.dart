@@ -1291,6 +1291,48 @@ class Translations$voice$en {
 
 	/// en: 'Send now'
 	String get sendNow => 'Send now';
+
+	/// en: 'TinyASR'
+	String get tinyAsr => 'TinyASR';
+
+	/// en: 'Fully offline with a TinyASR language pack. Download one from TinyASR packs below first.'
+	String get tinyAsrMissing => 'Fully offline with a TinyASR language pack. Download one from TinyASR packs below first.';
+
+	/// en: 'Fully offline on this device with the installed packs. Audio never leaves it.'
+	String get tinyAsrReady => 'Fully offline on this device with the installed packs. Audio never leaves it.';
+
+	/// en: 'TinyASR language packs'
+	String get tinyAsrPacks => 'TinyASR language packs';
+
+	/// en: 'Pick any packs to download. Each covers the languages in its name, and the spoken language is detected among the installed packs on this device.'
+	String get tinyAsrHint => 'Pick any packs to download. Each covers the languages in its name, and the spoken language is detected among the installed packs on this device.';
+
+	/// en: '${count} installed'
+	String tinyAsrInstalled({required Object count}) => '${count} installed';
+
+	/// en: 'Download'
+	String get download => 'Download';
+
+	/// en: 'Cancel download'
+	String get cancelDownload => 'Cancel download';
+
+	/// en: 'Remove downloaded pack'
+	String get removePack => 'Remove downloaded pack';
+
+	/// en: 'Remove ${name}?'
+	String removePackTitle({required Object name}) => 'Remove ${name}?';
+
+	/// en: 'The downloaded pack (${size}) is deleted. Conversations, and every other pack, are untouched.'
+	String removePackBody({required Object size}) => 'The downloaded pack (${size}) is deleted. Conversations, and every other pack, are untouched.';
+
+	/// en: 'Downloading ${size}...'
+	String downloadingSize({required Object size}) => 'Downloading ${size}...';
+
+	/// en: 'Keep'
+	String get keep => 'Keep';
+
+	/// en: 'Remove'
+	String get remove => 'Remove';
 }
 
 // Path: shell
@@ -2923,6 +2965,20 @@ extension on Translations {
 			'voice.missingVoice' => 'That voice is not installed any more; the device default is used instead.',
 			'voice.speed' => 'Speed',
 			'voice.sendNow' => 'Send now',
+			'voice.tinyAsr' => 'TinyASR',
+			'voice.tinyAsrMissing' => 'Fully offline with a TinyASR language pack. Download one from TinyASR packs below first.',
+			'voice.tinyAsrReady' => 'Fully offline on this device with the installed packs. Audio never leaves it.',
+			'voice.tinyAsrPacks' => 'TinyASR language packs',
+			'voice.tinyAsrHint' => 'Pick any packs to download. Each covers the languages in its name, and the spoken language is detected among the installed packs on this device.',
+			'voice.tinyAsrInstalled' => ({required Object count}) => '${count} installed',
+			'voice.download' => 'Download',
+			'voice.cancelDownload' => 'Cancel download',
+			'voice.removePack' => 'Remove downloaded pack',
+			'voice.removePackTitle' => ({required Object name}) => 'Remove ${name}?',
+			'voice.removePackBody' => ({required Object size}) => 'The downloaded pack (${size}) is deleted. Conversations, and every other pack, are untouched.',
+			'voice.downloadingSize' => ({required Object size}) => 'Downloading ${size}...',
+			'voice.keep' => 'Keep',
+			'voice.remove' => 'Remove',
 			'shell.voiceMode' => 'Voice mode',
 			'shell.voiceModeSubtitle' => 'Talk, hands free',
 			'shell.newChat' => 'New chat',
@@ -3071,6 +3127,8 @@ extension on Translations {
 			'profiles.createdNamed' => ({required Object name}) => 'Created "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'Delete "${name}"?',
 			'profiles.deleteBody' => 'The profile is removed from this device. Conversations are not affected.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.delete' => 'Delete',
 			'profiles.deletedNamed' => ({required Object name}) => 'Deleted "${name}".',
 			'profiles.failed' => 'That did not work.',
@@ -3085,8 +3143,6 @@ extension on Translations {
 			'profiles.name' => 'Name',
 			'profiles.description' => 'Description (optional)',
 			'profiles.contextSize' => 'Context size',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.contextSizeHint' => 'How much conversation the model can see at once',
 			'profiles.contextWindow' => 'Context window',
 			'profiles.promptBatch' => 'Prompt batch size',

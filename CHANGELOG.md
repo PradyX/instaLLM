@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- **TinyASR speech-to-text beside Whisper**: Settings › Voice offers TinyASR as a third engine. Every TinyASR language pack is listed with its exact download size, and only the packs you pick are downloaded (the shared VAD and language detector files are fetched once). The spoken language is detected among the installed packs on the device, so any mix of packs works without a per-clip choice. Audio never leaves the device. Builds ship the bundled Rust library through `scripts/build_tinyasr_native.sh`.
+
+### Changed
+
+- **The inference runtime moved to llama.cpp v1.2.0**: the pinned `llama_cpp_dart` package and native libraries for Android, iOS, Linux and macOS now use llama.cpp v1.2.0, which adds newer model architectures (Clef2, Cohere-ASR-v2, Bienenelfe1) and audio input support to mtmd.
+
 ## [1.10.2] - 2026-12-18
 
 ### Fixed

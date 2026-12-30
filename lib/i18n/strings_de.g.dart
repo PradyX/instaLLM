@@ -589,6 +589,20 @@ class _Translations$voice$de extends Translations$voice$en {
 	@override String get missingVoice => 'Diese Stimme ist nicht mehr installiert; stattdessen wird die Geräte-Standardstimme verwendet.';
 	@override String get speed => 'Tempo';
 	@override String get sendNow => 'Jetzt senden';
+	@override String get tinyAsr => 'TinyASR';
+	@override String get tinyAsrMissing => 'Vollständig offline mit einem TinyASR-Sprachpaket. Lade unten unter TinyASR-Pakete eines herunter.';
+	@override String get tinyAsrReady => 'Vollständig offline auf diesem Gerät mit den installierten Paketen. Audio verlässt es nie.';
+	@override String get tinyAsrPacks => 'TinyASR-Sprachpakete';
+	@override String get tinyAsrHint => 'Wähle beliebige Pakete zum Herunterladen. Jedes deckt die Sprachen in seinem Namen ab, und die gesprochene Sprache wird unter den installierten Paketen auf diesem Gerät erkannt.';
+	@override String tinyAsrInstalled({required Object count}) => '${count} installiert';
+	@override String get download => 'Herunterladen';
+	@override String get cancelDownload => 'Download abbrechen';
+	@override String get removePack => 'Heruntergeladenes Paket entfernen';
+	@override String removePackTitle({required Object name}) => '${name} entfernen?';
+	@override String removePackBody({required Object size}) => 'Das heruntergeladene Paket (${size}) wird gelöscht. Unterhaltungen und alle anderen Pakete bleiben unberührt.';
+	@override String downloadingSize({required Object size}) => 'Lade ${size} herunter...';
+	@override String get keep => 'Behalten';
+	@override String get remove => 'Entfernen';
 }
 
 // Path: shell
@@ -1433,6 +1447,20 @@ extension on TranslationsDe {
 			'voice.missingVoice' => 'Diese Stimme ist nicht mehr installiert; stattdessen wird die Geräte-Standardstimme verwendet.',
 			'voice.speed' => 'Tempo',
 			'voice.sendNow' => 'Jetzt senden',
+			'voice.tinyAsr' => 'TinyASR',
+			'voice.tinyAsrMissing' => 'Vollständig offline mit einem TinyASR-Sprachpaket. Lade unten unter TinyASR-Pakete eines herunter.',
+			'voice.tinyAsrReady' => 'Vollständig offline auf diesem Gerät mit den installierten Paketen. Audio verlässt es nie.',
+			'voice.tinyAsrPacks' => 'TinyASR-Sprachpakete',
+			'voice.tinyAsrHint' => 'Wähle beliebige Pakete zum Herunterladen. Jedes deckt die Sprachen in seinem Namen ab, und die gesprochene Sprache wird unter den installierten Paketen auf diesem Gerät erkannt.',
+			'voice.tinyAsrInstalled' => ({required Object count}) => '${count} installiert',
+			'voice.download' => 'Herunterladen',
+			'voice.cancelDownload' => 'Download abbrechen',
+			'voice.removePack' => 'Heruntergeladenes Paket entfernen',
+			'voice.removePackTitle' => ({required Object name}) => '${name} entfernen?',
+			'voice.removePackBody' => ({required Object size}) => 'Das heruntergeladene Paket (${size}) wird gelöscht. Unterhaltungen und alle anderen Pakete bleiben unberührt.',
+			'voice.downloadingSize' => ({required Object size}) => 'Lade ${size} herunter...',
+			'voice.keep' => 'Behalten',
+			'voice.remove' => 'Entfernen',
 			'shell.voiceMode' => 'Voice mode',
 			'shell.voiceModeSubtitle' => 'Sprechen, freihändig',
 			'shell.newChat' => 'Neuer Chat',
@@ -1581,6 +1609,8 @@ extension on TranslationsDe {
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" erstellt.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" löschen?',
 			'profiles.deleteBody' => 'Das Profil wird von diesem Gerät entfernt. Chats sind nicht betroffen.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.delete' => 'Löschen',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" gelöscht.',
 			'profiles.failed' => 'Das hat nicht geklappt.',
@@ -1595,8 +1625,6 @@ extension on TranslationsDe {
 			'profiles.name' => 'Name',
 			'profiles.description' => 'Beschreibung (optional)',
 			'profiles.contextSize' => 'Kontextgröße',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.contextSizeHint' => 'Wie viel Chat das Modell auf einmal sieht',
 			'profiles.contextWindow' => 'Kontextfenster',
 			'profiles.promptBatch' => 'Prompt-Batchgröße',

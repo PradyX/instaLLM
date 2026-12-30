@@ -221,6 +221,20 @@ class _Translations$voice$gu extends Translations$voice$en {
 	@override String get missingVoice => 'એ અવાજ હવે ઇન્સ્ટોલ નથી; તેના બદલે ઉપકરણનો ડિફોલ્ટ વપરાય છે.';
 	@override String get speed => 'ઝડપ';
 	@override String get sendNow => 'હમણાં મોકલો';
+	@override String get tinyAsr => 'TinyASR';
+	@override String get tinyAsrMissing => 'TinyASR ભાષા પૅક સાથે સંપૂર્ણ ઑફલાઇન. પહેલાં નીચેનાં TinyASR પૅકમાંથી એક ડાઉનલોડ કરો.';
+	@override String get tinyAsrReady => 'ઇન્સ્ટૉલ થયેલા પૅક સાથે આ ઉપકરણ પર સંપૂર્ણ ઑફલાઇન. ઑડિયો ક્યારેય બહાર જતો નથી.';
+	@override String get tinyAsrPacks => 'TinyASR ભાષા પૅક';
+	@override String get tinyAsrHint => 'ડાઉનલોડ કરવા કોઈપણ પૅક પસંદ કરો. દરેક પૅક તેના નામની ભાષાઓ સાંભળે છે, અને બોલાયેલી ભાષા ઇન્સ્ટૉલ થયેલા પૅકમાંથી ઓળખાય છે.';
+	@override String tinyAsrInstalled({required Object count}) => '${count} ઇન્સ્ટૉલ';
+	@override String get download => 'ડાઉનલોડ';
+	@override String get cancelDownload => 'ડાઉનલોડ રદ કરો';
+	@override String get removePack => 'ડાઉનલોડ થયેલો પૅક દૂર કરો';
+	@override String removePackTitle({required Object name}) => '${name} દૂર કરવો?';
+	@override String removePackBody({required Object size}) => 'ડાઉનલોડ થયેલો પૅક (${size}) ભૂંસાઈ જશે. વાતચીત અને બાકીના બધા પૅક અકબંધ રહેશે.';
+	@override String downloadingSize({required Object size}) => 'ડાઉનલોડ થઈ રહ્યું છે ${size}...';
+	@override String get keep => 'રાખો';
+	@override String get remove => 'દૂર કરો';
 }
 
 // Path: common
@@ -1200,6 +1214,20 @@ extension on TranslationsGu {
 			'voice.missingVoice' => 'એ અવાજ હવે ઇન્સ્ટોલ નથી; તેના બદલે ઉપકરણનો ડિફોલ્ટ વપરાય છે.',
 			'voice.speed' => 'ઝડપ',
 			'voice.sendNow' => 'હમણાં મોકલો',
+			'voice.tinyAsr' => 'TinyASR',
+			'voice.tinyAsrMissing' => 'TinyASR ભાષા પૅક સાથે સંપૂર્ણ ઑફલાઇન. પહેલાં નીચેનાં TinyASR પૅકમાંથી એક ડાઉનલોડ કરો.',
+			'voice.tinyAsrReady' => 'ઇન્સ્ટૉલ થયેલા પૅક સાથે આ ઉપકરણ પર સંપૂર્ણ ઑફલાઇન. ઑડિયો ક્યારેય બહાર જતો નથી.',
+			'voice.tinyAsrPacks' => 'TinyASR ભાષા પૅક',
+			'voice.tinyAsrHint' => 'ડાઉનલોડ કરવા કોઈપણ પૅક પસંદ કરો. દરેક પૅક તેના નામની ભાષાઓ સાંભળે છે, અને બોલાયેલી ભાષા ઇન્સ્ટૉલ થયેલા પૅકમાંથી ઓળખાય છે.',
+			'voice.tinyAsrInstalled' => ({required Object count}) => '${count} ઇન્સ્ટૉલ',
+			'voice.download' => 'ડાઉનલોડ',
+			'voice.cancelDownload' => 'ડાઉનલોડ રદ કરો',
+			'voice.removePack' => 'ડાઉનલોડ થયેલો પૅક દૂર કરો',
+			'voice.removePackTitle' => ({required Object name}) => '${name} દૂર કરવો?',
+			'voice.removePackBody' => ({required Object size}) => 'ડાઉનલોડ થયેલો પૅક (${size}) ભૂંસાઈ જશે. વાતચીત અને બાકીના બધા પૅક અકબંધ રહેશે.',
+			'voice.downloadingSize' => ({required Object size}) => 'ડાઉનલોડ થઈ રહ્યું છે ${size}...',
+			'voice.keep' => 'રાખો',
+			'voice.remove' => 'દૂર કરો',
 			'common.cancel' => 'રદ કરો',
 			'common.manage' => 'મેનેજ કરો',
 			'common.close' => 'બંધ કરો',
@@ -1581,6 +1609,8 @@ extension on TranslationsGu {
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" બનાવ્યું.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" કાઢી નાખીએ?',
 			'profiles.deleteBody' => 'આ ઉપકરણમાંથી પ્રોફાઇલ દૂર કરવામાં આવી છે. વાતચીતોને અસર થતી નથી.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.delete' => 'કાઢી નાખો',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" કાઢી નાખ્યું.',
 			'profiles.failed' => 'તે કામ ન થયું.',
@@ -1595,8 +1625,6 @@ extension on TranslationsGu {
 			'profiles.name' => 'નામ',
 			'profiles.description' => 'વર્ણન (વૈકલ્પિક)',
 			'profiles.contextSize' => 'સંદર્ભ કદ',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.contextSizeHint' => 'મોડલ એક જ સમયે કેટલી વાતચીત જોઈ શકે છે',
 			'profiles.contextWindow' => 'સંદર્ભ વિન્ડો',
 			'profiles.promptBatch' => 'પ્રોમ્પ્ટ બેચ કદ',

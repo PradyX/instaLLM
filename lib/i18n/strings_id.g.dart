@@ -221,6 +221,20 @@ class _Translations$voice$id extends Translations$voice$en {
 	@override String get missingVoice => 'Suara itu tidak lagi terpasang; suara default perangkat digunakan sebagai gantinya.';
 	@override String get speed => 'Kecepatan';
 	@override String get sendNow => 'Kirim sekarang';
+	@override String get tinyAsr => 'TinyASR';
+	@override String get tinyAsrMissing => 'Sepenuhnya offline dengan paket bahasa TinyASR. Unduh satu dari paket TinyASR di bawah dulu.';
+	@override String get tinyAsrReady => 'Sepenuhnya offline di perangkat ini dengan paket yang terpasang. Audio tidak pernah keluar.';
+	@override String get tinyAsrPacks => 'Paket bahasa TinyASR';
+	@override String get tinyAsrHint => 'Pilih paket mana pun untuk diunduh. Setiap paket mencakup bahasa di namanya, dan bahasa yang diucapkan dideteksi di antara paket yang terpasang di perangkat ini.';
+	@override String tinyAsrInstalled({required Object count}) => '${count} terpasang';
+	@override String get download => 'Unduh';
+	@override String get cancelDownload => 'Batalkan unduhan';
+	@override String get removePack => 'Hapus paket yang diunduh';
+	@override String removePackTitle({required Object name}) => 'Hapus ${name}?';
+	@override String removePackBody({required Object size}) => 'Paket yang diunduh (${size}) dihapus. Percakapan dan paket lain tidak tersentuh.';
+	@override String downloadingSize({required Object size}) => 'Mengunduh ${size}...';
+	@override String get keep => 'Simpan';
+	@override String get remove => 'Hapus';
 }
 
 // Path: common
@@ -1200,6 +1214,20 @@ extension on TranslationsId {
 			'voice.missingVoice' => 'Suara itu tidak lagi terpasang; suara default perangkat digunakan sebagai gantinya.',
 			'voice.speed' => 'Kecepatan',
 			'voice.sendNow' => 'Kirim sekarang',
+			'voice.tinyAsr' => 'TinyASR',
+			'voice.tinyAsrMissing' => 'Sepenuhnya offline dengan paket bahasa TinyASR. Unduh satu dari paket TinyASR di bawah dulu.',
+			'voice.tinyAsrReady' => 'Sepenuhnya offline di perangkat ini dengan paket yang terpasang. Audio tidak pernah keluar.',
+			'voice.tinyAsrPacks' => 'Paket bahasa TinyASR',
+			'voice.tinyAsrHint' => 'Pilih paket mana pun untuk diunduh. Setiap paket mencakup bahasa di namanya, dan bahasa yang diucapkan dideteksi di antara paket yang terpasang di perangkat ini.',
+			'voice.tinyAsrInstalled' => ({required Object count}) => '${count} terpasang',
+			'voice.download' => 'Unduh',
+			'voice.cancelDownload' => 'Batalkan unduhan',
+			'voice.removePack' => 'Hapus paket yang diunduh',
+			'voice.removePackTitle' => ({required Object name}) => 'Hapus ${name}?',
+			'voice.removePackBody' => ({required Object size}) => 'Paket yang diunduh (${size}) dihapus. Percakapan dan paket lain tidak tersentuh.',
+			'voice.downloadingSize' => ({required Object size}) => 'Mengunduh ${size}...',
+			'voice.keep' => 'Simpan',
+			'voice.remove' => 'Hapus',
 			'common.cancel' => 'Batal',
 			'common.manage' => 'Kelola',
 			'common.close' => 'Tutup',
@@ -1581,6 +1609,8 @@ extension on TranslationsId {
 			'profiles.createdNamed' => ({required Object name}) => 'Dibuat "${name}".',
 			'profiles.deleteTitle' => ({required Object name}) => 'Hapus "${name}"?',
 			'profiles.deleteBody' => 'Profil dihapus dari perangkat ini. Percakapan tidak terpengaruh.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.delete' => 'Hapus',
 			'profiles.deletedNamed' => ({required Object name}) => 'Menghapus "${name}".',
 			'profiles.failed' => 'Itu tidak berhasil.',
@@ -1595,8 +1625,6 @@ extension on TranslationsId {
 			'profiles.name' => 'Nama',
 			'profiles.description' => 'Deskripsi (opsional)',
 			'profiles.contextSize' => 'Ukuran konteks',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.contextSizeHint' => 'Berapa banyak percakapan yang dapat dilihat model sekaligus',
 			'profiles.contextWindow' => 'Jendela konteks',
 			'profiles.promptBatch' => 'Ukuran batch yang cepat',

@@ -121,6 +121,21 @@ voice:
   missingVoice: Suara itu tidak lagi terpasang; suara default perangkat digunakan sebagai gantinya.
   speed: Kecepatan
   sendNow: Kirim sekarang
+
+  tinyAsr: 'TinyASR'
+  tinyAsrMissing: 'Sepenuhnya offline dengan paket bahasa TinyASR. Unduh satu dari paket TinyASR di bawah dulu.'
+  tinyAsrReady: 'Sepenuhnya offline di perangkat ini dengan paket yang terpasang. Audio tidak pernah keluar.'
+  tinyAsrPacks: 'Paket bahasa TinyASR'
+  tinyAsrHint: 'Pilih paket mana pun untuk diunduh. Setiap paket mencakup bahasa di namanya, dan bahasa yang diucapkan dideteksi di antara paket yang terpasang di perangkat ini.'
+  tinyAsrInstalled: '${count} terpasang'
+  download: 'Unduh'
+  cancelDownload: 'Batalkan unduhan'
+  removePack: 'Hapus paket yang diunduh'
+  removePackTitle: 'Hapus ${name}?'
+  removePackBody: 'Paket yang diunduh (${size}) dihapus. Percakapan dan paket lain tidak tersentuh.'
+  downloadingSize: 'Mengunduh ${size}...'
+  keep: 'Simpan'
+  remove: 'Hapus'
 common:
   cancel: Batal
   manage: Kelola

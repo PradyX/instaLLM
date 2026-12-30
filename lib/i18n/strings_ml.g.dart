@@ -221,6 +221,20 @@ class _Translations$voice$ml extends Translations$voice$en {
 	@override String get missingVoice => 'ആ ശബ്ദം ഇനി ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല; പകരം ഡിവൈസ് സ്ഥിരം ഉപയോഗിക്കുന്നു.';
 	@override String get speed => 'വേഗത';
 	@override String get sendNow => 'ഇപ്പോൾ അയയ്ക്കുക';
+	@override String get tinyAsr => 'TinyASR';
+	@override String get tinyAsrMissing => 'TinyASR ഭാഷാ പാക്കിലൂടെ പൂർണ്ണമായും ഓഫ്‌ലൈൻ. ആദ്യം താഴെയുള്ള TinyASR പാക്കിൽ നിന്ന് ഒന്ന് ഡൗൺലോഡ് ചെയ്യുക.';
+	@override String get tinyAsrReady => 'ഇൻസ്റ്റാൾ ചെയ്ത പാക്കുകളോടെ ഈ ഉപകരണത്തിൽ പൂർണ്ണമായും ഓഫ്‌ലൈൻ. ഓഡിയോ ഒരിക്കലും പുറത്തുപോകുന്നില്ല.';
+	@override String get tinyAsrPacks => 'TinyASR ഭാഷാ പാക്കുകൾ';
+	@override String get tinyAsrHint => 'ഡൗൺലോഡ് ചെയ്യാൻ ഏത് പാക്കും തിരഞ്ഞെടുക്കാം. ഓരോ പാക്കും അതിന്റെ പേരിലുള്ള ഭാഷകൾ കേൾക്കും; സംസാരിച്ച ഭാഷ ഇൻസ്റ്റാൾ ചെയ്ത പാക്കുകളിൽ നിന്ന് കണ്ടെത്തും.';
+	@override String tinyAsrInstalled({required Object count}) => '${count} ഇൻസ്റ്റാൾ';
+	@override String get download => 'ഡൗൺലോഡ്';
+	@override String get cancelDownload => 'ഡൗൺലോഡ് റദ്ദാക്കുക';
+	@override String get removePack => 'ഡൗൺലോഡ് ചെയ്ത പാക്ക് നീക്കുക';
+	@override String removePackTitle({required Object name}) => '${name} നീക്കണോ?';
+	@override String removePackBody({required Object size}) => 'ഡൗൺലോഡ് ചെയ്ത പാക്ക് (${size}) ഇല്ലാതാകും. സംഭാഷണങ്ങളും മറ്റ് പാക്കുകളും മാറില്ല.';
+	@override String downloadingSize({required Object size}) => 'ഡൗൺലോഡ് ചെയ്യുന്നു ${size}...';
+	@override String get keep => 'സൂക്ഷിക്കുക';
+	@override String get remove => 'നീക്കുക';
 }
 
 // Path: common
@@ -1200,6 +1214,20 @@ extension on TranslationsMl {
 			'voice.missingVoice' => 'ആ ശബ്ദം ഇനി ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല; പകരം ഡിവൈസ് സ്ഥിരം ഉപയോഗിക്കുന്നു.',
 			'voice.speed' => 'വേഗത',
 			'voice.sendNow' => 'ഇപ്പോൾ അയയ്ക്കുക',
+			'voice.tinyAsr' => 'TinyASR',
+			'voice.tinyAsrMissing' => 'TinyASR ഭാഷാ പാക്കിലൂടെ പൂർണ്ണമായും ഓഫ്‌ലൈൻ. ആദ്യം താഴെയുള്ള TinyASR പാക്കിൽ നിന്ന് ഒന്ന് ഡൗൺലോഡ് ചെയ്യുക.',
+			'voice.tinyAsrReady' => 'ഇൻസ്റ്റാൾ ചെയ്ത പാക്കുകളോടെ ഈ ഉപകരണത്തിൽ പൂർണ്ണമായും ഓഫ്‌ലൈൻ. ഓഡിയോ ഒരിക്കലും പുറത്തുപോകുന്നില്ല.',
+			'voice.tinyAsrPacks' => 'TinyASR ഭാഷാ പാക്കുകൾ',
+			'voice.tinyAsrHint' => 'ഡൗൺലോഡ് ചെയ്യാൻ ഏത് പാക്കും തിരഞ്ഞെടുക്കാം. ഓരോ പാക്കും അതിന്റെ പേരിലുള്ള ഭാഷകൾ കേൾക്കും; സംസാരിച്ച ഭാഷ ഇൻസ്റ്റാൾ ചെയ്ത പാക്കുകളിൽ നിന്ന് കണ്ടെത്തും.',
+			'voice.tinyAsrInstalled' => ({required Object count}) => '${count} ഇൻസ്റ്റാൾ',
+			'voice.download' => 'ഡൗൺലോഡ്',
+			'voice.cancelDownload' => 'ഡൗൺലോഡ് റദ്ദാക്കുക',
+			'voice.removePack' => 'ഡൗൺലോഡ് ചെയ്ത പാക്ക് നീക്കുക',
+			'voice.removePackTitle' => ({required Object name}) => '${name} നീക്കണോ?',
+			'voice.removePackBody' => ({required Object size}) => 'ഡൗൺലോഡ് ചെയ്ത പാക്ക് (${size}) ഇല്ലാതാകും. സംഭാഷണങ്ങളും മറ്റ് പാക്കുകളും മാറില്ല.',
+			'voice.downloadingSize' => ({required Object size}) => 'ഡൗൺലോഡ് ചെയ്യുന്നു ${size}...',
+			'voice.keep' => 'സൂക്ഷിക്കുക',
+			'voice.remove' => 'നീക്കുക',
 			'common.cancel' => 'റദ്ദാക്കുക',
 			'common.manage' => 'നിയന്ത്രിക്കുക',
 			'common.close' => 'അടയ്ക്കുക',
@@ -1581,6 +1609,8 @@ extension on TranslationsMl {
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" സൃഷ്‌ടിച്ചു.',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" ഇല്ലാതാക്കണോ?',
 			'profiles.deleteBody' => 'ഈ ഉപകരണത്തിൽ നിന്ന് പ്രൊഫൈൽ നീക്കം ചെയ്‌തു. സംഭാഷണങ്ങളെ ബാധിക്കില്ല.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.delete' => 'ഇല്ലാതാക്കുക',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" ഇല്ലാതാക്കി.',
 			'profiles.failed' => 'അത് ഫലിച്ചില്ല.',
@@ -1595,8 +1625,6 @@ extension on TranslationsMl {
 			'profiles.name' => 'പേര്',
 			'profiles.description' => 'വിവരണം (ഓപ്ഷണൽ)',
 			'profiles.contextSize' => 'സന്ദർഭ വലുപ്പം',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.contextSizeHint' => 'മോഡലിന് ഒരേസമയം എത്ര സംഭാഷണം കാണാൻ കഴിയും',
 			'profiles.contextWindow' => 'സന്ദർഭ വിൻഡോ',
 			'profiles.promptBatch' => 'പ്രോംപ്റ്റ് ബാച്ച് വലുപ്പം',

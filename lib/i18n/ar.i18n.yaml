@@ -121,6 +121,21 @@ voice:
   missingVoice: ذلك الصوت لم يعد مثبتاً؛ يُستخدم صوت الجهاز الافتراضي بدلاً منه.
   speed: السرعة
   sendNow: أرسل الآن
+
+  tinyAsr: 'TinyASR'
+  tinyAsrMissing: 'يعمل دون اتصال بالكامل مع حزمة لغة TinyASR. نزّل حزمة من حزم TinyASR أدناه أولًا.'
+  tinyAsrReady: 'يعمل دون اتصال بالكامل على هذا الجهاز مع الحزم المثبّتة. لا يخرج الصوت منه أبدًا.'
+  tinyAsrPacks: 'حزم لغة TinyASR'
+  tinyAsrHint: 'اختر أي حزم لتنزيلها. كل حزمة تغطي اللغات في اسمها، وتُكتشف اللغة المنطوقة بين الحزم المثبّتة على هذا الجهاز.'
+  tinyAsrInstalled: '${count} مثبّتة'
+  download: 'تنزيل'
+  cancelDownload: 'إلغاء التنزيل'
+  removePack: 'إزالة الحزمة المنزّلة'
+  removePackTitle: 'إزالة ${name}؟'
+  removePackBody: 'تُحذف الحزمة المنزّلة (${size}). تبقى المحادثات وكل الحزم الأخرى كما هي.'
+  downloadingSize: 'جارٍ تنزيل ${size}...'
+  keep: 'إبقاء'
+  remove: 'إزالة'
 common:
   cancel: إلغاء
   manage: إدارة

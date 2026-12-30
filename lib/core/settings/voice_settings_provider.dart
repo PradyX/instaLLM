@@ -14,7 +14,12 @@ enum SttEngine {
 
   /// Whisper on this device through sherpa-onnx. Fully offline, with its own
   /// ONNX speech model downloaded from Settings.
-  whisper('whisper');
+  whisper('whisper'),
+
+  /// TinyASR on this device with the bundled Rust library. Fully offline and
+  /// much smaller, with the user picking any of its language packs and the
+  /// spoken language detected among the installed packs.
+  tinyasr('tinyasr');
 
   const SttEngine(this.key);
 

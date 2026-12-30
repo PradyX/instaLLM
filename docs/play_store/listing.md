@@ -34,7 +34,7 @@ MODELS
 
 VOICE AND VISION
 • Voice mode with its own dock: dictate, hear replies read aloud, pick the voice
-• Offline speech-to-text with Whisper models, or the device's own recogniser
+• Offline speech-to-text with Whisper models, TinyASR language packs or the device's own recogniser
 • Attach a photo to a vision model, or reuse an image already in the chat
 • Images are downscaled and re-encoded without EXIF or GPS before they reach the model
 

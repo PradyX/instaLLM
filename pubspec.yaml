@@ -64,6 +64,9 @@ dependencies:
   # Reads the zip that a .docx file really is, so Word text can be extracted
   # without a native plugin. Already present transitively; used directly here.
   archive: ^4.5.2
+  # Native memory for the TinyASR speech library (libtinyasr). Already present
+  # transitively through llama_cpp_dart; used directly here.
+  ffi: ^2.1.5
   speech_to_text: ^7.5.0
   sherpa_onnx: ^2.0.0
   in_app_review: ^2.0.12

@@ -221,6 +221,20 @@ class _Translations$voice$bn extends Translations$voice$en {
 	@override String get missingVoice => 'সেই কণ্ঠ আর ইনস্টল নেই; বদলে ডিভাইসের ডিফল্ট ব্যবহার হয়।';
 	@override String get speed => 'গতি';
 	@override String get sendNow => 'এখনই পাঠান';
+	@override String get tinyAsr => 'TinyASR';
+	@override String get tinyAsrMissing => 'TinyASR ভাষা প্যাক দিয়ে সম্পূর্ণ অফলাইন। আগে নিচের TinyASR প্যাক থেকে একটি ডাউনলোড করুন।';
+	@override String get tinyAsrReady => 'ইনস্টল করা প্যাক দিয়ে এই ডিভাইসে সম্পূর্ণ অফলাইন। অডিও কখনও বাইরে যায় না।';
+	@override String get tinyAsrPacks => 'TinyASR ভাষা প্যাক';
+	@override String get tinyAsrHint => 'ডাউনলোড করতে যেকোনো প্যাক বাছুন। প্রতিটি প্যাক তার নামের ভাষাগুলো বোঝে, আর বলা ভাষাটি ইনস্টল করা প্যাকগুলোর মধ্যে শনাক্ত হয়।';
+	@override String tinyAsrInstalled({required Object count}) => '${count} ইনস্টল';
+	@override String get download => 'ডাউনলোড';
+	@override String get cancelDownload => 'ডাউনলোড বাতিল করুন';
+	@override String get removePack => 'ডাউনলোড করা প্যাক মুছুন';
+	@override String removePackTitle({required Object name}) => '${name} মুছবেন?';
+	@override String removePackBody({required Object size}) => 'ডাউনলোড করা প্যাক (${size}) মুছে যাবে। কথোপকথন ও অন্য সব প্যাক অক্ষত থাকবে।';
+	@override String downloadingSize({required Object size}) => 'ডাউনলোড হচ্ছে ${size}...';
+	@override String get keep => 'রাখুন';
+	@override String get remove => 'মুছুন';
 }
 
 // Path: common
@@ -1200,6 +1214,20 @@ extension on TranslationsBn {
 			'voice.missingVoice' => 'সেই কণ্ঠ আর ইনস্টল নেই; বদলে ডিভাইসের ডিফল্ট ব্যবহার হয়।',
 			'voice.speed' => 'গতি',
 			'voice.sendNow' => 'এখনই পাঠান',
+			'voice.tinyAsr' => 'TinyASR',
+			'voice.tinyAsrMissing' => 'TinyASR ভাষা প্যাক দিয়ে সম্পূর্ণ অফলাইন। আগে নিচের TinyASR প্যাক থেকে একটি ডাউনলোড করুন।',
+			'voice.tinyAsrReady' => 'ইনস্টল করা প্যাক দিয়ে এই ডিভাইসে সম্পূর্ণ অফলাইন। অডিও কখনও বাইরে যায় না।',
+			'voice.tinyAsrPacks' => 'TinyASR ভাষা প্যাক',
+			'voice.tinyAsrHint' => 'ডাউনলোড করতে যেকোনো প্যাক বাছুন। প্রতিটি প্যাক তার নামের ভাষাগুলো বোঝে, আর বলা ভাষাটি ইনস্টল করা প্যাকগুলোর মধ্যে শনাক্ত হয়।',
+			'voice.tinyAsrInstalled' => ({required Object count}) => '${count} ইনস্টল',
+			'voice.download' => 'ডাউনলোড',
+			'voice.cancelDownload' => 'ডাউনলোড বাতিল করুন',
+			'voice.removePack' => 'ডাউনলোড করা প্যাক মুছুন',
+			'voice.removePackTitle' => ({required Object name}) => '${name} মুছবেন?',
+			'voice.removePackBody' => ({required Object size}) => 'ডাউনলোড করা প্যাক (${size}) মুছে যাবে। কথোপকথন ও অন্য সব প্যাক অক্ষত থাকবে।',
+			'voice.downloadingSize' => ({required Object size}) => 'ডাউনলোড হচ্ছে ${size}...',
+			'voice.keep' => 'রাখুন',
+			'voice.remove' => 'মুছুন',
 			'common.cancel' => 'বাতিল',
 			'common.manage' => 'পরিচালনা',
 			'common.close' => 'বন্ধ করুন',
@@ -1581,6 +1609,8 @@ extension on TranslationsBn {
 			'profiles.createdNamed' => ({required Object name}) => '"${name}" তৈরি করা হয়েছে।',
 			'profiles.deleteTitle' => ({required Object name}) => '"${name}" মুছবেন?',
 			'profiles.deleteBody' => 'প্রোফাইলটি এই ডিভাইস থেকে সরানো হয়েছে৷ কথোপকথন প্রভাবিত হয় না.',
+			_ => null,
+		} ?? switch (path) {
 			'profiles.delete' => 'মুছুন',
 			'profiles.deletedNamed' => ({required Object name}) => '"${name}" মুছে ফেলা হয়েছে।',
 			'profiles.failed' => 'তাতেও কাজ হয়নি।',
@@ -1595,8 +1625,6 @@ extension on TranslationsBn {
 			'profiles.name' => 'নাম',
 			'profiles.description' => 'বর্ণনা (ঐচ্ছিক)',
 			'profiles.contextSize' => 'প্রসঙ্গ আকার',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.contextSizeHint' => 'মডেল একবারে কত কথাবার্তা দেখতে পারে',
 			'profiles.contextWindow' => 'প্রসঙ্গ উইন্ডো',
 			'profiles.promptBatch' => 'প্রম্পট ব্যাচ আকার',

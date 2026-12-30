@@ -393,6 +393,20 @@ voice:
   speed: Speed
   sendNow: Send now
 
+  tinyAsr: 'TinyASR'
+  tinyAsrMissing: 'Fully offline with a TinyASR language pack. Download one from TinyASR packs below first.'
+  tinyAsrReady: 'Fully offline on this device with the installed packs. Audio never leaves it.'
+  tinyAsrPacks: 'TinyASR language packs'
+  tinyAsrHint: 'Pick any packs to download. Each covers the languages in its name, and the spoken language is detected among the installed packs on this device.'
+  tinyAsrInstalled: '${count} installed'
+  download: 'Download'
+  cancelDownload: 'Cancel download'
+  removePack: 'Remove downloaded pack'
+  removePackTitle: 'Remove ${name}?'
+  removePackBody: 'The downloaded pack (${size}) is deleted. Conversations, and every other pack, are untouched.'
+  downloadingSize: 'Downloading ${size}...'
+  keep: 'Keep'
+  remove: 'Remove'
 shell:
   voiceMode: Voice mode
   voiceModeSubtitle: Talk, hands free

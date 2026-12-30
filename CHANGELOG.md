@@ -2,15 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.11.0] - 2026-12-30
 
 ### Added
 
 - **TinyASR speech-to-text beside Whisper**: Settings › Voice offers TinyASR as a third engine. Every TinyASR language pack is listed with its exact download size, and only the packs you pick are downloaded (the shared VAD and language detector files are fetched once). The spoken language is detected among the installed packs on the device, so any mix of packs works without a per-clip choice. Audio never leaves the device. Builds ship the bundled Rust library through `scripts/build_tinyasr_native.sh`.
+- **Live words appear while you speak** (`031bdde0`): TinyASR streams recognised words into Voice mode, Voice conversation and chat dictation as you talk. Voice mode ends the turn by itself when it hears a confident end of utterance, and the send button still ends it at once. Other speech engines keep the clip path.
 
 ### Changed
 
 - **The inference runtime moved to llama.cpp v1.2.0**: the pinned `llama_cpp_dart` package and native libraries for Android, iOS, Linux and macOS now use llama.cpp v1.2.0, which adds newer model architectures (Clef2, Cohere-ASR-v2, Bienenelfe1) and audio input support to mtmd.
+- **Voice settings choose the speech engine up front** (`ebbd843f`, `a39df653`): the Voice section leads with the engine switch and gives the speed slider more room.
+- **The Voice mode dock is one flat panel** (`987f576c`, `88f1452b`, `1cdbd81d`, `b2d0c0f3`): the model and timer sit on the top row, with the level bars, phase, live words and one send button below. The card uses the full page width, and status lines sit centered above it.
 
 ## [1.10.2] - 2026-12-18
 

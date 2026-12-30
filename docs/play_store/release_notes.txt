@@ -6,12 +6,15 @@
 - Play allows 500 characters per language; each heading counts its own block.
 - One bullet per user-visible change, one line each, newest version only.
 
-## Long block — versionName 1.10.2 · versionCode 11 · 131/500 characters
+## Long block — versionName 1.11.0 · versionCode 12 · 362/500 characters
 
-What's new in 1.10.2
+What's new in 1.11.0
 
-• Assistant replies show bold text, headings, lists and links as formatting instead of raw ** and ### markers
+• New TinyASR speech-to-text engine beside Whisper, with downloadable language packs and on-device language detection
+• Live words appear as you speak in Voice mode, Voice conversation and dictation
+• Voice mode ends the turn when you stop speaking, and its dock has a new full-width layout
+• Newer model architectures with llama.cpp v1.2.0
 
-## Shorter variant — 66/500 characters
+## Shorter variant — 146/500 characters
 
-• 1.10.2: chat replies show bold text, headings and lists cleanly.
+• 1.11.0: New TinyASR speech-to-text with language packs, live words while speaking in Voice mode and dictation, and a new full-width Voice dock.

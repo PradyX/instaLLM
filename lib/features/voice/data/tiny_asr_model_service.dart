@@ -133,7 +133,7 @@ class TinyAsrModelService {
           'resume where it stopped.',
         );
       }
-      await Isolate.run(() => _unpackArchive(downloadPath, rawPath));
+      await _unpackInIsolate(downloadPath, rawPath);
       await _storage.deleteModel(file.downloadName);
       completedBytes = bytesBefore + file.bytes;
       onProgress?.call(completedBytes, totalBytes);
@@ -183,6 +183,16 @@ class TinyAsrModelService {
     if (File('$path.part').existsSync()) return false;
     return target.lengthSync() > 0;
   }
+}
+
+/// Runs [_unpackArchive] in a worker isolate.
+///
+/// Kept as a top-level function with only the two paths in scope: a closure
+/// created inside [TinyAsrModelService.download] also captures that method's
+/// progress callback and cancel token, and the isolate message rejects them as
+/// unsendable.
+Future<void> _unpackInIsolate(String archivePath, String rawPath) {
+  return Isolate.run(() => _unpackArchive(archivePath, rawPath));
 }
 
 /// Unpacks [archivePath] into [rawPath] and returns when the file is whole.

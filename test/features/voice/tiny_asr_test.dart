@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:archive/archive.dart' show GZipEncoder;
+import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -225,6 +227,49 @@ void main() {
       expect(await service.installed(), isEmpty);
       await writeModel('${pack.file.rawName}.part', []);
       expect(await service.installed(), isEmpty);
+    });
+
+    test('downloads and unpacks a pack with a cancel token in scope', () async {
+      final raw = List<int>.generate(5000, (i) => i % 251);
+      final archive = GZipEncoder().encode(raw);
+      final storage = _WritingModelStorage(
+        AppStorageService(documentsDirectory: temp, mobile: true),
+        archive,
+      );
+      final live = TinyAsrModelService(storage);
+      await writeModel(TinyAsrModelCatalog.vad.rawName, [1]);
+      await writeModel(TinyAsrModelCatalog.lid.rawName, [2]);
+      final option = TinyAsrModelOption(
+        id: 'test',
+        name: 'Test',
+        file: TinyAsrFile(
+          id: 'test',
+          downloadName: 'test.tzf.gz',
+          rawName: 'test.tzf',
+          url: 'https://example.invalid/test.tzf.gz',
+          bytes: archive.length,
+        ),
+      );
+      final token = CancelToken();
+      final progress = <int>[];
+
+      await live.download(
+        option,
+        cancelToken: token,
+        onProgress: (received, total) {
+          progress.add(received);
+          if (token.isCancelled) return;
+        },
+      );
+
+      final unpacked = File(p.join(temp.path, 'models', option.file.rawName));
+      expect(unpacked.existsSync(), isTrue);
+      expect(unpacked.readAsBytesSync(), raw);
+      final compressed = File(
+        p.join(temp.path, 'models', option.file.downloadName),
+      );
+      expect(compressed.existsSync(), isFalse);
+      expect(progress.last, option.file.bytes);
     });
 
     test('remove deletes only the chosen pack and its partial files', () async {
@@ -485,6 +530,27 @@ void main() {
       },
     );
   });
+}
+
+/// A storage that writes a prepared gzip archive for any requested download.
+class _WritingModelStorage extends ModelStorageService {
+  _WritingModelStorage(AppStorageService appStorage, this.archiveBytes)
+    : super(appStorage: appStorage);
+
+  final List<int> archiveBytes;
+
+  @override
+  Future<void> downloadModel(
+    String url,
+    String fileName, {
+    void Function(int received, int total)? onProgress,
+    CancelToken? cancelToken,
+    bool verifyGguf = true,
+  }) async {
+    final dir = await getModelDir();
+    await File(p.join(dir, fileName)).writeAsBytes(archiveBytes);
+    onProgress?.call(archiveBytes.length, archiveBytes.length);
+  }
 }
 
 /// A TinyASR service whose installed list lives in memory, so the widget test

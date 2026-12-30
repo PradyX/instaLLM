@@ -17,6 +17,8 @@ import 'package:installm/features/model_selection/presentation/chat_models_provi
 import 'package:installm/features/voice/application/tts_controller.dart';
 import 'package:installm/features/voice/data/microphone_recorder.dart';
 import 'package:installm/features/voice/data/platform_tts_service.dart';
+import 'package:installm/features/voice/data/tiny_asr_speech_service.dart'
+    show TinyAsrContext;
 import 'package:installm/features/voice/domain/speech_voice.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:path/path.dart' as p;
@@ -364,7 +366,12 @@ class _RecordingTranscriber implements CompanionTranscriber {
   final List<String> clips = [];
 
   @override
-  Future<String> transcribe(String clipPath) async {
+  Future<String> transcribe(
+    String clipPath, {
+    TinyAsrContext? context,
+    void Function(String partial)? onPartial,
+    void Function(double progress)? onProgress,
+  }) async {
     clips.add(clipPath);
     return heard;
   }

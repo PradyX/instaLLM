@@ -7,6 +7,8 @@ import 'package:installm/core/widgets/chat_composer.dart' show ComposerMicState;
 import 'package:installm/features/voice/application/recording_controller.dart';
 import 'package:installm/features/voice/application/transcription_controller.dart';
 import 'package:installm/features/voice/data/platform_speech_service.dart';
+import 'package:installm/features/voice/data/tiny_asr_speech_service.dart'
+    show TinyAsrContext;
 
 /// Where composer dictation is.
 enum DictationStage {
@@ -109,11 +111,18 @@ class ComposerDictationController extends Notifier<DictationState> {
   /// permission round trip is ignored rather than opening it twice.
   bool _starting = false;
 
+  /// Names to bias TinyASR toward for the clip being recorded.
+  TinyAsrContext? _context;
+
   /// Opens the mic when idle, finishes and inserts when open.
-  Future<void> toggle(TextEditingController target) async {
+  Future<void> toggle(
+    TextEditingController target, {
+    TinyAsrContext? context,
+  }) async {
     if (_starting) return;
     switch (state.stage) {
       case DictationStage.idle:
+        _context = context;
         await _start(target);
       case DictationStage.listening:
         await _finishPlatform(target);
@@ -215,7 +224,8 @@ class ComposerDictationController extends Notifier<DictationState> {
       state = const DictationState(stage: DictationStage.transcribing);
       await ref
           .read(transcriptionControllerProvider.notifier)
-          .start(audioPath: path);
+          .start(audioPath: path, context: _context);
+      _context = null;
       if (!ref.mounted) return;
       final transcription = ref.read(transcriptionControllerProvider);
       // The transcript is what the user keeps, so the audio is removed here

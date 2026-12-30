@@ -90,10 +90,21 @@ abstract final class TinyAsrModelCatalog {
     bytes: 3877996,
   );
 
-  /// Files shared by every pack, needed once.
-  static const List<TinyAsrFile> sharedFiles = [vad, lid];
+  /// Paragraph and line-break model, about 700 KB. Packed with every
+  /// download so long transcripts get paragraphs; optional at run time so an
+  /// older install still transcribes without it.
+  static const TinyAsrFile paragraph = TinyAsrFile(
+    id: 'tinypar',
+    downloadName: 'tinypar.tpar.gz',
+    rawName: 'tinypar.tpar',
+    url: '$downloadBaseUrl/tinypar.tpar.gz',
+    bytes: 714826,
+  );
 
-  /// Size of the shared files together: about 5.5 MB.
+  /// Files shared by every pack, needed once.
+  static const List<TinyAsrFile> sharedFiles = [vad, lid, paragraph];
+
+  /// Size of the shared files together: about 6.2 MB.
   static int get sharedBytes =>
       sharedFiles.fold(0, (sum, file) => sum + file.bytes);
 

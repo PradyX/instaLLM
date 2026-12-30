@@ -103,6 +103,14 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
     final phase = ref.watch(
       companionControllerProvider.select((state) => state.phase),
     );
+    final heardPartial = ref.watch(
+      companionControllerProvider.select((state) => state.heardPartial),
+    );
+    final transcriptionProgress = ref.watch(
+      companionControllerProvider.select(
+        (state) => state.transcriptionProgress,
+      ),
+    );
     final exchanges = ref.watch(
       companionControllerProvider.select((state) => state.exchanges),
     );
@@ -204,6 +212,8 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
                       control: voiceControl,
                       message: message,
                       isError: isError,
+                      partial: heardPartial,
+                      progress: transcriptionProgress,
                       needsSpeechModel: needsSpeechModel,
                       needsTinyAsrPack: needsTinyAsrPack,
                       onDownloadTinyAsrPack: () =>
@@ -723,6 +733,8 @@ class _VoiceDock extends ConsumerStatefulWidget {
     required this.control,
     required this.message,
     required this.isError,
+    required this.partial,
+    required this.progress,
     required this.needsSpeechModel,
     required this.needsTinyAsrPack,
     required this.onDownloadTinyAsrPack,
@@ -743,6 +755,12 @@ class _VoiceDock extends ConsumerStatefulWidget {
   final Widget control;
   final String? message;
   final bool isError;
+
+  /// Live words from the speech model while the clip decodes.
+  final String partial;
+
+  /// 0..1 progress of the clip decode, when the engine reports one.
+  final double? progress;
 
   /// True when the error is a missing Whisper model or TinyASR pack, which the
   /// voice settings fix and this page can open.
@@ -823,6 +841,36 @@ class _VoiceDockState extends ConsumerState<_VoiceDock> {
               widget.control,
               const SizedBox(height: 9),
               _StatusLine(message: widget.message, isError: widget.isError),
+              if (widget.partial.trim().isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    child: Text(
+                      widget.partial.trim(),
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: colors.onSurface,
+                      ),
+                    ),
+                  ),
+                ),
+              if (widget.progress != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: SizedBox(
+                    width: 160,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(999),
+                      child: LinearProgressIndicator(
+                        value: widget.progress!.clamp(0.0, 1.0),
+                        minHeight: 4,
+                      ),
+                    ),
+                  ),
+                ),
               if (widget.needsSpeechModel) ...[
                 const SizedBox(height: 8),
                 FilledButton.tonal(

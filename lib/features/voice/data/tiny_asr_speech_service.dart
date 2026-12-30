@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
@@ -10,6 +11,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:installm/core/utils/logger.dart';
 import 'package:installm/features/voice/data/audio_clip_reader.dart';
 
+/// Names that bias recognition toward words the speaker is likely to say.
+///
+/// TinyASR takes raw text: a chat or contact title (highest priority), a
+/// description or bio, and a media caption. Common one-piece words are
+/// filtered by the library when the models load.
+class TinyAsrContext {
+  const TinyAsrContext({this.title, this.description, this.caption});
+
+  final String? title;
+  final String? description;
+  final String? caption;
+
+  bool get isEmpty =>
+      (title ?? '').trim().isEmpty &&
+      (description ?? '').trim().isEmpty &&
+      (caption ?? '').trim().isEmpty;
+}
+
 /// Runs one audio clip through TinyASR, with spoken-language detection first.
 ///
 /// An interface so the transcription flow can be tested without the native
@@ -20,11 +39,19 @@ abstract class TinyAsrRunner {
   /// [vadPath] is the Silero VAD file and [tinylidPath] the spoken-language
   /// detector. The detector picks which installed pack's language is spoken;
   /// a clip with no speech returns an empty string.
+  ///
+  /// [paragraphPath] turns on paragraph and line-break formatting. [context]
+  /// biases recognition toward names. [onPartial] receives live words while
+  /// the clip decodes, and [onProgress] receives 0..1 progress.
   Future<String> transcribe({
     required List<String> modelPaths,
     required String vadPath,
     required String tinylidPath,
     required String audioPath,
+    String? paragraphPath,
+    TinyAsrContext? context,
+    void Function(String partial)? onPartial,
+    void Function(double progress)? onProgress,
   });
 
   /// Tells a run that its result is no longer wanted.
@@ -36,7 +63,9 @@ abstract class TinyAsrRunner {
 
 /// TinyASR through the bundled `libtinyasr` library (Rust, C API).
 class TinyAsrFfiRunner implements TinyAsrRunner {
-  TinyAsrFfiRunner();
+  TinyAsrFfiRunner({String? libraryPath}) : _libraryPath = libraryPath;
+
+  final String? _libraryPath;
 
   @override
   Future<String> transcribe({
@@ -44,33 +73,78 @@ class TinyAsrFfiRunner implements TinyAsrRunner {
     required String vadPath,
     required String tinylidPath,
     required String audioPath,
+    String? paragraphPath,
+    TinyAsrContext? context,
+    void Function(String partial)? onPartial,
+    void Function(double progress)? onProgress,
   }) async {
-    // Decoding is one blocking native call, so it runs on a worker isolate:
-    // the interface stays responsive and the models are released as soon as
-    // the isolate ends.
-    final text = await Isolate.run(
-      () => _transcribeClip(
-        modelPaths: modelPaths,
-        vadPath: vadPath,
-        tinylidPath: tinylidPath,
-        audioPath: audioPath,
-        threads: _threadsForThisDevice,
-      ),
-    );
-    AppLogger.debug('TinyASR decoded ${text.length} characters');
-    return text;
+    // The decode runs on a worker isolate: the interface stays responsive and
+    // the models are released as soon as the isolate ends. Messages carry
+    // partial words and progress back while the clip decodes.
+    final receive = ReceivePort();
+    final done = Completer<String>();
+    late final StreamSubscription<dynamic> subscription;
+    subscription = receive.listen((message) {
+      if (message is! Map) return;
+      switch (message['type']) {
+        case 'partial':
+          final text = message['text'];
+          if (text is String && text.isNotEmpty) {
+            try {
+              onPartial?.call(text);
+            } catch (_) {
+              // A UI callback must not stop the decode.
+            }
+          }
+        case 'progress':
+          final value = message['progress'];
+          if (value is num) {
+            try {
+              onProgress?.call(value.toDouble().clamp(0.0, 1.0));
+            } catch (_) {
+              // A UI callback must not stop the decode.
+            }
+          }
+        case 'done':
+          if (!done.isCompleted) {
+            done.complete(message['text'] as String? ?? '');
+          }
+        case 'error':
+          if (!done.isCompleted) {
+            done.completeError(
+              StateError(
+                (message['message'] as String?) ??
+                    'TinyASR could not transcribe.',
+              ),
+            );
+          }
+      }
+    });
+    try {
+      await Isolate.spawn<Map<String, Object?>>(_tinyAsrIsolateMain, {
+        'port': receive.sendPort,
+        'modelPaths': modelPaths,
+        'vadPath': vadPath,
+        'tinylidPath': tinylidPath,
+        'audioPath': audioPath,
+        'paragraphPath': paragraphPath,
+        'contextTitle': context?.title,
+        'contextDescription': context?.description,
+        'contextCaption': context?.caption,
+        'libraryPath': _libraryPath,
+      });
+      final text = await done.future;
+      AppLogger.debug('TinyASR decoded ${text.length} characters');
+      return text;
+    } finally {
+      await subscription.cancel();
+      receive.close();
+    }
   }
 
   @override
   Future<void> cancel() async {
     // Nothing to interrupt: the pass runs to the end and its words are kept.
-  }
-
-  /// Leaves a core free for a chat model that may be loaded alongside.
-  static int get _threadsForThisDevice {
-    final processors = Platform.numberOfProcessors;
-    if (processors <= 2) return 1;
-    return (processors - 1).clamp(2, 4).toInt();
   }
 }
 
@@ -82,6 +156,152 @@ final tinyAsrRunnerProvider = Provider<TinyAsrRunner>((ref) {
   ref.onDispose(runner.cancel);
   return runner;
 });
+
+/// Picks how many threads one TinyASR pass may use.
+///
+/// The fastest core cluster wins: using every core often mixes big and little
+/// cores, and a parallel step waits for its slowest task. Without a measured
+/// cluster, leave one core free for a chat model that may load alongside.
+int resolveTinyAsrThreads({
+  required int logicalProcessors,
+  int? performanceCores,
+  int? bigCores,
+}) {
+  final fastest = performanceCores ?? bigCores;
+  if (fastest != null && fastest > 0) return fastest.clamp(1, 8).toInt();
+  if (logicalProcessors <= 2) return 1;
+  return (logicalProcessors - 1).clamp(2, 4).toInt();
+}
+
+/// Indices of the fastest core cluster: cores within 10% of the top capacity.
+List<int> tinyAsrBigCoreIndices(List<int> capacities) {
+  var max = 0;
+  for (final value in capacities) {
+    if (value > max) max = value;
+  }
+  if (max <= 0) return const [];
+  return [
+    for (var i = 0; i < capacities.length; i++)
+      if (capacities[i] * 10 >= max * 9) i,
+  ];
+}
+
+/// Joins TinyASR words into text, keeping paragraph and line breaks.
+///
+/// TinyASR words carry no surrounding spaces, and the paragraph model inserts
+/// words that are only `\n` or `\n\n`. Ordinary words get one space between
+/// them; a break word starts a new line or paragraph instead.
+String joinTinyAsrWords(Iterable<String> words) {
+  var out = '';
+  for (final raw in words) {
+    final word = raw.trim();
+    final breaks = raw.replaceAll(RegExp(r'[^\n]'), '');
+    if (breaks.isNotEmpty && (word.isEmpty || raw.startsWith('\n'))) {
+      if (out.isEmpty) continue;
+      if (breaks.length >= 2) {
+        if (!out.endsWith('\n\n')) {
+          out = out.endsWith('\n') ? '$out\n' : '$out\n\n';
+        }
+      } else if (!out.endsWith('\n')) {
+        out = '$out\n';
+      }
+      if (word.isNotEmpty) out = '$out$word';
+      continue;
+    }
+    if (word.isEmpty) continue;
+    if (out.isEmpty || out.endsWith('\n')) {
+      out = '$out$word';
+    } else {
+      out = '$out $word';
+    }
+  }
+  return out.trim();
+}
+
+/// Parses the JSON events TinyASR returns for a session or a file.
+///
+/// Sessions send commits, partials and, at finish with the paragraph model, a
+/// replacement with the full-context words. Files send `{text, start, end}`
+/// pieces.
+class TinyAsrEventBuffer {
+  final List<String> _committed = <String>[];
+  String _partial = '';
+
+  /// Live words including the open partial, for display while decoding.
+  String get visibleText {
+    final partial = _partial.trim();
+    if (partial.isEmpty) return transcript;
+    return joinTinyAsrWords([..._committed, partial]);
+  }
+
+  /// Final words decoded so far.
+  String get transcript => joinTinyAsrWords(_committed);
+
+  /// Applies one JSON response from TinyASR.
+  void apply(String json, {required bool session}) {
+    if (json.trim().isEmpty) return;
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(json);
+    } catch (_) {
+      return;
+    }
+    final items = decoded is List ? decoded : [decoded];
+    for (final item in items) {
+      if (item is! Map) continue;
+      final type = item['type'];
+      if (type == 'commit') {
+        _appendWordList(item['words']);
+        _partial = '';
+      } else if (type == 'replace') {
+        _committed.clear();
+        _appendWordList(item['words']);
+        _partial = '';
+      } else if (type == 'partial') {
+        final words = <String>[];
+        _collectWords(item['open'], words);
+        _collectWords(item['tail'], words);
+        final tail = joinTinyAsrWords(words);
+        _partial = tail.isEmpty ? '' : tail;
+      } else if (type == 'eou') {
+        // End-of-turn confidence; the transcript does not change.
+      } else if (item['text'] is String) {
+        final raw = item['text'] as String;
+        final text = raw.trim();
+        if (text.isEmpty) {
+          if (raw.contains('\n')) {
+            _committed.add(raw.contains('\n\n') ? '\n\n' : '\n');
+          }
+          continue;
+        }
+        _committed.add(text);
+        _partial = '';
+      }
+    }
+  }
+
+  void _appendWordList(Object? value) {
+    _collectWords(value, _committed);
+  }
+
+  void _collectWords(Object? value, List<String> out) {
+    if (value is! List) return;
+    for (final entry in value) {
+      if (entry is Map && entry['text'] is String) {
+        final text = entry['text'] as String;
+        if (text.trim().isEmpty) {
+          if (text.contains('\n')) {
+            out.add(text.contains('\n\n') ? '\n\n' : '\n');
+          }
+        } else {
+          out.add(text.trim());
+        }
+      } else if (entry is String && entry.trim().isNotEmpty) {
+        out.add(entry.trim());
+      }
+    }
+  }
+}
 
 /// Resamples mono samples to the 16 kHz TinyASR expects.
 ///
@@ -109,6 +329,44 @@ Float32List resampleTo16k(Float32List samples, int sampleRate) {
 /// The rate TinyASR's C API takes.
 const int tinyAsrSampleRate = 16000;
 
+/// Clips up to this length use the live session API, which streams partial
+/// words and re-decodes full context at finish. Longer files use the bounded
+/// file API, so an hour-long recording never holds its whole context in RAM.
+const int tinyAsrSessionMaxSeconds = 90;
+
+/// Entry point of the worker isolate.
+void _tinyAsrIsolateMain(Map<String, Object?> job) {
+  final port = job['port'] as SendPort;
+  try {
+    final modelPaths = (job['modelPaths'] as List).cast<String>();
+    final text = _transcribeClip(
+      modelPaths: modelPaths,
+      vadPath: job['vadPath'] as String,
+      tinylidPath: job['tinylidPath'] as String,
+      audioPath: job['audioPath'] as String,
+      paragraphPath: job['paragraphPath'] as String?,
+      context: TinyAsrContext(
+        title: job['contextTitle'] as String?,
+        description: job['contextDescription'] as String?,
+        caption: job['contextCaption'] as String?,
+      ),
+      libraryPath: job['libraryPath'] as String?,
+      emit: port.send,
+    );
+    port.send({'type': 'done', 'text': text});
+  } catch (error) {
+    final text = error.toString();
+    port.send({
+      'type': 'error',
+      'message': text.startsWith('Bad state: ')
+          ? text.substring('Bad state: '.length)
+          : text.startsWith('Exception: ')
+          ? text.substring('Exception: '.length)
+          : text,
+    });
+  }
+}
+
 /// Decodes [audioPath] and returns what was heard.
 ///
 /// Runs on a worker isolate, so it opens the native library there and frees
@@ -118,9 +376,13 @@ String _transcribeClip({
   required String vadPath,
   required String tinylidPath,
   required String audioPath,
-  required int threads,
+  required String? paragraphPath,
+  required TinyAsrContext context,
+  required String? libraryPath,
+  required void Function(Map<String, Object?> event) emit,
 }) {
-  final lib = _TinyAsrLibrary.open();
+  final threads = _configureWorkerThreads();
+  final lib = _TinyAsrLibrary.open(libraryPath);
   final clip = readAudioClip(audioPath);
   if (clip.isEmpty) {
     throw StateError('The clip could not be read as audio: $audioPath');
@@ -155,7 +417,7 @@ String _transcribeClip({
         if (!languageList.contains(language)) languageList.add(language);
       }
     }
-    lid = _loadLid(lib, tinylidPath);
+    lid = _loadLid(lib, tinylidPath, threads);
     if (lid == nullptr) {
       throw StateError('The language detector file could not be loaded.');
     }
@@ -172,6 +434,7 @@ String _transcribeClip({
       languageList,
     );
     if (language == null || language.isEmpty) {
+      emit({'type': 'progress', 'progress': 1.0});
       return '';
     }
 
@@ -187,13 +450,170 @@ String _transcribeClip({
         'No installed TinyASR pack recognizes the detected language ($language).',
       );
     }
-    return _transcribeWith(lib, chosen, language, pcm, samples.length);
+    if (paragraphPath != null && paragraphPath.isNotEmpty) {
+      _setParagraph(lib, chosen.pointer, paragraphPath);
+    }
+    final durationSeconds = samples.length / tinyAsrSampleRate;
+    if (durationSeconds <= tinyAsrSessionMaxSeconds) {
+      return _transcribeSession(
+        lib: lib,
+        pack: chosen,
+        language: language,
+        pcm: pcm,
+        sampleCount: samples.length,
+        context: context,
+        emit: emit,
+      );
+    }
+    return _transcribeFile(
+      lib: lib,
+      pack: chosen,
+      language: language,
+      pcm: pcm,
+      sampleCount: samples.length,
+      context: context,
+      emit: emit,
+    );
   } finally {
     if (pcm != nullptr) pkgffi.calloc.free(pcm);
     if (lid != nullptr) lib.lidFree(lid);
     for (final pack in loaded) {
       lib.free(pack.pointer);
     }
+  }
+}
+
+/// Configures the worker thread for TinyASR and returns its thread count.
+///
+/// Apple: raise the thread to user-initiated QoS and use the performance
+/// cores. Android: pin to the big cores and use their count. Other systems
+/// keep the default thread plan.
+int _configureWorkerThreads() {
+  if (Platform.isMacOS || Platform.isIOS) {
+    _raiseAppleWorkerPriority();
+    final performance = _applePerformanceCores();
+    return resolveTinyAsrThreads(
+      logicalProcessors: Platform.numberOfProcessors,
+      performanceCores: performance,
+    );
+  }
+  if (Platform.isAndroid) {
+    final bigCores = _pinAndroidToBigCores();
+    return resolveTinyAsrThreads(
+      logicalProcessors: Platform.numberOfProcessors,
+      bigCores: bigCores,
+    );
+  }
+  return resolveTinyAsrThreads(logicalProcessors: Platform.numberOfProcessors);
+}
+
+void _raiseAppleWorkerPriority() {
+  try {
+    final setQos = DynamicLibrary.process()
+        .lookupFunction<Int32 Function(Uint32, Int32), int Function(int, int)>(
+          'pthread_set_qos_class_self_np',
+        );
+    // QOS_CLASS_USER_INITIATED (0x19), relative priority 0.
+    setQos(0x19, 0);
+  } catch (_) {
+    // Priority is a hint; decoding works without it.
+  }
+}
+
+int? _applePerformanceCores() {
+  try {
+    final sysctl = DynamicLibrary.process()
+        .lookupFunction<
+          Int32 Function(
+            Pointer<pkgffi.Utf8>,
+            Pointer<Uint8>,
+            Pointer<IntPtr>,
+            Pointer<Uint8>,
+            IntPtr,
+          ),
+          int Function(
+            Pointer<pkgffi.Utf8>,
+            Pointer<Uint8>,
+            Pointer<IntPtr>,
+            Pointer<Uint8>,
+            int,
+          )
+        >('sysctlbyname');
+    final name = 'hw.perflevel0.physicalcpu'.toNativeUtf8();
+    final value = pkgffi.calloc<Int32>(1);
+    final size = pkgffi.calloc<IntPtr>(1)..value = sizeOf<Int32>();
+    try {
+      final result = sysctl(name, value.cast<Uint8>(), size, nullptr, 0);
+      if (result != 0) return null;
+      final count = value.value;
+      return count > 0 ? count : null;
+    } finally {
+      pkgffi.malloc.free(name);
+      pkgffi.calloc.free(value);
+      pkgffi.calloc.free(size);
+    }
+  } catch (_) {
+    return null;
+  }
+}
+
+int? _pinAndroidToBigCores() {
+  try {
+    final capacities = _androidCoreScores();
+    final big = tinyAsrBigCoreIndices(capacities);
+    if (big.isEmpty) return null;
+    try {
+      final libc = DynamicLibrary.open('libc.so');
+      final setAffinity = libc
+          .lookupFunction<
+            Int32 Function(Int32, IntPtr, Pointer<Uint8>),
+            int Function(int, int, Pointer<Uint8>)
+          >('sched_setaffinity');
+      final mask = pkgffi.calloc<Uint8>(128);
+      try {
+        for (final cpu in big) {
+          if (cpu >= 1024) continue;
+          mask[cpu ~/ 8] = mask[cpu ~/ 8] | (1 << (cpu % 8));
+        }
+        setAffinity(0, 128, mask);
+      } finally {
+        pkgffi.calloc.free(mask);
+      }
+    } catch (_) {
+      // Pinning is a tuning hint; the count still helps.
+    }
+    return big.length;
+  } catch (_) {
+    return null;
+  }
+}
+
+List<int> _androidCoreScores() {
+  final capacities = <int>[];
+  for (var cpu = 0; cpu < 64; cpu++) {
+    final value = _readCpuInt('/sys/devices/system/cpu/cpu$cpu/cpu_capacity');
+    if (value == null) break;
+    capacities.add(value);
+  }
+  if (capacities.isNotEmpty) return capacities;
+  final frequencies = <int>[];
+  for (var cpu = 0; cpu < 64; cpu++) {
+    final value = _readCpuInt(
+      '/sys/devices/system/cpu/cpu$cpu/cpufreq/cpuinfo_max_freq',
+    );
+    if (value == null) break;
+    frequencies.add(value);
+  }
+  return frequencies;
+}
+
+int? _readCpuInt(String path) {
+  try {
+    final file = File(path);
+    if (!file.existsSync()) return null;
+    return int.tryParse(file.readAsStringSync().trim());
+  } catch (_) {
+    return null;
   }
 }
 
@@ -241,12 +661,29 @@ _LoadedPack? _loadPack(
   }
 }
 
-Pointer<Void> _loadLid(_TinyAsrLibrary lib, String tinylidPath) {
+void _setParagraph(_TinyAsrLibrary lib, Pointer<Void> pack, String path) {
+  final pathPtr = path.toNativeUtf8();
+  final error = pkgffi.calloc<Uint8>(_errorLength).cast<pkgffi.Utf8>();
+  try {
+    if (lib.setParaFile(pack, pathPtr, error, _errorLength) == 0) {
+      AppLogger.warning(
+        'TinyASR paragraph model skipped: ${_errorText(error)}',
+      );
+    }
+  } finally {
+    pkgffi.malloc.free(pathPtr);
+    pkgffi.calloc.free(error);
+  }
+}
+
+Pointer<Void> _loadLid(_TinyAsrLibrary lib, String tinylidPath, int threads) {
   final bytes = File(tinylidPath).readAsBytesSync();
   final buffer = pkgffi.malloc<Uint8>(bytes.length);
   try {
     buffer.asTypedList(bytes.length).setAll(0, bytes);
-    return lib.lidLoad(buffer, bytes.length);
+    final lid = lib.lidLoad(buffer, bytes.length);
+    if (lid != nullptr) lib.lidSetThreads(lid, threads);
+    return lid;
   } finally {
     pkgffi.malloc.free(buffer);
   }
@@ -299,13 +736,72 @@ String? _detectLanguage(
   }
 }
 
-String _transcribeWith(
-  _TinyAsrLibrary lib,
-  _LoadedPack pack,
-  String language,
-  Pointer<Float> pcm,
-  int sampleCount,
-) {
+/// Decodes a short clip through the live session API, emitting partial words.
+String _transcribeSession({
+  required _TinyAsrLibrary lib,
+  required _LoadedPack pack,
+  required String language,
+  required Pointer<Float> pcm,
+  required int sampleCount,
+  required TinyAsrContext context,
+  required void Function(Map<String, Object?> event) emit,
+}) {
+  final languagePtr = language.toNativeUtf8();
+  final error = pkgffi.calloc<Uint8>(_errorLength).cast<pkgffi.Utf8>();
+  Pointer<Void> session = nullptr;
+  try {
+    session = lib.sessionNew(
+      pack.pointer,
+      languagePtr,
+      4,
+      0,
+      error,
+      _errorLength,
+    );
+    if (session == nullptr) {
+      throw StateError('TinyASR could not start: ${_errorText(error)}');
+    }
+    lib.setSessionContext(session, context);
+    final buffer = TinyAsrEventBuffer();
+    var lastVisible = '';
+    const chunk = tinyAsrSampleRate ~/ 2;
+    for (var offset = 0; offset < sampleCount; offset += chunk) {
+      final end = math.min(offset + chunk, sampleCount);
+      final events = lib.sessionPush(session, pcm + offset, end - offset);
+      if (events != nullptr) {
+        buffer.apply(events.toDartString(), session: true);
+        final visible = buffer.visibleText;
+        if (visible != lastVisible) {
+          lastVisible = visible;
+          emit({'type': 'partial', 'text': visible});
+        }
+      }
+      emit({'type': 'progress', 'progress': end / sampleCount});
+    }
+    final finished = lib.sessionFinish(session);
+    if (finished != nullptr) {
+      buffer.apply(finished.toDartString(), session: true);
+    }
+    emit({'type': 'progress', 'progress': 1.0});
+    final text = buffer.transcript;
+    return text.isNotEmpty ? text : buffer.visibleText;
+  } finally {
+    if (session != nullptr) lib.sessionFree(session);
+    pkgffi.malloc.free(languagePtr);
+    pkgffi.calloc.free(error);
+  }
+}
+
+/// Decodes a long clip through the bounded file API, reporting position.
+String _transcribeFile({
+  required _TinyAsrLibrary lib,
+  required _LoadedPack pack,
+  required String language,
+  required Pointer<Float> pcm,
+  required int sampleCount,
+  required TinyAsrContext context,
+  required void Function(Map<String, Object?> event) emit,
+}) {
   final languagePtr = language.toNativeUtf8();
   final error = pkgffi.calloc<Uint8>(_errorLength).cast<pkgffi.Utf8>();
   Pointer<Void> file = nullptr;
@@ -314,36 +810,41 @@ String _transcribeWith(
     if (file == nullptr) {
       throw StateError('TinyASR could not start: ${_errorText(error)}');
     }
-    const chunk = tinyAsrSampleRate * 10;
+    lib.setFileContext(file, context);
+    final buffer = TinyAsrEventBuffer();
+    var lastVisible = '';
+    void drain() {
+      while (true) {
+        final piecePtr = lib.fileNext(file);
+        if (piecePtr == nullptr) break;
+        final json = piecePtr.toDartString();
+        if (json.trim().isEmpty) break;
+        buffer.apply(json, session: false);
+      }
+      final visible = buffer.visibleText;
+      if (visible != lastVisible) {
+        lastVisible = visible;
+        emit({'type': 'partial', 'text': visible});
+      }
+    }
+
+    final durationSeconds = sampleCount / tinyAsrSampleRate;
+    const chunk = tinyAsrSampleRate;
     for (var offset = 0; offset < sampleCount; offset += chunk) {
       final end = math.min(offset + chunk, sampleCount);
       lib.filePush(file, pcm + offset, end - offset);
+      drain();
+      final position = lib.filePosition(file);
+      final progress = position > 0
+          ? (position / durationSeconds).clamp(0.0, 1.0)
+          : end / sampleCount;
+      emit({'type': 'progress', 'progress': progress});
     }
     lib.fileFinish(file);
-
-    final buffer = StringBuffer();
-    while (true) {
-      final piecePtr = lib.fileNext(file);
-      if (piecePtr == nullptr) break;
-      final json = piecePtr.toDartString();
-      if (json.trim().isEmpty) break;
-      final Object? decoded;
-      try {
-        decoded = jsonDecode(json);
-      } catch (_) {
-        continue;
-      }
-      if (decoded is! List) continue;
-      for (final item in decoded) {
-        if (item is Map && item['text'] is String) {
-          final text = (item['text'] as String).trim();
-          if (text.isEmpty) continue;
-          if (buffer.isNotEmpty) buffer.write(' ');
-          buffer.write(text);
-        }
-      }
-    }
-    return buffer.toString().trim();
+    drain();
+    emit({'type': 'progress', 'progress': 1.0});
+    final text = buffer.transcript;
+    return text.isNotEmpty ? text : buffer.visibleText;
   } finally {
     if (file != nullptr) lib.fileFree(file);
     pkgffi.malloc.free(languagePtr);
@@ -401,6 +902,78 @@ class _TinyAsrLibrary {
             Pointer<pkgffi.Utf8> Function(Pointer<Void>, Uint32),
             Pointer<pkgffi.Utf8> Function(Pointer<Void>, int)
           >('tinyasr_lang'),
+      _setParaFile = _library
+          .lookupFunction<
+            Int32 Function(
+              Pointer<Void>,
+              Pointer<pkgffi.Utf8>,
+              Pointer<pkgffi.Utf8>,
+              IntPtr,
+            ),
+            int Function(
+              Pointer<Void>,
+              Pointer<pkgffi.Utf8>,
+              Pointer<pkgffi.Utf8>,
+              int,
+            )
+          >('tinyasr_set_para_file'),
+      _sessionNew = _library
+          .lookupFunction<
+            Pointer<Void> Function(
+              Pointer<Void>,
+              Pointer<pkgffi.Utf8>,
+              Pointer<Void>,
+              Uint32,
+              Int32,
+              Pointer<pkgffi.Utf8>,
+              IntPtr,
+            ),
+            Pointer<Void> Function(
+              Pointer<Void>,
+              Pointer<pkgffi.Utf8>,
+              Pointer<Void>,
+              int,
+              int,
+              Pointer<pkgffi.Utf8>,
+              int,
+            )
+          >('tinyasr_session_new'),
+      _sessionPush = _library
+          .lookupFunction<
+            Pointer<pkgffi.Utf8> Function(
+              Pointer<Void>,
+              Pointer<Float>,
+              IntPtr,
+            ),
+            Pointer<pkgffi.Utf8> Function(Pointer<Void>, Pointer<Float>, int)
+          >('tinyasr_session_push'),
+      _sessionFinish = _library
+          .lookupFunction<
+            Pointer<pkgffi.Utf8> Function(Pointer<Void>),
+            Pointer<pkgffi.Utf8> Function(Pointer<Void>)
+          >('tinyasr_session_finish'),
+      _sessionSetContext = _library
+          .lookupFunction<
+            Void Function(
+              Pointer<Void>,
+              Pointer<pkgffi.Utf8>,
+              Pointer<pkgffi.Utf8>,
+              Pointer<pkgffi.Utf8>,
+              Float,
+            ),
+            void Function(
+              Pointer<Void>,
+              Pointer<pkgffi.Utf8>,
+              Pointer<pkgffi.Utf8>,
+              Pointer<pkgffi.Utf8>,
+              double,
+            )
+          >('tinyasr_session_set_context'),
+      _sessionFree = _library
+          .lookupFunction<
+            Void Function(Pointer<Void>),
+            void Function(Pointer<Void>)
+          >('tinyasr_session_free'),
       _fileNew = _library
           .lookupFunction<
             Pointer<Void> Function(
@@ -418,6 +991,23 @@ class _TinyAsrLibrary {
               int,
             )
           >('tinyasr_file_new'),
+      _fileSetContext = _library
+          .lookupFunction<
+            Void Function(
+              Pointer<Void>,
+              Pointer<pkgffi.Utf8>,
+              Pointer<pkgffi.Utf8>,
+              Pointer<pkgffi.Utf8>,
+              Float,
+            ),
+            void Function(
+              Pointer<Void>,
+              Pointer<pkgffi.Utf8>,
+              Pointer<pkgffi.Utf8>,
+              Pointer<pkgffi.Utf8>,
+              double,
+            )
+          >('tinyasr_file_set_context'),
       _filePush = _library
           .lookupFunction<
             Void Function(Pointer<Void>, Pointer<Float>, IntPtr),
@@ -433,6 +1023,11 @@ class _TinyAsrLibrary {
             Pointer<pkgffi.Utf8> Function(Pointer<Void>),
             Pointer<pkgffi.Utf8> Function(Pointer<Void>)
           >('tinyasr_file_next'),
+      _filePosition = _library
+          .lookupFunction<
+            Float Function(Pointer<Void>),
+            double Function(Pointer<Void>)
+          >('tinyasr_file_position'),
       _fileFree = _library
           .lookupFunction<
             Void Function(Pointer<Void>),
@@ -448,6 +1043,11 @@ class _TinyAsrLibrary {
             Void Function(Pointer<Void>),
             void Function(Pointer<Void>)
           >('tinylid_free'),
+      _lidSetThreads = _library
+          .lookupFunction<
+            Void Function(Pointer<Void>, Uint32),
+            void Function(Pointer<Void>, int)
+          >('tinylid_set_threads'),
       _lidSetVad = _library
           .lookupFunction<
             Int32 Function(Pointer<Void>, Pointer<Uint8>, IntPtr),
@@ -489,6 +1089,35 @@ class _TinyAsrLibrary {
   final void Function(Pointer<Void>, int) _setThreads;
   final int Function(Pointer<Void>) _languageCount;
   final Pointer<pkgffi.Utf8> Function(Pointer<Void>, int) _language;
+  final int Function(
+    Pointer<Void>,
+    Pointer<pkgffi.Utf8>,
+    Pointer<pkgffi.Utf8>,
+    int,
+  )
+  _setParaFile;
+  final Pointer<Void> Function(
+    Pointer<Void>,
+    Pointer<pkgffi.Utf8>,
+    Pointer<Void>,
+    int,
+    int,
+    Pointer<pkgffi.Utf8>,
+    int,
+  )
+  _sessionNew;
+  final Pointer<pkgffi.Utf8> Function(Pointer<Void>, Pointer<Float>, int)
+  _sessionPush;
+  final Pointer<pkgffi.Utf8> Function(Pointer<Void>) _sessionFinish;
+  final void Function(
+    Pointer<Void>,
+    Pointer<pkgffi.Utf8>,
+    Pointer<pkgffi.Utf8>,
+    Pointer<pkgffi.Utf8>,
+    double,
+  )
+  _sessionSetContext;
+  final void Function(Pointer<Void>) _sessionFree;
   final Pointer<Void> Function(
     Pointer<Void>,
     Pointer<pkgffi.Utf8>,
@@ -497,12 +1126,22 @@ class _TinyAsrLibrary {
     int,
   )
   _fileNew;
+  final void Function(
+    Pointer<Void>,
+    Pointer<pkgffi.Utf8>,
+    Pointer<pkgffi.Utf8>,
+    Pointer<pkgffi.Utf8>,
+    double,
+  )
+  _fileSetContext;
   final void Function(Pointer<Void>, Pointer<Float>, int) _filePush;
   final void Function(Pointer<Void>) _fileFinish;
   final Pointer<pkgffi.Utf8> Function(Pointer<Void>) _fileNext;
+  final double Function(Pointer<Void>) _filePosition;
   final void Function(Pointer<Void>) _fileFree;
   final Pointer<Void> Function(Pointer<Uint8>, int) _lidLoad;
   final void Function(Pointer<Void>) _lidFree;
+  final void Function(Pointer<Void>, int) _lidSetThreads;
   final int Function(Pointer<Void>, Pointer<Uint8>, int) _lidSetVad;
   final int Function(
     Pointer<Void>,
@@ -519,7 +1158,10 @@ class _TinyAsrLibrary {
   ///
   /// macOS and iOS ship it in the app's Frameworks folder; Android ships it in
   /// jniLibs. A platform without a built library says how to build it.
-  static _TinyAsrLibrary open() {
+  static _TinyAsrLibrary open([String? overridePath]) {
+    if (overridePath != null && overridePath.isNotEmpty) {
+      return _TinyAsrLibrary(DynamicLibrary.open(overridePath));
+    }
     final String name;
     if (Platform.isMacOS || Platform.isIOS) {
       name = 'libtinyasr.dylib';
@@ -557,6 +1199,41 @@ class _TinyAsrLibrary {
   Pointer<pkgffi.Utf8> language(Pointer<Void> models, int index) =>
       _language(models, index);
 
+  int setParaFile(
+    Pointer<Void> models,
+    Pointer<pkgffi.Utf8> path,
+    Pointer<pkgffi.Utf8> error,
+    int errorLength,
+  ) => _setParaFile(models, path, error, errorLength);
+
+  Pointer<Void> sessionNew(
+    Pointer<Void> models,
+    Pointer<pkgffi.Utf8> language,
+    int beam,
+    int lowCpu,
+    Pointer<pkgffi.Utf8> error,
+    int errorLength,
+  ) => _sessionNew(models, language, nullptr, beam, lowCpu, error, errorLength);
+
+  Pointer<pkgffi.Utf8> sessionPush(
+    Pointer<Void> session,
+    Pointer<Float> pcm,
+    int count,
+  ) => _sessionPush(session, pcm, count);
+
+  Pointer<pkgffi.Utf8> sessionFinish(Pointer<Void> session) =>
+      _sessionFinish(session);
+
+  void setSessionContext(Pointer<Void> session, TinyAsrContext context) {
+    _applyContext(
+      context,
+      (title, description, caption) =>
+          _sessionSetContext(session, title, description, caption, 0),
+    );
+  }
+
+  void sessionFree(Pointer<Void> session) => _sessionFree(session);
+
   Pointer<Void> fileNew(
     Pointer<Void> models,
     Pointer<pkgffi.Utf8> language,
@@ -565,6 +1242,14 @@ class _TinyAsrLibrary {
     int errorLength,
   ) => _fileNew(models, language, beam, error, errorLength);
 
+  void setFileContext(Pointer<Void> file, TinyAsrContext context) {
+    _applyContext(
+      context,
+      (title, description, caption) =>
+          _fileSetContext(file, title, description, caption, 0),
+    );
+  }
+
   void filePush(Pointer<Void> file, Pointer<Float> pcm, int count) =>
       _filePush(file, pcm, count);
 
@@ -572,12 +1257,17 @@ class _TinyAsrLibrary {
 
   Pointer<pkgffi.Utf8> fileNext(Pointer<Void> file) => _fileNext(file);
 
+  double filePosition(Pointer<Void> file) => _filePosition(file);
+
   void fileFree(Pointer<Void> file) => _fileFree(file);
 
   Pointer<Void> lidLoad(Pointer<Uint8> bytes, int length) =>
       _lidLoad(bytes, length);
 
   void lidFree(Pointer<Void> lid) => _lidFree(lid);
+
+  void lidSetThreads(Pointer<Void> lid, int threads) =>
+      _lidSetThreads(lid, threads);
 
   int lidSetVad(Pointer<Void> lid, Pointer<Uint8> bytes, int length) =>
       _lidSetVad(lid, bytes, length);
@@ -599,4 +1289,34 @@ class _TinyAsrLibrary {
     languageLength,
     probability,
   );
+
+  static void _applyContext(
+    TinyAsrContext context,
+    void Function(
+      Pointer<pkgffi.Utf8> title,
+      Pointer<pkgffi.Utf8> description,
+      Pointer<pkgffi.Utf8> caption,
+    )
+    call,
+  ) {
+    if (context.isEmpty) return;
+    Pointer<pkgffi.Utf8>? title;
+    Pointer<pkgffi.Utf8>? description;
+    Pointer<pkgffi.Utf8>? caption;
+    try {
+      final titleText = context.title?.trim() ?? '';
+      final descriptionText = context.description?.trim() ?? '';
+      final captionText = context.caption?.trim() ?? '';
+      if (titleText.isNotEmpty) title = titleText.toNativeUtf8();
+      if (descriptionText.isNotEmpty) {
+        description = descriptionText.toNativeUtf8();
+      }
+      if (captionText.isNotEmpty) caption = captionText.toNativeUtf8();
+      call(title ?? nullptr, description ?? nullptr, caption ?? nullptr);
+    } finally {
+      if (title != null) pkgffi.malloc.free(title);
+      if (description != null) pkgffi.malloc.free(description);
+      if (caption != null) pkgffi.malloc.free(caption);
+    }
+  }
 }

@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:installm/features/companion/application/companion_turn_runner.dart';
 import 'package:installm/features/voice/application/transcription_controller.dart';
+import 'package:installm/features/voice/data/tiny_asr_speech_service.dart'
+    show TinyAsrContext;
 
 /// Reads the words out of one captured clip.
 ///
@@ -8,7 +10,15 @@ import 'package:installm/features/voice/application/transcription_controller.dar
 abstract class CompanionTranscriber {
   /// Transcribes [clipPath], throwing [CompanionTurnException] with something
   /// the page can show when it cannot.
-  Future<String> transcribe(String clipPath);
+  ///
+  /// [context] biases TinyASR toward names; [onPartial] and [onProgress]
+  /// report live words and 0..1 progress while the clip decodes.
+  Future<String> transcribe(
+    String clipPath, {
+    TinyAsrContext? context,
+    void Function(String partial)? onPartial,
+    void Function(double progress)? onProgress,
+  });
 }
 
 /// Transcribes through the same speech model and service the voice screens use.
@@ -22,7 +32,12 @@ class LocalCompanionTranscriber implements CompanionTranscriber {
   final Ref ref;
 
   @override
-  Future<String> transcribe(String clipPath) async {
+  Future<String> transcribe(
+    String clipPath, {
+    TinyAsrContext? context,
+    void Function(String partial)? onPartial,
+    void Function(double progress)? onProgress,
+  }) async {
     final controller = ref.read(transcriptionControllerProvider.notifier);
     if (controller.isBusy) {
       throw const CompanionTurnException(
@@ -33,7 +48,12 @@ class LocalCompanionTranscriber implements CompanionTranscriber {
 
     // start() resolves the model, runs the clip and returns when the run ends,
     // so the state read straight after it is this clip's result.
-    await controller.start(audioPath: clipPath);
+    await controller.start(
+      audioPath: clipPath,
+      context: context,
+      onPartial: onPartial,
+      onProgress: onProgress,
+    );
     final state = ref.read(transcriptionControllerProvider);
 
     if (state.hasFailed) {

@@ -18,6 +18,8 @@ import 'package:installm/features/voice/application/transcription_controller.dar
     show missingTinyAsrModelMessage, missingWhisperModelMessage;
 import 'package:installm/features/voice/application/tts_controller.dart';
 import 'package:installm/features/voice/data/microphone_recorder.dart';
+import 'package:installm/features/voice/data/tiny_asr_speech_service.dart'
+    show TinyAsrContext;
 import 'package:installm/features/voice/data/platform_tts_service.dart';
 import 'package:installm/features/voice/domain/speech_voice.dart';
 import 'package:installm/i18n/strings.g.dart';
@@ -78,15 +80,34 @@ class _RefusingRecorder extends _FakeRecorder {
 
 /// Speech model that hears whatever the test says it heard.
 class _FakeTranscriber implements CompanionTranscriber {
-  _FakeTranscriber({this.heard = 'what is the time', this.failure});
+  _FakeTranscriber({
+    this.heard = 'what is the time',
+    this.failure,
+    this.partial,
+    this.progress,
+    this.hold,
+  });
 
   final String heard;
   final String? failure;
+  final String? partial;
+  final double? progress;
+  final Completer<void>? hold;
   final List<String> clips = [];
+  TinyAsrContext? context;
 
   @override
-  Future<String> transcribe(String clipPath) async {
+  Future<String> transcribe(
+    String clipPath, {
+    TinyAsrContext? context,
+    void Function(String partial)? onPartial,
+    void Function(double progress)? onProgress,
+  }) async {
     clips.add(clipPath);
+    this.context = context;
+    if (partial != null) onPartial?.call(partial!);
+    if (progress != null) onProgress?.call(progress!);
+    if (hold != null) await hold!.future;
     if (failure != null) throw CompanionTurnException(failure!);
     return heard;
   }
@@ -502,6 +523,41 @@ void main() {
     // The words say where the model is; the button is the way there.
     expect(find.text(missingWhisperModelMessage), findsOneWidget);
     expect(find.text('Open voice settings'), findsOneWidget);
+  });
+
+  testWidgets('shows live words and progress while a turn decodes', (
+    tester,
+  ) async {
+    _useSettings();
+    final recorder = _FakeRecorder();
+    final gate = Completer<void>();
+    final transcriber = _FakeTranscriber(
+      partial: 'what is',
+      progress: 0.5,
+      hold: gate,
+    );
+    await _pumpPage(tester, recorder, transcriber: transcriber);
+
+    await tester.tap(find.text('Ready'));
+    await _settle(tester);
+    recorder.emit(0.05);
+    await tester.pump(const Duration(milliseconds: 60));
+    for (var reading = 0; reading < 3; reading++) {
+      recorder.emit(0.8);
+      await tester.pump(const Duration(milliseconds: 60));
+    }
+    await tester.tap(find.text('Listening…'));
+    await _settle(tester);
+
+    expect(find.text('what is'), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    expect(transcriber.context?.title, 'Ada');
+
+    gate.complete();
+    await _settle(tester);
+    expect(find.text('what is'), findsNothing);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    expect(find.text('what is the time'), findsOneWidget);
   });
 
   testWidgets('a missing TinyASR pack opens the pack picker from the dock', (

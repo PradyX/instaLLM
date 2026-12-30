@@ -6,6 +6,8 @@ import 'package:installm/features/companion/application/companion_settings_contr
 import 'package:installm/features/companion/application/companion_transcriber.dart';
 import 'package:installm/features/companion/application/companion_turn_runner.dart';
 import 'package:installm/features/voice/application/recording_controller.dart';
+import 'package:installm/features/voice/data/tiny_asr_speech_service.dart'
+    show TinyAsrContext;
 import 'package:installm/features/voice/application/tts_controller.dart';
 import 'package:installm/features/voice/data/microphone_recorder.dart';
 
@@ -52,6 +54,8 @@ class CompanionState {
     this.exchanges = const <CompanionExchange>[],
     this.errorMessage,
     this.noticeMessage,
+    this.heardPartial = '',
+    this.transcriptionProgress,
   });
 
   final CompanionPhase phase;
@@ -72,6 +76,14 @@ class CompanionState {
   /// A lasting note about the last turn.
   final String? noticeMessage;
 
+  /// Live words from the speech model while the clip is being decoded.
+  final String heardPartial;
+
+  /// 0..1 progress of the clip decode, when the engine reports one.
+  final double? transcriptionProgress;
+
+  static const Object _unset = Object();
+
   bool get isListening => phase == CompanionPhase.listening;
 
   /// True while a captured turn is being processed or read aloud.
@@ -90,6 +102,8 @@ class CompanionState {
     List<CompanionExchange>? exchanges,
     String? errorMessage,
     String? noticeMessage,
+    String? heardPartial,
+    Object? transcriptionProgress = _unset,
     bool clearError = false,
     bool clearNotice = false,
   }) {
@@ -100,6 +114,10 @@ class CompanionState {
       exchanges: exchanges ?? this.exchanges,
       errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
       noticeMessage: clearNotice ? null : noticeMessage ?? this.noticeMessage,
+      heardPartial: heardPartial ?? this.heardPartial,
+      transcriptionProgress: transcriptionProgress == _unset
+          ? this.transcriptionProgress
+          : transcriptionProgress as double?,
     );
   }
 }
@@ -321,6 +339,8 @@ class CompanionController extends Notifier<CompanionState> {
     state = state.copyWith(
       phase: CompanionPhase.transcribing,
       levels: _silentLevels,
+      heardPartial: '',
+      transcriptionProgress: null,
       clearError: true,
       clearNotice: true,
     );
@@ -328,14 +348,28 @@ class CompanionController extends Notifier<CompanionState> {
     // The clip exists only for as long as its words take to extract.
     final String transcript;
     try {
+      final companionName = ref.read(companionSettingsProvider).settings.name;
       transcript = await ref
           .read(companionTranscriberProvider)
-          .transcribe(clipPath);
+          .transcribe(
+            clipPath,
+            context: TinyAsrContext(title: companionName),
+            onPartial: (partial) {
+              if (!ref.mounted || turn != _turn) return;
+              state = state.copyWith(heardPartial: partial);
+            },
+            onProgress: (progress) {
+              if (!ref.mounted || turn != _turn) return;
+              state = state.copyWith(transcriptionProgress: progress);
+            },
+          );
     } catch (error) {
       unawaited(recorder?.deleteRecording(clipPath));
       if (!ref.mounted || turn != _turn) return;
       state = state.copyWith(
         phase: CompanionPhase.idle,
+        heardPartial: '',
+        transcriptionProgress: null,
         errorMessage: _messageOf(error),
       );
       return;
@@ -343,6 +377,7 @@ class CompanionController extends Notifier<CompanionState> {
     unawaited(recorder?.deleteRecording(clipPath));
 
     if (!ref.mounted || turn != _turn) return;
+    state = state.copyWith(heardPartial: '', transcriptionProgress: null);
     if (transcript.trim().isEmpty) {
       state = state.copyWith(
         phase: CompanionPhase.idle,
@@ -430,6 +465,8 @@ class CompanionController extends Notifier<CompanionState> {
     state = state.copyWith(
       phase: CompanionPhase.idle,
       levels: _silentLevels,
+      heardPartial: '',
+      transcriptionProgress: null,
       noticeMessage: 'Stopped.',
     );
   }

@@ -23,6 +23,7 @@ class InstalledTinyAsrModels {
     required this.models,
     required this.vadPath,
     required this.lidPath,
+    this.paragraphPath,
   });
 
   final List<InstalledTinyAsrModel> models;
@@ -32,6 +33,9 @@ class InstalledTinyAsrModels {
 
   /// The spoken-language detector (`tinylid.bin`).
   final String lidPath;
+
+  /// Optional paragraph and line-break model (`tinypar.tpar`).
+  final String? paragraphPath;
 
   List<String> get modelPaths => [for (final model in models) model.modelPath];
 }
@@ -86,10 +90,16 @@ class TinyAsrModelService {
     );
     if (!_rawReady(vadPath, TinyAsrModelCatalog.vad)) return null;
     if (!_rawReady(lidPath, TinyAsrModelCatalog.lid)) return null;
+    final paragraphPath = await _storage.getLocalFilePath(
+      TinyAsrModelCatalog.paragraph.rawName,
+    );
     return InstalledTinyAsrModels(
       models: models,
       vadPath: vadPath,
       lidPath: lidPath,
+      paragraphPath: _rawReady(paragraphPath, TinyAsrModelCatalog.paragraph)
+          ? paragraphPath
+          : null,
     );
   }
 

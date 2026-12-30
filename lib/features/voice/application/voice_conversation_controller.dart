@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:installm/features/conversations/presentation/conversation_controller.dart';
 import 'package:installm/features/home/presentation/home_controller.dart';
 import 'package:installm/features/model_selection/presentation/model_selection_controller.dart';
 import 'package:installm/features/voice/application/recording_controller.dart';
 import 'package:installm/features/voice/application/transcription_controller.dart';
 import 'package:installm/features/voice/application/tts_controller.dart';
 import 'package:installm/features/voice/data/microphone_recorder.dart';
+import 'package:installm/features/voice/data/tiny_asr_speech_service.dart'
+    show TinyAsrContext;
 import 'package:installm/features/voice/domain/speakable_reply.dart';
 
 /// True while the hands-free loop owns the microphone and the speaker.
@@ -453,7 +456,11 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
 
     final transcription = ref.read(transcriptionControllerProvider.notifier);
     _transcription = transcription;
-    await transcription.start(audioPath: clip);
+    final active = ref.read(conversationControllerProvider).activeConversation;
+    final context = active == null || active.hasDefaultTitle
+        ? null
+        : TinyAsrContext(title: active.title);
+    await transcription.start(audioPath: clip, context: context);
 
     // The transcript is what the turn keeps, so the clip is removed whether or
     // not words came out of it.

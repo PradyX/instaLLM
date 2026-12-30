@@ -99,6 +99,7 @@ class TranscriptionState {
     this.wasStopped = false,
     this.elapsed = Duration.zero,
     this.generatedTokens = 0,
+    this.progress,
   });
 
   final TranscriptionStage stage;
@@ -124,6 +125,11 @@ class TranscriptionState {
   final Duration elapsed;
   final int generatedTokens;
 
+  /// 0..1 progress while a local speech engine decodes, when it reports one.
+  final double? progress;
+
+  static const Object _unset = Object();
+
   bool get isBusy =>
       stage == TranscriptionStage.preparing ||
       stage == TranscriptionStage.running;
@@ -145,6 +151,7 @@ class TranscriptionState {
     bool? wasStopped,
     Duration? elapsed,
     int? generatedTokens,
+    Object? progress = _unset,
     bool clearError = false,
   }) {
     return TranscriptionState(
@@ -158,6 +165,7 @@ class TranscriptionState {
       wasStopped: wasStopped ?? this.wasStopped,
       elapsed: elapsed ?? this.elapsed,
       generatedTokens: generatedTokens ?? this.generatedTokens,
+      progress: progress == _unset ? this.progress : progress as double?,
     );
   }
 }
@@ -197,7 +205,12 @@ class TranscriptionController extends Notifier<TranscriptionState> {
   /// [audioPath] lets a caller transcribe a file it already has; the picker is
   /// used only when it is omitted. Picking nothing (a cancelled picker) leaves
   /// the screen as it was.
-  Future<void> start({String? audioPath}) async {
+  Future<void> start({
+    String? audioPath,
+    TinyAsrContext? context,
+    void Function(String partial)? onPartial,
+    void Function(double progress)? onProgress,
+  }) async {
     if (state.isBusy) return;
 
     // Whisper and TinyASR are their own engines with their own models: the
@@ -209,7 +222,12 @@ class TranscriptionController extends Notifier<TranscriptionState> {
       return;
     }
     if (engine == SttEngine.tinyasr) {
-      await _startTinyAsr(audioPath: audioPath);
+      await _startTinyAsr(
+        audioPath: audioPath,
+        context: context,
+        onPartial: onPartial,
+        onProgress: onProgress,
+      );
       return;
     }
 
@@ -370,7 +388,12 @@ class TranscriptionController extends Notifier<TranscriptionState> {
   /// The language detector picks the spoken language among the installed
   /// packs, so any mix of packs works without a per-clip choice. TinyASR
   /// decodes the whole clip and answers once, like Whisper.
-  Future<void> _startTinyAsr({String? audioPath}) async {
+  Future<void> _startTinyAsr({
+    String? audioPath,
+    TinyAsrContext? context,
+    void Function(String partial)? onPartial,
+    void Function(double progress)? onProgress,
+  }) async {
     if (_localEngineStarting) return;
     _localEngineStarting = true;
     try {
@@ -415,6 +438,25 @@ class TranscriptionController extends Notifier<TranscriptionState> {
           vadPath: models.vadPath,
           tinylidPath: models.lidPath,
           audioPath: path,
+          paragraphPath: models.paragraphPath,
+          context: context,
+          onPartial: (partial) {
+            if (!ref.mounted || _cancelled) return;
+            onPartial?.call(partial);
+            state = state.copyWith(
+              stage: TranscriptionStage.running,
+              transcript: partial,
+              statusText: 'Transcribing ${state.audioLabel ?? 'audio'}...',
+            );
+          },
+          onProgress: (value) {
+            if (!ref.mounted || _cancelled) return;
+            onProgress?.call(value);
+            state = state.copyWith(
+              stage: TranscriptionStage.running,
+              progress: value.clamp(0.0, 1.0),
+            );
+          },
         );
         stopwatch.stop();
         if (!ref.mounted) return;
@@ -424,6 +466,7 @@ class TranscriptionController extends Notifier<TranscriptionState> {
           statusText: '',
           wasStopped: _cancelled,
           elapsed: stopwatch.elapsed,
+          progress: null,
           clearError: true,
         );
       } catch (error) {
@@ -438,6 +481,7 @@ class TranscriptionController extends Notifier<TranscriptionState> {
           wasStopped: _cancelled,
           errorMessage: _cancelled ? null : _messageOf(error),
           elapsed: stopwatch.elapsed,
+          progress: null,
           clearError: _cancelled,
         );
       }

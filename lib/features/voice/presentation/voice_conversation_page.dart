@@ -452,8 +452,12 @@ class _TranscriptCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final live = ref.watch(transcriptionControllerProvider).transcript;
+    final transcription = ref.watch(transcriptionControllerProvider);
+    final live = transcription.transcript;
     final text = live.trim().isEmpty ? state.transcript : live;
+    final progress = transcription.stage == TranscriptionStage.running
+        ? transcription.progress
+        : null;
 
     return Card(
       color: colorScheme.surfaceContainerHighest,
@@ -468,6 +472,17 @@ class _TranscriptCard extends ConsumerWidget {
               text.trim().isEmpty ? 'Listening for words…' : text,
               style: textTheme.bodyMedium,
             ),
+            if (progress != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(999),
+                  child: LinearProgressIndicator(
+                    value: progress.clamp(0.0, 1.0),
+                    minHeight: 4,
+                  ),
+                ),
+              ),
             const SizedBox(height: 8),
             Text(
               'This goes to the chat as your message. The clip itself is '

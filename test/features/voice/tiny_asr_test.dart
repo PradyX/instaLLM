@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -33,6 +35,11 @@ class _FakeTinyAsrRunner implements TinyAsrRunner {
   String? vadPath;
   String? tinylidPath;
   String? audioPath;
+  String? paragraphPath;
+  TinyAsrContext? context;
+  String? partial;
+  List<double> progressUpdates = const [];
+  Completer<void>? hold;
   bool cancelled = false;
 
   @override
@@ -41,11 +48,22 @@ class _FakeTinyAsrRunner implements TinyAsrRunner {
     required String vadPath,
     required String tinylidPath,
     required String audioPath,
+    String? paragraphPath,
+    TinyAsrContext? context,
+    void Function(String partial)? onPartial,
+    void Function(double progress)? onProgress,
   }) async {
     this.modelPaths = modelPaths;
     this.vadPath = vadPath;
     this.tinylidPath = tinylidPath;
     this.audioPath = audioPath;
+    this.paragraphPath = paragraphPath;
+    this.context = context;
+    if (partial != null) onPartial?.call(partial!);
+    for (final value in progressUpdates) {
+      onProgress?.call(value);
+    }
+    if (hold != null) await hold!.future;
     return result;
   }
 
@@ -82,27 +100,106 @@ void main() {
       expect(ids.length, 38);
     });
 
-    test(
-      'shared files are the VAD and language detector, owned and counted',
-      () {
-        expect(TinyAsrModelCatalog.sharedFiles, [
-          TinyAsrModelCatalog.vad,
-          TinyAsrModelCatalog.lid,
-        ]);
-        expect(TinyAsrModelCatalog.vad.rawName, 'silero_vad.onnx');
-        expect(TinyAsrModelCatalog.lid.rawName, 'tinylid.bin');
-        expect(TinyAsrModelCatalog.vad.url, endsWith('/silero_vad.onnx.gz'));
-        expect(TinyAsrModelCatalog.lid.url, endsWith('/tinylid.bin.gz'));
-        expect(
-          TinyAsrModelCatalog.sharedBytes,
-          TinyAsrModelCatalog.vad.bytes + TinyAsrModelCatalog.lid.bytes,
-        );
-        expect(
-          TinyAsrModelCatalog.ownedRawFileNames,
-          hasLength(TinyAsrModelCatalog.models.length + 2),
-        );
-      },
-    );
+    test('shared files are the VAD, language detector and paragraph model', () {
+      expect(TinyAsrModelCatalog.sharedFiles, [
+        TinyAsrModelCatalog.vad,
+        TinyAsrModelCatalog.lid,
+        TinyAsrModelCatalog.paragraph,
+      ]);
+      expect(TinyAsrModelCatalog.vad.rawName, 'silero_vad.onnx');
+      expect(TinyAsrModelCatalog.lid.rawName, 'tinylid.bin');
+      expect(TinyAsrModelCatalog.paragraph.rawName, 'tinypar.tpar');
+      expect(TinyAsrModelCatalog.vad.url, endsWith('/silero_vad.onnx.gz'));
+      expect(TinyAsrModelCatalog.lid.url, endsWith('/tinylid.bin.gz'));
+      expect(TinyAsrModelCatalog.paragraph.url, endsWith('/tinypar.tpar.gz'));
+      expect(
+        TinyAsrModelCatalog.sharedBytes,
+        TinyAsrModelCatalog.vad.bytes +
+            TinyAsrModelCatalog.lid.bytes +
+            TinyAsrModelCatalog.paragraph.bytes,
+      );
+      expect(
+        TinyAsrModelCatalog.ownedRawFileNames,
+        hasLength(TinyAsrModelCatalog.models.length + 3),
+      );
+    });
+
+    test('joins words and keeps paragraph breaks', () {
+      expect(joinTinyAsrWords(['Hello,', 'world.']), 'Hello, world.');
+      expect(
+        joinTinyAsrWords(['One.', '\n\n', 'Two.', '\n', 'Three.']),
+        'One.\n\nTwo.\nThree.',
+      );
+      expect(joinTinyAsrWords(['\n', 'Hello']), 'Hello');
+    });
+
+    test('applies commits, partials and a tinypar replacement', () {
+      final buffer = TinyAsrEventBuffer();
+      buffer.apply(
+        jsonEncode([
+          {
+            'type': 'commit',
+            'words': [
+              {'text': 'hello'},
+              {'text': 'world'},
+            ],
+          },
+          {
+            'type': 'partial',
+            'open': [
+              {'text': 'how'},
+              {'text': 'are'},
+            ],
+            'tail': <Object>[],
+          },
+        ]),
+        session: true,
+      );
+      expect(buffer.transcript, 'hello world');
+      expect(buffer.visibleText, 'hello world how are');
+
+      buffer.apply(
+        jsonEncode([
+          {
+            'type': 'replace',
+            'words': [
+              {'text': 'Hello world.'},
+              {'text': '\n\n'},
+              {'text': 'Next paragraph.'},
+            ],
+          },
+        ]),
+        session: true,
+      );
+      expect(buffer.transcript, 'Hello world.\n\nNext paragraph.');
+      expect(buffer.visibleText, buffer.transcript);
+    });
+
+    test('reads file pieces and keeps newline words', () {
+      final buffer = TinyAsrEventBuffer();
+      buffer.apply(
+        jsonEncode([
+          {'text': 'First sentence.', 'start': 0, 'end': 1},
+          {'text': '\n', 'start': 1, 'end': 1},
+          {'text': 'Second.', 'start': 1, 'end': 2},
+        ]),
+        session: false,
+      );
+      expect(buffer.transcript, 'First sentence.\nSecond.');
+    });
+
+    test('picks threads from the fastest core cluster', () {
+      expect(
+        resolveTinyAsrThreads(logicalProcessors: 8, performanceCores: 4),
+        4,
+      );
+      expect(resolveTinyAsrThreads(logicalProcessors: 8, bigCores: 2), 2);
+      expect(resolveTinyAsrThreads(logicalProcessors: 8), 4);
+      expect(resolveTinyAsrThreads(logicalProcessors: 2), 1);
+      expect(resolveTinyAsrThreads(logicalProcessors: 16, bigCores: 20), 8);
+      expect(tinyAsrBigCoreIndices([100, 100, 400, 390, 400, 100]), [2, 3, 4]);
+      expect(tinyAsrBigCoreIndices(const []), isEmpty);
+    });
 
     test('byId finds a pack and rejects unknown ids', () {
       expect(
@@ -212,6 +309,14 @@ void main() {
       expect(await service.sharedReady(), isFalse);
       await writeModel(TinyAsrModelCatalog.lid.rawName, [5]);
 
+      // The paragraph model is optional at run time: older installs still
+      // transcribe, and shared-ready waits for the download to include it.
+      expect(await service.sharedReady(), isFalse);
+      final withoutParagraph = await service.resolveInstalled();
+      expect(withoutParagraph, isNotNull);
+      expect(withoutParagraph!.paragraphPath, isNull);
+      await writeModel(TinyAsrModelCatalog.paragraph.rawName, [6]);
+
       expect(await service.sharedReady(), isTrue);
       final ready = await service.resolveInstalled();
       expect(ready, isNotNull);
@@ -219,6 +324,7 @@ void main() {
       expect(ready.modelPaths.single, endsWith(pack.file.rawName));
       expect(ready.vadPath, endsWith('silero_vad.onnx'));
       expect(ready.lidPath, endsWith('tinylid.bin'));
+      expect(ready.paragraphPath, endsWith('tinypar.tpar'));
     });
 
     test('ignores an unpacked file that was left half done', () async {
@@ -239,6 +345,7 @@ void main() {
       final live = TinyAsrModelService(storage);
       await writeModel(TinyAsrModelCatalog.vad.rawName, [1]);
       await writeModel(TinyAsrModelCatalog.lid.rawName, [2]);
+      await writeModel(TinyAsrModelCatalog.paragraph.rawName, [3]);
       final option = TinyAsrModelOption(
         id: 'test',
         name: 'Test',
@@ -355,7 +462,12 @@ void main() {
       temp = await Directory.systemTemp.createTemp('tinyasr-transcribe-');
       final dir = Directory(p.join(temp.path, 'models'));
       await dir.create(recursive: true);
-      for (final name in ['en-ru-uk.tzf', 'silero_vad.onnx', 'tinylid.bin']) {
+      for (final name in [
+        'en-ru-uk.tzf',
+        'silero_vad.onnx',
+        'tinylid.bin',
+        'tinypar.tpar',
+      ]) {
         await File(p.join(dir.path, name)).writeAsBytes([1]);
       }
       runner = _FakeTinyAsrRunner();
@@ -398,6 +510,43 @@ void main() {
       expect(runner.vadPath, endsWith('silero_vad.onnx'));
       expect(runner.tinylidPath, endsWith('tinylid.bin'));
       expect(runner.audioPath, '/tmp/clip.wav');
+      expect(runner.paragraphPath, endsWith('tinypar.tpar'));
+    });
+
+    test('passes context and streams partial words and progress', () async {
+      final gate = Completer<void>();
+      runner
+        ..partial = 'hello'
+        ..progressUpdates = const [0.25, 0.5]
+        ..hold = gate;
+      final partials = <String>[];
+      final progress = <double>[];
+
+      final run = container
+          .read(transcriptionControllerProvider.notifier)
+          .start(
+            audioPath: '/tmp/clip.wav',
+            context: const TinyAsrContext(title: 'Project', description: 'Ada'),
+            onPartial: partials.add,
+            onProgress: progress.add,
+          );
+      for (var i = 0; i < 100 && runner.context == null; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 1));
+      }
+
+      expect(runner.context?.title, 'Project');
+      expect(runner.context?.description, 'Ada');
+      expect(partials, ['hello']);
+      expect(progress, [0.25, 0.5]);
+      final live = container.read(transcriptionControllerProvider);
+      expect(live.transcript, 'hello');
+      expect(live.progress, 0.5);
+
+      gate.complete();
+      await run;
+      final finished = container.read(transcriptionControllerProvider);
+      expect(finished.transcript, 'hello from tinyasr');
+      expect(finished.progress, isNull);
     });
 
     test('explains where to add a pack when none is installed', () async {

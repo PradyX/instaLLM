@@ -35,6 +35,8 @@ import 'package:installm/features/home/presentation/composer_attach_button.dart'
 import 'package:installm/features/voice/application/composer_dictation_controller.dart';
 import 'package:installm/features/voice/application/transcription_controller.dart'
     show missingTinyAsrModelMessage;
+import 'package:installm/features/voice/data/tiny_asr_speech_service.dart'
+    show TinyAsrContext;
 import 'package:installm/features/voice/presentation/tiny_asr_model_picker.dart';
 import 'package:installm/features/home/presentation/composer_shortcuts.dart';
 import 'package:installm/core/nudges/post_reply_nudge.dart';
@@ -1532,11 +1534,19 @@ class _HomePageState extends ConsumerState<HomePage> {
                     onAttachFiles: () => unawaited(_attachDocuments()),
                   )
                 : null,
-            onMicPressed: () => unawaited(
-              ref
-                  .read(composerDictationProvider.notifier)
-                  .toggle(_messageController),
-            ),
+            onMicPressed: () {
+              final active = ref
+                  .read(conversationControllerProvider)
+                  .activeConversation;
+              final context = active == null || active.hasDefaultTitle
+                  ? null
+                  : TinyAsrContext(title: active.title);
+              unawaited(
+                ref
+                    .read(composerDictationProvider.notifier)
+                    .toggle(_messageController, context: context),
+              );
+            },
             micState: dictation.microphone,
             micElapsed: ref.watch(composerMicElapsedProvider),
           ),

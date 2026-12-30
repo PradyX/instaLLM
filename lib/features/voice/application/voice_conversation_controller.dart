@@ -5,6 +5,7 @@ import 'package:installm/features/conversations/presentation/conversation_contro
 import 'package:installm/features/home/presentation/home_controller.dart';
 import 'package:installm/features/model_selection/presentation/model_selection_controller.dart';
 import 'package:installm/features/voice/application/recording_controller.dart';
+import 'package:installm/features/voice/application/tiny_asr_live_controller.dart';
 import 'package:installm/features/voice/application/transcription_controller.dart';
 import 'package:installm/features/voice/application/tts_controller.dart';
 import 'package:installm/features/voice/data/microphone_recorder.dart';
@@ -326,6 +327,10 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
   /// start one.
   bool _advancing = false;
 
+  /// TinyASR's live session while the user is speaking.
+  TinyAsrLiveController? _liveController;
+  bool _liveListening = false;
+
   /// Starts listening, or explains what is missing.
   Future<void> start() async {
     if (_active) return;
@@ -353,6 +358,42 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
   /// the "I have finished talking" action.
   Future<void> finishTurn() async {
     if (!_active || state.stage != VoiceConversationStage.listening) return;
+
+    if (_liveListening) {
+      if (_advancing) return;
+      _advancing = true;
+      try {
+        final turn = _turn;
+        final live = _liveController;
+        _liveListening = false;
+        state = state.copyWith(
+          stage: VoiceConversationStage.transcribing,
+          statusText: 'Transcribing...',
+        );
+        final String transcript;
+        try {
+          transcript = (await live?.finish())?.trim() ?? '';
+        } catch (error) {
+          _liveController = null;
+          if (!_active || turn != _turn) return;
+          await _fail(_messageOf(error));
+          return;
+        }
+        _liveController = null;
+        if (!_active || turn != _turn) return;
+        if (transcript.isEmpty) {
+          await _listenAgain(
+            'Nothing was heard in that clip, so it was not sent. Speak again '
+            'when you are ready.',
+          );
+          return;
+        }
+        await _respond(transcript, turn);
+      } finally {
+        _advancing = false;
+      }
+      return;
+    }
 
     final recording = ref.read(recordingControllerProvider.notifier);
     _recording = recording;
@@ -383,6 +424,7 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
       ref.read(voiceTurnRunnerProvider).interrupt();
     } else if (stage == VoiceConversationStage.transcribing) {
       _turn++;
+      await _cancelLive();
       _transcription?.cancel();
     } else {
       // Already listening, or not running: nothing to interrupt.
@@ -416,6 +458,43 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
       clearError: true,
     );
 
+    final active = ref.read(conversationControllerProvider).activeConversation;
+    final context = active == null || active.hasDefaultTitle
+        ? null
+        : TinyAsrContext(title: active.title);
+
+    // TinyASR alone gets the live PCM session. Other engines keep the clip
+    // recorder below, unchanged.
+    final live = ref.read(tinyAsrLiveControllerProvider.notifier);
+    _liveListening = true;
+    final liveStarted = await live.start(
+      context: context,
+      onPartial: (partial) {
+        if (!ref.mounted || !_active || turn != _turn || !_liveListening) {
+          return;
+        }
+        state = state.copyWith(transcript: partial);
+      },
+      onLevel: (_) {},
+      onEou: (_) {},
+      onError: (error) {
+        if (ref.mounted) unawaited(_onLiveError(error, turn));
+      },
+      onLimit: () {
+        if (ref.mounted) unawaited(finishTurn());
+      },
+    );
+    if (!_active || turn != _turn) {
+      _liveListening = false;
+      if (liveStarted) await live.cancel();
+      return;
+    }
+    if (liveStarted) {
+      _liveController = live;
+      return;
+    }
+    _liveListening = false;
+
     final recording = ref.read(recordingControllerProvider.notifier);
     _recording = recording;
     await recording.start();
@@ -425,11 +504,26 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     if (failure != null) await _fail(failure);
   }
 
+  /// Handles an error from the live TinyASR session while listening.
+  Future<void> _onLiveError(Object error, int turn) async {
+    if (!_active || turn != _turn || !_liveListening) return;
+    _liveListening = false;
+    final live = _liveController;
+    _liveController = null;
+    try {
+      await live?.cancel();
+    } catch (_) {
+      // The session already failed; make sure the loop can report it.
+    }
+    if (!_active || turn != _turn) return;
+    await _fail(_messageOf(error));
+  }
+
   /// The clip is ready: the turn runs, whether the user ended it or the capture
   /// limit did.
   void _onRecordingChanged(RecordingState? previous, RecordingState next) {
     if (!_active || state.stage != VoiceConversationStage.listening) return;
-    if (next.isRecording) return;
+    if (_liveListening || next.isRecording) return;
 
     final clip = next.recordedPath;
     if (clip == null || clip.trim().isEmpty) return;
@@ -475,6 +569,20 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     }
 
     final said = result.transcript.trim();
+    if (said.isEmpty) {
+      await _listenAgain(
+        'Nothing was heard in that clip, so it was not sent. Speak again when '
+        'you are ready.',
+      );
+      return;
+    }
+    await _respond(said, turn);
+  }
+
+  /// Sends [transcript] to the chat, speaks the answer and listens again.
+  Future<void> _respond(String transcript, int turn) async {
+    if (!_active || turn != _turn) return;
+    final said = transcript.trim();
     if (said.isEmpty) {
       await _listenAgain(
         'Nothing was heard in that clip, so it was not sent. Speak again when '
@@ -558,11 +666,24 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     _recording?.clearRecording();
   }
 
+  Future<void> _cancelLive() async {
+    _liveListening = false;
+    final live = _liveController;
+    _liveController = null;
+    if (live == null) return;
+    try {
+      await live.cancel();
+    } catch (_) {
+      // The session is already closed or failing.
+    }
+  }
+
   /// Gives the microphone, the speaker and the flag back.
   Future<void> _teardown() async {
     _active = false;
     _turn++;
     _activeFlag.setActive(false);
+    await _cancelLive();
 
     final recording = _recording;
     if (recording != null && recording.isRecording) {
@@ -578,11 +699,14 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     }
   }
 
-  /// `Exception: something` reads badly in the UI, so the prefix is dropped.
+  /// `Exception: something` and `Bad state: something` read badly in the UI,
+  /// so the prefix is dropped.
   static String _messageOf(Object error) {
-    const prefix = 'Exception: ';
     final text = error.toString();
-    return text.startsWith(prefix) ? text.substring(prefix.length) : text;
+    for (final prefix in const ['Exception: ', 'Bad state: ']) {
+      if (text.startsWith(prefix)) return text.substring(prefix.length);
+    }
+    return text;
   }
 
   /// Gives the microphone and the speaker back when the screen goes away.
@@ -595,6 +719,10 @@ class VoiceConversationController extends Notifier<VoiceConversationState> {
     Future.microtask(() => flag.setActive(false));
 
     // Held references only: a provider must not be read while it is going away.
+    _liveListening = false;
+    final live = _liveController;
+    _liveController = null;
+    if (live != null) unawaited(live.cancel());
     final recording = _recording;
     if (recording != null) {
       if (recording.isRecording) {

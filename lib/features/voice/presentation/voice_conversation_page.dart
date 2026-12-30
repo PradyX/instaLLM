@@ -5,6 +5,7 @@ import 'package:installm/core/navigation/app_router.dart';
 import 'package:installm/features/conversations/domain/message.dart';
 import 'package:installm/features/home/presentation/home_controller.dart';
 import 'package:installm/features/voice/application/recording_controller.dart';
+import 'package:installm/features/voice/application/tiny_asr_live_controller.dart';
 import 'package:installm/features/voice/application/transcription_controller.dart';
 import 'package:installm/features/voice/application/tts_controller.dart';
 import 'package:installm/features/voice/application/voice_conversation_controller.dart';
@@ -116,6 +117,7 @@ class _VoiceConversationPageState extends ConsumerState<VoiceConversationPage> {
   ) {
     final tts = ref.watch(ttsControllerProvider);
     final recording = ref.watch(recordingControllerProvider);
+    final live = ref.watch(tinyAsrLiveControllerProvider);
     final isSpeaking = state.stage == VoiceConversationStage.speaking;
 
     final (label, icon, action) = switch (state.stage) {
@@ -146,12 +148,13 @@ class _VoiceConversationPageState extends ConsumerState<VoiceConversationPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (recording.isRecording)
+        if (recording.isRecording || live.active)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
-              'Recording ${_formatElapsed(recording.elapsed)} · up to '
-              '${maximumRecordingLength.inMinutes} min',
+              'Recording '
+              '${_formatElapsed(live.active ? live.elapsed : recording.elapsed)}'
+              ' · up to ${maximumRecordingLength.inMinutes} min',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: Theme.of(context).colorScheme.error,

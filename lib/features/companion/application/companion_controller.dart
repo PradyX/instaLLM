@@ -6,6 +6,7 @@ import 'package:installm/features/companion/application/companion_settings_contr
 import 'package:installm/features/companion/application/companion_transcriber.dart';
 import 'package:installm/features/companion/application/companion_turn_runner.dart';
 import 'package:installm/features/voice/application/recording_controller.dart';
+import 'package:installm/features/voice/application/tiny_asr_live_controller.dart';
 import 'package:installm/features/voice/data/tiny_asr_speech_service.dart'
     show TinyAsrContext;
 import 'package:installm/features/voice/application/tts_controller.dart';
@@ -177,6 +178,12 @@ class CompanionController extends Notifier<CompanionState> {
   StreamSubscription<double>? _levels;
   MicrophoneRecorder? _capturing;
 
+  /// TinyASR's live session, when the microphone is streaming into it.
+  TinyAsrLiveController? _liveController;
+  bool _liveListening = false;
+  double _eouConfidence = 0;
+  bool _starting = false;
+
   /// Ends the turn when the user pauses, and closes a follow-up nobody used.
   Timer? _endpoint;
 
@@ -192,6 +199,9 @@ class CompanionController extends Notifier<CompanionState> {
   /// How many readings in a row count as speech (about 180 ms at the meter's
   /// 60 ms interval).
   static const int speechRunToCount = 3;
+
+  /// End-of-turn confidence that lets a short pause end the turn sooner.
+  static const double eouStopThreshold = 0.85;
 
   /// Elapsed time while listening, counted in endpoint checks rather than
   /// wall-clock time: the check is what the pause is measured against, and a
@@ -220,10 +230,11 @@ class CompanionController extends Notifier<CompanionState> {
 
   /// Asks for the microphone and starts metering the input.
   Future<void> start({bool automatic = false}) async {
-    if (state.isListening || state.isBusy) return;
+    if (state.isListening || state.isBusy || _starting) return;
 
     // One capture at a time: dictation and the voice loop use the same device.
-    if (ref.read(recordingControllerProvider).isRecording) {
+    if (ref.read(recordingControllerProvider).isRecording ||
+        ref.read(tinyAsrLiveControllerProvider.notifier).isActive) {
       state = state.copyWith(
         errorMessage:
             'Another recording is using the microphone. Stop it, then open '
@@ -232,8 +243,48 @@ class CompanionController extends Notifier<CompanionState> {
       return;
     }
 
-    final recorder = ref.read(microphoneRecorderProvider);
+    _starting = true;
+    final turn = _turn;
     try {
+      // TinyASR alone gets the live PCM path. Every other engine starts the
+      // existing file recorder below, unchanged.
+      final live = ref.read(tinyAsrLiveControllerProvider.notifier);
+      _liveListening = true;
+      final liveStarted = await live.start(
+        context: TinyAsrContext(
+          title: ref.read(companionSettingsProvider).settings.name,
+        ),
+        onPartial: (partial) {
+          if (!ref.mounted || !_liveListening) return;
+          state = state.copyWith(heardPartial: partial);
+        },
+        onLevel: _onLevel,
+        onEou: (confidence) {
+          if (!ref.mounted || !_liveListening) return;
+          _eouConfidence = math.max(_eouConfidence, confidence);
+        },
+        onError: (error) {
+          if (ref.mounted) unawaited(_onLiveError(error));
+        },
+        onLimit: () {
+          if (ref.mounted) unawaited(stop());
+        },
+      );
+      if (!ref.mounted || turn != _turn) {
+        _liveListening = false;
+        if (liveStarted) await live.cancel();
+        return;
+      }
+      if (liveStarted) {
+        _liveController = live;
+        _capturing = null;
+        _eouConfidence = 0;
+        _enterListening(automatic: automatic);
+        return;
+      }
+      _liveListening = false;
+
+      final recorder = ref.read(microphoneRecorderProvider);
       if (!await recorder.requestPermission()) {
         if (!ref.mounted) return;
         state = state.copyWith(
@@ -245,26 +296,13 @@ class CompanionController extends Notifier<CompanionState> {
       }
 
       await recorder.start();
-      if (!ref.mounted) {
+      if (!ref.mounted || turn != _turn) {
         await recorder.cancel();
         return;
       }
 
       _capturing = recorder;
-      _heardSpeech = false;
-      _speechRun = 0;
-      _quietChecks = 0;
-      _openChecks = 0;
-      _resumeAfterTurn = false;
-      _autoStarted = automatic;
-      state = state.copyWith(
-        phase: CompanionPhase.listening,
-        levels: _silentLevels,
-        clearError: true,
-        clearNotice: true,
-      );
-      _endpoint?.cancel();
-      _endpoint = Timer.periodic(_endpointCheck, (_) => _checkEndpoint());
+      _enterListening(automatic: automatic);
       _levels = recorder
           .amplitudes(interval: _levelInterval)
           .listen(
@@ -276,9 +314,31 @@ class CompanionController extends Notifier<CompanionState> {
             },
           );
     } catch (error) {
+      _liveListening = false;
       if (!ref.mounted) return;
       state = state.copyWith(errorMessage: _failureMessage(error));
+    } finally {
+      _starting = false;
     }
+  }
+
+  /// Moves the page into listening and starts the pause timer.
+  void _enterListening({required bool automatic}) {
+    _heardSpeech = false;
+    _speechRun = 0;
+    _quietChecks = 0;
+    _openChecks = 0;
+    _resumeAfterTurn = false;
+    _autoStarted = automatic;
+    state = state.copyWith(
+      phase: CompanionPhase.listening,
+      levels: _silentLevels,
+      transcriptionProgress: null,
+      clearError: true,
+      clearNotice: true,
+    );
+    _endpoint?.cancel();
+    _endpoint = Timer.periodic(_endpointCheck, (_) => _checkEndpoint());
   }
 
   /// Ends the capture and runs the turn: words, answer, then the answer aloud.
@@ -288,6 +348,9 @@ class CompanionController extends Notifier<CompanionState> {
     final turn = ++_turn;
     final recorder = _capturing;
     _capturing = null;
+    final live = _liveListening ? _liveController : null;
+    _liveListening = false;
+    _eouConfidence = 0;
 
     // The device is stopped first: a stop must never wait on the meter's
     // subscription going away.
@@ -296,6 +359,48 @@ class CompanionController extends Notifier<CompanionState> {
     if (subscription != null) unawaited(subscription.cancel());
     _endpoint?.cancel();
     _endpoint = null;
+
+    if (live != null) {
+      if (!_heardSpeech) {
+        if (identical(_liveController, live)) _liveController = null;
+        await live.cancel();
+        if (!ref.mounted || turn != _turn) return;
+        state = state.copyWith(
+          phase: CompanionPhase.idle,
+          levels: _silentLevels,
+          heardPartial: '',
+          noticeMessage: 'Nothing was heard. Tap the pill and speak.',
+        );
+        return;
+      }
+
+      state = state.copyWith(
+        phase: CompanionPhase.transcribing,
+        levels: _silentLevels,
+        transcriptionProgress: null,
+        clearError: true,
+        clearNotice: true,
+      );
+      final String transcript;
+      try {
+        transcript = (await live.finish())?.trim() ?? '';
+      } catch (error) {
+        if (identical(_liveController, live)) _liveController = null;
+        if (!ref.mounted || turn != _turn) return;
+        state = state.copyWith(
+          phase: CompanionPhase.idle,
+          heardPartial: '',
+          transcriptionProgress: null,
+          errorMessage: _messageOf(error),
+        );
+        return;
+      }
+      if (identical(_liveController, live)) _liveController = null;
+      if (!ref.mounted || turn != _turn) return;
+      state = state.copyWith(heardPartial: '', transcriptionProgress: null);
+      await _completeTurn(transcript, turn);
+      return;
+    }
 
     String? clipPath;
     try {
@@ -378,7 +483,13 @@ class CompanionController extends Notifier<CompanionState> {
 
     if (!ref.mounted || turn != _turn) return;
     state = state.copyWith(heardPartial: '', transcriptionProgress: null);
-    if (transcript.trim().isEmpty) {
+    await _completeTurn(transcript.trim(), turn);
+  }
+
+  /// Answers [transcript] aloud and reopens the microphone for a follow-up.
+  Future<void> _completeTurn(String transcript, int turn) async {
+    if (!ref.mounted || turn != _turn) return;
+    if (transcript.isEmpty) {
       state = state.copyWith(
         phase: CompanionPhase.idle,
         noticeMessage:
@@ -538,7 +649,11 @@ class CompanionController extends Notifier<CompanionState> {
 
     if (_heardSpeech) {
       _quietChecks++;
-      if (_quietChecks * checkMs >= pause.inMilliseconds) unawaited(stop());
+      final paused = _quietChecks * checkMs >= pause.inMilliseconds;
+      // A confident end-of-turn lets a short pause finish the turn sooner.
+      final endedByEou =
+          _eouConfidence >= eouStopThreshold && _quietChecks >= 1;
+      if (paused || endedByEou) unawaited(stop());
       return;
     }
 
@@ -561,17 +676,59 @@ class CompanionController extends Notifier<CompanionState> {
 
     final recorder = _capturing;
     _capturing = null;
+    _liveListening = false;
+    _eouConfidence = 0;
+    final live = _liveController;
+    _liveController = null;
     final subscription = _levels;
     _levels = null;
     if (subscription != null) unawaited(subscription.cancel());
 
     try {
-      await recorder?.cancel();
+      if (live != null) {
+        await live.cancel();
+      } else {
+        await recorder?.cancel();
+      }
     } catch (_) {
       // Closing a microphone that heard nothing has nothing to report.
     }
     if (!ref.mounted) return;
-    state = state.copyWith(phase: CompanionPhase.idle, levels: _silentLevels);
+    state = state.copyWith(
+      phase: CompanionPhase.idle,
+      levels: _silentLevels,
+      heardPartial: '',
+    );
+  }
+
+  /// Handles an error from the live TinyASR session while listening.
+  Future<void> _onLiveError(Object error) async {
+    if (!ref.mounted || !state.isListening) return;
+    _turn++;
+    _resumeAfterTurn = false;
+    _autoStarted = false;
+    _endpoint?.cancel();
+    _endpoint = null;
+    final live = _liveController;
+    _liveController = null;
+    _liveListening = false;
+    _eouConfidence = 0;
+    final subscription = _levels;
+    _levels = null;
+    if (subscription != null) unawaited(subscription.cancel());
+    try {
+      await live?.cancel();
+    } catch (_) {
+      // The session already failed; make sure the page can recover.
+    }
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      phase: CompanionPhase.idle,
+      levels: _silentLevels,
+      heardPartial: '',
+      transcriptionProgress: null,
+      errorMessage: _messageOf(error),
+    );
   }
 
   /// Releases the microphone without touching state: the provider is gone, so
@@ -583,6 +740,12 @@ class CompanionController extends Notifier<CompanionState> {
     final subscription = _levels;
     _levels = null;
     if (subscription != null) unawaited(subscription.cancel());
+
+    _liveListening = false;
+    _eouConfidence = 0;
+    final live = _liveController;
+    _liveController = null;
+    if (live != null) unawaited(live.cancel());
 
     final recorder = _capturing;
     _capturing = null;

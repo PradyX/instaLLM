@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:installm/core/settings/voice_settings_provider.dart';
 import 'package:installm/core/widgets/chat_composer.dart' show ComposerMicState;
 import 'package:installm/features/voice/application/recording_controller.dart';
+import 'package:installm/features/voice/application/tiny_asr_live_controller.dart';
 import 'package:installm/features/voice/application/transcription_controller.dart';
 import 'package:installm/features/voice/data/platform_speech_service.dart';
 import 'package:installm/features/voice/data/tiny_asr_speech_service.dart'
@@ -76,6 +77,8 @@ final composerMicElapsedProvider = Provider<Duration?>((ref) {
   if (ref.watch(composerDictationProvider).stage != DictationStage.recording) {
     return null;
   }
+  final live = ref.watch(tinyAsrLiveControllerProvider);
+  if (live.active) return live.elapsed;
   return ref.watch(recordingControllerProvider).elapsed;
 });
 
@@ -114,6 +117,16 @@ class ComposerDictationController extends Notifier<DictationState> {
   /// Names to bias TinyASR toward for the clip being recorded.
   TinyAsrContext? _context;
 
+  /// TinyASR's live session while dictation is streaming.
+  TinyAsrLiveController? _live;
+  bool _liveListening = false;
+
+  /// The field text before a live preview, and the preview last written, so a
+  /// preview can be removed cleanly before the final words are inserted.
+  TextEditingController? _previewTarget;
+  String _previewBase = '';
+  String _previewText = '';
+
   /// Opens the mic when idle, finishes and inserts when open.
   Future<void> toggle(
     TextEditingController target, {
@@ -127,7 +140,11 @@ class ComposerDictationController extends Notifier<DictationState> {
       case DictationStage.listening:
         await _finishPlatform(target);
       case DictationStage.recording:
-        await _finishLocal(target);
+        if (_liveListening) {
+          await _finishLive(target);
+        } else {
+          await _finishLocal(target);
+        }
       case DictationStage.transcribing:
         break;
     }
@@ -155,6 +172,46 @@ class ComposerDictationController extends Notifier<DictationState> {
       );
       return;
     }
+    // TinyASR alone gets the live PCM session. Whisper and device speech keep
+    // their existing paths below, unchanged.
+    if (engine == SttEngine.tinyasr) {
+      _starting = true;
+      final live = ref.read(tinyAsrLiveControllerProvider.notifier);
+      final bool started;
+      try {
+        started = await live.start(
+          context: _context,
+          onPartial: (partial) {
+            if (ref.mounted && _liveListening) _showPreview(partial);
+          },
+          onLevel: (_) {},
+          onEou: (_) {},
+          onError: (error) {
+            if (ref.mounted) unawaited(_liveFailed(error));
+          },
+          onLimit: () {
+            if (ref.mounted) unawaited(toggle(target));
+          },
+        );
+      } finally {
+        _starting = false;
+      }
+      if (!ref.mounted) {
+        if (started) await live.cancel();
+        return;
+      }
+      if (started) {
+        _live = live;
+        _liveListening = true;
+        _target = target;
+        _previewTarget = target;
+        _previewBase = target.text;
+        _previewText = target.text;
+        state = const DictationState(stage: DictationStage.recording);
+        return;
+      }
+    }
+
     await ref.read(recordingControllerProvider.notifier).start();
     if (!ref.mounted) return;
     final recording = ref.read(recordingControllerProvider);
@@ -170,7 +227,11 @@ class ComposerDictationController extends Notifier<DictationState> {
   /// Finishes a clip the recorder ended on its own, such as at the capture
   /// limit, so a closed microphone never leaves the mic showing work.
   void _recorderChanged(RecordingState? previous, RecordingState next) {
-    if (_finishing || state.stage != DictationStage.recording) return;
+    if (_finishing ||
+        _liveListening ||
+        state.stage != DictationStage.recording) {
+      return;
+    }
     if (!(previous?.isRecording ?? false) || next.isRecording) return;
     final target = _target;
     if (target == null) return;
@@ -245,6 +306,106 @@ class ComposerDictationController extends Notifier<DictationState> {
     } finally {
       _finishing = false;
     }
+  }
+
+  /// Shows live words in the field without losing what was already typed.
+  void _showPreview(String partial) {
+    final target = _previewTarget;
+    if (target == null) return;
+    if (target.text != _previewText && target.text != _previewBase) return;
+    final spoken = partial.trim();
+    final base = _previewBase;
+    final next = spoken.isEmpty
+        ? base
+        : base.isEmpty
+        ? spoken
+        : base.endsWith(' ') || base.endsWith('\n')
+        ? '$base$spoken'
+        : '$base $spoken';
+    _previewText = next;
+    _setText(target, next);
+  }
+
+  /// Stops live dictation, removes any preview and inserts the final words.
+  Future<void> _finishLive(TextEditingController target) async {
+    if (_finishing) return;
+    _finishing = true;
+    try {
+      final live = _live;
+      _live = null;
+      _liveListening = false;
+      state = const DictationState(stage: DictationStage.transcribing);
+      final previewUnchanged = target.text == _previewText;
+      final base = _previewBase;
+      final String transcript;
+      try {
+        transcript = (await live?.finish())?.trim() ?? '';
+      } catch (error) {
+        if (previewUnchanged) _setText(target, base);
+        _clearPreview();
+        _target = null;
+        _context = null;
+        if (!ref.mounted) return;
+        state = DictationState(errorMessage: _messageOf(error));
+        return;
+      }
+      if (previewUnchanged) _setText(target, base);
+      _clearPreview();
+      _target = null;
+      _context = null;
+      if (!ref.mounted) return;
+      if (transcript.isEmpty) {
+        state = const DictationState(errorMessage: 'No speech was recognized.');
+        return;
+      }
+      _insert(target, transcript);
+      state = const DictationState();
+    } finally {
+      _finishing = false;
+    }
+  }
+
+  /// Handles an error from the live TinyASR session.
+  Future<void> _liveFailed(Object error) async {
+    if (!_liveListening) return;
+    _liveListening = false;
+    final live = _live;
+    _live = null;
+    final target = _previewTarget;
+    final restore = target != null && target.text == _previewText;
+    final base = _previewBase;
+    _clearPreview();
+    _target = null;
+    _context = null;
+    if (restore) _setText(target, base);
+    try {
+      await live?.cancel();
+    } catch (_) {
+      // The session already failed; the field is already restored.
+    }
+    if (!ref.mounted) return;
+    state = DictationState(errorMessage: _messageOf(error));
+  }
+
+  void _clearPreview() {
+    _previewTarget = null;
+    _previewBase = '';
+    _previewText = '';
+  }
+
+  static void _setText(TextEditingController target, String text) {
+    target.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+  }
+
+  static String _messageOf(Object error) {
+    final text = error.toString();
+    for (final prefix in const ['Exception: ', 'Bad state: ']) {
+      if (text.startsWith(prefix)) return text.substring(prefix.length);
+    }
+    return text;
   }
 
   /// Keeps a recognizer's explanation to a length a snackbar can show.

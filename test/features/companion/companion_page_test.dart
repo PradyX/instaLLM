@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,14 +13,21 @@ import 'package:installm/features/companion/domain/companion_settings.dart';
 import 'package:installm/features/companion/presentation/companion_page.dart';
 import 'package:installm/features/model_selection/domain/llm_model.dart';
 import 'package:installm/features/model_selection/presentation/chat_models_provider.dart';
+import 'package:installm/core/settings/voice_settings_provider.dart';
 import 'package:installm/features/voice/application/recording_controller.dart';
+import 'package:installm/features/voice/application/tiny_asr_live_controller.dart';
 import 'package:installm/features/voice/application/tiny_asr_models_controller.dart';
 import 'package:installm/features/voice/application/transcription_controller.dart'
     show missingTinyAsrModelMessage, missingWhisperModelMessage;
 import 'package:installm/features/voice/application/tts_controller.dart';
 import 'package:installm/features/voice/data/microphone_recorder.dart';
+import 'package:installm/features/voice/data/tiny_asr_model_service.dart';
 import 'package:installm/features/voice/data/tiny_asr_speech_service.dart'
-    show TinyAsrContext;
+    show
+        TinyAsrContext,
+        TinyAsrLiveRunner,
+        TinyAsrLiveSession,
+        tinyAsrLiveRunnerProvider;
 import 'package:installm/features/voice/data/platform_tts_service.dart';
 import 'package:installm/features/voice/domain/speech_voice.dart';
 import 'package:installm/i18n/strings.g.dart';
@@ -76,6 +84,92 @@ class _FakeRecorder implements MicrophoneRecorder {
 class _RefusingRecorder extends _FakeRecorder {
   @override
   Future<bool> requestPermission() async => false;
+}
+
+/// A recorder that can also stream PCM, for the TinyASR live path.
+class _LiveRecorder extends _FakeRecorder implements PcmMicrophoneRecorder {
+  final StreamController<Float32List> _pcm =
+      StreamController<Float32List>.broadcast();
+  int pcmStartCalls = 0;
+  int pcmStopCalls = 0;
+  int pcmCancelCalls = 0;
+
+  void emitPcm(Float32List samples) => _pcm.add(samples);
+
+  @override
+  Future<Stream<Float32List>> startPcmStream() async {
+    pcmStartCalls++;
+    return _pcm.stream;
+  }
+
+  @override
+  Future<void> stopPcmStream() async => pcmStopCalls++;
+
+  @override
+  Future<void> cancelPcmStream() async => pcmCancelCalls++;
+}
+
+class _LiveVoiceSettings extends VoiceSettingsNotifier {
+  @override
+  VoiceSettingsState build() =>
+      const VoiceSettingsState(sttEngine: SttEngine.tinyasr);
+}
+
+class _FakeLiveSession implements TinyAsrLiveSession {
+  _FakeLiveSession({this.finalText = 'what is the time'});
+
+  final String finalText;
+  final StreamController<String> partialsController =
+      StreamController<String>.broadcast();
+  final StreamController<double> eouController =
+      StreamController<double>.broadcast();
+  final StreamController<String> errorsController =
+      StreamController<String>.broadcast();
+  int finishCalls = 0;
+  int cancelCalls = 0;
+
+  @override
+  Stream<String> get partials => partialsController.stream;
+
+  @override
+  Stream<double> get endOfTurnConfidence => eouController.stream;
+
+  @override
+  Stream<String> get errors => errorsController.stream;
+
+  @override
+  void push(Float32List samples) {}
+
+  @override
+  Future<String> finish() async {
+    finishCalls++;
+    return finalText;
+  }
+
+  @override
+  Future<void> cancel() async => cancelCalls++;
+}
+
+class _FakeLiveRunner implements TinyAsrLiveRunner {
+  _FakeLiveRunner(this.session);
+
+  final _FakeLiveSession session;
+  int startCalls = 0;
+  TinyAsrContext? context;
+
+  @override
+  Future<TinyAsrLiveSession> start({
+    required List<String> modelPaths,
+    required String vadPath,
+    required String tinylidPath,
+    required String audioPath,
+    String? paragraphPath,
+    TinyAsrContext? context,
+  }) async {
+    startCalls++;
+    this.context = context;
+    return session;
+  }
 }
 
 /// Speech model that hears whatever the test says it heard.
@@ -523,6 +617,72 @@ void main() {
     // The words say where the model is; the button is the way there.
     expect(find.text(missingWhisperModelMessage), findsOneWidget);
     expect(find.text('Open voice settings'), findsOneWidget);
+  });
+
+  testWidgets('TinyASR streams live words and ends on confident eou', (
+    tester,
+  ) async {
+    _useSettings();
+    final recorder = _LiveRecorder();
+    final session = _FakeLiveSession(finalText: 'what is the time');
+    final liveRunner = _FakeLiveRunner(session);
+    final runner = _FakeRunner(reply: 'It is just after nine.');
+    final speech = _FakeSpeechEngine();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          microphoneRecorderProvider.overrideWithValue(recorder),
+          voiceSettingsProvider.overrideWith(_LiveVoiceSettings.new),
+          tinyAsrLiveRunnerProvider.overrideWithValue(liveRunner),
+          tinyAsrInstalledModelsResolverProvider.overrideWithValue(
+            () async => const InstalledTinyAsrModels(
+              models: [],
+              vadPath: '/vad',
+              lidPath: '/lid',
+            ),
+          ),
+          tinyAsrModelsProvider.overrideWith(_EmptyTinyAsrModels.new),
+          companionSettingsStoreProvider.overrideWith((ref) async => _store),
+          companionTranscriberProvider.overrideWithValue(_FakeTranscriber()),
+          companionTurnRunnerProvider.overrideWithValue(runner),
+          speechSynthesisEngineProvider.overrideWithValue(speech),
+          chatModelsProvider.overrideWithValue(const <LlmModel>[]),
+          selectedChatModelProvider.overrideWithValue(null),
+        ],
+        child: TranslationProvider(child: MaterialApp(home: CompanionPage())),
+      ),
+    );
+    await _settle(tester);
+
+    await tester.tap(find.text('Ready'));
+    await _settle(tester);
+    expect(recorder.startCalls, 0);
+    expect(recorder.pcmStartCalls, 1);
+    expect(liveRunner.startCalls, 1);
+    expect(liveRunner.context?.title, 'Ada');
+    expect(find.text('Listening…'), findsOneWidget);
+
+    recorder.emitPcm(Float32List(160));
+    await tester.pump(const Duration(milliseconds: 60));
+    for (var reading = 0; reading < 3; reading++) {
+      recorder.emitPcm(Float32List.fromList(List.filled(160, 0.8)));
+      await tester.pump(const Duration(milliseconds: 60));
+    }
+    session.partialsController.add('what is');
+    await tester.pump();
+    expect(find.text('what is'), findsOneWidget);
+
+    session.eouController.add(0.95);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+    await _settle(tester);
+
+    expect(recorder.pcmStopCalls, 1);
+    expect(session.finishCalls, 1);
+    expect(runner.transcripts, ['what is the time']);
+    expect(speech.spoken, ['It is just after nine.']);
+    expect(find.text('what is the time'), findsOneWidget);
   });
 
   testWidgets('shows live words and progress while a turn decodes', (

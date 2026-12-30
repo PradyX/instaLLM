@@ -11,9 +11,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:installm/core/services/app_storage_service.dart';
 import 'package:installm/core/services/model_storage_service.dart';
 import 'package:installm/core/settings/voice_settings_provider.dart';
+import 'package:installm/features/voice/application/recording_controller.dart';
+import 'package:installm/features/voice/application/tiny_asr_live_controller.dart';
 import 'package:installm/features/voice/application/transcription_controller.dart';
 import 'package:installm/features/voice/application/tiny_asr_models_controller.dart';
 import 'package:installm/features/voice/application/whisper_models_controller.dart';
+import 'package:installm/features/voice/data/microphone_recorder.dart';
 import 'package:installm/features/voice/data/tiny_asr_model_service.dart';
 import 'package:installm/features/voice/data/tiny_asr_speech_service.dart';
 import 'package:installm/features/voice/domain/tiny_asr_model_option.dart';
@@ -187,6 +190,44 @@ void main() {
       );
       expect(buffer.transcript, 'First sentence.\nSecond.');
     });
+
+    test('reports end-of-turn confidence from the p field', () {
+      final buffer = TinyAsrEventBuffer();
+      final confidences = <double>[];
+      buffer.apply(
+        jsonEncode([
+          {'type': 'eou', 'at': 3.64, 'p': 0.723},
+        ]),
+        session: true,
+        onEou: confidences.add,
+      );
+      expect(confidences, [0.723]);
+    });
+
+    test(
+      'decodes PCM16 bytes and meters samples without losing a split sample',
+      () {
+        final carry = <int>[];
+        final first = decodePcm16ToFloat32(
+          Uint8List.fromList([0x00, 0x40, 0x00]),
+          carry: carry,
+        );
+        expect(first.length, 1);
+        expect(first.first, closeTo(0.5, 0.0001));
+        expect(carry, [0x00]);
+        final second = decodePcm16ToFloat32(
+          Uint8List.fromList([0xc0, 0x00]),
+          carry: carry,
+        );
+        expect(second.length, 1);
+        expect(second.first, closeTo(-0.5, 0.0001));
+        expect(microphoneLevelFromSamples(Float32List(0)), 0);
+        expect(
+          microphoneLevelFromSamples(Float32List.fromList([0.5, -0.5])),
+          greaterThan(0),
+        );
+      },
+    );
 
     test('picks threads from the fastest core cluster', () {
       expect(
@@ -679,6 +720,288 @@ void main() {
       },
     );
   });
+
+  group('TinyAsrLiveController', () {
+    ProviderContainer containerWith({
+      SttEngine engine = SttEngine.tinyasr,
+      required MicrophoneRecorder recorder,
+      required TinyAsrLiveRunner runner,
+      Future<InstalledTinyAsrModels?> Function()? models,
+    }) {
+      final container = ProviderContainer(
+        overrides: [
+          voiceSettingsProvider.overrideWith(() => _LiveVoiceSettings(engine)),
+          microphoneRecorderProvider.overrideWithValue(recorder),
+          tinyAsrLiveRunnerProvider.overrideWithValue(runner),
+          tinyAsrInstalledModelsResolverProvider.overrideWithValue(
+            models ??
+                () async => const InstalledTinyAsrModels(
+                  models: [],
+                  vadPath: '/vad',
+                  lidPath: '/lid',
+                ),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      return container;
+    }
+
+    test(
+      'streams microphone chunks into the session and returns final words',
+      () async {
+        final recorder = _FakePcmRecorder();
+        final session = _FakeLiveSession(finalText: 'hello live world');
+        final runner = _FakeLiveRunner(session);
+        final container = containerWith(recorder: recorder, runner: runner);
+        final controller = container.read(
+          tinyAsrLiveControllerProvider.notifier,
+        );
+        final partials = <String>[];
+        final levels = <double>[];
+        final eous = <double>[];
+
+        final started = await controller.start(
+          context: const TinyAsrContext(title: 'Ada'),
+          onPartial: partials.add,
+          onLevel: levels.add,
+          onEou: eous.add,
+          onError: (_) {},
+        );
+        expect(started, isTrue);
+        expect(runner.startCalls, 1);
+        expect(runner.context?.title, 'Ada');
+        expect(recorder.pcmStartCalls, 1);
+        expect(recorder.startCalls, 0);
+
+        recorder.emitPcm(Float32List.fromList([0.25, -0.25]));
+        await Future<void>.delayed(Duration.zero);
+        expect(session.pushed, hasLength(1));
+        expect(levels.single, greaterThan(0));
+
+        session.partialsController.add('hello live');
+        session.eouController.add(0.9);
+        await Future<void>.delayed(Duration.zero);
+        expect(partials, ['hello live']);
+        expect(controller.state.partial, 'hello live');
+        expect(eous, [0.9]);
+
+        final text = await controller.finish();
+        expect(text, 'hello live world');
+        expect(recorder.pcmStopCalls, 1);
+        expect(controller.isActive, isFalse);
+      },
+    );
+
+    test('stays off for other speech engines and non-PCM recorders', () async {
+      final whisperRecorder = _FakePcmRecorder();
+      final whisperRunner = _FakeLiveRunner(_FakeLiveSession());
+      final whisper = containerWith(
+        engine: SttEngine.whisper,
+        recorder: whisperRecorder,
+        runner: whisperRunner,
+      );
+      final startedWhisper = await whisper
+          .read(tinyAsrLiveControllerProvider.notifier)
+          .start(
+            onPartial: (_) {},
+            onLevel: (_) {},
+            onEou: (_) {},
+            onError: (_) {},
+          );
+      expect(startedWhisper, isFalse);
+      expect(whisperRecorder.pcmStartCalls, 0);
+      expect(whisperRunner.startCalls, 0);
+
+      final fileOnlyRecorder = _FakeFileOnlyRecorder();
+      final tinyRunner = _FakeLiveRunner(_FakeLiveSession());
+      final tiny = containerWith(
+        recorder: fileOnlyRecorder,
+        runner: tinyRunner,
+      );
+      final startedClip = await tiny
+          .read(tinyAsrLiveControllerProvider.notifier)
+          .start(
+            onPartial: (_) {},
+            onLevel: (_) {},
+            onEou: (_) {},
+            onError: (_) {},
+          );
+      expect(startedClip, isFalse);
+      expect(fileOnlyRecorder.startCalls, 0);
+      expect(tinyRunner.startCalls, 0);
+    });
+
+    test(
+      'falls back cleanly when the microphone stream cannot start',
+      () async {
+        final recorder = _FakePcmRecorder(failStream: true);
+        final session = _FakeLiveSession();
+        final runner = _FakeLiveRunner(session);
+        final container = containerWith(recorder: recorder, runner: runner);
+        final started = await container
+            .read(tinyAsrLiveControllerProvider.notifier)
+            .start(
+              onPartial: (_) {},
+              onLevel: (_) {},
+              onEou: (_) {},
+              onError: (_) {},
+            );
+        expect(started, isFalse);
+        expect(session.cancelCalls, 1);
+      },
+    );
+  });
+}
+
+class _LiveVoiceSettings extends VoiceSettingsNotifier {
+  _LiveVoiceSettings(this.engine);
+
+  final SttEngine engine;
+
+  @override
+  VoiceSettingsState build() => VoiceSettingsState(sttEngine: engine);
+}
+
+class _FakePcmRecorder implements MicrophoneRecorder, PcmMicrophoneRecorder {
+  _FakePcmRecorder({this.failStream = false});
+
+  final bool failStream;
+  final StreamController<Float32List> _pcm =
+      StreamController<Float32List>.broadcast();
+  int startCalls = 0;
+  int pcmStartCalls = 0;
+  int pcmStopCalls = 0;
+  int pcmCancelCalls = 0;
+
+  void emitPcm(Float32List samples) => _pcm.add(samples);
+
+  @override
+  Future<bool> requestPermission() async => true;
+
+  @override
+  Future<String> start() async {
+    startCalls++;
+    return '/tmp/clip.wav';
+  }
+
+  @override
+  Future<String?> stop() async => '/tmp/clip.wav';
+
+  @override
+  Future<void> cancel() async {}
+
+  @override
+  Future<void> deleteRecording(String path) async {}
+
+  @override
+  Stream<double> amplitudes({
+    Duration interval = const Duration(milliseconds: 60),
+  }) => const Stream<double>.empty();
+
+  @override
+  Future<Stream<Float32List>> startPcmStream() async {
+    pcmStartCalls++;
+    if (failStream) throw StateError('stream unavailable');
+    return _pcm.stream;
+  }
+
+  @override
+  Future<void> stopPcmStream() async => pcmStopCalls++;
+
+  @override
+  Future<void> cancelPcmStream() async => pcmCancelCalls++;
+
+  @override
+  void dispose() {}
+}
+
+class _FakeFileOnlyRecorder implements MicrophoneRecorder {
+  int startCalls = 0;
+
+  @override
+  Future<bool> requestPermission() async => true;
+
+  @override
+  Future<String> start() async {
+    startCalls++;
+    return '/tmp/clip.wav';
+  }
+
+  @override
+  Future<String?> stop() async => '/tmp/clip.wav';
+
+  @override
+  Future<void> cancel() async {}
+
+  @override
+  Future<void> deleteRecording(String path) async {}
+
+  @override
+  Stream<double> amplitudes({
+    Duration interval = const Duration(milliseconds: 60),
+  }) => const Stream<double>.empty();
+
+  @override
+  void dispose() {}
+}
+
+class _FakeLiveSession implements TinyAsrLiveSession {
+  _FakeLiveSession({this.finalText = ''});
+
+  final String finalText;
+  final StreamController<String> partialsController =
+      StreamController<String>.broadcast();
+  final StreamController<double> eouController =
+      StreamController<double>.broadcast();
+  final StreamController<String> errorsController =
+      StreamController<String>.broadcast();
+  final List<Float32List> pushed = [];
+  int finishCalls = 0;
+  int cancelCalls = 0;
+
+  @override
+  Stream<String> get partials => partialsController.stream;
+
+  @override
+  Stream<double> get endOfTurnConfidence => eouController.stream;
+
+  @override
+  Stream<String> get errors => errorsController.stream;
+
+  @override
+  void push(Float32List samples) => pushed.add(samples);
+
+  @override
+  Future<String> finish() async {
+    finishCalls++;
+    return finalText;
+  }
+
+  @override
+  Future<void> cancel() async => cancelCalls++;
+}
+
+class _FakeLiveRunner implements TinyAsrLiveRunner {
+  _FakeLiveRunner(this.session);
+
+  final _FakeLiveSession session;
+  int startCalls = 0;
+  TinyAsrContext? context;
+
+  @override
+  Future<TinyAsrLiveSession> start({
+    required List<String> modelPaths,
+    required String vadPath,
+    required String tinylidPath,
+    required String audioPath,
+    String? paragraphPath,
+    TinyAsrContext? context,
+  }) async {
+    startCalls++;
+    this.context = context;
+    return session;
+  }
 }
 
 /// A storage that writes a prepared gzip archive for any requested download.

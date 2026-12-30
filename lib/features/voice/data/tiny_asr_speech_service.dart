@@ -157,6 +157,591 @@ final tinyAsrRunnerProvider = Provider<TinyAsrRunner>((ref) {
   return runner;
 });
 
+/// One TinyASR session that decodes microphone PCM while the user speaks.
+///
+/// Partial words and end-of-turn confidence arrive on their streams. [finish]
+/// flushes the last audio and returns the final text; [cancel] releases the
+/// session and discards what it heard.
+abstract class TinyAsrLiveSession {
+  Stream<String> get partials;
+  Stream<double> get endOfTurnConfidence;
+  Stream<String> get errors;
+
+  /// Adds mono 16 kHz samples to the live session.
+  void push(Float32List samples);
+
+  /// Ends the session and returns its final text.
+  Future<String> finish();
+
+  /// Ends the session without returning text and frees native memory.
+  Future<void> cancel();
+}
+
+/// Creates live TinyASR sessions over microphone PCM.
+abstract class TinyAsrLiveRunner {
+  Future<TinyAsrLiveSession> start({
+    required List<String> modelPaths,
+    required String vadPath,
+    required String tinylidPath,
+    required String audioPath,
+    String? paragraphPath,
+    TinyAsrContext? context,
+  });
+}
+
+/// Live TinyASR through the bundled library, on its own worker isolate.
+class TinyAsrFfiLiveRunner implements TinyAsrLiveRunner {
+  TinyAsrFfiLiveRunner({String? libraryPath}) : _libraryPath = libraryPath;
+
+  final String? _libraryPath;
+
+  @override
+  Future<TinyAsrLiveSession> start({
+    required List<String> modelPaths,
+    required String vadPath,
+    required String tinylidPath,
+    required String audioPath,
+    String? paragraphPath,
+    TinyAsrContext? context,
+  }) async {
+    final session = _TinyAsrFfiLiveSession({
+      'modelPaths': modelPaths,
+      'vadPath': vadPath,
+      'tinylidPath': tinylidPath,
+      'audioPath': audioPath,
+      'paragraphPath': paragraphPath,
+      'contextTitle': context?.title,
+      'contextDescription': context?.description,
+      'contextCaption': context?.caption,
+      'libraryPath': _libraryPath,
+    });
+    try {
+      await session._open();
+      return session;
+    } catch (_) {
+      session._close();
+      rethrow;
+    }
+  }
+}
+
+final tinyAsrLiveRunnerProvider = Provider<TinyAsrLiveRunner>((ref) {
+  return TinyAsrFfiLiveRunner();
+});
+
+class _TinyAsrFfiLiveSession implements TinyAsrLiveSession {
+  _TinyAsrFfiLiveSession(this._job) {
+    _subscription = _events.listen(_onMessage);
+  }
+
+  final Map<String, Object?> _job;
+  final ReceivePort _events = ReceivePort();
+  final StreamController<String> _partials =
+      StreamController<String>.broadcast();
+  final StreamController<double> _eou = StreamController<double>.broadcast();
+  final StreamController<String> _errors = StreamController<String>.broadcast();
+  final Completer<SendPort> _ready = Completer<SendPort>();
+  final Completer<String> _done = Completer<String>();
+  final Completer<void> _cancelled = Completer<void>();
+
+  late final StreamSubscription<dynamic> _subscription;
+  SendPort? _commands;
+  bool _closed = false;
+  bool _streamsClosed = false;
+  bool _cancelSent = false;
+
+  @override
+  Stream<String> get partials => _partials.stream;
+
+  @override
+  Stream<double> get endOfTurnConfidence => _eou.stream;
+
+  @override
+  Stream<String> get errors => _errors.stream;
+
+  Future<void> _open() async {
+    await Isolate.spawn<Map<String, Object?>>(_tinyAsrLiveIsolateMain, {
+      ..._job,
+      'port': _events.sendPort,
+    });
+    _commands = await _ready.future;
+  }
+
+  void _onMessage(dynamic message) {
+    if (message is! Map || _closed) return;
+    switch (message['type']) {
+      case 'ready':
+        final port = message['port'];
+        if (port is SendPort && !_ready.isCompleted) _ready.complete(port);
+      case 'partial':
+        final text = message['text'];
+        if (text is String && text.isNotEmpty && !_partials.isClosed) {
+          _partials.add(text);
+        }
+      case 'eou':
+        final value = message['confidence'];
+        if (value is num && !_eou.isClosed) {
+          _eou.add(value.toDouble().clamp(0.0, 1.0));
+        }
+      case 'done':
+        final text = message['text'];
+        if (!_done.isCompleted) _done.complete(text as String? ?? '');
+        if (!_cancelled.isCompleted) _cancelled.complete();
+        _closeStreams();
+      case 'error':
+        final text =
+            (message['message'] as String?) ?? 'TinyASR could not listen.';
+        final error = StateError(text);
+        if (!_ready.isCompleted) _ready.completeError(error);
+        if (!_done.isCompleted) _done.completeError(error);
+        if (!_cancelled.isCompleted) _cancelled.complete();
+        if (!_errors.isClosed) _errors.add(text);
+      case 'cancelled':
+        if (!_cancelled.isCompleted) _cancelled.complete();
+        if (!_done.isCompleted) {
+          _done.completeError(
+            StateError('The live TinyASR session was stopped.'),
+          );
+        }
+    }
+  }
+
+  @override
+  void push(Float32List samples) {
+    if (_closed || _cancelSent || samples.isEmpty) return;
+    final commands = _commands;
+    if (commands == null) return;
+    commands.send({
+      'type': 'audio',
+      'pcm': TransferableTypedData.fromList([samples]),
+    });
+  }
+
+  @override
+  Future<String> finish() async {
+    if (_done.isCompleted) return _done.future;
+    if (_cancelSent || _closed) {
+      throw StateError('The live TinyASR session is already closed.');
+    }
+    final commands = _commands;
+    if (commands == null) {
+      throw StateError('TinyASR did not finish loading.');
+    }
+    commands.send({'type': 'finish'});
+    try {
+      return await _done.future;
+    } finally {
+      _close();
+    }
+  }
+
+  @override
+  Future<void> cancel() async {
+    if (_cancelSent || _closed) return;
+    _cancelSent = true;
+    try {
+      _commands?.send({'type': 'cancel'});
+    } catch (_) {
+      // The worker may already have ended after an error.
+    }
+    await _cancelled.future.timeout(
+      const Duration(seconds: 2),
+      onTimeout: () {},
+    );
+    _close();
+  }
+
+  void _closeStreams() {
+    if (_streamsClosed) return;
+    _streamsClosed = true;
+    unawaited(_partials.close());
+    unawaited(_eou.close());
+    unawaited(_errors.close());
+  }
+
+  void _close() {
+    if (_closed) return;
+    _closed = true;
+    if (!_ready.isCompleted) {
+      _ready.completeError(StateError('The live TinyASR session was closed.'));
+    }
+    if (!_done.isCompleted) {
+      _done.completeError(StateError('The live TinyASR session was closed.'));
+    }
+    if (!_cancelled.isCompleted) _cancelled.complete();
+    unawaited(_subscription.cancel());
+    _events.close();
+    _closeStreams();
+  }
+}
+
+/// Entry point of the live worker isolate.
+void _tinyAsrLiveIsolateMain(Map<String, Object?> job) {
+  final parent = job['port'] as SendPort;
+  final commands = ReceivePort();
+  _TinyAsrLiveWorker? worker;
+  try {
+    worker = _TinyAsrLiveWorker(job, parent.send);
+    parent.send({'type': 'ready', 'port': commands.sendPort});
+  } catch (error) {
+    parent.send({'type': 'error', 'message': _liveErrorText(error)});
+    commands.close();
+    return;
+  }
+
+  var closed = false;
+  commands.listen((message) {
+    if (closed || message is! Map) return;
+    try {
+      switch (message['type']) {
+        case 'audio':
+          final data = message['pcm'];
+          if (data is TransferableTypedData) {
+            worker!.push(data.materialize().asFloat32List());
+          }
+        case 'finish':
+          closed = true;
+          worker!.finish();
+          commands.close();
+        case 'cancel':
+          closed = true;
+          worker!.dispose();
+          parent.send({'type': 'cancelled'});
+          commands.close();
+      }
+    } catch (error) {
+      closed = true;
+      parent.send({'type': 'error', 'message': _liveErrorText(error)});
+      worker?.dispose();
+      commands.close();
+    }
+  });
+}
+
+String _liveErrorText(Object error) {
+  final text = error.toString();
+  for (final prefix in const ['Bad state: ', 'Exception: ']) {
+    if (text.startsWith(prefix)) return text.substring(prefix.length);
+  }
+  return text;
+}
+
+const int _liveDetectMinSamples = tinyAsrSampleRate * 3 ~/ 2;
+const int _liveDetectStepSamples = tinyAsrSampleRate ~/ 2;
+const int _livePushChunk = tinyAsrSampleRate ~/ 2;
+const int _livePreBufferSeconds = 8;
+
+/// Holds the worker's native models and decodes PCM as it arrives.
+class _TinyAsrLiveWorker {
+  _TinyAsrLiveWorker._({
+    required _TinyAsrLibrary lib,
+    required List<_LoadedPack> packs,
+    required Pointer<Void> lid,
+    required List<String> candidates,
+    required TinyAsrContext context,
+    required String? paragraphPath,
+    required void Function(Map<String, Object?> event) emit,
+  }) : _lib = lib,
+       _packs = packs,
+       _lid = lid,
+       _candidates = candidates,
+       _context = context,
+       _paragraphPath = paragraphPath,
+       _emit = emit;
+
+  factory _TinyAsrLiveWorker(
+    Map<String, Object?> job,
+    void Function(Map<String, Object?> event) emit,
+  ) {
+    final lib = _TinyAsrLibrary.open(job['libraryPath'] as String?);
+    final vadPath = job['vadPath'] as String;
+    final packs = <_LoadedPack>[];
+    Pointer<Void> lid = nullptr;
+    try {
+      final threads = _configureWorkerThreads();
+      final vadPathPtr = vadPath.toNativeUtf8();
+      try {
+        for (final path in (job['modelPaths'] as List).cast<String>()) {
+          final pack = _loadPack(lib, path, vadPathPtr, threads);
+          if (pack != null) packs.add(pack);
+        }
+      } finally {
+        pkgffi.malloc.free(vadPathPtr);
+      }
+      if (packs.isEmpty) {
+        throw StateError('No TinyASR language pack could be loaded.');
+      }
+      lid = _loadLid(lib, job['tinylidPath'] as String, threads);
+      if (lid == nullptr) {
+        throw StateError('The language detector file could not be loaded.');
+      }
+      _setLidVad(lib, lid, vadPath);
+      final candidates = <String>[];
+      for (final pack in packs) {
+        for (final language in pack.languages) {
+          if (!candidates.contains(language)) candidates.add(language);
+        }
+      }
+      return _TinyAsrLiveWorker._(
+        lib: lib,
+        packs: packs,
+        lid: lid,
+        candidates: candidates,
+        context: TinyAsrContext(
+          title: job['contextTitle'] as String?,
+          description: job['contextDescription'] as String?,
+          caption: job['contextCaption'] as String?,
+        ),
+        paragraphPath: job['paragraphPath'] as String?,
+        emit: emit,
+      );
+    } catch (_) {
+      if (lid != nullptr) lib.lidFree(lid);
+      for (final pack in packs) {
+        lib.free(pack.pointer);
+      }
+      rethrow;
+    }
+  }
+
+  final _TinyAsrLibrary _lib;
+  final List<_LoadedPack> _packs;
+  final Pointer<Void> _lid;
+  final List<String> _candidates;
+  final TinyAsrContext _context;
+  final String? _paragraphPath;
+  final void Function(Map<String, Object?> event) _emit;
+
+  final _LivePcmBuffer _pre = _LivePcmBuffer(
+    maxSamples: tinyAsrSampleRate * _livePreBufferSeconds,
+  );
+  final _LivePcmBuffer _pending = _LivePcmBuffer();
+  final TinyAsrEventBuffer _buffer = TinyAsrEventBuffer();
+
+  Pointer<Void> _session = nullptr;
+  String? _language;
+  String _lastVisible = '';
+  int _samplesSinceDetect = 0;
+  bool _paragraphSet = false;
+  bool _closed = false;
+
+  void push(Float32List samples) {
+    if (_closed || samples.isEmpty) return;
+    if (_language == null) {
+      _pre.add(samples);
+      _samplesSinceDetect += samples.length;
+      if (_pre.length >= _liveDetectMinSamples &&
+          _samplesSinceDetect >= _liveDetectStepSamples) {
+        _tryDetectAndOpen();
+      }
+      return;
+    }
+    _pending.add(samples);
+    _drainPending();
+  }
+
+  void _tryDetectAndOpen() {
+    _samplesSinceDetect = 0;
+    final samples = _pre.copy();
+    final language = _detect(samples);
+    if (language == null || language.isEmpty) return;
+    _openSession(language, samples);
+  }
+
+  String? _detect(Float32List samples) {
+    if (samples.isEmpty) return null;
+    final pcm = pkgffi.calloc<Float>(samples.length);
+    try {
+      pcm.asTypedList(samples.length).setAll(0, samples);
+      return _detectLanguage(_lib, _lid, pcm, samples.length, _candidates);
+    } finally {
+      pkgffi.calloc.free(pcm);
+    }
+  }
+
+  void _openSession(String language, Float32List buffered) {
+    _LoadedPack? chosen;
+    for (final pack in _packs) {
+      if (pack.hasLanguage(language)) {
+        chosen = pack;
+        break;
+      }
+    }
+    if (chosen == null) {
+      throw StateError(
+        'No installed TinyASR pack recognizes the detected language ($language).',
+      );
+    }
+    if (!_paragraphSet && _paragraphPath != null && _paragraphPath.isNotEmpty) {
+      _setParagraph(_lib, chosen.pointer, _paragraphPath);
+      _paragraphSet = true;
+    }
+    final languagePtr = language.toNativeUtf8();
+    final error = pkgffi.calloc<Uint8>(_errorLength).cast<pkgffi.Utf8>();
+    try {
+      final session = _lib.sessionNew(
+        chosen.pointer,
+        languagePtr,
+        4,
+        0,
+        error,
+        _errorLength,
+      );
+      if (session == nullptr) {
+        throw StateError('TinyASR could not start: ${_errorText(error)}');
+      }
+      _session = session;
+      _language = language;
+      _lib.setSessionContext(session, _context);
+    } finally {
+      pkgffi.malloc.free(languagePtr);
+      pkgffi.calloc.free(error);
+    }
+    _pre.clear();
+    _pending.add(buffered);
+    _drainPending();
+  }
+
+  void _drainPending() {
+    while (_pending.length >= _livePushChunk) {
+      _pushChunk(_pending.take(_livePushChunk));
+    }
+  }
+
+  void _pushChunk(Float32List chunk) {
+    final session = _session;
+    if (session == nullptr) return;
+    final pcm = pkgffi.calloc<Float>(chunk.length);
+    try {
+      pcm.asTypedList(chunk.length).setAll(0, chunk);
+      final events = _lib.sessionPush(session, pcm, chunk.length);
+      if (events != nullptr) _apply(events.toDartString());
+    } finally {
+      pkgffi.calloc.free(pcm);
+    }
+  }
+
+  void _apply(String json) {
+    _buffer.apply(
+      json,
+      session: true,
+      onEou: (confidence) {
+        _emit({'type': 'eou', 'confidence': confidence});
+      },
+    );
+    final visible = _buffer.visibleText;
+    if (visible != _lastVisible) {
+      _lastVisible = visible;
+      _emit({'type': 'partial', 'text': visible});
+    }
+  }
+
+  void finish() {
+    if (_closed) return;
+    try {
+      if (_language == null) {
+        final samples = _pre.copy();
+        final language = _detect(samples);
+        if (language == null || language.isEmpty) {
+          _emit({'type': 'done', 'text': ''});
+          return;
+        }
+        _openSession(language, samples);
+      }
+      final rest = _pending.takeAll();
+      if (rest.isNotEmpty) _pushChunk(rest);
+      final session = _session;
+      if (session != nullptr) {
+        final finished = _lib.sessionFinish(session);
+        if (finished != nullptr) _apply(finished.toDartString());
+      }
+      final text = _buffer.transcript;
+      _emit({
+        'type': 'done',
+        'text': text.isNotEmpty ? text : _buffer.visibleText,
+      });
+    } catch (error) {
+      _emit({'type': 'error', 'message': _liveErrorText(error)});
+    } finally {
+      dispose();
+    }
+  }
+
+  void dispose() {
+    if (_closed) return;
+    _closed = true;
+    if (_session != nullptr) {
+      _lib.sessionFree(_session);
+      _session = nullptr;
+    }
+    if (_lid != nullptr) _lib.lidFree(_lid);
+    for (final pack in _packs) {
+      _lib.free(pack.pointer);
+    }
+  }
+}
+
+/// Small growable float buffer; with [maxSamples] it keeps the newest samples.
+class _LivePcmBuffer {
+  _LivePcmBuffer({int maxSamples = 0})
+    : _maxSamples = maxSamples,
+      _data = Float32List(maxSamples > 0 ? maxSamples : 4096);
+
+  final int _maxSamples;
+  Float32List _data;
+  int _length = 0;
+
+  int get length => _length;
+
+  void add(Float32List samples) {
+    if (samples.isEmpty) return;
+    if (_maxSamples > 0 && samples.length >= _maxSamples) {
+      _length = _maxSamples;
+      _data.setRange(0, _maxSamples, samples, samples.length - _maxSamples);
+      return;
+    }
+    if (_maxSamples > 0 && _length + samples.length > _maxSamples) {
+      final drop = _length + samples.length - _maxSamples;
+      _data.setRange(0, _length - drop, _data, drop);
+      _length -= drop;
+    }
+    _ensure(_length + samples.length);
+    _data.setRange(_length, _length + samples.length, samples);
+    _length += samples.length;
+  }
+
+  void _ensure(int needed) {
+    if (needed <= _data.length) return;
+    var capacity = _data.length;
+    while (capacity < needed) {
+      capacity *= 2;
+    }
+    final next = Float32List(capacity);
+    next.setRange(0, _length, _data);
+    _data = next;
+  }
+
+  Float32List copy() => _data.sublist(0, _length);
+
+  Float32List take(int count) {
+    final out = Float32List(count);
+    out.setRange(0, count, _data);
+    final remain = _length - count;
+    if (remain > 0) _data.setRange(0, remain, _data, count);
+    _length = remain;
+    return out;
+  }
+
+  Float32List takeAll() {
+    final out = Float32List(_length);
+    if (_length > 0) out.setRange(0, _length, _data);
+    _length = 0;
+    return out;
+  }
+
+  void clear() => _length = 0;
+}
+
 /// Picks how many threads one TinyASR pass may use.
 ///
 /// The fastest core cluster wins: using every core often mixes big and little
@@ -238,7 +823,13 @@ class TinyAsrEventBuffer {
   String get transcript => joinTinyAsrWords(_committed);
 
   /// Applies one JSON response from TinyASR.
-  void apply(String json, {required bool session}) {
+  ///
+  /// [onEou] receives each end-of-turn confidence TinyASR reports.
+  void apply(
+    String json, {
+    required bool session,
+    void Function(double confidence)? onEou,
+  }) {
     if (json.trim().isEmpty) return;
     final Object? decoded;
     try {
@@ -265,6 +856,16 @@ class TinyAsrEventBuffer {
         _partial = tail.isEmpty ? '' : tail;
       } else if (type == 'eou') {
         // End-of-turn confidence; the transcript does not change.
+        // `at` is the time of the event; `p` is the confidence.
+        final raw = item['p'] ?? item['confidence'];
+        final confidence = raw is num
+            ? raw.toDouble()
+            : raw is String
+            ? double.tryParse(raw)
+            : null;
+        if (confidence != null) {
+          onEou?.call(confidence.clamp(0.0, 1.0));
+        }
       } else if (item['text'] is String) {
         final raw = item['text'] as String;
         final text = raw.trim();

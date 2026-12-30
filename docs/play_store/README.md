@@ -66,12 +66,13 @@ on 10 December 2026 against the tree that carried `1.10.0+9`, on
     `68dc50df316e1c86e0b323852dea227489ece65c7a73abcffdb4791f41a177ae`), the
     macOS DMG (65,150,112 bytes, SHA-256
     `d9859d9434ceeed46841b39c00f64710bf276dcc9f36cf602f78aea36df74797`) and
-    the Linux archive (41,166,131 bytes, SHA-256
-    `55563318a20a7bc53cb34341e892272087d2120c5698c89e9afd76460e11fd85`,
-    built on Ubuntu 24.04 x86_64 and not launched, because that host is
-    headless; TinyASR is not bundled in the Linux archive). The build adds
-    TinyASR speech-to-text beside Whisper, live words while speaking, the
-    Voice mode dock redesign and llama.cpp v1.2.0.
+    the Linux archive (41,861,067 bytes, SHA-256
+    `f449fd9f77edd60dbecb2a22296f5bbe1cff6a5d9b22ff275d29195eaf5720fe`,
+    rebuilt from `18fbf413` on Ubuntu 24.04 x86_64 with `libsecret-1-dev` and
+    `libjsoncpp-dev`, including `libtinyasr.so`, and not launched because that
+    host is headless). The build adds TinyASR speech-to-text beside Whisper,
+    live words while speaking, the Voice mode dock redesign and llama.cpp
+    v1.2.0.
   - `1.10.2+11` (versionCode 11), built on 18 December 2026 from this tree,
     168,874,835 bytes, SHA-256
     `915dfac5384df32641cffccb16eb64dd65dc4efa3b8bb449acae0cc00c86ab96`,
@@ -439,7 +440,10 @@ GitHub release `v1.10.2`; the old `v1.10.1` release and tag were then removed.
 The `1.11.0+12` bundle, sideload APK, unsigned iOS IPA, macOS DMG and Linux
 archive were built on 30 December 2026 from `e57dfbde` and published as
 GitHub release `v1.11.0`; the signed bundle stays local for Play Console and
-is not attached to the release.
+is not attached to the release. The Linux archive was rebuilt and replaced on
+30 December 2026 from `18fbf413`, which adds the Linux TinyASR build target,
+after installing the real dev packages; `SHA256SUMS.txt` was updated and the
+downloaded assets pass `shasum -a 256 -c`.
 
 1. Add an in-app way to report offensive AI output, or record why the
    AI-generated content policy does not apply, before the production review.

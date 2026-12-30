@@ -25,15 +25,15 @@ still signs every release, and a lost upload key needs a Play Console reset.
 
 ## 2. Version
 
-`pubspec.yaml` holds `version: 1.10.2+11`. Play's highest uploaded version
+`pubspec.yaml` holds `version: 1.11.0+12`. Play's highest uploaded version
 code is `6` (`1.7.2`) and it rejects a repeated one, so every upload bumps
 the number after `+`; the bundles built since then carry codes `3`
 (`1.6.2`), `4` (`1.7.0`), `5` (`1.7.1`), `6` (`1.7.2`), `7` (`1.8.0`),
-`8` (`1.9.0`), `9` (`1.10.0`), `10` (`1.10.1`) and `11` (`1.10.2`), and
-none of the last four has been uploaded:
+`8` (`1.9.0`), `9` (`1.10.0`), `10` (`1.10.1`), `11` (`1.10.2`) and `12`
+(`1.11.0`), and none of the last six has been uploaded:
 
 ```yaml
-version: 1.10.2+11
+version: 1.11.0+12
 ```
 
 The name before `+` is what users see; the number after `+` is `versionCode`.
@@ -42,8 +42,9 @@ release from the next, so bump both.
 
 ## 3. Verified in this repository
 
-Checked on 18 December 2026 against the working tree that carries `1.10.2+11`
-(and earlier on 18 December 2026 against the tree that carried `1.10.1+10`,
+Checked on 30 December 2026 against the working tree that carries `1.11.0+12`
+(and earlier on 18 December 2026 against the tree that carried `1.10.2+11`,
+on 18 December 2026 against the tree that carried `1.10.1+10`,
 on 10 December 2026 against the tree that carried `1.10.0+9`, on
 5 December 2026 against the tree that carried `1.9.0+8`, on
 1 December 2026 against the tree that carried `1.8.0+7`, on
@@ -52,6 +53,25 @@ on 10 December 2026 against the tree that carried `1.10.0+9`, on
 `scripts/build_android_bundle.sh`:
 
 - Bundles built from this repository, all signed with the same upload key:
+  - `1.11.0+12` (versionCode 12), built on 30 December 2026 from `e57dfbde`,
+    174,462,630 bytes, SHA-256
+    `43d972a21229ecd252b40a031ca010679f1849e1278d2f30b9089650d2102b52`,
+    built with `scripts/build_android_bundle.sh`, `jarsigner -verify` prints
+    `jar verified.`; the sideload APK reports
+    `versionCode='12' versionName='1.11.0'`, `minSdkVersion 24`,
+    `targetSdkVersion 36` through `aapt2 dump badging` (87,608,654 bytes,
+    SHA-256 `d7d1cd5926c541f85da7da112c7966f0cf29a82824dd33213712e4fee2f8340d`),
+    and `apksigner` names the V2 signer `CN=pocketllm`. GitHub release `v1.11.0`
+    carries the APK, the unsigned iOS IPA (36,499,394 bytes, SHA-256
+    `68dc50df316e1c86e0b323852dea227489ece65c7a73abcffdb4791f41a177ae`), the
+    macOS DMG (65,150,112 bytes, SHA-256
+    `d9859d9434ceeed46841b39c00f64710bf276dcc9f36cf602f78aea36df74797`) and
+    the Linux archive (41,166,131 bytes, SHA-256
+    `55563318a20a7bc53cb34341e892272087d2120c5698c89e9afd76460e11fd85`,
+    built on Ubuntu 24.04 x86_64 and not launched, because that host is
+    headless; TinyASR is not bundled in the Linux archive). The build adds
+    TinyASR speech-to-text beside Whisper, live words while speaking, the
+    Voice mode dock redesign and llama.cpp v1.2.0.
   - `1.10.2+11` (versionCode 11), built on 18 December 2026 from this tree,
     168,874,835 bytes, SHA-256
     `915dfac5384df32641cffccb16eb64dd65dc4efa3b8bb449acae0cc00c86ab96`,
@@ -364,8 +384,8 @@ Play review sheet cannot be observed until an install comes from Play.
    file is all this repository does; the console work, including enabling Play
    App Signing, happens outside these steps.
    - Release notes ("What's new in this release"): `release_notes.txt`, one
-     bullet per user-visible change for 1.10.2: a 131/500-character block with
-     a 66/500 variant below it, each heading carrying its own count.
+     bullet per user-visible change for 1.11.0: a 362/500-character block with
+     a 146/500 variant below it, each heading carrying its own count.
 5. **Promote Alpha to production** — a closed-testing release moves to
    production without rebuilding. Open **Test and release → Testing → Closed
    testing → Alpha → Releases**, open the release to publish and use **Promote
@@ -416,6 +436,10 @@ DMG and Linux archive were built on 18 December 2026 and published as GitHub
 release `v1.10.1`. The `1.10.2+11` bundle, sideload APK, unsigned iOS IPA,
 macOS DMG and Linux archive were built on 18 December 2026 and published as
 GitHub release `v1.10.2`; the old `v1.10.1` release and tag were then removed.
+The `1.11.0+12` bundle, sideload APK, unsigned iOS IPA, macOS DMG and Linux
+archive were built on 30 December 2026 from `e57dfbde` and published as
+GitHub release `v1.11.0`; the signed bundle stays local for Play Console and
+is not attached to the release.
 
 1. Add an in-app way to report offensive AI output, or record why the
    AI-generated content policy does not apply, before the production review.

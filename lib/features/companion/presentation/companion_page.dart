@@ -170,14 +170,14 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
             ? null
             : const AppNavigationDrawer(section: AppSection.companion),
         body: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 4, 20, 18),
-                child: Column(
-                  children: [
-                    Expanded(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 18),
+            child: Column(
+              children: [
+                Expanded(
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 560),
                       child: _CompanionStage(
                         listening: listening,
                         level: level,
@@ -185,35 +185,33 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
                         exchanges: exchanges,
                       ),
                     ),
-                    // The dock: everything that starts a session sits on one
-                    // flat surface — the model, the live words, and the one
-                    // control that starts or ends a turn. Tapping the model
-                    // row grows that surface in place; nothing floats over the
-                    // page, so the orb simply gives up the room.
-                    _VoiceDock(
-                      models: models,
-                      selected: selected,
-                      enabled: !listening && !busy,
-                      controlEnabled: settingsReady,
-                      onSelected: (model) => ref
-                          .read(modelSelectionControllerProvider.notifier)
-                          .selectModel(model),
-                      onOpenLibrary: () =>
-                          context.push(AppRoutes.modelSelection),
-                      message: message,
-                      isError: isError,
-                      partial: heardPartial,
-                      progress: transcriptionProgress,
-                      needsSpeechModel: needsSpeechModel,
-                      needsTinyAsrPack: needsTinyAsrPack,
-                      onDownloadTinyAsrPack: () =>
-                          showTinyAsrModelPicker(context),
-                      onOpenVoiceSettings: () =>
-                          context.push('${AppRoutes.settings}?section=voice'),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
+                // The dock: everything that starts a session sits on one
+                // flat surface — the model, the live words, and the one
+                // control that starts or ends a turn. Tapping the model
+                // row grows that surface in place; nothing floats over the
+                // page, so the orb simply gives up the room.
+                _VoiceDock(
+                  models: models,
+                  selected: selected,
+                  enabled: !listening && !busy,
+                  controlEnabled: settingsReady,
+                  onSelected: (model) => ref
+                      .read(modelSelectionControllerProvider.notifier)
+                      .selectModel(model),
+                  onOpenLibrary: () => context.push(AppRoutes.modelSelection),
+                  message: message,
+                  isError: isError,
+                  partial: heardPartial,
+                  progress: transcriptionProgress,
+                  needsSpeechModel: needsSpeechModel,
+                  needsTinyAsrPack: needsTinyAsrPack,
+                  onDownloadTinyAsrPack: () => showTinyAsrModelPicker(context),
+                  onOpenVoiceSettings: () =>
+                      context.push('${AppRoutes.settings}?section=voice'),
+                ),
+              ],
             ),
           ),
         ),

@@ -194,6 +194,7 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
                       width: double.infinity,
                       child: Text(
                         message,
+                        textAlign: TextAlign.center,
                         maxLines: 4,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(

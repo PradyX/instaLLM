@@ -252,7 +252,7 @@ login:
   password: Senha
   signIn: Entrar
   forgotPassword: Esqueceu a senha?
-  loginOtp: Login via OTP
+  loginOtp: Entrar via OTP
   createAccount: Criar conta
   noAccountLabel: 'Não tem uma conta? '
   emailOrPhoneRequired: E-mail ou telefone é obrigatório

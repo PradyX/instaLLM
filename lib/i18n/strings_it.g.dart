@@ -144,7 +144,7 @@ class _Translations$settings$it extends Translations$settings$en {
 	@override String get inferenceProfiles => 'Profili di inferenza';
 	@override String inferenceProfilesSubtitle({required Object name}) => 'Attivo: ${name}';
 	@override String get context => 'Contesto';
-	@override String contextSubtitle({required Object budget}) => 'Budget: ${budget}';
+	@override String contextSubtitle({required Object budget}) => 'Budget del contesto: ${budget}';
 	@override String get budgetAutomatic => 'Automatico';
 	@override String budgetLimited({required Object tokens}) => 'Limitato a ${tokens} token';
 	@override String get skills => 'Competenze';
@@ -1151,7 +1151,7 @@ extension on TranslationsIt {
 			'settings.inferenceProfiles' => 'Profili di inferenza',
 			'settings.inferenceProfilesSubtitle' => ({required Object name}) => 'Attivo: ${name}',
 			'settings.context' => 'Contesto',
-			'settings.contextSubtitle' => ({required Object budget}) => 'Budget: ${budget}',
+			'settings.contextSubtitle' => ({required Object budget}) => 'Budget del contesto: ${budget}',
 			'settings.budgetAutomatic' => 'Automatico',
 			'settings.budgetLimited' => ({required Object tokens}) => 'Limitato a ${tokens} token',
 			'settings.skills' => 'Competenze',

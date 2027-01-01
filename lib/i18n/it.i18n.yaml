@@ -52,7 +52,7 @@ settings:
   inferenceProfiles: Profili di inferenza
   inferenceProfilesSubtitle: 'Attivo: ${name}'
   context: Contesto
-  contextSubtitle: 'Budget: ${budget}'
+  contextSubtitle: 'Budget del contesto: ${budget}'
   budgetAutomatic: Automatico
   budgetLimited: Limitato a ${tokens} token
   skills: Competenze

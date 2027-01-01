@@ -320,7 +320,7 @@ settings:
   inferenceProfiles: "Inferenzprofile"
   inferenceProfilesSubtitle: "Aktiv: ${name}"
   context: "Kontext"
-  contextSubtitle: "Budget: ${budget}"
+  contextSubtitle: "Kontextbudget: ${budget}"
   budgetAutomatic: "Automatisch"
   budgetLimited: "Auf ${tokens} Tokens begrenzt"
   skills: "Fähigkeiten"
@@ -414,7 +414,7 @@ voice:
   suggested: 'Vorgeschlagen'
 
 shell:
-  voiceMode: "Voice mode"
+  voiceMode: "Sprachmodus"
   voiceModeSubtitle: "Sprechen, freihändig"
   newChat: "Neuer Chat"
   star: "Diesem Projekt auf GitHub einen Stern geben"

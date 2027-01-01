@@ -640,7 +640,7 @@ class _Translations$skills$fr extends Translations$skills$en {
 	@override String get window => 'Fenêtre contextuelle';
 	@override String get followUpBudget => 'Le résultat de l\'outil est enregistré, mais il ne correspond pas à un suivi avec l\'invite du système et à la réservation de réponse. Réduisez la tâche ou augmentez le budget du contexte.';
 	@override String get chatHint => 'Message d\'installation...';
-	@override String botHint({required Object name}) => 'Message ${name}...';
+	@override String botHint({required Object name}) => 'Message à ${name}...';
 	@override String get roomHint => 'Envoyez un message à la salle (@nom pour un bot)...';
 	@override String scriptFiles({required Object names}) => 'Script : ${names}';
 }
@@ -1494,7 +1494,7 @@ extension on TranslationsFr {
 			'skills.window' => 'Fenêtre contextuelle',
 			'skills.followUpBudget' => 'Le résultat de l\'outil est enregistré, mais il ne correspond pas à un suivi avec l\'invite du système et à la réservation de réponse. Réduisez la tâche ou augmentez le budget du contexte.',
 			'skills.chatHint' => 'Message d\'installation...',
-			'skills.botHint' => ({required Object name}) => 'Message ${name}...',
+			'skills.botHint' => ({required Object name}) => 'Message à ${name}...',
 			'skills.roomHint' => 'Envoyez un message à la salle (@nom pour un bot)...',
 			'skills.scriptFiles' => ({required Object names}) => 'Script : ${names}',
 			'shell.voiceMode' => 'Mode vocal',

@@ -48,7 +48,7 @@ settings:
   data: Data
   images: Gambar
   personas: Persona
-  personasSubtitle: 'Default: ${name}'
+  personasSubtitle: 'Bawaan: ${name}'
   inferenceProfiles: Profil inferensi
   inferenceProfilesSubtitle: 'Aktif: ${name}'
   context: Konteks

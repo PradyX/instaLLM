@@ -140,7 +140,7 @@ class _Translations$settings$id extends Translations$settings$en {
 	@override String get data => 'Data';
 	@override String get images => 'Gambar';
 	@override String get personas => 'Persona';
-	@override String personasSubtitle({required Object name}) => 'Default: ${name}';
+	@override String personasSubtitle({required Object name}) => 'Bawaan: ${name}';
 	@override String get inferenceProfiles => 'Profil inferensi';
 	@override String inferenceProfilesSubtitle({required Object name}) => 'Aktif: ${name}';
 	@override String get context => 'Konteks';
@@ -1147,7 +1147,7 @@ extension on TranslationsId {
 			'settings.data' => 'Data',
 			'settings.images' => 'Gambar',
 			'settings.personas' => 'Persona',
-			'settings.personasSubtitle' => ({required Object name}) => 'Default: ${name}',
+			'settings.personasSubtitle' => ({required Object name}) => 'Bawaan: ${name}',
 			'settings.inferenceProfiles' => 'Profil inferensi',
 			'settings.inferenceProfilesSubtitle' => ({required Object name}) => 'Aktif: ${name}',
 			'settings.context' => 'Konteks',

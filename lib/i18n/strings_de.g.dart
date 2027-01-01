@@ -512,7 +512,7 @@ class _Translations$settings$de extends Translations$settings$en {
 	@override String get inferenceProfiles => 'Inferenzprofile';
 	@override String inferenceProfilesSubtitle({required Object name}) => 'Aktiv: ${name}';
 	@override String get context => 'Kontext';
-	@override String contextSubtitle({required Object budget}) => 'Budget: ${budget}';
+	@override String contextSubtitle({required Object budget}) => 'Kontextbudget: ${budget}';
 	@override String get budgetAutomatic => 'Automatisch';
 	@override String budgetLimited({required Object tokens}) => 'Auf ${tokens} Tokens begrenzt';
 	@override String get skills => 'Fähigkeiten';
@@ -617,7 +617,7 @@ class _Translations$shell$de extends Translations$shell$en {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
-	@override String get voiceMode => 'Voice mode';
+	@override String get voiceMode => 'Sprachmodus';
 	@override String get voiceModeSubtitle => 'Sprechen, freihändig';
 	@override String get newChat => 'Neuer Chat';
 	@override String get star => 'Diesem Projekt auf GitHub einen Stern geben';
@@ -1384,7 +1384,7 @@ extension on TranslationsDe {
 			'settings.inferenceProfiles' => 'Inferenzprofile',
 			'settings.inferenceProfilesSubtitle' => ({required Object name}) => 'Aktiv: ${name}',
 			'settings.context' => 'Kontext',
-			'settings.contextSubtitle' => ({required Object budget}) => 'Budget: ${budget}',
+			'settings.contextSubtitle' => ({required Object budget}) => 'Kontextbudget: ${budget}',
 			'settings.budgetAutomatic' => 'Automatisch',
 			'settings.budgetLimited' => ({required Object tokens}) => 'Auf ${tokens} Tokens begrenzt',
 			'settings.skills' => 'Fähigkeiten',
@@ -1471,7 +1471,7 @@ extension on TranslationsDe {
 			'voice.readingReplies' => 'Antworten vorlesen',
 			'voice.downloadPack' => 'Sprachpaket herunterladen',
 			'voice.suggested' => 'Vorgeschlagen',
-			'shell.voiceMode' => 'Voice mode',
+			'shell.voiceMode' => 'Sprachmodus',
 			'shell.voiceModeSubtitle' => 'Sprechen, freihändig',
 			'shell.newChat' => 'Neuer Chat',
 			'shell.star' => 'Diesem Projekt auf GitHub einen Stern geben',

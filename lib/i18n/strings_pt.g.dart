@@ -397,7 +397,7 @@ class _Translations$login$pt extends Translations$login$en {
 	@override String get password => 'Senha';
 	@override String get signIn => 'Entrar';
 	@override String get forgotPassword => 'Esqueceu a senha?';
-	@override String get loginOtp => 'Login via OTP';
+	@override String get loginOtp => 'Entrar via OTP';
 	@override String get createAccount => 'Criar conta';
 	@override String get noAccountLabel => 'Não tem uma conta? ';
 	@override String get emailOrPhoneRequired => 'E-mail ou telefone é obrigatório';
@@ -1341,7 +1341,7 @@ extension on TranslationsPt {
 			'login.password' => 'Senha',
 			'login.signIn' => 'Entrar',
 			'login.forgotPassword' => 'Esqueceu a senha?',
-			'login.loginOtp' => 'Login via OTP',
+			'login.loginOtp' => 'Entrar via OTP',
 			'login.createAccount' => 'Criar conta',
 			'login.noAccountLabel' => 'Não tem uma conta? ',
 			'login.emailOrPhoneRequired' => 'E-mail ou telefone é obrigatório',
